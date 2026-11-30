@@ -59,10 +59,10 @@ from v72_losses import (
 )
 
 
-def git_head_commit() -> str:
+def git_head_commit(*, full=False) -> str:
     try:
         out = subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"],
+            ["git", "rev-parse", *(["--short"] if not full else []), "HEAD"],
             cwd=Path(__file__).resolve().parent,
             stderr=subprocess.DEVNULL,
             text=True,
@@ -174,7 +174,9 @@ def load_epoch_boundary(out_dir, provenance, steps_per_epoch):
            for key in timing_fields):
         raise ValueError("Resume timing state is incomplete or invalid")
     candidates = state["selection_candidates"]
-    if [row["epoch"] for row in candidates] != list(range(max(1, provenance["epochs"] - 2), epoch + 1)):
+    expected = (list(range(max(1, provenance["epochs"] - 2), epoch + 1))
+                if provenance["selection_scope"] == "S0_last_three" else [])
+    if [row["epoch"] for row in candidates] != expected:
         raise ValueError("Resume candidate history does not match the completed epochs")
     for row in candidates:
         name = f"epoch_{row['epoch']}.pt"
@@ -490,7 +492,16 @@ def run_train(args: argparse.Namespace) -> None:
                          "at least three full epochs, and no legacy validation or step caps")
     if args.selection_smoke and not dual_validation:
         raise ValueError("--selection-smoke requires dual validation")
-    if not dual_validation and not args.synthetic_smoke and args.max_steps is None:
+    if args.resume_smoke:
+        if (dual_validation or args.synthetic_smoke or not args.norm_stats or args.epochs != 2
+            or not args.train_manifest or not args.val_manifest or args.max_steps is not None
+            or args.non_deterministic or args.val_limit is not None or args.val_max_batches is not None):
+            raise ValueError("--resume-smoke requires two deterministic epochs with explicit small real manifests")
+        train_ids = {row["sample_id"] for row in strict_rows(args.train_manifest, "train")}
+        val_ids = {row["sample_id"] for row in strict_rows(args.val_manifest, "validation")}
+        if len(train_ids) > 32 or len(val_ids) > 32 or not train_ids.isdisjoint(val_ids):
+            raise ValueError("--resume-smoke requires disjoint real train and validation sets of at most 32 samples")
+    if not dual_validation and not args.synthetic_smoke and not args.resume_smoke and args.max_steps is None:
         if (not args.val_manifest or args.val_limit is not None or args.val_max_batches is not None
             or len(strict_rows(args.val_manifest, "validation")) != VAL_FULL_COUNT):
             raise ValueError("Uncapped real training with --val-manifest requires full S0 validation")
@@ -581,8 +592,10 @@ def run_train(args: argparse.Namespace) -> None:
             "synthetic_train_size": args.synthetic_train_size if args.synthetic_smoke else None,
             "synthetic_val_size": args.synthetic_val_size if args.synthetic_smoke else None,
         },
-        "selection_scope": ("timing_only" if args.max_steps is not None else "S0_last_three"),
+        "selection_scope": ("resume_smoke" if args.resume_smoke else
+                            "timing_only" if args.max_steps is not None else "S0_last_three"),
         "purpose": ("synthetic" if args.synthetic_smoke else
+                    "resume_smoke" if args.resume_smoke else
                     "interface_smoke" if args.selection_smoke else "research"),
     }
     optimizer = torch.optim.Adam(net.parameters(), lr=args.lr, weight_decay=args.weight_decay)
@@ -601,6 +614,14 @@ def run_train(args: argparse.Namespace) -> None:
         net.load_state_dict(state["state_dict"], strict=True)
         optimizer.load_state_dict(state["optimizer"])
         scheduler.load_state_dict(state["scheduler"])
+        print(json.dumps({
+            "event": "resume_loaded", "loaded_epoch": state["epoch"], "next_epoch": state["epoch"] + 1,
+            "global_step": state["global_step"], "lr": scheduler.get_last_lr(),
+            "history_length": len(state["history"]), "provenance_verified": True,
+            **{key: provenance[key] for key in ("train_manifest_sha256", "monitor_val_manifest_sha256",
+                                               "norm_stats_sha256", "cloud_haze_v2_sha256",
+                                               "initial_trunk_sha256")},
+        }), flush=True)
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
 
@@ -743,7 +764,7 @@ def run_train(args: argparse.Namespace) -> None:
         val_f1 = val_res["metrics"]["forest_macro_f1"]
         score = float(val_f1) if val_f1 is not None else -float("inf")
         select_res = None
-        in_last3 = args.max_steps is None and epoch > args.epochs - 3
+        in_last3 = not args.resume_smoke and args.max_steps is None and epoch > args.epochs - 3
         if selection_loader is not None and in_last3:
             t_select = time.perf_counter()
             select_res = score_selection(net, selection_loader, device)
@@ -801,7 +822,7 @@ def run_train(args: argparse.Namespace) -> None:
 
     selection = {}
     completed = epoch == args.epochs or timing_completed
-    if completed and args.max_steps is None:
+    if completed and not args.resume_smoke and args.max_steps is None:
         t_save_start = time.perf_counter()
         selection = sign_selection(out_dir, selection_candidates, args.epochs)
         save_s += time.perf_counter() - t_save_start
@@ -879,6 +900,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--kl-warmup-mode", choices=("epoch", "step"), default="epoch")
     p.add_argument("--non-deterministic", action="store_true")
     p.add_argument("--resume", action="store_true", help="Resume from the output directory's last.pt")
+    p.add_argument("--resume-smoke", action="store_true", help="Two real-data epochs, at most 32 samples per split, without selection")
     p.add_argument("--stop-after-epoch", type=int, help="Stop at this boundary without shortening the schedule")
 
     # Step 1 verification & 200-step benchmark controls

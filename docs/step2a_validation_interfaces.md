@@ -39,12 +39,26 @@ On an interrupted run, retain the output directory and repeat the original comma
 
 Resume checks the Git commit, engine, normalization and manifest hashes, model initialization, training configuration, step counters and recorded candidate digests before continuing. It starts at the next epoch and reseeds with seed + epoch. The dataset keeps the original train seed and current epoch, and the loader uses seed + epoch. An older checkpoint without boundary state, a finished job, a step-capped timing run, or a non-deterministic run is rejected. An epoch interrupted before its checkpoint is committed is replayed from its beginning. The requested early stop only controls when the process exits, leaving the learning-rate schedule tied to the original total epochs.
 
+For the real-data GPU restart check, run the same two commands with --resume-smoke, --epochs 2, and --train-manifest and --val-manifest pointing at the small disjoint verified subsets (at most 32 samples each). Supply the frozen --norm-stats and retain the same options in both segments. This mode records a resume_smoke checkpoint without model selection. The second log includes the loaded and next epochs, scheduler learning rate, history length and verified hashes.
+
 ## Evaluation outputs
 
 - eval_v72.py needs --checkpoint, --val-manifest, --norm-stats, --data-root and --output. It writes metrics.csv, eval_summary.json and block_confusions.csv. Pass --paired-bootstrap CAC_RESULT_DIR DUALSUP_RESULT_DIR with --output to recompute a fixed-training-seed paired 95% interval. The common bootstrap weights are applied to both methods and all cloud scenarios before computing the effect.
 - The primary classification metrics use only V=1 and one pooled confusion matrix per scenario and cloud seed. BF1 uses valid four-neighbor class transitions, a two-pixel Euclidean matching radius, and a macro average across classes with reference boundaries. ECE uses 15 equal-width top-1 confidence bins. Definitions and counts are included in the JSON.
 - eval_perm4_v72.py takes --checkpoints in A, DualSup, CAC order and the same validation input flags. It writes per-tile pairing data, per-block NLL sums and counts, whole-tile high/low F1 and Fig. 3. A paired pixel belongs to V=1, has all original 40 bands observed, and lies in the XOR of Ma and Mb. The k=3 point averages AB and BA at that pixel. Each bootstrap draw resamples the same blocks for every model and x position.
 - eval_scg_v72.py takes one trained checkpoint and the validation input flags. The interface uses a fixed one-season Perlin challenge through the public generator, with three deterministic cloud seeds, which is reported separately from S0–S3. The interface uses 40 optical channels and exports a replay, observation-zeroing and 44-channel rejection receipt. Formal second-generator comparisons use the agreed protocol between the two operators.
+
+### A+R oracle recovery
+
+~~~shell
+python eval_ar_v72.py --checkpoint train/A/best.pt --val-manifest validation_manifest.csv --norm-stats norm_stats.json --data-root NVME_DATA_DIR --s0-preds-dir eval/A/S0_predictions --output eval/A_plus_R
+~~~
+
+A+R uses the same-seed A checkpoint. At S0 it can use the A cache or run the same A forward directly. --verify-s0-preds checks cached labels against a direct forward on V=1. Current exports include top-1 confidence for ECE. Legacy caches without confidence can use --verify-s0-preds to recompute it. The cache is checked against the checkpoint and manifest SHA-256 and per-tile digests.
+
+At S1–S3 only the generated cloudy reflectance, M >= 0.5 and O reach the recovery function. It replaces each observed cloudy band with the median of valid clear-season donors. No donor keeps the original value. Normalization follows recovery and zeroes O=0. Scoring uses V=1, the regular metrics and separate A+R output files.
+
+Run --verify-isolation on a representative validation subset with all three forest classes. It checks the actual median against independently computed donor medians, verifies O=0 exclusion and zeroing, probes missing donors, and perturbs V=0 logits to confirm invariant evaluation metrics. The report is ar_isolation_check.json.
 
 ## Cross-operator parity and A handoff
 
@@ -59,4 +73,4 @@ Agreed paths for the first seed, relative to the planned AWS root /home/ubuntu/p
 | A clean predictions | eval/A/S0_predictions/tiles/<sample_id>.npz |
 | A prediction index and source receipt | eval/A/S0_predictions/index.csv and provenance.json |
 
-Use eval_v72.py --export-s0-preds for the A prediction directory. Each NPZ contains sample_id, prediction_raw, and valid_mask. Predicted class IDs are raw ForTy IDs 1–8 on V=1 and 0 elsewhere. The index gives the block ID, relative NPZ path and file SHA-256. A+R can reuse these files on S0 and the same A checkpoint for cloudy recovery.
+Use eval_v72.py --export-s0-preds for the A prediction directory. Each NPZ contains sample_id, prediction_raw, valid_mask, and top-1 softmax confidence. Predicted class IDs are raw ForTy IDs 1–8 on V=1 and 0 elsewhere. The index gives the block ID, relative NPZ path and file SHA-256. A+R can reuse these files on S0 and the same A checkpoint for cloudy recovery.

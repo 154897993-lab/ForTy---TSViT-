@@ -82,7 +82,7 @@ def main():
         raise ValueError("First batch contains no cloud pixels; parity of cloud rendering is unverified")
     report = {
         "purpose": "interface_smoke" if args.smoke else "production_inputs",
-        "git_commit": git_head_commit(), "cloud_haze_v2_sha256": cloud_sha,
+        "git_commit": git_head_commit(full=True), "cloud_haze_v2_sha256": cloud_sha,
         "train_manifest_sha256": file_sha256(args.train_manifest),
         "norm_stats_sha256": norm.sha256, **contexts,
         "configuration": {"epochs": args.epochs, "seed": TRAIN_SEED, "batch_size": BATCH_SIZE,

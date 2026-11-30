@@ -59,6 +59,43 @@ def metrics_rows(scene, seed, metrics):
                **{k: metrics[k] for k in ("forest_macro_f1", "miou", "ece", "valid_pixels")}}
 
 
+def prediction_arrays(logits):
+    confidence, indices = logits.softmax(dim=1).max(dim=1)
+    return indices.cpu().numpy() + 1, confidence.cpu().numpy()
+
+
+def scene_scores(results):
+    scores = {scenario_key(*key): metric.report() for key, metric in results.items()}
+    means = dict(zip(("S0", "S1", "S2", "S3", "F_cloud"),
+                     safe_values(across_seeds([row["forest_macro_f1"] for row in scores.values()])), strict=True))
+    return scores, means
+
+
+def write_evaluation(output, meta, results, *, samples, elapsed):
+    scores, means = scene_scores(results)
+    output.mkdir(parents=True, exist_ok=True)
+    payload = {
+        **meta, "samples": samples, "eval_cloud_seeds": list(cloud.EVAL_CLOUD_SEEDS),
+        "alpha_op": cloud.MAIN_ALPHA, "target_coverage": cloud.DEFAULT_EVAL_COVERAGE,
+        "metric_definitions": metric_definitions(), "scenarios": scores,
+        "forest_macro_f1_by_scene": {scene: means[scene] for scene in cloud.EVAL_SCENES},
+        "F_cloud": means["F_cloud"], "block_confusion_table": BLOCK_FILE, "elapsed_seconds": elapsed,
+    }
+    block_rows = ({"scene": scene, "cloud_seed": seed, "block_id": block, "confusion": json.dumps(cm.tolist())}
+                  for (scene, seed), metric in results.items() for block, cm in sorted(metric.blocks.items()))
+    write_csv(output / BLOCK_FILE, block_rows, ("scene", "cloud_seed", "block_id", "confusion"))
+    rows = (row for scene, seed in SCENARIOS
+            for row in metrics_rows(scene, seed, scores[scenario_key(scene, seed)]))
+    write_csv(output / "metrics.csv", rows,
+              ("scene", "cloud_seed", "class", "f1", "iou", "pa", "ua", "support", "bf1",
+               "forest_macro_f1", "miou", "ece", "valid_pixels"))
+    write_csv(output / "scene_summary.csv",
+              ({"scene": name, "forest_macro_f1": value} for name, value in means.items()),
+              ("scene", "forest_macro_f1"))
+    write_json(output / SUMMARY_FILE, payload)
+    return means
+
+
 @torch.inference_mode()
 def evaluate(args):
     norm, dataset, blocks = validation_data(args)
@@ -83,9 +120,7 @@ def evaluate(args):
         label, valid = batch["label_raw"].numpy(), batch["valid_mask"].numpy()
         for scene, seed in SCENARIOS:
             logits = infer(net, cloud_batch(batch, norm, scene, seed), device)
-            confidence, indices = logits.softmax(dim=1).max(dim=1)
-            predictions = indices.cpu().numpy() + 1
-            confidence = confidence.cpu().numpy()
+            predictions, confidence = prediction_arrays(logits)
             for i, sid in enumerate(ids):
                 results[scene, seed].add(predictions[i], label[i], valid[i], confidence[i], blocks[sid])
                 if args.export_s0_preds is not None and scene == "S0":
@@ -93,41 +128,21 @@ def evaluate(args):
                     path = args.export_s0_preds / relative
                     np.savez_compressed(path, sample_id=np.int64(sid),
                                         prediction_raw=np.where(valid[i], predictions[i], 0).astype(np.uint8),
+                                        confidence=np.where(valid[i], confidence[i], 0).astype(np.float32),
                                         valid_mask=valid[i])
                     index_rows.append({"sample_id": sid, "block_id": blocks[sid],
                                        "prediction": relative, "sha256": file_sha256(path)})
     if file_sha256(args.val_manifest) != meta["val_manifest_sha256"]:
         raise ValueError("Validation manifest changed during evaluation")
-    scores = {scenario_key(*key): metric.report() for key, metric in results.items()}
-    means = dict(zip(("S0", "S1", "S2", "S3", "F_cloud"),
-                     safe_values(across_seeds([row["forest_macro_f1"] for row in scores.values()])), strict=True))
-    args.output.mkdir(parents=True, exist_ok=True)
-    payload = {
-        **meta, "samples": len(dataset), "eval_cloud_seeds": list(cloud.EVAL_CLOUD_SEEDS),
-        "alpha_op": cloud.MAIN_ALPHA, "target_coverage": cloud.DEFAULT_EVAL_COVERAGE,
-        "metric_definitions": metric_definitions(), "scenarios": scores,
-        "forest_macro_f1_by_scene": {scene: means[scene] for scene in cloud.EVAL_SCENES},
-        "F_cloud": means["F_cloud"], "block_confusion_table": BLOCK_FILE,
-        "elapsed_seconds": time.perf_counter() - start,
-    }
-    block_rows = ({"scene": scene, "cloud_seed": seed, "block_id": block, "confusion": json.dumps(cm.tolist())}
-                  for (scene, seed), metric in results.items() for block, cm in sorted(metric.blocks.items()))
-    write_csv(args.output / BLOCK_FILE, block_rows, ("scene", "cloud_seed", "block_id", "confusion"))
-    rows = (row for scene, seed in SCENARIOS
-            for row in metrics_rows(scene, seed, scores[scenario_key(scene, seed)]))
-    write_csv(args.output / "metrics.csv", rows,
-              ("scene", "cloud_seed", "class", "f1", "iou", "pa", "ua", "support", "bf1",
-               "forest_macro_f1", "miou", "ece", "valid_pixels"))
-    write_csv(args.output / "scene_summary.csv",
-              ({"scene": name, "forest_macro_f1": value} for name, value in means.items()),
-              ("scene", "forest_macro_f1"))
     if args.export_s0_preds is not None:
         write_csv(args.export_s0_preds / "index.csv", index_rows, ("sample_id", "block_id", "prediction", "sha256"))
         write_json(args.export_s0_preds / "provenance.json", {
             **meta, "scene": "S0", "samples": len(index_rows), "index": "index.csv",
             "prediction_ids": "1..8 raw, 0 outside V", "weight_path": str(args.checkpoint.resolve()),
+            "confidence": "float32 top-1 softmax; zero outside V",
         })
-    write_json(args.output / SUMMARY_FILE, payload)
+    means = write_evaluation(args.output, meta, results, samples=len(dataset),
+                             elapsed=time.perf_counter() - start)
     print(json.dumps({"group": checkpoint["group"], "samples": len(dataset), "metrics": means}))
 
 
