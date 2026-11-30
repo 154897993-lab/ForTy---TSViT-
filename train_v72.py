@@ -28,6 +28,7 @@ from typing import Dict, Optional, Tuple
 
 import numpy as np
 import torch
+from filelock import FileLock
 from torch.utils.data import DataLoader
 
 import cloud_haze_v2 as v2
@@ -130,31 +131,83 @@ def validation_loader(dataset, args, device):
                       num_workers=args.workers, pin_memory=device.type == "cuda")
 
 
+def atomic_torch_save(payload, path):
+    temporary = path.with_suffix(".tmp")
+    try:
+        torch.save(payload, temporary)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def load_epoch_boundary(out_dir, provenance, steps_per_epoch):
+    path = out_dir / "last.pt"
+    state = torch.load(path, map_location="cpu", weights_only=True)
+    if state.get("epoch_boundary_version") != 1:
+        raise ValueError("last.pt is not a resumable epoch-boundary checkpoint")
+    previous = state["provenance"]
+    differences = sorted(key for key in previous.keys() | provenance.keys()
+                         if key not in previous or key not in provenance or previous[key] != provenance[key])
+    if differences:
+        raise ValueError(f"Resume provenance mismatch: {', '.join(differences)}")
+    if any(state[key] != provenance[key] for key in ("group", "seed")):
+        raise ValueError("Resume checkpoint group or seed conflicts with its provenance")
+    epoch = state["epoch"]
+    if epoch == provenance["epochs"]:
+        raise ValueError("No remaining epochs: last.pt is already complete")
+    if not 1 <= epoch < provenance["epochs"]:
+        raise ValueError("Invalid last.pt epoch")
+
+    history = state["history"]
+    step = 0
+    for i, row in enumerate(history, 1):
+        step += row["steps_in_epoch"]
+        if row["epoch"] != i or not 0 <= row["steps_in_epoch"] <= steps_per_epoch or row["global_step"] != step:
+            raise ValueError("Resume history does not match its epoch boundaries")
+    if (len(history) != epoch or step != state["global_step"]
+        or state["scheduler"]["last_epoch"] != step
+        or state["scheduler"]["_last_lr"] != [pg["lr"] for pg in state["optimizer"]["param_groups"]]):
+        raise ValueError("Resume step, optimizer, scheduler or history state is inconsistent")
+    timing_fields = ("data_load_s", "forward_backward_s", "monitor_validation_s",
+                     "selection_validation_s", "checkpoint_save_s", "total_wall_s")
+    if any(not math.isfinite(state["timing_seconds"].get(key, float("nan"))) or state["timing_seconds"][key] < 0
+           for key in timing_fields):
+        raise ValueError("Resume timing state is incomplete or invalid")
+    candidates = state["selection_candidates"]
+    if [row["epoch"] for row in candidates] != list(range(max(1, provenance["epochs"] - 2), epoch + 1)):
+        raise ValueError("Resume candidate history does not match the completed epochs")
+    for row in candidates:
+        name = f"epoch_{row['epoch']}.pt"
+        if row["path"] != name or not (out_dir / name).is_file():
+            raise ValueError(f"Resume requires candidate {name}")
+        if file_sha256(out_dir / name) != row["candidate_sha256"]:
+            raise ValueError(f"Resume candidate digest mismatch: {name}")
+    return state
+
+
 def sign_selection(out_dir, candidates, epochs):
     candidates = sorted(candidates, key=lambda item: item["epoch"])
-    if [item["epoch"] for item in candidates] != list(range(epochs - 2, epochs + 1)):
+    if [item["epoch"] for item in candidates] != list(range(max(1, epochs - 2), epochs + 1)):
         raise ValueError("Expected exactly the three final training epochs")
-    best = max(candidates, key=lambda item: (item["s0_forest_macro_f1"], -item["epoch"]))
     scores = [{key: item[key] for key in ("epoch", "s0_forest_macro_f1", "candidate_sha256")}
               for item in candidates]
-    chosen = torch.load(best["path"], map_location="cpu", weights_only=True)
+    scored = [item for item in candidates if item["s0_forest_macro_f1"] is not None]
+    if not scored:
+        return {"last3_select_s0_scores": scores, "selected_last3_epoch": None, "best_pt_sha256": None}
+    best = max(scored, key=lambda item: (item["s0_forest_macro_f1"], -item["epoch"]))
+    chosen = torch.load(out_dir / best["path"], map_location="cpu", weights_only=True)
     selection = {"scene": "S0", "metric": "forest_macro_f1", "tie_break": "earlier_epoch",
                  "last3_select_s0_scores": scores, "selected_last3_epoch": best["epoch"]}
     chosen["val_select_clean"] = best["result"]
     chosen["provenance"] = {**chosen["provenance"], **selection}
     best_path = out_dir / "best.pt"
-    temporary = out_dir / ".best.tmp"
-    try:
-        torch.save(chosen, temporary)
-        os.replace(temporary, best_path)
-    finally:
-        temporary.unlink(missing_ok=True)
+    atomic_torch_save(chosen, best_path)
     selection["best_pt_sha256"] = file_sha256(best_path)
     return selection
 
 
 def selection_row(path, epoch, result):
-    return {"path": path, "epoch": epoch, "result": result,
+    return {"path": str(path.resolve()), "epoch": epoch, "result": result,
             "s0_forest_macro_f1": result["metrics"]["forest_macro_f1"],
             "candidate_sha256": file_sha256(path)}
 
@@ -422,6 +475,10 @@ def run_train(args: argparse.Namespace) -> None:
     if args.group not in V72_GROUPS:
         raise ValueError(f"Unsupported group {args.group}")
     device = torch.device(args.device)
+    if args.epochs < 1 or (args.stop_after_epoch is not None and not 1 <= args.stop_after_epoch <= args.epochs):
+        raise ValueError("--epochs must be positive and --stop-after-epoch must be within the run")
+    if (args.resume or args.stop_after_epoch is not None) and (args.max_steps is not None or args.non_deterministic):
+        raise ValueError("Epoch-boundary restart and stop require deterministic, uncapped training")
     dual_validation = bool(args.monitor_val_manifest or args.select_val_manifest)
     if dual_validation and (
         not args.monitor_val_manifest or not args.select_val_manifest or args.val_manifest
@@ -489,8 +546,9 @@ def run_train(args: argparse.Namespace) -> None:
 
     out_dir = Path(args.output).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
-    if dual_validation and any(p.is_file() for p in out_dir.iterdir()):
-        raise ValueError(f"Use an empty output directory for dual validation: {out_dir}")
+    if not args.resume and ((out_dir / "last.pt").exists() or
+                            (dual_validation and any(p.is_file() and p.name != ".train.lock" for p in out_dir.iterdir()))):
+        raise ValueError(f"Use a fresh output directory or --resume: {out_dir}")
 
     train_manifest_sha256 = (
         file_sha256(Path(args.train_manifest))
@@ -507,13 +565,21 @@ def run_train(args: argparse.Namespace) -> None:
         "val_manifest_sha256": val_manifest_sha256,
         "monitor_val_manifest_sha256": val_manifest_sha256,
         "select_val_manifest_sha256": (file_sha256(args.select_val_manifest) if dual_validation else None),
-        "planned_epochs": args.epochs, **initial,
+        "group": args.group, "seed": args.seed, "epochs": args.epochs, "planned_epochs": args.epochs,
+        "batch_size": args.batch_size, "lr": args.lr, "lr_min": args.lr_min,
+        "lr_warmup_epochs": args.lr_warmup_epochs, "kl_warmup_epochs": args.kl_warmup_epochs,
+        "kl_warmup_mode": args.kl_warmup_mode, "precision": args.precision, **initial,
         "training_config": {
             "batch_size": args.batch_size, "base_channels": args.base_channels, "precision": args.precision,
             "lr": args.lr, "lr_min": args.lr_min, "lr_warmup_epochs": args.lr_warmup_epochs,
             "weight_decay": args.weight_decay, "grad_clip_norm": args.grad_clip_norm,
             "kl_warmup_epochs": args.kl_warmup_epochs, "kl_warmup_mode": args.kl_warmup_mode,
             "scale_mode": args.scale_mode, "deterministic": not args.non_deterministic,
+            "device": str(device), "workers": args.workers, "eval_batch_size": args.eval_batch_size,
+            "storage": args.storage, "verify_sha256": not args.skip_sha256_check,
+            "max_steps": args.max_steps, "val_limit": args.val_limit, "val_max_batches": args.val_max_batches,
+            "synthetic_train_size": args.synthetic_train_size if args.synthetic_smoke else None,
+            "synthetic_val_size": args.synthetic_val_size if args.synthetic_smoke else None,
         },
         "selection_scope": ("timing_only" if args.max_steps is not None else "S0_last_three"),
         "purpose": ("synthetic" if args.synthetic_smoke else
@@ -528,25 +594,55 @@ def run_train(args: argparse.Namespace) -> None:
         optimizer, make_lr_lambda(planned_steps, warmup_steps, args.lr, args.lr_min)
     )
 
+    state = load_epoch_boundary(out_dir, provenance, steps_per_epoch) if args.resume else None
+    if state is not None:
+        if args.stop_after_epoch is not None and args.stop_after_epoch <= state["epoch"]:
+            raise ValueError("--stop-after-epoch must be after the resumed checkpoint")
+        net.load_state_dict(state["state_dict"], strict=True)
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
 
     wall_start = time.perf_counter()
-    data_load_s = 0.0
-    compute_s = 0.0
-    val_s = 0.0
-    select_s = 0.0
-    save_s = 0.0
-
-    global_step = 0
-    history = []
-    selection_candidates = []
-    # Candidate checkpoints for last-3-epochs clean val selection (§4.3)
-    best_last3_score = -float("inf")
-    best_last3_epoch = -1
+    prior_timing = state["timing_seconds"] if state is not None else {}
+    data_load_s = prior_timing.get("data_load_s", 0.0)
+    compute_s = prior_timing.get("forward_backward_s", 0.0)
+    val_s = prior_timing.get("monitor_validation_s", 0.0)
+    select_s = prior_timing.get("selection_validation_s", 0.0)
+    save_s = prior_timing.get("checkpoint_save_s", 0.0)
+    global_step = state["global_step"] if state is not None else 0
+    history = state["history"] if state is not None else []
+    selection_candidates = state["selection_candidates"] if state is not None else []
+    start_epoch = state["epoch"] if state is not None else 0
+    prior_peak_allocated = (state or {}).get("peak_vram_allocated_mb", 0.0)
+    prior_peak_reserved = (state or {}).get("peak_vram_reserved_mb", 0.0)
+    del state
     best_any_score = -float("inf")
 
-    for epoch in range(1, args.epochs + 1):
+    def boundary_state():
+        peak_allocated = torch.cuda.max_memory_allocated(device) / 2**20 if device.type == "cuda" else 0.0
+        peak_reserved = torch.cuda.max_memory_reserved(device) / 2**20 if device.type == "cuda" else 0.0
+        return {
+            "epoch_boundary_version": 1 if args.max_steps is None else None,
+            "history": history, "selection_candidates": selection_candidates,
+            "timing_seconds": {
+                "data_load_s": data_load_s,
+                "forward_backward_s": compute_s,
+                "validation_s": val_s + select_s,
+                "monitor_validation_s": val_s,
+                "selection_validation_s": select_s,
+                "checkpoint_save_s": save_s,
+                "total_wall_s": prior_timing.get("total_wall_s", 0.0) + (time.perf_counter() - wall_start),
+                "sec_per_step_compute": compute_s / max(1, global_step),
+                "sec_per_step_total": (data_load_s + compute_s) / max(1, global_step),
+            },
+            "peak_vram_allocated_mb": max(peak_allocated, prior_peak_allocated),
+            "peak_vram_reserved_mb": max(peak_reserved, prior_peak_reserved),
+        }
+
+    for epoch in range(start_epoch + 1, args.epochs + 1):
+        seed_everything(args.seed + epoch, deterministic=not args.non_deterministic)
         train_loader = training_loader(train_ds, epoch, args.seed, args.batch_size, args.workers,
                                        pin_memory=device.type == "cuda")
         val_loader = validation_loader(val_ds, args, device)
@@ -662,6 +758,7 @@ def run_train(args: argparse.Namespace) -> None:
             "model_config": net.config(),
             "state_dict": net.state_dict(),
             "optimizer": optimizer.state_dict(),
+            "scheduler": scheduler.state_dict(),
             "group": args.group,
             "seed": args.seed,
             "epoch": epoch,
@@ -669,20 +766,16 @@ def run_train(args: argparse.Namespace) -> None:
             "val_clean": val_res,
             "provenance": provenance,
         }
-        torch.save(payload, out_dir / "last.pt")
         # §4.3 selection: pick unique checkpoint from final 3 epochs on val clean (ties -> earlier)
-        if select_res is not None:
+        if in_last3:
+            candidate_result = select_res if select_res is not None else val_res
             path = out_dir / f"epoch_{epoch}.pt"
-            payload["val_select_clean"] = select_res
-            torch.save(payload, path)
-            selection_candidates.append(selection_row(path, epoch, select_res))
-        elif not dual_validation and in_last3 and score > best_last3_score:
-            best_last3_score = score
-            best_last3_epoch = epoch
-            torch.save(payload, out_dir / "best.pt")
+            payload["val_select_clean"] = candidate_result
+            atomic_torch_save(payload, path)
+            selection_candidates.append({**selection_row(path, epoch, candidate_result), "path": path.name})
         elif args.max_steps is not None and score > best_any_score:
             best_any_score = score
-            torch.save(payload, out_dir / "best.pt")
+            atomic_torch_save(payload, out_dir / "best.pt")
         save_s += time.perf_counter() - t_save_start
 
         history.append(
@@ -691,31 +784,30 @@ def run_train(args: argparse.Namespace) -> None:
                 "global_step": global_step,
                 "steps_in_epoch": epoch_steps,
                 "mean_loss": epoch_loss_sum / max(1, epoch_steps),
+                "lr": scheduler.get_last_lr()[0],
                 "val_forest_macro_f1": val_f1,
                 "val_miou": val_res["metrics"]["miou"],
                 "select_s0_forest_macro_f1": (select_res["metrics"]["forest_macro_f1"]
                                                if select_res is not None else None),
             }
         )
-        if args.max_steps is not None and global_step >= args.max_steps:
+        timing_completed = args.max_steps is not None and global_step >= args.max_steps
+        if epoch == args.epochs or epoch == args.stop_after_epoch or timing_completed:
             break
+        payload.update(boundary_state())
+        t_save_start = time.perf_counter()
+        atomic_torch_save(payload, out_dir / "last.pt")
+        save_s += time.perf_counter() - t_save_start
 
     selection = {}
-    if dual_validation:
+    completed = epoch == args.epochs or timing_completed
+    if completed and args.max_steps is None:
         t_save_start = time.perf_counter()
         selection = sign_selection(out_dir, selection_candidates, args.epochs)
         save_s += time.perf_counter() - t_save_start
-    total_wall_s = time.perf_counter() - wall_start
-    peak_vram_mb = (
-        float(torch.cuda.max_memory_allocated(device)) / (1024.0 * 1024.0)
-        if device.type == "cuda"
-        else 0.0
-    )
-    peak_reserved_mb = (
-        float(torch.cuda.max_memory_reserved(device)) / (1024.0 * 1024.0)
-        if device.type == "cuda"
-        else 0.0
-    )
+    payload.update(boundary_state())
+    payload["training_completed"] = completed
+    payload.update(selection)
     summary = {
         "protocol_version": "P1-v7.2",
         **provenance,
@@ -724,28 +816,26 @@ def run_train(args: argparse.Namespace) -> None:
         "device": str(device),
         "precision": args.precision,
         "batch_size": args.batch_size,
+        "training_completed": completed,
+        "last_completed_epoch": epoch,
         "steps_completed": global_step,
-        "timing_seconds": {
-            "data_load_s": round(data_load_s, 4),
-            "forward_backward_s": round(compute_s, 4),
-            "validation_s": round(val_s + select_s, 4),
-            "monitor_validation_s": round(val_s, 4),
-            "selection_validation_s": round(select_s, 4),
-            "checkpoint_save_s": round(save_s, 4),
-            "total_wall_s": round(total_wall_s, 4),
-            "sec_per_step_compute": round(compute_s / max(1, global_step), 5),
-            "sec_per_step_total": round((data_load_s + compute_s) / max(1, global_step), 5),
-        },
-        "peak_vram_allocated_mb": round(peak_vram_mb, 2),
-        "peak_vram_reserved_mb": round(peak_reserved_mb, 2),
-        "selected_last3_epoch": best_last3_epoch if best_last3_epoch > 0 else None,
-        "best_pt_sha256": file_sha256(out_dir / "best.pt") if (out_dir / "best.pt").is_file() else None,
+        "timing_seconds": payload["timing_seconds"],
+        "peak_vram_allocated_mb": round(payload["peak_vram_allocated_mb"], 2),
+        "peak_vram_reserved_mb": round(payload["peak_vram_reserved_mb"], 2),
+        "selected_last3_epoch": None,
+        "best_pt_sha256": (file_sha256(out_dir / "best.pt")
+                           if args.max_steps is not None and (out_dir / "best.pt").is_file() else None),
         "history": history,
         **selection,
     }
-    (out_dir / "run_summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    # Commit the terminal boundary only after its best.pt and summary have been published.
+    summary_tmp = out_dir / "run_summary.tmp"
+    try:
+        write_json(summary_tmp, summary)
+        os.replace(summary_tmp, out_dir / "run_summary.json")
+    finally:
+        summary_tmp.unlink(missing_ok=True)
+    atomic_torch_save(payload, out_dir / "last.pt")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 
@@ -788,6 +878,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--kl-warmup-epochs", type=float, default=2.0)
     p.add_argument("--kl-warmup-mode", choices=("epoch", "step"), default="epoch")
     p.add_argument("--non-deterministic", action="store_true")
+    p.add_argument("--resume", action="store_true", help="Resume from the output directory's last.pt")
+    p.add_argument("--stop-after-epoch", type=int, help="Stop at this boundary without shortening the schedule")
 
     # Step 1 verification & 200-step benchmark controls
     p.add_argument("--cpu-verify-batch", action="store_true", help="Run Step 1 CPU batch & V==0 gate")
@@ -804,14 +896,21 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
-    args = build_parser().parse_args()
+    parser = build_parser()
+    args = parser.parse_args()
+    if (args.resume or args.stop_after_epoch is not None) and (args.cpu_verify_batch or args.select_checkpoints):
+        parser.error("--resume and --stop-after-epoch apply only to training")
     require_frozen_cloud()
     if args.cpu_verify_batch:
         run_cpu_verify_batch(args)
-    elif args.select_checkpoints:
-        offline_select(args)
     else:
-        run_train(args)
+        out = Path(args.output).resolve()
+        out.mkdir(parents=True, exist_ok=True)
+        with FileLock(out / ".train.lock", timeout=0):
+            if args.select_checkpoints:
+                offline_select(args)
+            else:
+                run_train(args)
 
 
 if __name__ == "__main__":

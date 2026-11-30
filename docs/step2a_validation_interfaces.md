@@ -19,6 +19,26 @@ Use train_v72.py with --train-manifest, --monitor-val-manifest, --select-val-man
 
 With both manifests, train_v72.py logs S0 monitoring each epoch and evaluates S0 on all 19,661 samples in the last three epochs. It saves all three epoch checkpoints and selects by three-class forest Macro F1. A tie selects the earlier epoch. To recompute, run train_v72.py with --select-checkpoints PATH1 PATH2 PATH3, --select-val-manifest, the same --norm-stats and --epochs, --data-root and a fresh --output. Use --selection-smoke only for small CPU fixtures. The final best.pt stores the three scores and candidate hashes. Its own SHA-256 is in run_summary.json.
 
+### Resume at an epoch boundary
+
+Keep the original total epoch count in both commands. For example, in PowerShell with a project Python:
+
+~~~powershell
+$run = @(
+  '--group','CAC','--seed','20261113','--epochs','25','--batch-size','32',
+  '--lr','0.001','--lr-min','0.00001','--kl-warmup-mode','epoch','--precision','float32',
+  '--train-manifest','train_20k.csv','--monitor-val-manifest','val_2000.csv',
+  '--select-val-manifest','validation_manifest.csv','--norm-stats','norm_stats.json',
+  '--data-root','NVME_DATA_DIR','--device','cuda:0','--output','RUN_DIR'
+)
+python train_v72.py @run --stop-after-epoch 1
+python train_v72.py @run --resume
+~~~
+
+On an interrupted run, retain the output directory and repeat the original command with --resume. last.pt is the boundary commit marker. It is replaced atomically after an epoch's work and records the optimizer, LR scheduler, history, accumulated timing, peak memory, and final-three candidate paths and digests. The checkpoint being published is excluded from its own timing snapshot. GPU and wall time accumulated before a resume are carried forward.
+
+Resume checks the Git commit, engine, normalization and manifest hashes, model initialization, training configuration, step counters and recorded candidate digests before continuing. It starts at the next epoch and reseeds with seed + epoch. The dataset keeps the original train seed and current epoch, and the loader uses seed + epoch. An older checkpoint without boundary state, a finished job, a step-capped timing run, or a non-deterministic run is rejected. An epoch interrupted before its checkpoint is committed is replayed from its beginning. The requested early stop only controls when the process exits, leaving the learning-rate schedule tied to the original total epochs.
+
 ## Evaluation outputs
 
 - eval_v72.py needs --checkpoint, --val-manifest, --norm-stats, --data-root and --output. It writes metrics.csv, eval_summary.json and block_confusions.csv. Pass --paired-bootstrap CAC_RESULT_DIR DUALSUP_RESULT_DIR with --output to recompute a fixed-training-seed paired 95% interval. The common bootstrap weights are applied to both methods and all cloud scenarios before computing the effect.
