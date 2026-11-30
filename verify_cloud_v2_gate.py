@@ -262,92 +262,358 @@ def _to_rgb(s2_season: np.ndarray, stretch_hi: float = 0.35) -> np.ndarray:
     return np.clip(rgb / max(stretch_hi, 1e-6), 0.0, 1.0)
 
 
+_FOREST_CLASS_NAMES = {
+    "en": {1: "Natural Forest", 2: "Planted Forest", 3: "Tree Crops"},
+    "zh": {1: "天然林", 2: "人工林", 3: "树作物"},
+}
+
+
+def _configure_matplotlib_fonts(lang: str) -> None:
+    import matplotlib
+    import matplotlib.font_manager as fm
+
+    matplotlib.rcParams["axes.unicode_minus"] = False
+    if lang == "zh":
+        available = {f.name for f in fm.fontManager.ttflist}
+        preferred = [
+            "WenQuanYi Micro Hei",
+            "WenQuanYi Zen Hei",
+            "Noto Sans CJK SC",
+            "Noto Sans CJK JP",
+            "Source Han Sans SC",
+            "Microsoft YaHei",
+            "SimHei",
+            "DejaVu Sans",
+        ]
+        chosen = [name for name in preferred if name in available]
+        if chosen:
+            matplotlib.rcParams["font.sans-serif"] = chosen + ["DejaVu Sans"]
+    else:
+        matplotlib.rcParams["font.sans-serif"] = ["DejaVu Sans"]
+
+
+def _summarize_forest_classes(labels: Optional[np.ndarray], lang: str) -> Tuple[str, Dict[str, int]]:
+    counts = {"natural_1": 0, "planted_2": 0, "tree_crops_3": 0}
+    if labels is None:
+        return ("Synthetic" if lang == "en" else "合成瓦片"), counts
+    total = max(int(labels.size), 1)
+    c1 = int(np.sum(labels == 1))
+    c2 = int(np.sum(labels == 2))
+    c3 = int(np.sum(labels == 3))
+    counts = {"natural_1": c1, "planted_2": c2, "tree_crops_3": c3}
+    parts = []
+    names = _FOREST_CLASS_NAMES[lang]
+    for cid, cnt in ((1, c1), (2, c2), (3, c3)):
+        if cnt > 0:
+            pct = 100.0 * cnt / total
+            if pct >= 1.0:
+                parts.append(f"{names[cid]} (cls {cid}, {pct:.1f}%)" if lang == "en" else f"{names[cid]} (类{cid}, {pct:.1f}%)")
+    if not parts:
+        return ("Non-forest" if lang == "en" else "非林地"), counts
+    return " / ".join(parts), counts
+
+
+def _center_zoom(img: np.ndarray, scale: int = 2) -> np.ndarray:
+    """Return a center crop for 2x local detail inspection."""
+    h, w = img.shape[:2]
+    ch, cw = h // scale, w // scale
+    y0, x0 = (h - ch) // 2, (w - cw) // 2
+    return img[y0 : y0 + ch, x0 : x0 + cw]
+
+
 def render_visual_previews(
     preview_dir: Path,
     sample_a: Optional[Path] = None,
     sample_b: Optional[Path] = None,
+    sample_a2: Optional[Path] = None,
     lang: str = "en",
-) -> Dict[str, str]:
-    """Render Fig. A (strength progression) & Fig. B (S2 low vs S3 high overlap)."""
+) -> Dict[str, object]:
+    """Render Fig. A (2x5 strength progression) & Fig. B (2x5 S2 low vs S3 high overlap)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    _configure_matplotlib_fonts(lang)
     preview_dir.mkdir(parents=True, exist_ok=True)
 
-    def _load_or_synth(path: Optional[Path], fallback_id: int) -> Tuple[np.ndarray, int, str]:
+    def _load_or_synth(
+        path: Optional[Path], fallback_id: int
+    ) -> Tuple[np.ndarray, Optional[np.ndarray], Optional[np.ndarray], int, str]:
         if path is not None and path.is_file():
             with np.load(path, allow_pickle=False) as d:
                 s2 = np.asarray(d["s2"], dtype=np.float32)
                 if float(s2.max()) > 2.0:
                     s2 = np.clip(s2 / 10000.0, 0.0, 1.0)
+                labels = None
+                if "labels" in d:
+                    labels = np.asarray(d["labels"])
+                elif "label" in d:
+                    labels = np.asarray(d["label"])
+                obs = np.asarray(d["observation_mask"], dtype=bool) if "observation_mask" in d else None
                 sid = int(d["sample_id"].item()) if "sample_id" in d else fallback_id
-                return s2, sid, path.name
-        return _synthetic_forest_tile(fallback_id), fallback_id, f"synthetic_{fallback_id}"
+                return s2, labels, obs, sid, path.name
+        return _synthetic_forest_tile(fallback_id), None, None, fallback_id, f"synthetic_{fallback_id}"
 
-    x_a, sid_a, src_a = _load_or_synth(sample_a, 98046)
-    x_b, sid_b, src_b = _load_or_synth(sample_b, 119361)
+    x_a, lbl_a, obs_a, sid_a, src_a = _load_or_synth(sample_a, 98046)
+    x_b, lbl_b, obs_b, sid_b, src_b = _load_or_synth(sample_b, 119361)
+    has_a2 = sample_a2 is not None and sample_a2.is_file()
+    if has_a2:
+        x_a2, lbl_a2, obs_a2, sid_a2, src_a2 = _load_or_synth(sample_a2, 30314)
+    else:
+        x_a2 = lbl_a2 = obs_a2 = sid_a2 = src_a2 = None
 
-    # Fig. A: 2x5 strength progression (Clean, 0.35, 0.60, 0.85, Soft Mask M)
+    cls_a_str, cls_a_cnt = _summarize_forest_classes(lbl_a, lang)
+    cls_b_str, cls_b_cnt = _summarize_forest_classes(lbl_b, lang)
+    cls_a2_str, cls_a2_cnt = _summarize_forest_classes(lbl_a2, lang) if has_a2 else ("", {"natural_1": 0, "planted_2": 0, "tree_crops_3": 0})
+
+    sha_short = v2.source_sha256()[:12]
     seed = v2.EVAL_CLOUD_SEEDS[0]
-    r_light = v2.apply_eval_scene(x_a, sid_a, "S1", seed, alpha_op=0.35)
-    r_med = v2.apply_eval_scene(x_a, sid_a, "S1", seed, alpha_op=0.60)
-    r_heavy = v2.apply_eval_scene(x_a, sid_a, "S1", seed, alpha_op=0.85)
-    t0 = r_med.affected_seasons[0]
-    hi_a = float(np.percentile(x_a[t0][..., [2, 1, 0]], 98)) * 1.15
-    hi_a = max(hi_a, 0.25)
 
-    fig, axes = plt.subplots(1, 5, figsize=(15, 3.2), dpi=300)
-    titles_a = (
-        ["Clean (S0)", "Light (a=0.35)", "Medium (a=0.60)", "Heavy (a=0.85)", "Soft Mask M"]
+    # ------------------------------------------------------------------
+    # Fig. A: 2x5 fixed-coverage strength progression
+    # Row 0: Sample A (98046) Clean / Light 0.35 / Medium 0.60 / Heavy 0.85 / Soft Mask M
+    # Row 1: Sample A2 (e.g. 30314 tree_crops) if provided, else 2x local zoom + |Cloud-Clean|
+    # ------------------------------------------------------------------
+    r_a_l = v2.apply_eval_scene(x_a, sid_a, "S1", seed, alpha_op=0.35, obs_mask=obs_a)
+    r_a_m = v2.apply_eval_scene(x_a, sid_a, "S1", seed, alpha_op=0.60, obs_mask=obs_a)
+    r_a_h = v2.apply_eval_scene(x_a, sid_a, "S1", seed, alpha_op=0.85, obs_mask=obs_a)
+    t0_a = r_a_m.affected_seasons[0]
+    cov_a = r_a_m.coverage_actual[t0_a]
+    hi_a = max(float(np.percentile(x_a[t0_a][..., [2, 1, 0]], 98)) * 1.15, 0.25)
+
+    fig, axes = plt.subplots(2, 5, figsize=(16.8, 7.8), dpi=300)
+    col_titles_a = (
+        [
+            f"Clean (S0)\nStretch [0, {hi_a:.2f}]",
+            "Light (α_op=0.35)",
+            "Medium (α_op=0.60)",
+            "Heavy (α_op=0.85)",
+            f"Soft Mask M\n(cov={cov_a*100:.1f}%)",
+        ]
         if lang == "en"
-        else ["晴空 (S0)", "轻云 (a=0.35)", "中云 (a=0.60)", "重云 (a=0.85)", "软掩膜 M"]
+        else [
+            f"晴空 (S0)\n锁定拉伸 [0, {hi_a:.2f}]",
+            "轻云 (α_op=0.35)",
+            "中云 (α_op=0.60)",
+            "重云 (α_op=0.85)",
+            f"软掩膜 M\n(云量={cov_a*100:.1f}%)",
+        ]
     )
-    imgs_a = [x_a[t0], r_light.x_cloud[t0], r_med.x_cloud[t0], r_heavy.x_cloud[t0]]
-    for ax, img, title in zip(axes[:4], imgs_a, titles_a[:4]):
-        ax.imshow(_to_rgb(img, hi_a))
-        ax.set_title(title, fontsize=9)
-        ax.axis("off")
-    im_m = axes[4].imshow(r_med.soft_mask[t0], vmin=0.0, vmax=1.0, cmap="viridis")
-    axes[4].set_title(titles_a[4], fontsize=9)
-    axes[4].axis("off")
-    plt.colorbar(im_m, ax=axes[4], fraction=0.046, pad=0.04)
-    fig.suptitle(f"Fig. A | Sample {sid_a} ({src_a}) | v2 SHA256: {v2.source_sha256()[:12]}", fontsize=10)
-    fig.tight_layout()
+    imgs_a = [x_a[t0_a], r_a_l.x_cloud[t0_a], r_a_m.x_cloud[t0_a], r_a_h.x_cloud[t0_a]]
+    for c_idx, (img, title) in enumerate(zip(imgs_a, col_titles_a[:4])):
+        axes[0, c_idx].imshow(_to_rgb(img, hi_a))
+        axes[0, c_idx].set_title(title, fontsize=9.5)
+        axes[0, c_idx].set_xticks([])
+        axes[0, c_idx].set_yticks([])
+    im_ma = axes[0, 4].imshow(r_a_m.soft_mask[t0_a], vmin=0.0, vmax=1.0, cmap="viridis")
+    axes[0, 4].set_title(col_titles_a[4], fontsize=9.5)
+    axes[0, 4].set_xticks([])
+    axes[0, 4].set_yticks([])
+    cb_a0 = fig.colorbar(im_ma, ax=axes[0, 4], fraction=0.046, pad=0.04)
+    cb_a0.set_ticks([0.0, 0.25, 0.5, 0.75, 1.0])
+    cb_a0.ax.tick_params(labelsize=8)
+    row0_label = (
+        f"Sample {sid_a}\n{cls_a_str}\nSeason: {v2.SEASONS[t0_a]}"
+        if lang == "en"
+        else f"样本 {sid_a}\n{cls_a_str}\n季节: {v2.SEASONS[t0_a]}"
+    )
+    axes[0, 0].set_ylabel(row0_label, fontsize=9, fontweight="bold")
+
+    if has_a2 and x_a2 is not None and sid_a2 is not None:
+        r_a2_l = v2.apply_eval_scene(x_a2, sid_a2, "S1", seed, alpha_op=0.35, obs_mask=obs_a2)
+        r_a2_m = v2.apply_eval_scene(x_a2, sid_a2, "S1", seed, alpha_op=0.60, obs_mask=obs_a2)
+        r_a2_h = v2.apply_eval_scene(x_a2, sid_a2, "S1", seed, alpha_op=0.85, obs_mask=obs_a2)
+        t0_a2 = r_a2_m.affected_seasons[0]
+        cov_a2 = r_a2_m.coverage_actual[t0_a2]
+        hi_a2 = max(float(np.percentile(x_a2[t0_a2][..., [2, 1, 0]], 98)) * 1.15, 0.25)
+        col_titles_a2 = (
+            [
+                f"Clean (S0)\nStretch [0, {hi_a2:.2f}]",
+                "Light (α_op=0.35)",
+                "Medium (α_op=0.60)",
+                "Heavy (α_op=0.85)",
+                f"Soft Mask M\n(cov={cov_a2*100:.1f}%)",
+            ]
+            if lang == "en"
+            else [
+                f"晴空 (S0)\n锁定拉伸 [0, {hi_a2:.2f}]",
+                "轻云 (α_op=0.35)",
+                "中云 (α_op=0.60)",
+                "重云 (α_op=0.85)",
+                f"软掩膜 M\n(云量={cov_a2*100:.1f}%)",
+            ]
+        )
+        imgs_a2 = [x_a2[t0_a2], r_a2_l.x_cloud[t0_a2], r_a2_m.x_cloud[t0_a2], r_a2_h.x_cloud[t0_a2]]
+        for c_idx, (img, title) in enumerate(zip(imgs_a2, col_titles_a2[:4])):
+            axes[1, c_idx].imshow(_to_rgb(img, hi_a2))
+            axes[1, c_idx].set_title(title, fontsize=9.5)
+            axes[1, c_idx].set_xticks([])
+            axes[1, c_idx].set_yticks([])
+        im_ma2 = axes[1, 4].imshow(r_a2_m.soft_mask[t0_a2], vmin=0.0, vmax=1.0, cmap="viridis")
+        axes[1, 4].set_title(col_titles_a2[4], fontsize=9.5)
+        axes[1, 4].set_xticks([])
+        axes[1, 4].set_yticks([])
+        cb_a1 = fig.colorbar(im_ma2, ax=axes[1, 4], fraction=0.046, pad=0.04)
+        cb_a1.set_ticks([0.0, 0.25, 0.5, 0.75, 1.0])
+        cb_a1.ax.tick_params(labelsize=8)
+        row1_label = (
+            f"Sample {sid_a2}\n{cls_a2_str}\nSeason: {v2.SEASONS[t0_a2]}"
+            if lang == "en"
+            else f"样本 {sid_a2}\n{cls_a2_str}\n季节: {v2.SEASONS[t0_a2]}"
+        )
+        axes[1, 0].set_ylabel(row1_label, fontsize=9, fontweight="bold")
+        suptitle_a = (
+            f"Fig. A | Fixed-Coverage Strength Progression — Samples {sid_a} & {sid_a2} | v2 SHA256: {sha_short}"
+            if lang == "en"
+            else f"图 A｜固定云量强度渐变对比（样本 {sid_a} & {sid_a2}）｜v2 SHA256: {sha_short}"
+        )
+    else:
+        zoom_titles = (
+            ["2x Zoom: Clean", "2x Zoom: Light (0.35)", "2x Zoom: Medium (0.60)", "2x Zoom: Heavy (0.85)", "|Heavy - Clean| (RGB mean)"]
+            if lang == "en"
+            else ["2× 局部放大：晴空", "2× 局部放大：轻云", "2× 局部放大：中云", "2× 局部放大：重云", "差值 |重云 - 晴空|"]
+        )
+        for c_idx, (img, title) in enumerate(zip(imgs_a, zoom_titles[:4])):
+            axes[1, c_idx].imshow(_center_zoom(_to_rgb(img, hi_a), scale=2))
+            axes[1, c_idx].set_title(title, fontsize=9.5)
+            axes[1, c_idx].set_xticks([])
+            axes[1, c_idx].set_yticks([])
+        diff_a = np.abs(r_a_h.x_cloud[t0_a][..., [2, 1, 0]] - x_a[t0_a][..., [2, 1, 0]]).mean(axis=-1)
+        im_da = axes[1, 4].imshow(diff_a, vmin=0.0, vmax=1.0, cmap="inferno")
+        axes[1, 4].set_title(zoom_titles[4], fontsize=9.5)
+        axes[1, 4].set_xticks([])
+        axes[1, 4].set_yticks([])
+        cb_a1 = fig.colorbar(im_da, ax=axes[1, 4], fraction=0.046, pad=0.04)
+        cb_a1.set_ticks([0.0, 0.25, 0.5, 0.75, 1.0])
+        cb_a1.ax.tick_params(labelsize=8)
+        axes[1, 0].set_ylabel(
+            f"Sample {sid_a}\n2x Local Zoom" if lang == "en" else f"样本 {sid_a}\n2× 局部放大",
+            fontsize=9,
+            fontweight="bold",
+        )
+        suptitle_a = (
+            f"Fig. A | Fixed-Coverage Strength Progression — Sample {sid_a} ({src_a}) | v2 SHA256: {sha_short}"
+            if lang == "en"
+            else f"图 A｜固定云量强度渐变（样本 {sid_a}）｜v2 SHA256: {sha_short}"
+        )
+
+    note_a = (
+        "Note: RGB [B4, B3, B2] uses locked clean-S0 linear stretch per row. Simulated strength α_op ∈ {0.35, 0.60, 0.85} controls linear reflectance mixing and is distinct from physical cloud optical thickness (COT/AOD)."
+        if lang == "en"
+        else "注：每行真彩 [B4, B3, B2] 锁定晴空 S0 线性拉伸；模拟强度 α_op ∈ {0.35, 0.60, 0.85} 为反射率线性混合系数，不同于物理云光学厚度（COT/AOD）。"
+    )
+    fig.suptitle(suptitle_a, fontsize=11.5, fontweight="bold", y=0.975)
+    fig.text(0.5, 0.015, note_a, ha="center", va="bottom", fontsize=8.5, color="#333333")
+    fig.subplots_adjust(left=0.065, right=0.955, top=0.885, bottom=0.06, hspace=0.28, wspace=0.14)
     fig_a_path = preview_dir / f"figA_sample_{sid_a}_{lang}.png"
-    fig.savefig(fig_a_path, dpi=300)
+    fig.savefig(fig_a_path, dpi=300, format="png")
     plt.close(fig)
 
-    # Fig. B: S2 low overlap vs S3 high overlap (two affected seasons + overlap map)
-    r_s2 = v2.apply_eval_scene(x_b, sid_b, "S2", seed, alpha_op=0.60)
-    r_s3 = v2.apply_eval_scene(x_b, sid_b, "S3", seed, alpha_op=0.60)
+    # ------------------------------------------------------------------
+    # Fig. B: 2x5 S2 low overlap (IoU < 0.35) vs S3 high overlap (IoU > 0.75)
+    # Row 0: S2 — [t1 Clean, t1 Cloud, t2 Clean, t2 Cloud, Overlap Mask 0.5*(M1+M2)]
+    # Row 1: S3 — [t1 Clean, t1 Cloud, t2 Clean, t2 Cloud, Overlap Mask 0.5*(M1+M2)]
+    # ------------------------------------------------------------------
+    r_s2 = v2.apply_eval_scene(x_b, sid_b, "S2", seed, alpha_op=0.60, obs_mask=obs_b)
+    r_s3 = v2.apply_eval_scene(x_b, sid_b, "S3", seed, alpha_op=0.60, obs_mask=obs_b)
     ta, tb = r_s2.affected_seasons
     hi_b = max(float(np.percentile(x_b[[ta, tb]][..., [2, 1, 0]], 98)) * 1.15, 0.25)
 
-    fig, axes = plt.subplots(2, 3, figsize=(9.6, 6.4), dpi=300)
-    rows = [
-        (r_s2, f"S2 Low-Overlap (IoU={r_s2.cross_season_iou:.3f})"),
-        (r_s3, f"S3 High-Overlap (IoU={r_s3.cross_season_iou:.3f})"),
+    fig, axes = plt.subplots(2, 5, figsize=(16.8, 7.8), dpi=300)
+    rows_b = [
+        (
+            r_s2,
+            f"S2 Low-Overlap\nIoU = {r_s2.cross_season_iou:.3f} (< 0.35)"
+            if lang == "en"
+            else f"S2 低重叠\n跨季 IoU = {r_s2.cross_season_iou:.3f} (< 0.35)",
+        ),
+        (
+            r_s3,
+            f"S3 High-Overlap\nIoU = {r_s3.cross_season_iou:.3f} (> 0.75)"
+            if lang == "en"
+            else f"S3 高重叠\n跨季 IoU = {r_s3.cross_season_iou:.3f} (> 0.75)",
+        ),
     ]
-    for r_idx, (res, label) in enumerate(rows):
-        axes[r_idx, 0].imshow(_to_rgb(res.x_cloud[ta], hi_b))
-        axes[r_idx, 0].set_title(f"{label}\nSeason {v2.SEASONS[ta]}", fontsize=8.5)
-        axes[r_idx, 0].axis("off")
-        axes[r_idx, 1].imshow(_to_rgb(res.x_cloud[tb], hi_b))
-        axes[r_idx, 1].set_title(f"Season {v2.SEASONS[tb]}", fontsize=8.5)
-        axes[r_idx, 1].axis("off")
+    for r_idx, (res, row_label) in enumerate(rows_b):
+        cov_ta = res.coverage_actual[ta] * 100.0
+        cov_tb = res.coverage_actual[tb] * 100.0
+        titles_row = (
+            [
+                f"{v2.SEASONS[ta]} Clean (S0)",
+                f"{v2.SEASONS[ta]} Cloud (α_op=0.60, {cov_ta:.1f}%)",
+                f"{v2.SEASONS[tb]} Clean (S0)",
+                f"{v2.SEASONS[tb]} Cloud (α_op=0.60, {cov_tb:.1f}%)",
+                f"Overlap 0.5(M1+M2)\nIoU = {res.cross_season_iou:.3f}",
+            ]
+            if lang == "en"
+            else [
+                f"{v2.SEASONS[ta]} 晴空原图 (S0)",
+                f"{v2.SEASONS[ta]} 含云 (α_op=0.60, {cov_ta:.1f}%)",
+                f"{v2.SEASONS[tb]} 晴空原图 (S0)",
+                f"{v2.SEASONS[tb]} 含云 (α_op=0.60, {cov_tb:.1f}%)",
+                f"跨季重叠掩膜 0.5(M1+M2)\nIoU = {res.cross_season_iou:.3f}",
+            ]
+        )
+        panels = [x_b[ta], res.x_cloud[ta], x_b[tb], res.x_cloud[tb]]
+        for c_idx, (img, title) in enumerate(zip(panels, titles_row[:4])):
+            axes[r_idx, c_idx].imshow(_to_rgb(img, hi_b))
+            axes[r_idx, c_idx].set_title(title, fontsize=9.0)
+            axes[r_idx, c_idx].set_xticks([])
+            axes[r_idx, c_idx].set_yticks([])
         ov = 0.5 * (res.soft_mask[ta] + res.soft_mask[tb])
-        im_o = axes[r_idx, 2].imshow(ov, vmin=0.0, vmax=1.0, cmap="magma")
-        axes[r_idx, 2].set_title("Mean Soft Mask (t1, t2)", fontsize=8.5)
-        axes[r_idx, 2].axis("off")
-        plt.colorbar(im_o, ax=axes[r_idx, 2], fraction=0.046, pad=0.04)
-    fig.suptitle(f"Fig. B | Sample {sid_b} ({src_b}) | v2 SHA256: {v2.source_sha256()[:12]}", fontsize=10)
-    fig.tight_layout()
+        im_o = axes[r_idx, 4].imshow(ov, vmin=0.0, vmax=1.0, cmap="magma")
+        axes[r_idx, 4].set_title(titles_row[4], fontsize=9.0)
+        axes[r_idx, 4].set_xticks([])
+        axes[r_idx, 4].set_yticks([])
+        cb_b = fig.colorbar(im_o, ax=axes[r_idx, 4], fraction=0.046, pad=0.04)
+        cb_b.set_ticks([0.0, 0.25, 0.5, 0.75, 1.0])
+        cb_b.ax.tick_params(labelsize=8)
+        axes[r_idx, 0].set_ylabel(row_label, fontsize=9, fontweight="bold")
+
+    suptitle_b = (
+        f"Fig. B | Sample {sid_b} ({cls_b_str}) — S2 Low vs S3 High Cross-Season Overlap | v2 SHA256: {sha_short}"
+        if lang == "en"
+        else f"图 B｜样本 {sid_b}（{cls_b_str}）S2 低重叠与 S3 高重叠对照｜v2 SHA256: {sha_short}"
+    )
+    note_b = (
+        f"Note: Locked clean-S0 RGB stretch [0, {hi_b:.2f}] across both rows. Paired S2/S3 disturb identical seasons ({v2.SEASONS[ta]}, {v2.SEASONS[tb]}) at α_op=0.60 (simulated linear-mixing strength, distinct from physical optical thickness COT/AOD)."
+        if lang == "en"
+        else f"注：两行真彩锁定同一晴空 S0 线性拉伸 [0, {hi_b:.2f}]；配对 S2/S3 扰动相同两季（{v2.SEASONS[ta]}, {v2.SEASONS[tb]}），α_op=0.60 为模拟混合强度，不同于物理光学厚度（COT/AOD）。"
+    )
+    fig.suptitle(suptitle_b, fontsize=11.5, fontweight="bold", y=0.975)
+    fig.text(0.5, 0.015, note_b, ha="center", va="bottom", fontsize=8.5, color="#333333")
+    fig.subplots_adjust(left=0.065, right=0.955, top=0.885, bottom=0.06, hspace=0.28, wspace=0.14)
     fig_b_path = preview_dir / f"figB_sample_{sid_b}_{lang}.png"
-    fig.savefig(fig_b_path, dpi=300)
+    fig.savefig(fig_b_path, dpi=300, format="png")
     plt.close(fig)
 
-    return {"fig_a": str(fig_a_path), "fig_b": str(fig_b_path)}
+    covered = {
+        "natural_1": (cls_a_cnt["natural_1"] + cls_a2_cnt["natural_1"] + cls_b_cnt["natural_1"]) > 0,
+        "planted_2": (cls_a_cnt["planted_2"] + cls_a2_cnt["planted_2"] + cls_b_cnt["planted_2"]) > 0,
+        "tree_crops_3": (cls_a_cnt["tree_crops_3"] + cls_a2_cnt["tree_crops_3"] + cls_b_cnt["tree_crops_3"]) > 0,
+    }
+    return {
+        "fig_a": str(fig_a_path),
+        "fig_b": str(fig_b_path),
+        "lang": lang,
+        "dpi": 300,
+        "sample_a": {"sample_id": sid_a, "source": src_a, "forest_pixels": cls_a_cnt, "stretch_hi": round(hi_a, 4)},
+        "sample_a2": (
+            {"sample_id": sid_a2, "source": src_a2, "forest_pixels": cls_a2_cnt}
+            if has_a2
+            else None
+        ),
+        "sample_b": {
+            "sample_id": sid_b,
+            "source": src_b,
+            "forest_pixels": cls_b_cnt,
+            "stretch_hi": round(hi_b, 4),
+            "s2_iou": round(float(r_s2.cross_season_iou), 4),
+            "s3_iou": round(float(r_s3.cross_season_iou), 4),
+        },
+        "forest_classes_covered": covered,
+        "all_three_forest_classes_covered": all(covered.values()),
+    }
 
 
 def main() -> None:
@@ -356,6 +622,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON report path")
     parser.add_argument("--preview-dir", type=Path, default=None, help="Optional dir to render Fig. A / Fig. B")
     parser.add_argument("--sample-a", type=Path, default=None, help="Optional real .npz for sample 98046")
+    parser.add_argument("--sample-a2", type=Path, default=None, help="Optional second real .npz for Fig. A row 2 (e.g. tree_crops sample 30314)")
     parser.add_argument("--sample-b", type=Path, default=None, help="Optional real .npz for sample 119361")
     parser.add_argument("--lang", choices=("en", "zh"), default="en")
     args = parser.parse_args()
@@ -371,7 +638,7 @@ def main() -> None:
     }
     if args.preview_dir is not None:
         results["check_6_visual_previews"] = render_visual_previews(
-            args.preview_dir, args.sample_a, args.sample_b, lang=args.lang
+            args.preview_dir, args.sample_a, args.sample_b, sample_a2=args.sample_a2, lang=args.lang
         )
     all_auto_passed = all(
         results[k]["passed"]

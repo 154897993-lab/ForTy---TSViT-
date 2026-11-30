@@ -257,12 +257,24 @@ def run_cpu_verify_batch(args: argparse.Namespace) -> None:
         and mask_parity_err == 0.0
         and grads_finite
     )
+    train_manifest_sha256 = (
+        file_sha256(Path(args.train_manifest))
+        if args.train_manifest and Path(args.train_manifest).is_file()
+        else None
+    )
+    val_manifest_sha256 = (
+        file_sha256(Path(args.val_manifest))
+        if args.val_manifest and Path(args.val_manifest).is_file()
+        else None
+    )
     summary = {
         "mode": "cpu_verify_batch",
         "purpose": "synthetic" if args.synthetic_smoke else "research",
         "git_commit": git_head_commit(),
         "cloud_haze_v2_sha256": v2.source_sha256(),
         "norm_stats_sha256": norm_stats.sha256,
+        "train_manifest_sha256": train_manifest_sha256,
+        "val_manifest_sha256": val_manifest_sha256,
         "all_passed": all_passed,
         "train_batch_health": train_health,
         "val_batch_health": val_health,
@@ -324,6 +336,17 @@ def run_train(args: argparse.Namespace) -> None:
 
     out_dir = Path(args.output).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    train_manifest_sha256 = (
+        file_sha256(Path(args.train_manifest))
+        if args.train_manifest and Path(args.train_manifest).is_file()
+        else None
+    )
+    val_manifest_sha256 = (
+        file_sha256(Path(args.val_manifest))
+        if args.val_manifest and Path(args.val_manifest).is_file()
+        else None
+    )
 
     net = ForestUNet(in_channels=40, num_classes=8, base_channels=args.base_channels, use_edge=False).to(device)
     optimizer = torch.optim.Adam(net.parameters(), lr=args.lr, weight_decay=args.weight_decay)
@@ -483,7 +506,8 @@ def run_train(args: argparse.Namespace) -> None:
                 "git_commit": git_head_commit(),
                 "cloud_haze_v2_sha256": v2.source_sha256(),
                 "norm_stats_sha256": norm_stats.sha256,
-                "train_manifest_sha256": file_sha256(Path(args.train_manifest)) if args.train_manifest else None,
+                "train_manifest_sha256": train_manifest_sha256,
+                "val_manifest_sha256": val_manifest_sha256,
                 "purpose": "synthetic" if args.synthetic_smoke else "research",
             },
         }
@@ -529,6 +553,8 @@ def run_train(args: argparse.Namespace) -> None:
         "git_commit": git_head_commit(),
         "cloud_haze_v2_sha256": v2.source_sha256(),
         "norm_stats_sha256": norm_stats.sha256,
+        "train_manifest_sha256": train_manifest_sha256,
+        "val_manifest_sha256": val_manifest_sha256,
         "group": args.group,
         "seed": args.seed,
         "device": str(device),
