@@ -464,10 +464,18 @@ class ForTyV72Dataset(Dataset):
             if lbl is None:
                 raise KeyError(f"No label array found in npz keys: {list(d.keys())}")
             obs = None
-            for ok in ("s2_mask", "valid_mask", "obs_mask", "O"):
+            for ok in ("observation_mask", "s2_mask", "valid_mask", "obs_mask", "O"):
                 if ok in d:
                     obs = np.asarray(d[ok])
                     break
+            if "valid_pixel_mask" in d:
+                expected_v = np.asarray(d["valid_pixel_mask"], dtype=bool)
+                computed_v = build_valid_pixel_mask(lbl, normalize_obs_mask(s2, obs))
+                if not np.array_equal(expected_v, computed_v):
+                    raise ValueError(
+                        f"Sample {row['sample_id']} valid_pixel_mask mismatch with (labels!=0 & O.any): "
+                        f"diff_pixels={int(np.count_nonzero(expected_v != computed_v))}"
+                    )
         return s2, obs, lbl
 
     def _read_tar_npz_record(
