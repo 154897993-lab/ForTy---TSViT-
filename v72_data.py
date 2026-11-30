@@ -25,6 +25,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import tarfile
 from typing import Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
@@ -265,6 +266,12 @@ def apply_g_rect_erase_zscore(
     return out, erase_mask
 
 
+def _has_sealed_split_path(value):
+    parts = str(value).lower().replace("\\", "/").rstrip("/").split("/")
+    return (any(part in ("test", "test_20148", "testing") for part in parts[:-1])
+            or bool(re.search(r"(?:^|[-_.])test(?:ing|_20148)?(?:$|[-_.])", parts[-1])))
+
+
 def read_v72_manifest(
     path: Path | str,
     split: Optional[str] = None,
@@ -272,6 +279,8 @@ def read_v72_manifest(
 ) -> List[Dict[str, object]]:
     """Read manifest CSV with strict test-split sealing guard."""
     p = Path(path).resolve()
+    if not allow_test and _has_sealed_split_path(p):
+        raise ValueError("Sealed ForTy test manifest cannot be opened without allow_test=True")
     with p.open("r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     if not rows:
@@ -291,7 +300,11 @@ def read_v72_manifest(
         row_split = (raw.get("split") or split or "").strip().lower()
         if row_split in ("val", "valid"):
             row_split = "validation"
-        if row_split == "test" and not allow_test:
+        location_keys = ("archive_key", "source_shard", "s3_uri", "s3_path", "s3_key", "npz_path", "path", "shard")
+        if not allow_test and (
+            row_split in ("test", "test_20148", "testing")
+            or any(_has_sealed_split_path(raw[key]) for key in location_keys if raw.get(key))
+        ):
             raise ValueError("Sealed ForTy test split cannot be opened without allow_test=True")
         if split is not None:
             want = "validation" if split in ("val", "valid", "validation") else split
@@ -633,8 +646,9 @@ class ForTyV72Dataset(Dataset):
             x_cloud_ref = x_clean_ref.copy()
 
         # 3) Synchronized geometric augmentation across (X_clean, X_cloud, M, O, V, y)
+        geometry = {"hflip": 0, "vflip": 0, "rot_k": 0}
         if self.augment_geom:
-            aug, _ = sync_geometric_augment(
+            aug, geometry = sync_geometric_augment(
                 {
                     "x_clean": x_clean_ref,
                     "x_cloud": x_cloud_ref,
@@ -674,6 +688,7 @@ class ForTyV72Dataset(Dataset):
 
         return {
             "id": sid,
+            "geometry": geometry,
             "s2_clean_ref": torch.from_numpy(x_clean_ref.copy()),
             "s2_clean": torch.from_numpy(x_clean_z.copy()),
             "s2_cloud": torch.from_numpy(x_cloud_z.copy()),

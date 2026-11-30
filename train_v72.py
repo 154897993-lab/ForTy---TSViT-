@@ -40,6 +40,15 @@ from v72_data import (
     SyntheticForTyV72Dataset,
     file_sha256,
 )
+from v72_eval_common import (
+    VAL_FULL_COUNT,
+    build_forest_unet,
+    initialization_hashes,
+    load_checkpoint,
+    require_frozen_cloud,
+    strict_rows,
+    write_json,
+)
 from v72_losses import (
     DUAL_VIEW_GROUPS,
     V72_GROUPS,
@@ -82,6 +91,118 @@ def dataset_mode_for_group(group: str) -> str:
     return "dual"
 
 
+def training_loader(dataset, epoch, seed, batch_size, workers, *, pin_memory=False):
+    dataset.set_epoch(epoch)
+    return DataLoader(
+        dataset, batch_size=batch_size, shuffle=True,
+        generator=torch.Generator().manual_seed(seed + epoch),
+        num_workers=workers, pin_memory=pin_memory, drop_last=False,
+    )
+
+
+def selection_dataset(args, norm):
+    if not args.select_val_manifest:
+        raise ValueError("--select-val-manifest is required for last-three selection")
+    rows = strict_rows(args.select_val_manifest, "validation")
+    if args.selection_smoke and torch.device(args.device).type != "cpu":
+        raise ValueError("--selection-smoke is restricted to CPU")
+    if not args.selection_smoke and len(rows) != VAL_FULL_COUNT:
+        raise ValueError(f"Selection requires all {VAL_FULL_COUNT} validation samples")
+    return ForTyV72Dataset(
+        args.select_val_manifest, "validation", norm, mode="clean", augment_geom=False,
+        data_root=args.data_root, s3_bucket=args.s3_bucket, s3_prefix=args.s3_prefix,
+        storage=args.storage, scale_mode=args.scale_mode, allow_test=False,
+        verify_sha256=not args.skip_sha256_check,
+    )
+
+
+def score_selection(net, loader, device):
+    result = evaluate_clean(net, loader, device)
+    if result["samples"] != len(loader.dataset):
+        raise ValueError("A selection evaluation must consume the entire manifest")
+    if result["metrics"]["forest_macro_f1"] is None:
+        raise ValueError("Selection requires support for all three forest classes")
+    return result
+
+
+def validation_loader(dataset, args, device):
+    return DataLoader(dataset, batch_size=args.eval_batch_size, shuffle=False,
+                      num_workers=args.workers, pin_memory=device.type == "cuda")
+
+
+def sign_selection(out_dir, candidates, epochs):
+    candidates = sorted(candidates, key=lambda item: item["epoch"])
+    if [item["epoch"] for item in candidates] != list(range(epochs - 2, epochs + 1)):
+        raise ValueError("Expected exactly the three final training epochs")
+    best = max(candidates, key=lambda item: (item["s0_forest_macro_f1"], -item["epoch"]))
+    scores = [{key: item[key] for key in ("epoch", "s0_forest_macro_f1", "candidate_sha256")}
+              for item in candidates]
+    chosen = torch.load(best["path"], map_location="cpu", weights_only=True)
+    selection = {"scene": "S0", "metric": "forest_macro_f1", "tie_break": "earlier_epoch",
+                 "last3_select_s0_scores": scores, "selected_last3_epoch": best["epoch"]}
+    chosen["val_select_clean"] = best["result"]
+    chosen["provenance"] = {**chosen["provenance"], **selection}
+    best_path = out_dir / "best.pt"
+    temporary = out_dir / ".best.tmp"
+    try:
+        torch.save(chosen, temporary)
+        os.replace(temporary, best_path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    selection["best_pt_sha256"] = file_sha256(best_path)
+    return selection
+
+
+def selection_row(path, epoch, result):
+    return {"path": path, "epoch": epoch, "result": result,
+            "s0_forest_macro_f1": result["metrics"]["forest_macro_f1"],
+            "candidate_sha256": file_sha256(path)}
+
+
+def offline_select(args):
+    if args.epochs < 3 or not args.norm_stats:
+        raise ValueError("Offline selection requires at least 3 epochs and --norm-stats")
+    if args.val_limit is not None or args.val_max_batches is not None:
+        raise ValueError("Offline selection cannot be capped")
+    device = torch.device(args.device)
+    norm = NormStats.from_json(args.norm_stats)
+    loader = validation_loader(selection_dataset(args, norm), args, device)
+    select_sha = file_sha256(args.select_val_manifest)
+    out_dir = Path(args.output).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if (out_dir / "best.pt").exists():
+        raise ValueError(f"Offline best.pt already exists: {out_dir}")
+    rows = []
+    contract = None
+    timing_start = time.perf_counter()
+    if device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(device)
+    for path in args.select_checkpoints:
+        model, checkpoint = load_checkpoint(path, norm.sha256)
+        p = checkpoint["provenance"]
+        if p.get("select_val_manifest_sha256") != select_sha or p.get("planned_epochs") != args.epochs:
+            raise ValueError(f"Selection manifest or schedule differs from checkpoint {path}")
+        expected = "interface_smoke" if args.selection_smoke else "research"
+        if p.get("purpose") != expected:
+            raise ValueError(f"Checkpoint purpose must be {expected}: {path}")
+        this_contract = (checkpoint["group"], checkpoint["seed"], checkpoint["model_config"], p)
+        if contract is not None and this_contract != contract:
+            raise ValueError("The three candidates must come from the same run contract")
+        contract = this_contract
+        rows.append(selection_row(path, checkpoint["epoch"], score_selection(model.to(device), loader, device)))
+    evaluation_s = time.perf_counter() - timing_start
+    sign_start = time.perf_counter()
+    selection = sign_selection(out_dir, rows, args.epochs)
+    summary = {**contract[3], "group": contract[0], "seed": contract[1], "mode": "offline_selection",
+               **selection, "selection_samples": len(loader.dataset),
+               "timing_seconds": {"selection_validation_s": evaluation_s,
+                                  "checkpoint_save_s": time.perf_counter() - sign_start},
+               "peak_vram_allocated_mb": (torch.cuda.max_memory_allocated(device) / 2**20
+                                          if device.type == "cuda" else 0.0)}
+    write_json(out_dir / "run_summary.json", summary)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
 def make_lr_lambda(total_steps: int, warmup_steps: int, lr_max: float, lr_min: float):
     ratio_min = float(lr_min) / max(float(lr_max), 1e-12)
 
@@ -107,6 +228,7 @@ def evaluate_clean(
     net.eval()
     total_cm = torch.zeros(9, 9, dtype=torch.int64)
     n_batches = 0
+    n_samples = 0
     with torch.no_grad():
         for batch in loader:
             x = flatten_s2(batch["s2_clean"].to(device, non_blocking=True))
@@ -117,10 +239,12 @@ def evaluate_clean(
                 logits.cpu(), batch["label_raw"], batch["valid_mask"]
             )
             n_batches += 1
+            n_samples += len(batch["id"])
             if max_batches is not None and n_batches >= max_batches:
                 break
     return {
         "batches": n_batches,
+        "samples": n_samples,
         "valid_pixels": int(total_cm.sum().item()),
         "metrics": summarize(total_cm),
     }
@@ -298,6 +422,21 @@ def run_train(args: argparse.Namespace) -> None:
     if args.group not in V72_GROUPS:
         raise ValueError(f"Unsupported group {args.group}")
     device = torch.device(args.device)
+    dual_validation = bool(args.monitor_val_manifest or args.select_val_manifest)
+    if dual_validation and (
+        not args.monitor_val_manifest or not args.select_val_manifest or args.val_manifest
+        or args.epochs < 3 or args.synthetic_smoke or args.max_steps is not None
+        or args.val_limit is not None or args.val_max_batches is not None
+        or not args.norm_stats
+    ):
+        raise ValueError("Dual validation requires both manifests, frozen normalization, "
+                         "at least three full epochs, and no legacy validation or step caps")
+    if args.selection_smoke and not dual_validation:
+        raise ValueError("--selection-smoke requires dual validation")
+    if not dual_validation and not args.synthetic_smoke and args.max_steps is None:
+        if (not args.val_manifest or args.val_limit is not None or args.val_max_batches is not None
+            or len(strict_rows(args.val_manifest, "validation")) != VAL_FULL_COUNT):
+            raise ValueError("Uncapped real training with --val-manifest requires full S0 validation")
     if device.type == "cuda" and not torch.cuda.is_available():
         raise ValueError("CUDA requested but not available on this host")
 
@@ -306,6 +445,16 @@ def run_train(args: argparse.Namespace) -> None:
         NormStats.from_json(args.norm_stats) if args.norm_stats else NormStats.default_smoke()
     )
     ds_mode = dataset_mode_for_group(args.group)
+    monitor_manifest = args.monitor_val_manifest or args.val_manifest
+    selection_loader = None
+    if dual_validation:
+        selection_ds = selection_dataset(args, norm_stats)
+        selection_loader = validation_loader(selection_ds, args, device)
+        select_ids = {row["sample_id"]: row.get("npz_sha256") for row in selection_ds.rows}
+        monitor_rows = strict_rows(monitor_manifest, "validation")
+        if any(row["sample_id"] not in select_ids or row.get("npz_sha256") != select_ids[row["sample_id"]]
+               for row in monitor_rows):
+            raise ValueError("Monitoring samples must match the full selection manifest by ID and hash")
 
     if args.synthetic_smoke:
         train_ds = SyntheticForTyV72Dataset(
@@ -317,38 +466,59 @@ def run_train(args: argparse.Namespace) -> None:
             eval_scene="S0", augment_geom=False, id_offset=950000,
         )
     else:
-        if not args.train_manifest or not args.val_manifest:
-            raise ValueError("Real training requires --train-manifest and --val-manifest")
+        if not args.train_manifest or not monitor_manifest:
+            raise ValueError("Real training requires --train-manifest and a monitor validation manifest")
+        if dual_validation:
+            train_rows = strict_rows(args.train_manifest, "train")
+            if any(row["sample_id"] in select_ids for row in train_rows):
+                raise ValueError("Training and selection manifests have overlapping sample IDs")
         train_ds = ForTyV72Dataset(
             args.train_manifest, "train", norm_stats,
             data_root=args.data_root, s3_bucket=args.s3_bucket, s3_prefix=args.s3_prefix,
             storage=args.storage, scale_mode=args.scale_mode, mode=ds_mode,
             train_seed=args.seed, epoch=1, augment_geom=True,
-            verify_sha256=not args.skip_sha256_check,
+            allow_test=False, verify_sha256=not args.skip_sha256_check,
         )
         val_ds = ForTyV72Dataset(
-            args.val_manifest, "validation", norm_stats,
+            monitor_manifest, "validation", norm_stats,
             data_root=args.data_root, s3_bucket=args.s3_bucket, s3_prefix=args.s3_prefix,
             storage=args.storage, scale_mode=args.scale_mode, mode="eval",
             eval_scene="S0", augment_geom=False,
-            verify_sha256=not args.skip_sha256_check, limit=args.val_limit,
+            allow_test=False, verify_sha256=not args.skip_sha256_check, limit=args.val_limit,
         )
 
     out_dir = Path(args.output).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+    if dual_validation and any(p.is_file() for p in out_dir.iterdir()):
+        raise ValueError(f"Use an empty output directory for dual validation: {out_dir}")
 
     train_manifest_sha256 = (
         file_sha256(Path(args.train_manifest))
         if args.train_manifest and Path(args.train_manifest).is_file()
         else None
     )
-    val_manifest_sha256 = (
-        file_sha256(Path(args.val_manifest))
-        if args.val_manifest and Path(args.val_manifest).is_file()
-        else None
-    )
-
-    net = ForestUNet(in_channels=40, num_classes=8, base_channels=args.base_channels, use_edge=False).to(device)
+    val_manifest_sha256 = file_sha256(monitor_manifest) if monitor_manifest else None
+    net = build_forest_unet(args.base_channels)
+    initial = initialization_hashes(net)
+    net = net.to(device)
+    provenance = {
+        "git_commit": git_head_commit(), "cloud_haze_v2_sha256": require_frozen_cloud(),
+        "norm_stats_sha256": norm_stats.sha256, "train_manifest_sha256": train_manifest_sha256,
+        "val_manifest_sha256": val_manifest_sha256,
+        "monitor_val_manifest_sha256": val_manifest_sha256,
+        "select_val_manifest_sha256": (file_sha256(args.select_val_manifest) if dual_validation else None),
+        "planned_epochs": args.epochs, **initial,
+        "training_config": {
+            "batch_size": args.batch_size, "base_channels": args.base_channels, "precision": args.precision,
+            "lr": args.lr, "lr_min": args.lr_min, "lr_warmup_epochs": args.lr_warmup_epochs,
+            "weight_decay": args.weight_decay, "grad_clip_norm": args.grad_clip_norm,
+            "kl_warmup_epochs": args.kl_warmup_epochs, "kl_warmup_mode": args.kl_warmup_mode,
+            "scale_mode": args.scale_mode, "deterministic": not args.non_deterministic,
+        },
+        "selection_scope": ("timing_only" if args.max_steps is not None else "S0_last_three"),
+        "purpose": ("synthetic" if args.synthetic_smoke else
+                    "interface_smoke" if args.selection_smoke else "research"),
+    }
     optimizer = torch.optim.Adam(net.parameters(), lr=args.lr, weight_decay=args.weight_decay)
 
     steps_per_epoch = max(1, math.ceil(len(train_ds) / args.batch_size))
@@ -365,34 +535,21 @@ def run_train(args: argparse.Namespace) -> None:
     data_load_s = 0.0
     compute_s = 0.0
     val_s = 0.0
+    select_s = 0.0
     save_s = 0.0
 
     global_step = 0
     history = []
+    selection_candidates = []
     # Candidate checkpoints for last-3-epochs clean val selection (§4.3)
     best_last3_score = -float("inf")
     best_last3_epoch = -1
     best_any_score = -float("inf")
 
     for epoch in range(1, args.epochs + 1):
-        train_ds.set_epoch(epoch)
-        gen = torch.Generator().manual_seed(args.seed + epoch)
-        train_loader = DataLoader(
-            train_ds,
-            batch_size=args.batch_size,
-            shuffle=True,
-            generator=gen,
-            num_workers=args.workers,
-            pin_memory=(device.type == "cuda"),
-            drop_last=False,
-        )
-        val_loader = DataLoader(
-            val_ds,
-            batch_size=args.eval_batch_size,
-            shuffle=False,
-            num_workers=args.workers,
-            pin_memory=(device.type == "cuda"),
-        )
+        train_loader = training_loader(train_ds, epoch, args.seed, args.batch_size, args.workers,
+                                       pin_memory=device.type == "cuda")
+        val_loader = validation_loader(val_ds, args, device)
 
         net.train()
         epoch_loss_sum = 0.0
@@ -489,6 +646,14 @@ def run_train(args: argparse.Namespace) -> None:
 
         val_f1 = val_res["metrics"]["forest_macro_f1"]
         score = float(val_f1) if val_f1 is not None else -float("inf")
+        select_res = None
+        in_last3 = args.max_steps is None and epoch > args.epochs - 3
+        if selection_loader is not None and in_last3:
+            t_select = time.perf_counter()
+            select_res = score_selection(net, selection_loader, device)
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            select_s += time.perf_counter() - t_select
 
         t_save_start = time.perf_counter()
         payload = {
@@ -502,19 +667,16 @@ def run_train(args: argparse.Namespace) -> None:
             "epoch": epoch,
             "global_step": global_step,
             "val_clean": val_res,
-            "provenance": {
-                "git_commit": git_head_commit(),
-                "cloud_haze_v2_sha256": v2.source_sha256(),
-                "norm_stats_sha256": norm_stats.sha256,
-                "train_manifest_sha256": train_manifest_sha256,
-                "val_manifest_sha256": val_manifest_sha256,
-                "purpose": "synthetic" if args.synthetic_smoke else "research",
-            },
+            "provenance": provenance,
         }
         torch.save(payload, out_dir / "last.pt")
         # §4.3 selection: pick unique checkpoint from final 3 epochs on val clean (ties -> earlier)
-        in_last3 = (args.max_steps is None) and (epoch > args.epochs - 3)
-        if in_last3 and score > best_last3_score:
+        if select_res is not None:
+            path = out_dir / f"epoch_{epoch}.pt"
+            payload["val_select_clean"] = select_res
+            torch.save(payload, path)
+            selection_candidates.append(selection_row(path, epoch, select_res))
+        elif not dual_validation and in_last3 and score > best_last3_score:
             best_last3_score = score
             best_last3_epoch = epoch
             torch.save(payload, out_dir / "best.pt")
@@ -531,11 +693,18 @@ def run_train(args: argparse.Namespace) -> None:
                 "mean_loss": epoch_loss_sum / max(1, epoch_steps),
                 "val_forest_macro_f1": val_f1,
                 "val_miou": val_res["metrics"]["miou"],
+                "select_s0_forest_macro_f1": (select_res["metrics"]["forest_macro_f1"]
+                                               if select_res is not None else None),
             }
         )
         if args.max_steps is not None and global_step >= args.max_steps:
             break
 
+    selection = {}
+    if dual_validation:
+        t_save_start = time.perf_counter()
+        selection = sign_selection(out_dir, selection_candidates, args.epochs)
+        save_s += time.perf_counter() - t_save_start
     total_wall_s = time.perf_counter() - wall_start
     peak_vram_mb = (
         float(torch.cuda.max_memory_allocated(device)) / (1024.0 * 1024.0)
@@ -549,12 +718,7 @@ def run_train(args: argparse.Namespace) -> None:
     )
     summary = {
         "protocol_version": "P1-v7.2",
-        "purpose": "synthetic" if args.synthetic_smoke else "research",
-        "git_commit": git_head_commit(),
-        "cloud_haze_v2_sha256": v2.source_sha256(),
-        "norm_stats_sha256": norm_stats.sha256,
-        "train_manifest_sha256": train_manifest_sha256,
-        "val_manifest_sha256": val_manifest_sha256,
+        **provenance,
         "group": args.group,
         "seed": args.seed,
         "device": str(device),
@@ -564,7 +728,9 @@ def run_train(args: argparse.Namespace) -> None:
         "timing_seconds": {
             "data_load_s": round(data_load_s, 4),
             "forward_backward_s": round(compute_s, 4),
-            "validation_s": round(val_s, 4),
+            "validation_s": round(val_s + select_s, 4),
+            "monitor_validation_s": round(val_s, 4),
+            "selection_validation_s": round(select_s, 4),
             "checkpoint_save_s": round(save_s, 4),
             "total_wall_s": round(total_wall_s, 4),
             "sec_per_step_compute": round(compute_s / max(1, global_step), 5),
@@ -575,6 +741,7 @@ def run_train(args: argparse.Namespace) -> None:
         "selected_last3_epoch": best_last3_epoch if best_last3_epoch > 0 else None,
         "best_pt_sha256": file_sha256(out_dir / "best.pt") if (out_dir / "best.pt").is_file() else None,
         "history": history,
+        **selection,
     }
     (out_dir / "run_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -594,6 +761,12 @@ def build_parser() -> argparse.ArgumentParser:
     # Data & S3 / manifest options (aligned to Ruan's v72-staging tar+npz layout)
     p.add_argument("--train-manifest", default=None)
     p.add_argument("--val-manifest", default=None)
+    p.add_argument("--monitor-val-manifest", type=Path, help="Validation subset for per-epoch monitoring")
+    p.add_argument("--select-val-manifest", type=Path, help="Full validation manifest for final-three S0 selection")
+    p.add_argument("--select-checkpoints", type=Path, nargs=3, metavar="CHECKPOINT",
+                   help="Recompute last-three selection offline with three saved candidates")
+    p.add_argument("--selection-smoke", action="store_true",
+                   help="Allow a small selection manifest on CPU, yielding interface-smoke weights only")
     p.add_argument("--norm-stats", default=None, help="Path to frozen train-only norm_stats.json")
     p.add_argument("--data-root", default=None, help="Local directory for extracted npz or local tar shards")
     p.add_argument("--s3-bucket", default=None, help="S3 bucket name hosting archive_key tar shards")
@@ -632,8 +805,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
+    require_frozen_cloud()
     if args.cpu_verify_batch:
         run_cpu_verify_batch(args)
+    elif args.select_checkpoints:
+        offline_select(args)
     else:
         run_train(args)
 
