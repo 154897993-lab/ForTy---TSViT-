@@ -18,7 +18,9 @@ from v72_data import ForTyV72Dataset, NormStats, file_sha256, read_v72_manifest
 
 
 CLOUD_SHA256 = "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da"
-RUN_GROUPS = ("A", "G", "DualSup", "CAC")
+# All groups accepted by the S0-S3 and SCG evaluation entries. Step 2C adds the
+# five auxiliary-loss groups; the 2A/2B entries remain a strict subset.
+RUN_GROUPS = ("A", "G", "DualSup", "CAC", "U-CAC", "M-CAC", "P-CAC", "VF-CAC", "Mask-CE")
 VAL_FULL_COUNT = 19661
 
 

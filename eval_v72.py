@@ -101,7 +101,7 @@ def evaluate(args):
     norm, dataset, blocks = validation_data(args)
     net, checkpoint = load_checkpoint(args.checkpoint, norm.sha256)
     if checkpoint["group"] not in RUN_GROUPS:
-        raise ValueError("This entry evaluates trainable main-table groups A, G, DualSup, CAC")
+        raise ValueError(f"This entry evaluates trainable groups {RUN_GROUPS}")
     if args.export_s0_preds is not None and checkpoint["group"] != "A":
         raise ValueError("--export-s0-preds expects an A checkpoint")
     device = torch.device(args.device)

@@ -53,8 +53,12 @@ from v72_eval_common import (
 from v72_losses import (
     DUAL_VIEW_GROUPS,
     V72_GROUPS,
+    WEIGHT_HIST_BINS,
     compute_v72_loss,
     masked_confusion_matrix,
+    merge_per_class_weight_stats,
+    summarize_per_class_weight_hist,
+    summarize_per_class_weight_stats,
     verify_invalid_pixel_isolation,
 )
 
@@ -671,6 +675,7 @@ def run_train(args: argparse.Namespace) -> None:
         net.train()
         epoch_loss_sum = 0.0
         epoch_steps = 0
+        weight_stats = {}
         t_iter_start = time.perf_counter()
 
         for batch in train_loader:
@@ -716,6 +721,7 @@ def run_train(args: argparse.Namespace) -> None:
                     warmup_epochs=args.kl_warmup_epochs,
                 )
 
+            merge_per_class_weight_stats(weight_stats, bd)
             if not bool(torch.isfinite(bd.total)):
                 raise ValueError(f"Non-finite loss at epoch={epoch} step={global_step + 1}")
             bd.total.backward()
@@ -810,6 +816,9 @@ def run_train(args: argparse.Namespace) -> None:
                 "val_miou": val_res["metrics"]["miou"],
                 "select_s0_forest_macro_f1": (select_res["metrics"]["forest_macro_f1"]
                                                if select_res is not None else None),
+                "per_class_mean_weight": summarize_per_class_weight_stats(weight_stats),
+                "per_class_weight_hist": summarize_per_class_weight_hist(weight_stats),
+                "weight_hist_bins": list(WEIGHT_HIST_BINS),
             }
         )
         timing_completed = args.max_steps is not None and global_step >= args.max_steps
@@ -846,6 +855,7 @@ def run_train(args: argparse.Namespace) -> None:
         "selected_last3_epoch": None,
         "best_pt_sha256": (file_sha256(out_dir / "best.pt")
                            if args.max_steps is not None and (out_dir / "best.pt").is_file() else None),
+        "weight_hist_bins": list(WEIGHT_HIST_BINS),
         "history": history,
         **selection,
     }
