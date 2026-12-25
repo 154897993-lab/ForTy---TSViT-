@@ -1,0 +1,35 @@
+{
+  "version": "MAINB_RETRY_GAOHUI_SIGNATURE_RECORD_20261120_V1",
+  "recorded_at": "2026-11-20T01:32:11+08:00",
+  "instruction": "高辉侧签署时间用现在",
+  "gaohui_consent": "CONFIRMED_FOR_THE_TWO_REFERENCED_DOCUMENT_BYTE_VERSIONS",
+  "gaohui_signed_at": "2026-11-20T01:32:11+08:00",
+  "gaohui_04_signed_at": "2026-11-20T01:32:11+08:00",
+  "gaohui_05_signed_at": "2026-11-20T01:32:11+08:00",
+  "documents": [
+    {
+      "role": "protocol",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct.json",
+      "sha256": "0df6fdce67a1d9ee561c94eb3f62a5186c211d926dc8b1d67593bd2966439a81"
+    },
+    {
+      "role": "wrapper",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry.json",
+      "sha256": "ca4ef525b4841ca146b1de76d223a6a7ef3544685fa8d36b8d8bbaa50bd809f6"
+    },
+    {
+      "role": "missing_evidence_04",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/04_首轮冻结链核查与缺证说明_草稿_20261119.md",
+      "sha256": "f9c8ef1eb3ad9afa2bfe3219accf8a11145ebb463e220e852a8b39d7cae07042"
+    },
+    {
+      "role": "d_minus_a_05",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/05_D-A口径共同确认记录_草稿_20261119.md",
+      "sha256": "02e37de7722b29ae9bb4aae05a886e11aee2b76c7ba9f672b1aa6bb20e140fbe"
+    }
+  ],
+  "content_frozen": true,
+  "signature_status": "GAOHUI_SIDE_SIGNED_AWAITING_RUAN",
+  "not_a_joint_ack": true,
+  "note": "高辉侧单方签署记录；正式 joint_ack_SIGNED.json 需阮侧确认后由 sign_ack.py 生成。"
+}

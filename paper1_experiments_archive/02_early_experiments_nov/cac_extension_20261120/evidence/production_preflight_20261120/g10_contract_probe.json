@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "main.read_contract",
+      "status": "PASS",
+      "detail": "sha=7b770ac9ecbb22337b42b1bfe120f8ca5157147b188f81dbcb41d87742d49b0e rows=3500"
+    },
+    {
+      "id": "derived.read_contract",
+      "status": "PASS",
+      "detail": "sha=bf1b45858539111a1c1cef6c6f40b252de959e1224dd1774dd9ea9b2da4d73b7"
+    },
+    {
+      "id": "main.adapter_version",
+      "status": "PASS",
+      "detail": "ruan-fixed-eval-v2.2-cac-20261120"
+    },
+    {
+      "id": "main.allowed_pairs",
+      "status": "PASS",
+      "detail": "[['CAC', 20261113], ['CAC', 20261114], ['CAC', 20261115]]"
+    },
+    {
+      "id": "synthetic.legal_accept",
+      "status": "PASS",
+      "detail": "CAC/20261113"
+    },
+    {
+      "id": "reject.B_ind",
+      "status": "PASS",
+      "detail": "Group/seed outside frozen CAC matrix"
+    },
+    {
+      "id": "reject.wrong_seed",
+      "status": "PASS",
+      "detail": "Group/seed outside frozen CAC matrix"
+    },
+    {
+      "id": "reject.wrong_variant",
+      "status": "PASS",
+      "detail": "Group/variant mismatch"
+    },
+    {
+      "id": "reject.wrong_protocol",
+      "status": "PASS",
+      "detail": "Wrong original protocol/scope"
+    },
+    {
+      "id": "reject.wrong_manifest",
+      "status": "PASS",
+      "detail": "Data/scene identity mismatch"
+    },
+    {
+      "id": "reject.incomplete_sources",
+      "status": "PASS",
+      "detail": "Incomplete source provenance"
+    },
+    {
+      "id": "reject.wrong_cac_source",
+      "status": "PASS",
+      "detail": "Source drift cac.py"
+    },
+    {
+      "id": "reject.wrong_runtime",
+      "status": "PASS",
+      "detail": "SHA256 mismatch: /root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json"
+    }
+  ],
+  "synthetic_checkpoint": "in-memory only; not saved, not a training result",
+  "fail_count": 0
+}

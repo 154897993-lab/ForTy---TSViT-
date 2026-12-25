@@ -1,0 +1,28 @@
+{
+  "model": "DualSup15",
+  "group": "DualSup",
+  "seed": 20261115,
+  "final_epoch": 25,
+  "final_step": 125150,
+  "selected_epoch": 24,
+  "split": "validation",
+  "samples": 19661,
+  "official_test_accessed": false,
+  "scores": {
+    "S0": 0.7054420947627742,
+    "S1": 0.7019387457032038,
+    "S2": 0.6976417895916839,
+    "S3": 0.697144255724378,
+    "F_cloud": 0.6989082636730886,
+    "SCG": 0.6589125406124778
+  },
+  "s3_readback_sha256": {
+    "best.pt": "6718816da097b0ef3218b9824154cef691c078d5359e261c5151ebd9f7e5041b",
+    "epoch_25.pt": "7c2c437afa0ab8dc5103fc3555e3b835622cc01b8dcd16a8a336d0537ffbe410",
+    "eval/eval_summary.json": "1a1c72735849564ea62a566b98c7ba65e98dc0166e5d136c971878cd93645dfb",
+    "scg/scg_interface_check.json": "73eacf120b57e1c708c61b8911f5dda825b348965529d4cf80e7449737f1f77e",
+    "handoff.json": "9afc05f8a52ae6887f6c316100676c82e54374ff83dda5b3cc88f8e8308fbf0e"
+  },
+  "s3_destination": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/DualSup15",
+  "verified_at": "2026-12-13T15:40:14.751701+00:00"
+}

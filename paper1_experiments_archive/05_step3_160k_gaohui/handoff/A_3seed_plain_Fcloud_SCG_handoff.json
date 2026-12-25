@@ -1,0 +1,107 @@
+{
+  "schema": "step3_160k_a3seed_plain_fcloud_scg_handoff/v1",
+  "generated_utc": "2026-12-14T02:20:00Z",
+  "submitted_by": "高辉侧执行 Agent (via Oregon GPU servers)",
+  "scope": "A13/A14/A15 plain-A (no recovery), full val_19661 under fixed cloud protocol",
+  "protocol": {
+    "split": "validation",
+    "official_test_accessed": false,
+    "n_samples": 19661,
+    "manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "cloud_engine_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "coverage": 0.40,
+    "alpha_op": 0.60,
+    "cloud_seeds": [20261201, 20261202, 20261203],
+    "F_cloud": "mean of S1,S2,S3",
+    "scg_blocks": 4989,
+    "recovery": "none (plain A)"
+  },
+  "models": {
+    "A13": {
+      "seed": 20261113,
+      "checkpoint": "train/A13/best.pt",
+      "checkpoint_sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+      "selected_epoch": 24,
+      "S0": 70.0319,
+      "S1": 53.3518,
+      "S2": 35.5250,
+      "S3": 47.9221,
+      "F_cloud": 45.5996,
+      "SCG": 37.7717,
+      "scg_passed": true,
+      "eval_summary_sha256": "d719c0147302f0bb3805e65151b50e02ee5b6ed1d8f8aa1cc28211bc3e52189a",
+      "scg_interface_check_sha256": "fc9615dfea10200674924ec5cf5d27ba3f426013cf6c1c52775eef79d902f10c"
+    },
+    "A14": {
+      "seed": 20261114,
+      "checkpoint": "train/A14/best.pt",
+      "checkpoint_sha256": "ab4985d937aa743f9309ef115526c1e0c42298a60a65babbdab1c04eec7a61f2",
+      "selected_epoch": 25,
+      "S0": 70.1102,
+      "S1": 56.2628,
+      "S2": 41.9696,
+      "S3": 49.3224,
+      "F_cloud": 49.1849,
+      "SCG": 45.1231,
+      "scg_passed": true,
+      "eval_summary_sha256": "0084882d40965235d3cf610f3297821b67983ebd11dc40f13dc2755401d3a582",
+      "scg_interface_check_sha256": "bf403c84cdd3663326de75fea0f0274105b3b373a03914b567db884585db4b64"
+    },
+    "A15": {
+      "seed": 20261115,
+      "checkpoint": "train/A15/best.pt",
+      "checkpoint_sha256": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d",
+      "selected_epoch": 23,
+      "S0": 70.1623,
+      "S1": 50.9030,
+      "S2": 31.4980,
+      "S3": 44.9126,
+      "F_cloud": 42.4379,
+      "SCG": 36.4374,
+      "scg_passed": true,
+      "eval_summary_sha256": "9203c8e0a7fe0168371b6441d2b89ce9ead8c3de50f3ab828f2c440d2010317d",
+      "scg_interface_check_sha256": "853e55c144ba0683b7e8e88579e4550337943f1a74e1648c9ab7c0e9ef1db120"
+    }
+  },
+  "aggregate_mean_sd": {
+    "S0": {"mean": 70.1015, "sd": 0.0657},
+    "S1": {"mean": 53.5059, "sd": 2.6832},
+    "S2": {"mean": 36.3309, "sd": 5.2821},
+    "S3": {"mean": 47.3857, "sd": 2.2533},
+    "F_cloud": {"mean": 45.7408, "sd": 3.3757},
+    "SCG": {"mean": 39.7774, "sd": 4.6773}
+  },
+  "provenance": {
+    "first_run_machine": "34.219.34.96",
+    "first_run_root": "/home/ubuntu/paper1-forty-v54/a-only-val19661",
+    "first_run_utc": "2026-12-13T16:30Z..2026-12-13T17:51Z",
+    "independent_verify_machine": "18.237.94.123",
+    "independent_verify_root": "/home/ubuntu/paper1-forty-v54-eval/a-only-val19661/A13/eval_verify",
+    "independent_verify_utc": "2026-12-14T01:55Z",
+    "data_layout": "local NVMe tar shards (1024 shards, train 177GB / validation 22GB) matching v72 staging manifest",
+    "s3_archive": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/plain-A-val19661/A{13,14,15}/"
+  },
+  "cross_check": {
+    "model": "A13",
+    "machines": ["34.219.34.96", "18.237.94.123"],
+    "detail": "Second machine recomputed A13 with independent copy of data; all metrics identical, checkpoint SHA 85b61bb9...",
+    "S0": 70.0319,
+    "S1": 53.3518,
+    "S2": 35.5250,
+    "S3": 47.9221,
+    "F_cloud": 45.5996
+  },
+  "usage_notes": {
+    "not_A_plus_R": "This table is plain A under cloud. A+R_160k F_cloud = 64.116/63.609/62.664 is a different protocol (truth mask M>=0.5 + temporal median recovery).",
+    "not_CACstar": "CAC* results are separate (CACstar15 etc.); do not mix.",
+    "criterion_note": "The F_cloud >= A+R + 1.5 criterion uses A+R values, not the plain-A F_cloud here."
+  },
+  "compliance": {
+    "split": "validation",
+    "official_test_accessed": false,
+    "test_20148_touched": false,
+    "recipe_changes": false,
+    "epoch_cherry_picking": false
+  }
+}

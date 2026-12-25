@@ -1,0 +1,49 @@
+{
+  "case": {
+    "id": "depthwise_zero_w1",
+    "architecture": "depthwise_zero",
+    "boundary_weight": 1
+  },
+  "seed": 20261113,
+  "parent_protocol": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+  "parent_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a",
+  "development_protocol_sha256": "85e88c67e5c4692e06864deac06adc38196431bc30e002acee19c8a07bfee2ba",
+  "training": {
+    "epochs": 100,
+    "batch_size": 32,
+    "eval_batch_size": 32,
+    "workers": 0,
+    "cpu_threads": 4,
+    "base_channels": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.9999
+    ],
+    "eps": 1e-08,
+    "grad_clip_norm": 10.0,
+    "precision": "float32",
+    "deterministic": true,
+    "measure_train": false,
+    "select_metric": "macro_f1"
+  },
+  "data": {
+    "root": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/prepared",
+    "manifest": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/inputs/atomic10_candidate_manifest_3500_FOR_REVIEW.csv",
+    "manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+    "test_manifest": null,
+    "test_manifest_sha256": null,
+    "format": "prepared",
+    "divisor": 1.0,
+    "index_sha256": "723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a",
+    "expected_counts": {
+      "train": 3000,
+      "validation": 500,
+      "test": null
+    },
+    "limits": {},
+    "cache_samples": true
+  },
+  "development_only": true
+}

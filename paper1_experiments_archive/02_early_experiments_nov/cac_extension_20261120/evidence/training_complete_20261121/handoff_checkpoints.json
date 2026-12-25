@@ -1,0 +1,69 @@
+{
+  "scope": "P2_PRE3000_CAC_20261120_V1",
+  "evaluation_owner": "ruan",
+  "root": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/train",
+  "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/train/handoff_checkpoints.json",
+  "note": "Unified four-scene evaluation is performed by Ruan's fixed entry with the frozen eval manifest; this runner does not produce official metrics.",
+  "protocol_sha256": "f538394303b21acc82ba6e580337da46d121a1da842beae81747e2d4ba1256ce",
+  "runtime_protocol_sha256": "4682d2e643bff29145de8df5877b33e8d7bc66e2252e2693973f6490844d4ee6",
+  "train_manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+  "eval_manifest_sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+  "matrix": [
+    {
+      "group": "CAC",
+      "delivery_group": "CAC",
+      "seed": 20261113,
+      "core": false,
+      "variant": "additive",
+      "path": "CAC_seed20261113/best.pt",
+      "sha256": "e7896f41ba2356de10ec2a0c34f43b86991925d10261621070a76b5c042208e0"
+    },
+    {
+      "group": "CAC",
+      "delivery_group": "CAC",
+      "seed": 20261114,
+      "core": false,
+      "variant": "additive",
+      "path": "CAC_seed20261114/best.pt",
+      "sha256": "acc1cb6f98bd612a2c8f68bdba0d35775fd814120af72c6fdc8fcdb8a3fbb420"
+    },
+    {
+      "group": "CAC",
+      "delivery_group": "CAC",
+      "seed": 20261115,
+      "core": false,
+      "variant": "additive",
+      "path": "CAC_seed20261115/best.pt",
+      "sha256": "2157d249127b71b2b850876d7a6bd117494b43507e16bca357b82af50539790a"
+    }
+  ],
+  "checkpoints": [
+    {
+      "group": "CAC",
+      "delivery_group": "CAC",
+      "seed": 20261113,
+      "core": false,
+      "variant": "additive",
+      "path": "CAC_seed20261113/best.pt",
+      "sha256": "e7896f41ba2356de10ec2a0c34f43b86991925d10261621070a76b5c042208e0"
+    },
+    {
+      "group": "CAC",
+      "delivery_group": "CAC",
+      "seed": 20261114,
+      "core": false,
+      "variant": "additive",
+      "path": "CAC_seed20261114/best.pt",
+      "sha256": "acc1cb6f98bd612a2c8f68bdba0d35775fd814120af72c6fdc8fcdb8a3fbb420"
+    },
+    {
+      "group": "CAC",
+      "delivery_group": "CAC",
+      "seed": 20261115,
+      "core": false,
+      "variant": "additive",
+      "path": "CAC_seed20261115/best.pt",
+      "sha256": "2157d249127b71b2b850876d7a6bd117494b43507e16bca357b82af50539790a"
+    }
+  ]
+}

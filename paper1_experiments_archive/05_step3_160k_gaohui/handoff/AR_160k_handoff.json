@@ -1,0 +1,86 @@
+{
+  "report_type": "AR_160k_handoff",
+  "timestamp_utc": "2026-12-14T04:00:00Z",
+  "owner": "高辉侧执行 Agent",
+  "instruction": "Step 3 v5.3 (A+R_160k full S0-S3 inference)",
+  "scope": "A13/A14/A15 best.pt on full val_19661 with truth cloud mask M>=0.5 + temporal median recovery",
+  "protocol": {
+    "generator": "cloud_haze_v2_A+R",
+    "split": "validation",
+    "official_test_accessed": false,
+    "samples": 19661,
+    "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "eval_cloud_seeds": [20261201, 20261202, 20261203],
+    "coverage": 0.40,
+    "alpha_op": 0.60,
+    "recovery": "truth cloud mask M>=0.5 + temporal median over observed clear seasons (oracle-mask upper bound)"
+  },
+  "weights": {
+    "A13": {
+      "path": "train/A13/best.pt",
+      "sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+      "selected_epoch": 24,
+      "global_step": 120144
+    },
+    "A14": {
+      "path": "train/A14/best.pt",
+      "sha256": "ab4985d937aa743f9309ef115526c1e0c42298a60a65babbdab1c04eec7a61f2",
+      "selected_epoch": 25,
+      "global_step": 125150
+    },
+    "A15": {
+      "path": "train/A15/best.pt",
+      "sha256": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d",
+      "selected_epoch": 23,
+      "global_step": 115138
+    }
+  },
+  "results_pct": {
+    "A13": {"S0": 70.0319, "S1": 66.7434, "S2": 61.7987, "S3": 63.8048, "F_cloud": 64.1156},
+    "A14": {"S0": 70.1102, "S1": 66.4158, "S2": 61.0925, "S3": 63.3183, "F_cloud": 63.6089},
+    "A15": {"S0": 70.1621, "S1": 66.0440, "S2": 59.7440, "S3": 62.2050, "F_cloud": 62.6644}
+  },
+  "per_cloud_seed_pct": {
+    "A13": {
+      "S1": {"20261201": 66.6583, "20261202": 66.8268, "20261203": 66.7450},
+      "S2": {"20261201": 61.9285, "20261202": 61.5885, "20261203": 61.8792},
+      "S3": {"20261201": 63.9558, "20261202": 63.6578, "20261203": 63.8009}
+    },
+    "A14": {
+      "S1": {"20261201": 66.3516, "20261202": 66.4106, "20261203": 66.4853},
+      "S2": {"20261201": 61.2515, "20261202": 60.9231, "20261203": 61.1030},
+      "S3": {"20261201": 63.4073, "20261202": 63.2912, "20261203": 63.2565}
+    },
+    "A15": {
+      "S1": {"20261201": 66.0363, "20261202": 66.0358, "20261203": 66.0600},
+      "S2": {"20261201": 59.7721, "20261202": 59.5285, "20261203": 59.9315},
+      "S3": {"20261201": 62.2909, "20261202": 62.0818, "20261203": 62.2424}
+    }
+  },
+  "mean_sd_pct": {
+    "S0": {"mean": 70.1014, "sd": 0.0655},
+    "S1": {"mean": 66.4011, "sd": 0.3499},
+    "S2": {"mean": 60.8784, "sd": 1.0439},
+    "S3": {"mean": 63.1094, "sd": 0.8201},
+    "F_cloud": {"mean": 63.4630, "sd": 0.7365, "min": 62.6644, "max": 64.1156}
+  },
+  "provenance": {
+    "A13": "GPU-A eval/AR_160k/A13/eval_summary.json",
+    "A14": "GPU-A eval/AR_160k/A14/eval_summary.json",
+    "A15": "Spot 3.85.21.93, archived at s3://paper1-forty-20261125-7a4c/forty_v1/spot-gaohui-20261213/eval/AR_160k_spot/A15/eval_summary.json",
+    "cross_machine_note": "A13/A14 GPU-A official vs Spot preview differ by 0.0017/0.0003 pp; A15 GPU-A vs Spot < 0.002 pp"
+  },
+  "files": {
+    "A13_eval_summary_sha256": "6833246b2a282e64ceeb2b153eb668ab03174a9553074aff348baad938ae0de6",
+    "A14_eval_summary_sha256": "998e976a14ca2d4c68fa8fa1b106057a41630adeabb00ef37e876b5a8c74ee54",
+    "A15_eval_summary_sha256": "4e229678c9b692963a9a465cfacaaea14c9d679f0bcd87421a500d5d9d6ba93f"
+  },
+  "usage_notes": {
+    "oracle_bound": "A+R requires truth cloud mask at inference; it is an upper bound, not a deployable method.",
+    "not_plain_A": "Plain-A F_cloud = 45.600/49.185/42.438; not comparable to this table.",
+    "criterion": "F_cloud >= A+R + 1.5 thresholds: 65.616 / 65.109 / 64.164.",
+    "S0_note": "S0 equals the corresponding plain-A official clean value; A+R only changes S1-S3."
+  }
+}

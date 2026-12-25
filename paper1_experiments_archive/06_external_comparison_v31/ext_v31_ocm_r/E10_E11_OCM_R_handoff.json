@@ -1,0 +1,1188 @@
+{
+  "handoff": "E10_E11_OCM_R",
+  "generated_utc": "2026-12-16T10:36:24Z",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "omnicloudmask_version": "1.8.1",
+  "omnicloudmask_model_version": 4.0,
+  "protocol": {
+    "ocm_input": "raw physical reflectance [0,1], bands [2,1,6] (B4,B3,B8), obs_mask==False -> -1.0; no_data_value=-1.0; apply_no_data_mask=True; inference_dtype=float32; cudnn.allow_tf32=False; matmul.allow_tf32=False; predict_from_batch(batch_size=16)",
+    "main_mask": "class in {1,2}",
+    "thick_only_mask": "class == 1",
+    "recovery": "eval_ar_v72.restore_cloudy_ref (identical function, 100% reused)",
+    "S0": "uses S0 OCM mask + restore_cloudy_ref (S0 false positives kept; not copied from pure A/CAC*)",
+    "eval_grid": "S1/S2/S3 x EVAL_CLOUD_SEEDS(20261201-03), alpha_op=0.60, target_coverage=0.40; SCG x same 3 seeds (eval_scg_v72 frozen protocol, commit d0787cbdc1b39a7976f89aa085f1430f3207eda6); all on full val_19661 (19,661 samples)",
+    "eval_batch_size": 8,
+    "pin_memory": false,
+    "num_workers": 2
+  },
+  "cache": {
+    "unique_frames_total": 432280,
+    "s0_frames": 78644,
+    "modified_unique_frames": 353636,
+    "reused_frames": 590092,
+    "logical_frame_slots": 1022372,
+    "dedup_saved_fraction": 0.5771793437222459,
+    "cache_gb": 0.22147125005722046,
+    "recheck_100_reused_frames": {
+      "passed": true,
+      "n_checked": 100,
+      "differing_frames": 0,
+      "file": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/ocm_cache/recheck_100_reused_frames.json"
+    },
+    "wall_elapsed_s": 2151.5894553661346,
+    "unique_frames_deviation_from_nominal": {
+      "nominal_expected": 432542,
+      "actual": 432280,
+      "difference": -262,
+      "affected_samples": 49,
+      "affected_tag_instances": 244,
+      "cause": "content-hash dedup also caught modified seasons whose OCM input is bit-identical to S0 same-season: the affected season has zero observed pixels (obs_mask all False -> both inputs are all -1.0 sentinel), so the modified frame is legitimately reused from the S0 cache (and has no O==1 pixels for detection stats).",
+      "per_tag_shortfall": {
+        "S1": 43,
+        "S2": 77,
+        "S3": 77,
+        "SCG": 47
+      }
+    }
+  },
+  "summary": {
+    "Pure_A": {
+      "models": [
+        "A13",
+        "A14",
+        "A15"
+      ],
+      "per_seed": [
+        {
+          "S0": 0.7003189211040723,
+          "S1": 0.5335178750049433,
+          "S2": 0.35525014664888976,
+          "S3": 0.47922053938247133,
+          "F_cloud": 0.45599618701210143,
+          "SCG": 0.3777174537261822,
+          "planted_f1_S0": 0.5569530869202928,
+          "planted_f1_S1": 0.3577835855023112,
+          "planted_f1_S2": 0.17287361870003334,
+          "planted_f1_S3": 0.31217417485112225,
+          "planted_f1_F_cloud": 0.2809437930178223,
+          "planted_f1_SCG": 0.17510651695760635
+        },
+        {
+          "S0": 0.7011016005600338,
+          "S1": 0.5626280327467211,
+          "S2": 0.41969564887968785,
+          "S3": 0.4932242978694936,
+          "F_cloud": 0.4918493264986343,
+          "SCG": 0.45123076076001256,
+          "planted_f1_S0": 0.5536190524029725,
+          "planted_f1_S1": 0.36718184938691595,
+          "planted_f1_S2": 0.19133509498769496,
+          "planted_f1_S3": 0.2944907829974404,
+          "planted_f1_F_cloud": 0.2843359091240171,
+          "planted_f1_SCG": 0.21072026425538948
+        },
+        {
+          "S0": 0.7016234672962266,
+          "S1": 0.5090298297498355,
+          "S2": 0.3149802490195153,
+          "S3": 0.4491258467861125,
+          "F_cloud": 0.42437864185182117,
+          "SCG": 0.36437382124395407,
+          "planted_f1_S0": 0.557765483195589,
+          "planted_f1_S1": 0.33505440808605563,
+          "planted_f1_S2": 0.14064367988914683,
+          "planted_f1_S3": 0.26815724378041744,
+          "planted_f1_F_cloud": 0.2479517772518733,
+          "planted_f1_SCG": 0.16694352651625785
+        }
+      ],
+      "mean": {
+        "S0": 0.7010146629867776,
+        "S1": 0.5350585791671666,
+        "S2": 0.36330868151603096,
+        "S3": 0.47385689467935915,
+        "F_cloud": 0.457408051787519,
+        "SCG": 0.39777401191004963,
+        "planted_f1_S0": 0.5561125408396181,
+        "planted_f1_S1": 0.3533399476584276,
+        "planted_f1_S2": 0.1682841311922917,
+        "planted_f1_S3": 0.2916074005429934,
+        "planted_f1_F_cloud": 0.27107715979790425,
+        "planted_f1_SCG": 0.18425676924308454
+      },
+      "sd": {
+        "S0": 0.0006566039887929409,
+        "S1": 0.02683229710834427,
+        "S2": 0.0528207698743842,
+        "S3": 0.022533194632902296,
+        "F_cloud": 0.03375749314278941,
+        "SCG": 0.046773188154766665,
+        "planted_f1_S0": 0.002197296148631964,
+        "planted_f1_S1": 0.016518249274688656,
+        "planted_f1_S2": 0.025655456298049266,
+        "planted_f1_S3": 0.022149672142150422,
+        "planted_f1_F_cloud": 0.02009885820997503,
+        "planted_f1_SCG": 0.023278660387490133
+      }
+    },
+    "Oracle_R_A": {
+      "models": [
+        "A13",
+        "A14",
+        "A15"
+      ],
+      "per_seed": [
+        {
+          "S0": 0.7003189211040723,
+          "S1": 0.6674335783446533,
+          "S2": 0.6179873001474993,
+          "S3": 0.6380484383479259,
+          "F_cloud": 0.6411564389466929,
+          "SCG": 0.3777174537261822,
+          "planted_f1_S0": 0.5569530869202928,
+          "planted_f1_S1": 0.5238076934296847,
+          "planted_f1_S2": 0.4776899706889944,
+          "planted_f1_S3": 0.47781829880903687,
+          "planted_f1_F_cloud": 0.4931053209759053,
+          "planted_f1_SCG": 0.17510651695760635
+        },
+        {
+          "S0": 0.7011016005600338,
+          "S1": 0.6641582633842184,
+          "S2": 0.6109251721184245,
+          "S3": 0.633183279223961,
+          "F_cloud": 0.6360889049088679,
+          "SCG": 0.45123076076001256,
+          "planted_f1_S0": 0.5536190524029725,
+          "planted_f1_S1": 0.5183681838561901,
+          "planted_f1_S2": 0.4753050275145547,
+          "planted_f1_S3": 0.47291161573922413,
+          "planted_f1_F_cloud": 0.4888616090366564,
+          "planted_f1_SCG": 0.21072026425538948
+        },
+        {
+          "S0": 0.7016207627885551,
+          "S1": 0.6604403000826234,
+          "S2": 0.5974403107205265,
+          "S3": 0.6220501278592362,
+          "F_cloud": 0.6266435795541286,
+          "SCG": 0.36437382124395407,
+          "planted_f1_S0": 0.5577581520000506,
+          "planted_f1_S1": 0.5128875866541976,
+          "planted_f1_S2": 0.4554395350785015,
+          "planted_f1_S3": 0.46421131561396045,
+          "planted_f1_F_cloud": 0.4775128124488865,
+          "planted_f1_SCG": 0.16694352651625785
+        }
+      ],
+      "mean": {
+        "S0": 0.7010137614842203,
+        "S1": 0.664010713937165,
+        "S2": 0.6087842609954834,
+        "S3": 0.631093948477041,
+        "F_cloud": 0.6346296411365632,
+        "SCG": 0.39777401191004963,
+        "planted_f1_S0": 0.5561100971077719,
+        "planted_f1_S1": 0.5183544879800241,
+        "planted_f1_S2": 0.46947817776068357,
+        "planted_f1_S3": 0.4716470767207405,
+        "planted_f1_F_cloud": 0.48649324748714945,
+        "planted_f1_SCG": 0.18425676924308454
+      },
+      "sd": {
+        "S0": 0.0006553508375626349,
+        "S1": 0.0034989731839554375,
+        "S2": 0.010439459706099835,
+        "S3": 0.008201247578914364,
+        "F_cloud": 0.0073656540785565225,
+        "SCG": 0.046773188154766665,
+        "planted_f1_S0": 0.0021945410081936297,
+        "planted_f1_S1": 0.005460066270639717,
+        "planted_f1_S2": 0.01221616162118094,
+        "planted_f1_S3": 0.006891066108718135,
+        "planted_f1_F_cloud": 0.008061540353007978,
+        "planted_f1_SCG": 0.023278660387490133
+      }
+    },
+    "OCM_R_A": {
+      "models": [
+        "A13",
+        "A14",
+        "A15"
+      ],
+      "per_seed": [
+        {
+          "S0": 0.694112697221284,
+          "S1": 0.5707941502343453,
+          "S2": 0.43309497129769525,
+          "S3": 0.5267288660385758,
+          "F_cloud": 0.5102059958568722,
+          "SCG": 0.5884448886655643,
+          "planted_f1_S0": 0.5489487481168605,
+          "planted_f1_S1": 0.4077403218873876,
+          "planted_f1_S2": 0.2567899058807606,
+          "planted_f1_S3": 0.3611867652093615,
+          "planted_f1_F_cloud": 0.3419056643258365,
+          "planted_f1_SCG": 0.41896662579267024
+        },
+        {
+          "S0": 0.6951641269075998,
+          "S1": 0.5897831651613522,
+          "S2": 0.4714933939373238,
+          "S3": 0.5301035094550309,
+          "F_cloud": 0.5304600228512356,
+          "SCG": 0.597804487261998,
+          "planted_f1_S0": 0.5469209276940193,
+          "planted_f1_S1": 0.4133213937006101,
+          "planted_f1_S2": 0.2702569996117756,
+          "planted_f1_S3": 0.3457529414770449,
+          "planted_f1_F_cloud": 0.3431104449298102,
+          "planted_f1_SCG": 0.4251262449330507
+        },
+        {
+          "S0": 0.6965232360447499,
+          "S1": 0.5558338779136166,
+          "S2": 0.40448624306916964,
+          "S3": 0.5046023343547158,
+          "F_cloud": 0.4883074851125006,
+          "SCG": 0.5795753226011936,
+          "planted_f1_S0": 0.5498863709070723,
+          "planted_f1_S1": 0.3959744786634834,
+          "planted_f1_S2": 0.2407520798294441,
+          "planted_f1_S3": 0.3341649155372268,
+          "planted_f1_F_cloud": 0.3236304913433848,
+          "planted_f1_SCG": 0.4121445266610391
+        }
+      ],
+      "mean": {
+        "S0": 0.6952666867245445,
+        "S1": 0.5721370644364381,
+        "S2": 0.43635820276806286,
+        "S3": 0.5204782366161075,
+        "F_cloud": 0.5096578346068695,
+        "SCG": 0.5886082328429186,
+        "planted_f1_S0": 0.5485853489059841,
+        "planted_f1_S1": 0.4056787314171604,
+        "planted_f1_S2": 0.25593299510732676,
+        "planted_f1_S3": 0.3470348740745444,
+        "planted_f1_F_cloud": 0.33621553353301054,
+        "planted_f1_SCG": 0.41874579912892
+      },
+      "sd": {
+        "S0": 0.0012085376460408102,
+        "S1": 0.017014437694879973,
+        "S2": 0.033622553094445284,
+        "S3": 0.01385208500576729,
+        "F_cloud": 0.021081614502235665,
+        "SCG": 0.009115680010174033,
+        "planted_f1_S0": 0.0015157531468908841,
+        "planted_f1_S1": 0.008855308113020238,
+        "planted_f1_S2": 0.01477111352930692,
+        "planted_f1_S3": 0.013556459837076198,
+        "planted_f1_F_cloud": 0.010915600728403462,
+        "planted_f1_SCG": 0.006493675818443431
+      }
+    },
+    "OCM_thick_R_A": {
+      "models": [
+        "A13",
+        "A14",
+        "A15"
+      ],
+      "per_seed": [
+        {
+          "S0": 0.6998098581733588,
+          "S1": 0.5749542650894347,
+          "S2": 0.436173483878149,
+          "S3": 0.5312700989857587,
+          "F_cloud": 0.5141326159844475,
+          "SCG": 0.5931898885952728,
+          "planted_f1_S0": 0.5561169730758767,
+          "planted_f1_S1": 0.41408738573202036,
+          "planted_f1_S2": 0.2620946708536057,
+          "planted_f1_S3": 0.36825471977317453,
+          "planted_f1_F_cloud": 0.3481455921196002,
+          "planted_f1_SCG": 0.4249646256676967
+        },
+        {
+          "S0": 0.7007211206070579,
+          "S1": 0.5950552344778763,
+          "S2": 0.47696300315312024,
+          "S3": 0.5369607923019756,
+          "F_cloud": 0.5363263433109907,
+          "SCG": 0.6024741758034732,
+          "planted_f1_S0": 0.553065064917343,
+          "planted_f1_S1": 0.4193754647401349,
+          "planted_f1_S2": 0.27468069999561273,
+          "planted_f1_S3": 0.3521990243939346,
+          "planted_f1_F_cloud": 0.3487517297098941,
+          "planted_f1_SCG": 0.4299709043636662
+        },
+        {
+          "S0": 0.7013230432062487,
+          "S1": 0.5597033515997042,
+          "S2": 0.40725724877204583,
+          "S3": 0.5084916613357192,
+          "F_cloud": 0.49181742056915645,
+          "SCG": 0.5842477590704984,
+          "planted_f1_S0": 0.5574990497846317,
+          "planted_f1_S1": 0.40203901303101935,
+          "planted_f1_S2": 0.2433422765015539,
+          "planted_f1_S3": 0.33850414431717973,
+          "planted_f1_F_cloud": 0.327961811283251,
+          "planted_f1_SCG": 0.41862450415301256
+        }
+      ],
+      "mean": {
+        "S0": 0.7006180073288885,
+        "S1": 0.5765709503890051,
+        "S2": 0.4401312452677717,
+        "S3": 0.5255741842078178,
+        "F_cloud": 0.5140921266215316,
+        "SCG": 0.5933039411564148,
+        "planted_f1_S0": 0.5555603625926171,
+        "planted_f1_S1": 0.41183395450105814,
+        "planted_f1_S2": 0.2600392157835908,
+        "planted_f1_S3": 0.35298596282809624,
+        "planted_f1_F_cloud": 0.3416197110375818,
+        "planted_f1_SCG": 0.42452001139479184
+      },
+      "sd": {
+        "S0": 0.0007618441422243968,
+        "S1": 0.017731304500131554,
+        "S2": 0.03502100733661954,
+        "S3": 0.015065040270826967,
+        "F_cloud": 0.022254488995504366,
+        "SCG": 0.009113743617254266,
+        "planted_f1_S0": 0.0022687919414067555,
+        "planted_f1_S1": 0.008885190133032064,
+        "planted_f1_S2": 0.01576999899910847,
+        "planted_f1_S3": 0.014890891144088076,
+        "planted_f1_F_cloud": 0.011831970248825971,
+        "planted_f1_SCG": 0.005686251913504475
+      }
+    },
+    "Pure_CACstar": {
+      "models": [
+        "CACstar13",
+        "CACstar14",
+        "CACstar15"
+      ],
+      "per_seed": [
+        {
+          "S0": 0.7052234967803578,
+          "S1": 0.6987367907739662,
+          "S2": 0.6894157323692885,
+          "S3": 0.6898280664061431,
+          "F_cloud": 0.6926601965164658,
+          "SCG": 0.6522610634772028,
+          "planted_f1_S0": 0.5663170677821313,
+          "planted_f1_S1": 0.5563356586572521,
+          "planted_f1_S2": 0.5431397635330352,
+          "planted_f1_S3": 0.5437809831200405,
+          "planted_f1_F_cloud": 0.5477521351034427,
+          "planted_f1_SCG": 0.5139140911450729
+        },
+        {
+          "S0": 0.6989535560415602,
+          "S1": 0.6948229024211909,
+          "S2": 0.6896383082029868,
+          "S3": 0.6896053848136433,
+          "F_cloud": 0.6913555318126071,
+          "SCG": 0.6506521463624976,
+          "planted_f1_S0": 0.5484169101935706,
+          "planted_f1_S1": 0.5429060094087208,
+          "planted_f1_S2": 0.53675730358487,
+          "planted_f1_S3": 0.5364998944161886,
+          "planted_f1_F_cloud": 0.5387210691365931,
+          "planted_f1_SCG": 0.4797650571345713
+        },
+        {
+          "S0": 0.7008099595229001,
+          "S1": 0.6959366119480462,
+          "S2": 0.6885983076019037,
+          "S3": 0.6871926800895505,
+          "F_cloud": 0.6905758665465002,
+          "SCG": 0.6418689633277714,
+          "planted_f1_S0": 0.5475866703256308,
+          "planted_f1_S1": 0.5420806441147464,
+          "planted_f1_S2": 0.5329108777928225,
+          "planted_f1_S3": 0.5311123394181124,
+          "planted_f1_F_cloud": 0.5353679537752272,
+          "planted_f1_SCG": 0.49192689518925864
+        }
+      ],
+      "mean": {
+        "S0": 0.7016623374482727,
+        "S1": 0.6964987683810678,
+        "S2": 0.6892174493913931,
+        "S3": 0.6888753771031123,
+        "F_cloud": 0.6915305316251911,
+        "SCG": 0.6482607243891573,
+        "planted_f1_S0": 0.554106882767111,
+        "planted_f1_S1": 0.547107437393573,
+        "planted_f1_S2": 0.5376026483035758,
+        "planted_f1_S3": 0.5371310723181139,
+        "planted_f1_F_cloud": 0.540613719338421,
+        "planted_f1_SCG": 0.4952020144896343
+      },
+      "sd": {
+        "S0": 0.0032207064927986355,
+        "S1": 0.002016592522273192,
+        "S2": 0.000547619774164206,
+        "S3": 0.0014615056286230953,
+        "F_cloud": 0.001053127037316755,
+        "SCG": 0.005593577627054442,
+        "planted_f1_S0": 0.010582475520186695,
+        "planted_f1_S1": 0.008002521960962499,
+        "planted_f1_S2": 0.005166573491363919,
+        "planted_f1_S3": 0.006357863042682638,
+        "planted_f1_F_cloud": 0.006405355601556378,
+        "planted_f1_SCG": 0.017308493169145858
+      }
+    },
+    "OCM_R_CACstar": {
+      "models": [
+        "CACstar13",
+        "CACstar14",
+        "CACstar15"
+      ],
+      "per_seed": [
+        {
+          "S0": 0.7003493694157653,
+          "S1": 0.6896813634643348,
+          "S2": 0.673194354031454,
+          "S3": 0.673155174049305,
+          "F_cloud": 0.6786769638483646,
+          "SCG": 0.6578938015334014,
+          "planted_f1_S0": 0.5599722129319133,
+          "planted_f1_S1": 0.5423959304290311,
+          "planted_f1_S2": 0.5170739770261876,
+          "planted_f1_S3": 0.5164636647863262,
+          "planted_f1_F_cloud": 0.5253111907471816,
+          "planted_f1_SCG": 0.5043154532932753
+        },
+        {
+          "S0": 0.6931102099653638,
+          "S1": 0.6817484378867403,
+          "S2": 0.6648721443452194,
+          "S3": 0.6653675035302106,
+          "F_cloud": 0.6706626952540566,
+          "SCG": 0.6456883984356107,
+          "planted_f1_S0": 0.5401313023665508,
+          "planted_f1_S1": 0.5186849473244873,
+          "planted_f1_S2": 0.4875496344317906,
+          "planted_f1_S3": 0.4909960571103291,
+          "planted_f1_F_cloud": 0.4990768796222024,
+          "planted_f1_SCG": 0.4644434917123265
+        },
+        {
+          "S0": 0.696339058554201,
+          "S1": 0.6868671586243459,
+          "S2": 0.6714332517619602,
+          "S3": 0.6696845962495321,
+          "F_cloud": 0.6759950022119461,
+          "SCG": 0.6519576182689671,
+          "planted_f1_S0": 0.5414968146239336,
+          "planted_f1_S1": 0.5287184091766628,
+          "planted_f1_S2": 0.5087896585334323,
+          "planted_f1_S3": 0.5053993717292317,
+          "planted_f1_F_cloud": 0.514302479813109,
+          "planted_f1_SCG": 0.49481392657520556
+        }
+      ],
+      "mean": {
+        "S0": 0.6965995459784433,
+        "S1": 0.6860989866584738,
+        "S2": 0.6698332500462113,
+        "S3": 0.6694024246096827,
+        "F_cloud": 0.6751115537714557,
+        "SCG": 0.6518466060793263,
+        "planted_f1_S0": 0.5472001099741326,
+        "planted_f1_S1": 0.5299330956433937,
+        "planted_f1_S2": 0.5044710899971369,
+        "planted_f1_S3": 0.5042863645419623,
+        "planted_f1_F_cloud": 0.512896850060831,
+        "planted_f1_SCG": 0.48785762386026915
+      },
+      "sd": {
+        "S0": 0.0036266027712896567,
+        "S1": 0.004021864391271448,
+        "S2": 0.004385749381031062,
+        "S3": 0.003901495694505478,
+        "F_cloud": 0.004079520331568574,
+        "SCG": 0.006103458771432512,
+        "planted_f1_S0": 0.011082017704568943,
+        "planted_f1_S1": 0.011902070297025415,
+        "planted_f1_S2": 0.01522856615245973,
+        "planted_f1_S3": 0.012770232924023408,
+        "planted_f1_F_cloud": 0.013173519510780659,
+        "planted_f1_SCG": 0.02082632806508479
+      }
+    },
+    "OCM_thick_R_CACstar": {
+      "models": [
+        "CACstar13",
+        "CACstar14",
+        "CACstar15"
+      ],
+      "per_seed": [
+        {
+          "S0": 0.7048273153986706,
+          "S1": 0.6939160175648151,
+          "S2": 0.6765655533654971,
+          "S3": 0.6767351172877133,
+          "F_cloud": 0.6824055627393419,
+          "SCG": 0.6623043856258025,
+          "planted_f1_S0": 0.565909220805409,
+          "planted_f1_S1": 0.547825158439359,
+          "planted_f1_S2": 0.5209395471248306,
+          "planted_f1_S3": 0.5206530400515234,
+          "planted_f1_F_cloud": 0.5298059152052377,
+          "planted_f1_SCG": 0.5103045512568382
+        },
+        {
+          "S0": 0.6985401308583287,
+          "S1": 0.6862098784898062,
+          "S2": 0.6687934069844764,
+          "S3": 0.6695391469917299,
+          "F_cloud": 0.6748474774886709,
+          "SCG": 0.6512064674409092,
+          "planted_f1_S0": 0.5479751996786971,
+          "planted_f1_S1": 0.5256158353377863,
+          "planted_f1_S2": 0.4938654745574264,
+          "planted_f1_S3": 0.4975467093754895,
+          "planted_f1_F_cloud": 0.5056760064235674,
+          "planted_f1_SCG": 0.4723826877744873
+        },
+        {
+          "S0": 0.7005704377501608,
+          "S1": 0.6904959536457626,
+          "S2": 0.6753571963056942,
+          "S3": 0.6737382683505561,
+          "F_cloud": 0.679863806100671,
+          "SCG": 0.6564413796258058,
+          "planted_f1_S0": 0.5472607876601799,
+          "planted_f1_S1": 0.5339454945007386,
+          "planted_f1_S2": 0.5142656010609409,
+          "planted_f1_S3": 0.5110840007811159,
+          "planted_f1_F_cloud": 0.5197650321142651,
+          "planted_f1_SCG": 0.5006658587734203
+        }
+      ],
+      "mean": {
+        "S0": 0.7013126280023867,
+        "S1": 0.6902072832334613,
+        "S2": 0.6735720522185559,
+        "S3": 0.6733375108766664,
+        "F_cloud": 0.679038948776228,
+        "SCG": 0.6566507442308391,
+        "planted_f1_S0": 0.5537150693814287,
+        "planted_f1_S1": 0.535795496092628,
+        "planted_f1_S2": 0.509690207581066,
+        "planted_f1_S3": 0.5097612500693763,
+        "planted_f1_F_cloud": 0.5184156512476901,
+        "planted_f1_SCG": 0.4944510326015819
+      },
+      "sd": {
+        "S0": 0.003208630103167551,
+        "S1": 0.003861171171555149,
+        "S2": 0.0041822983395361415,
+        "S3": 0.00361468560732848,
+        "F_cloud": 0.0038459661163832743,
+        "SCG": 0.005551920583278121,
+        "planted_f1_S0": 0.010566484412815396,
+        "planted_f1_S1": 0.011219642934381066,
+        "planted_f1_S2": 0.01410503528772716,
+        "planted_f1_S3": 0.011609818319491979,
+        "planted_f1_F_cloud": 0.01212141683118115,
+        "planted_f1_SCG": 0.019710022342786418
+      }
+    }
+  },
+  "detection_quality": {
+    "protocol": {
+      "evaluation_mask": "O == 1 (all 3 OCM bands observed: obs_mask[..., [2,1,6]].all(-1))",
+      "main_mask": "ocm_class in {1,2}",
+      "thick_only_mask": "ocm_class == 1",
+      "truth_cloud_cloud_haze": "soft_mask M >= 0.5",
+      "scg_truth_cloud": "SCG opacity >= 0.30",
+      "eval_seed_note": "S1/S2/S3 pooled over 3 EVAL_CLOUD_SEEDS (20261201-03); SCG 3 seeds",
+      "values_stored_as": "fractions in [0,1]"
+    },
+    "S0": {
+      "n_pixels": 1283981024,
+      "n_predicted_cloud_class12": 52163796,
+      "fpr_s0": 0.04062660975899283,
+      "fpr_s0_pct": 4.062660975899282,
+      "grade": "GREEN",
+      "class3_shadow_share": 0.0018976978276588612,
+      "class_share": {
+        "0": 0.9574756924133483,
+        "1": 0.006636185302377179,
+        "2": 0.033990424456615646,
+        "3": 0.0018976978276588612
+      },
+      "thick_only_fpr_s0": 0.006636185302377179,
+      "thick_only_grade": "GREEN"
+    },
+    "S1": {
+      "n_pixels": 3851943072,
+      "truth_pos": 385189988,
+      "pred_pos": 255598889,
+      "inter": 79691954,
+      "union": 561096923,
+      "recall": 0.20688999320511933,
+      "precision": 0.3117852128066175,
+      "iou": 0.14202885585954284,
+      "grade": "RED",
+      "thick_core_M_ge_0.95_recall": 0.11085175796199088,
+      "feather_0.05_lt_M_lt_0.95_recall": 0.37267711661031777,
+      "clear_M_le_0.05_fpr": 0.037197228855877486,
+      "class3_shadow_share": 0.006038317951548376,
+      "class_share": {
+        "0": 0.9276058496224837,
+        "1": 0.04026264461885588,
+        "2": 0.026093187807112016,
+        "3": 0.006038317951548376
+      },
+      "thick_only_class1": {
+        "recall": 0.20363448283603883,
+        "precision": 0.505759622602226,
+        "iou": 0.16983743201960705,
+        "grade": "RED"
+      }
+    },
+    "S2": {
+      "n_pixels": 3851943072,
+      "truth_pos": 770420908,
+      "pred_pos": 355213753,
+      "inter": 159987674,
+      "union": 965646987,
+      "recall": 0.20766268456463022,
+      "precision": 0.4503983098875116,
+      "iou": 0.16567925562222047,
+      "grade": "RED",
+      "thick_core_M_ge_0.95_recall": 0.11161399444503667,
+      "feather_0.05_lt_M_lt_0.95_recall": 0.37221256188182616,
+      "clear_M_le_0.05_fpr": 0.03240746927151875,
+      "class3_shadow_share": 0.010094545602879564,
+      "class_share": {
+        "0": 0.8976886831831143,
+        "1": 0.07402202827778448,
+        "2": 0.01819474293622167,
+        "3": 0.010094545602879564
+      },
+      "thick_only_class1": {
+        "recall": 0.2042890702545679,
+        "precision": 0.5519914504273982,
+        "iou": 0.17523425667071066,
+        "grade": "RED"
+      }
+    },
+    "S3": {
+      "n_pixels": 3851943072,
+      "truth_pos": 770385611,
+      "pred_pos": 356601637,
+      "inter": 160599918,
+      "union": 966387330,
+      "recall": 0.20846692319646662,
+      "precision": 0.45036225674981967,
+      "iou": 0.1661858687654773,
+      "grade": "RED",
+      "thick_core_M_ge_0.95_recall": 0.11225347800694246,
+      "feather_0.05_lt_M_lt_0.95_recall": 0.3742654725211903,
+      "clear_M_le_0.05_fpr": 0.03246105655466161,
+      "class3_shadow_share": 0.010207120215716417,
+      "class_share": {
+        "0": 0.8972158010646737,
+        "1": 0.07435178600687274,
+        "2": 0.01822529271273716,
+        "3": 0.010207120215716417
+      },
+      "thick_only_class1": {
+        "recall": 0.20499918708891876,
+        "precision": 0.5514282814134374,
+        "iou": 0.1756993534294948,
+        "grade": "RED"
+      }
+    },
+    "S1_S3_combined": {
+      "n_pixels": 11555829216,
+      "truth_pos": 1925996507,
+      "pred_pos": 967414279,
+      "inter": 400279546,
+      "union": 2493131240,
+      "recall": 0.20782984005692176,
+      "precision": 0.4137622884931596,
+      "iou": 0.16055293824002623,
+      "grade": "RED",
+      "thick_core_M_ge_0.95_recall": 0.11171721332672835,
+      "feather_0.05_lt_M_lt_0.95_recall": 0.37312629574713035,
+      "clear_M_le_0.05_fpr": 0.034211209590596606,
+      "class3_shadow_share": 0.008779994590048119,
+      "class_share": {
+        "0": 0.9075034446234239,
+        "1": 0.06287881963450437,
+        "2": 0.020837741152023616,
+        "3": 0.008779994590048119
+      },
+      "thick_only_class1": {
+        "recall": 0.20444219787985315,
+        "precision": 0.5419017345427808,
+        "iou": 0.17431590685742876,
+        "grade": "RED"
+      }
+    },
+    "SCG": {
+      "n_pixels": 3851943072,
+      "truth_pos": 481737592,
+      "pred_pos": 619487613,
+      "inter": 292457714,
+      "union": 808767491,
+      "recall": 0.6070892511954932,
+      "precision": 0.47209614504430775,
+      "iou": 0.36160913643844766,
+      "grade": "YELLOW",
+      "class3_shadow_share": 0.02669284827893739,
+      "class_share": {
+        "0": 0.8124824454830365,
+        "1": 0.13372608353023968,
+        "2": 0.027098622707786478,
+        "3": 0.02669284827893739
+      },
+      "thick_only_class1": {
+        "recall": 0.6011040674608594,
+        "precision": 0.5621655376569722,
+        "iou": 0.409426484974424
+      },
+      "threshold_primary": 0.3,
+      "by_seed": {
+        "20261201": {
+          "n_pixels": 1283981024,
+          "truth_pos": 160406334,
+          "pred_pos": 208034722,
+          "inter": 98108812,
+          "union": 270332244,
+          "recall": 0.6116267952361532,
+          "precision": 0.4715982556027354,
+          "iou": 0.3629193859686231,
+          "grade": "YELLOW",
+          "class3_shadow_share": 0.026780163691889576,
+          "class_share": {
+            "0": 0.8111966302704486,
+            "1": 0.13475909672010852,
+            "2": 0.02726410931755328,
+            "3": 0.026780163691889576
+          },
+          "thick_only_class1": {
+            "recall": 0.6056784266386888,
+            "precision": 0.5614963297035823,
+            "iou": 0.4111847715666563
+          }
+        },
+        "20261202": {
+          "n_pixels": 1283981024,
+          "truth_pos": 160723102,
+          "pred_pos": 206441161,
+          "inter": 97395732,
+          "union": 269768531,
+          "recall": 0.6059846455676298,
+          "precision": 0.47178446162681675,
+          "iou": 0.36103444548912195,
+          "grade": "YELLOW",
+          "class3_shadow_share": 0.02691430586126793,
+          "class_share": {
+            "0": 0.8123035975646943,
+            "1": 0.13357367188006045,
+            "2": 0.02720842469397741,
+            "3": 0.02691430586126793
+          },
+          "thick_only_class1": {
+            "recall": 0.600166346963612,
+            "precision": 0.5624325869301644,
+            "iou": 0.4091325618408883
+          }
+        },
+        "20261203": {
+          "n_pixels": 1283981024,
+          "truth_pos": 160608156,
+          "pred_pos": 205011730,
+          "inter": 96953170,
+          "union": 268666716,
+          "recall": 0.6036628052687436,
+          "precision": 0.4729152327040019,
+          "iou": 0.3608678121483422,
+          "grade": "YELLOW",
+          "class3_shadow_share": 0.02638407528365466,
+          "class_share": {
+            "0": 0.8139471086139666,
+            "1": 0.13284548199055005,
+            "2": 0.02682333411182874,
+            "3": 0.02638407528365466
+          },
+          "thick_only_class1": {
+            "recall": 0.5974738480902552,
+            "precision": 0.5625758723293054,
+            "iou": 0.4079548852765581
+          }
+        }
+      },
+      "threshold_sensitivity": {
+        "0.05": {
+          "truth_pos": 814452979,
+          "truth_area_share_of_observed": 0.2114395160510825,
+          "recall": 0.5982227747490381,
+          "precision": 0.7864956631505722,
+          "iou": 0.5146466115823206
+        },
+        "0.10": {
+          "truth_pos": 730230330,
+          "truth_area_share_of_observed": 0.1895745384473844,
+          "recall": 0.6190955571511252,
+          "precision": 0.7297681882785282,
+          "iou": 0.50363684109272
+        },
+        "0.20": {
+          "truth_pos": 599605930,
+          "truth_area_share_of_observed": 0.15566323769387214,
+          "recall": 0.6233981208291253,
+          "precision": 0.6033909349532063,
+          "iou": 0.4422016594662811
+        },
+        "0.30": {
+          "truth_pos": 481737592,
+          "truth_area_share_of_observed": 0.12506352845704777,
+          "recall": 0.6070892511954932,
+          "precision": 0.47209614504430775,
+          "iou": 0.36160913643844766
+        },
+        "0.40": {
+          "truth_pos": 363793194,
+          "truth_area_share_of_observed": 0.0944440733416945,
+          "recall": 0.5730366962280223,
+          "precision": 0.33651496111513046,
+          "iou": 0.2690540717763555
+        },
+        "0.50": {
+          "truth_pos": 233003165,
+          "truth_area_share_of_observed": 0.060489773769948386,
+          "recall": 0.5094846544251878,
+          "precision": 0.19162858870593752,
+          "iou": 0.16178099674531404
+        }
+      }
+    },
+    "split": "validation",
+    "official_test_accessed": false,
+    "test_20148_accessed": false
+  },
+  "latency_benchmark": {
+    "meta": {
+      "task": "Block C end-to-end efficiency & VRAM benchmark (E10/E11 OCM-R)",
+      "generated_utc": "2026-12-16T10:34:56Z",
+      "split": "validation",
+      "official_test_accessed": false,
+      "gpu_name": "NVIDIA A10G",
+      "gpu_total_memory_mb": 22609.1875,
+      "torch_version": "2.13.0+cu126",
+      "inference_dtype": "float32",
+      "strict_fp32_tf32_disabled": true,
+      "cudnn_allow_tf32": false,
+      "matmul_allow_tf32": false,
+      "warmup_iterations": 20,
+      "n_latency_tiles": 100,
+      "throughput_batch_size": 32,
+      "throughput_repeats": 10,
+      "tile_source": "first 100 validation_manifest tiles; S1 scene eval_seed=20261201 alpha_op=0.60 target_coverage=0.40 as observed cloudy tile; oracle truth mask = scene soft_mask >= 0.5",
+      "params": {
+        "A13_m": 1.969544,
+        "CACstar13_m": 1.969544,
+        "OCM": {
+          "total_m": 14.401144,
+          "per_model_m": [
+            6.732716,
+            7.668428
+          ],
+          "n_models": 2
+        }
+      },
+      "vram_base_allocated_mb": 95.1005859375,
+      "notes": [
+        "Latency batch=1: torch.cuda.synchronize() before/after every timed tile; P50/P95 over 100 tiles.",
+        "Pure A / pure CAC* forward inputs are precomputed standardized tensors resident on GPU (their GPU memory is included in peak_vram_allocated_mb for those rows).",
+        "Oracle-R+A and OCM-R+A rows include numpy restoration, Z-score, flatten and H2D copy inside timing.",
+        "forward_calls_per_tile counts 4 season OCM detection calls + 1 segmentation call = 5 for OCM-R; each OCM call runs the 2-model ensemble (neural_model_forward_passes_per_tile = 4*2+1 = 9)."
+      ]
+    },
+    "pipelines": {
+      "pure_A": {
+        "description": "A13 single forward (input standardized observed-cloudy tile already on GPU)",
+        "params_m": 1.969544,
+        "segmentation_params_m": 1.969544,
+        "ocm_params_m": null,
+        "forward_calls_per_tile": 1,
+        "neural_model_forward_passes_per_tile": 1,
+        "latency_batch1_ms": {
+          "n": 100,
+          "p50": 1.8783849973260658,
+          "p95": 1.9221955506509403,
+          "mean": 1.8765946498751873,
+          "min": 1.8200380000052974,
+          "max": 1.95404099940788
+        },
+        "throughput_batch32_tiles_per_s": 2567.6678779460017,
+        "batch32_elapsed_s_for_32tiles": 0.12462670999957481,
+        "peak_vram_allocated_mb": 474.763671875,
+        "peak_vram_reserved_mb": 542.0
+      },
+      "pure_CACstar": {
+        "description": "CAC*13 single forward (input standardized observed-cloudy tile already on GPU)",
+        "params_m": 1.969544,
+        "segmentation_params_m": 1.969544,
+        "ocm_params_m": null,
+        "forward_calls_per_tile": 1,
+        "neural_model_forward_passes_per_tile": 1,
+        "latency_batch1_ms": {
+          "n": 100,
+          "p50": 1.8732750013441546,
+          "p95": 1.917809001133719,
+          "mean": 1.8722631800119416,
+          "min": 1.793547002307605,
+          "max": 1.9211100006941706
+        },
+        "throughput_batch32_tiles_per_s": 2568.327359727814,
+        "batch32_elapsed_s_for_32tiles": 0.12459470899921143,
+        "peak_vram_allocated_mb": 474.763671875,
+        "peak_vram_reserved_mb": 542.0
+      },
+      "oracle_R_A": {
+        "description": "truth mask M>=0.5 -> restore_cloudy_ref -> Z-score -> A13 forward (includes H2D copy in infer)",
+        "params_m": 1.969544,
+        "segmentation_params_m": 1.969544,
+        "ocm_params_m": null,
+        "forward_calls_per_tile": 1,
+        "neural_model_forward_passes_per_tile": 1,
+        "latency_batch1_ms": {
+          "n": 100,
+          "p50": 19.795562002400402,
+          "p95": 20.177930050340365,
+          "mean": 19.82506102987827,
+          "min": 19.465751000097953,
+          "max": 20.441829998162575
+        },
+        "throughput_batch32_tiles_per_s": 50.44713438417968,
+        "batch32_elapsed_s_for_32tiles": 6.343274081002164,
+        "peak_vram_allocated_mb": 553.888671875,
+        "peak_vram_reserved_mb": 638.0
+      },
+      "ocm_R_A": {
+        "description": "4-season OCM detection (2 model ensemble) -> class in {1,2} mask -> restore_cloudy_ref -> Z-score -> A13 forward",
+        "params_m": 16.370688,
+        "segmentation_params_m": 1.969544,
+        "ocm_params_m": 14.401144,
+        "forward_calls_per_tile": 5,
+        "neural_model_forward_passes_per_tile": 9,
+        "latency_batch1_ms": {
+          "n": 100,
+          "p50": 48.17300600188901,
+          "p95": 48.664193001059175,
+          "mean": 48.17476509986591,
+          "min": 47.288187000958715,
+          "max": 48.81999899953371
+        },
+        "throughput_batch32_tiles_per_s": 36.92294246960448,
+        "batch32_elapsed_s_for_32tiles": 8.666698225999426,
+        "peak_vram_allocated_mb": 553.888671875,
+        "peak_vram_reserved_mb": 662.0
+      },
+      "oracle_R_CACstar": {
+        "description": "truth mask M>=0.5 -> restore_cloudy_ref -> Z-score -> CAC*13 forward",
+        "params_m": 1.969544,
+        "segmentation_params_m": 1.969544,
+        "ocm_params_m": null,
+        "forward_calls_per_tile": 1,
+        "neural_model_forward_passes_per_tile": 1,
+        "latency_batch1_ms": {
+          "n": 100,
+          "p50": 19.53615250022267,
+          "p95": 19.76956454818719,
+          "mean": 19.540578429914603,
+          "min": 19.25146600115113,
+          "max": 20.03388199955225
+        },
+        "throughput_batch32_tiles_per_s": 52.13520466291976,
+        "batch32_elapsed_s_for_32tiles": 6.137887097000203,
+        "peak_vram_allocated_mb": 554.763671875,
+        "peak_vram_reserved_mb": 636.0
+      },
+      "ocm_R_CACstar": {
+        "description": "4-season OCM detection -> class in {1,2} mask -> restore_cloudy_ref -> Z-score -> CAC*13 forward",
+        "params_m": 16.370688,
+        "segmentation_params_m": 1.969544,
+        "ocm_params_m": 14.401144,
+        "forward_calls_per_tile": 5,
+        "neural_model_forward_passes_per_tile": 9,
+        "latency_batch1_ms": {
+          "n": 100,
+          "p50": 48.06892950000474,
+          "p95": 48.57489550176979,
+          "mean": 48.04296828006045,
+          "min": 47.08706299788901,
+          "max": 48.8513710006373
+        },
+        "throughput_batch32_tiles_per_s": 36.88030287403701,
+        "batch32_elapsed_s_for_32tiles": 8.676718331000302,
+        "peak_vram_allocated_mb": 553.888671875,
+        "peak_vram_reserved_mb": 662.0
+      }
+    },
+    "split": "validation",
+    "official_test_accessed": false,
+    "test_20148_accessed": false
+  },
+  "eval_run_meta": {
+    "generated_utc": "2026-12-16T10:30:09Z",
+    "elapsed_s": 9539.508100509644,
+    "workers": 4,
+    "samples": 19661,
+    "cache_complete_sha256": "dfd9885e3da860f762c25c4e8b42ad2edff4bbaeb1690fac7f5b45ab701af8c4",
+    "worker_elapsed_s": {
+      "0": 9355.179347276688,
+      "1": 9496.939420223236,
+      "2": 9513.769253015518,
+      "3": 9339.936178207397
+    },
+    "mask_variants": [
+      "main (class in {1,2})",
+      "thick_only (class == 1)"
+    ],
+    "split": "validation",
+    "official_test_accessed": false,
+    "test_20148_accessed": false
+  },
+  "weights_sha256": {
+    "A13/best.pt": {
+      "path": "weights/A13/best.pt",
+      "sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098"
+    },
+    "A14/best.pt": {
+      "path": "weights/A14/best.pt",
+      "sha256": "ab4985d937aa743f9309ef115526c1e0c42298a60a65babbdab1c04eec7a61f2"
+    },
+    "A15/best.pt": {
+      "path": "weights/A15/best.pt",
+      "sha256": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d"
+    },
+    "CACstar13/epoch_5.pt": {
+      "path": "weights/CACstar13/epoch_5.pt",
+      "sha256": "178b0f9de2708bd98949b9c8153018b4b2278cdcdbdb969220e4c8adeb0d2e85"
+    },
+    "CACstar14/epoch_5.pt": {
+      "path": "weights/CACstar14/epoch_5.pt",
+      "sha256": "a9d51b2538601b5b73b4153eebf1d9a39ec491d5f783d1dab3d7e5db4fda4678"
+    },
+    "CACstar15/epoch_5.pt": {
+      "path": "weights/CACstar15/epoch_5.pt",
+      "sha256": "cfd4e280d9a08eb750480785df4c4463b6419f1d7b9c2598aa3dc22d9bf360e7"
+    }
+  },
+  "artifact_sha256": {
+    "scripts/bench_ocm_r_latency.py": "fcd296a8cd27e680490ed1edf4221bb6b9f33297e1ae639f97b9ac5a641086e4",
+    "scripts/eval_ocm_r_v31.py": "fed9b133e5019678926a7c1a1b2b97fda9dc5266de58ea03ca8382d77cf6fed1",
+    "scripts/make_ocm_r_handoff.py": "e06ca3ef2da7c80e27214a651b67c7d46014c14f9276cdb7aeec8333da6465ed",
+    "scripts/ocm_v31_common.py": "4aa6ba94b72971b550705078cf27cafeca3df36b4eb0f0f506989be1e9a9d70b",
+    "scripts/prep_train_subset.py": "e680579a055000e7f263fdbb970e87e7df5b70c61999b19100d5cef61d341b2f",
+    "scripts/q01d_extra_scenarios.py": "2de85ee166d889c9d8ff25136d5eb0339a43145582c3bd25a22e2a5cfd05c209",
+    "scripts/q01d_ocm_audit.py": "da782b51c3d58c387e836f1e4dd88099c8d52e8f1c3c11a5acd10e854a091209",
+    "scripts/run_ocm_cache.py": "d2c4206b8cff7f035bf9a6a1e61554295417d5947b97c8109cc3a6b576a81f94",
+    "q01d/audit_100_per_sample.csv": "d6973a645a3bb04e52e503f6ad8c4c742c198afecce8c2342a2ffffdecb3f7b8",
+    "q01d/audit_100_samples.csv": "7f43e30943a49a08e35a6250e903ee5095674daed37a219b55d3e9fe88fcddcd",
+    "q01d/omnicloudmask_source_dump.txt": "b2a407cfef2c2558b90a48f61b23e6d0d657b915404b753f11491b00f59aeb21",
+    "q01d/prep_summary.json": "b9016a443e0761282cfa270e371a81b88099e95ef76c6bb669ce73c10d68492b",
+    "q01d/q01d_extra_scenarios.json": "6f946c915e328ec5f5cf9b9be9a82fb8e54b10be1cbdd5460f06babaca842810",
+    "q01d/q01d_extra_scenarios.md": "16edb4128c51013e06cb7dc2abc7383cab9a42cb1a7da5c1bb9f27e0909073ad",
+    "q01d/q01d_report.json": "59a782ca6e50542984b65880f4030186750a0c77bbfb380f0d70c46f78e91241",
+    "q01d/q01d_summary.md": "8b05338735fa8b5fac34d80ad0714c100112326b066973e3e12f1be20a637482",
+    "ocm_cache/OCM_CACHE_COMPLETE.json": "dfd9885e3da860f762c25c4e8b42ad2edff4bbaeb1690fac7f5b45ab701af8c4",
+    "ocm_cache/ocm_detection_quality.json": "1feb37fc1283d1eae6d3ece2b32aa75deaae05348efa3dda77e28d73323ebe3e",
+    "ocm_cache/ocm_detection_quality.md": "78dbfb3800aa94a713917c7ffc0f95b24d0c96001c42ae58ffdeef97d008d379",
+    "ocm_cache/recheck_100_reused_frames.json": "c5c096ab58d00be2f4c6333e8042d6b0685eb6b029cbb020367b66b4b70eae0c",
+    "ocm_cache/meta/shards.sha256": "92327fbdc73bb31c20b65a74adb8a669ce7f2e51239aab5bf2ae57efe064f908",
+    "ocm_cache/meta/worker_0.json": "3ac6030ef5c5a28b9653111c83207eac926f3efce04b2547026bec530ec118d3",
+    "ocm_cache/meta/worker_1.json": "d6218974c30472960a6f0c79bde1573e28293e9e1f0515d904eedf56e055dc38",
+    "ocm_cache/meta/worker_2.json": "92dfdb22bc73f00aa4d9828908c355fd07ca36b75b09cc5cf79cd6077104bb04",
+    "ocm_cache/meta/worker_3.json": "d1aa5d8a927af12e7d4c2a8fc33bfaf6343bfbddc813984459a4877098ae193b",
+    "ocm_r_summary.csv": "62736cf57a5a3ec137fee20a9a3fca0a1a6837649ce4df78a1dff54e6726b214",
+    "eval_meta/eval_run_meta.json": "eb9a463ba1129a7543d2ff129b2677dffff0e536e1f345a03182f2979f9c62dd",
+    "latency_benchmark.json": "a21980ba12b331541090717caf0a019cc6f8c2faea0eacb5db3a85b67d3bce86",
+    "eval/A13/block_confusions.csv": "398c84cc4fa0d5286913b89995b9728cc38f306fa62d757b21c7a3a817e5b905",
+    "eval/A13/cloud_mask_binned_metrics.json": "11cde14b741dbbabd87ed900adde1be9a766d7e78fff88248017c8002cf07492",
+    "eval/A13/eval_summary.json": "ce909a629e34fed9ec4ac48f466b189de21096d6ad45134f2cb85d8819f078a0",
+    "eval/A13/metrics.csv": "33f4c25e0c043f9ed25f8597e06bda205d19d90c432d1c3e8516f13090c097ae",
+    "eval/A13/scene_summary.csv": "4e1cc1a9baea17c8fe76a841ab925212b6a84568b94170137fffb53bef40157b",
+    "eval/A13/scg_block_summary.csv": "29fab5cd35c3c936d310437cd2cc8057645b6be17bfb950c9d921aa5786e5f1d",
+    "eval/A13/thick_only/block_confusions.csv": "98dd63dcc51824cddf985b1cb346c8cd31c29325cec8ae1c879f091dd59fce8d",
+    "eval/A13/thick_only/eval_summary.json": "5670e8b3073f5ac025306d5e91e8493db1f4651af60c87cdc734d027588baac0",
+    "eval/A13/thick_only/metrics.csv": "cd8620ab8540405d0e381a5503eacb7b126acb4797aa8fbe45c37c03ba6b021b",
+    "eval/A13/thick_only/scene_summary.csv": "7621e81070ab56e2ca39fc2ff47b191a8d306b1f9eb3e8745229cdcff2090e5c",
+    "eval/A14/block_confusions.csv": "fc4fad54bfb8ad32250f8f7f4729dfe849f91a29e5d6ce8489161529e84f3a1f",
+    "eval/A14/cloud_mask_binned_metrics.json": "9429a386719d942818c02c8c0ceed9342ef9520cea437e0751f278d38db1d338",
+    "eval/A14/eval_summary.json": "631850b38af617627429e2d83cb25a82248a5155e3e87fd12587eaf2413f3e3a",
+    "eval/A14/metrics.csv": "0d0da47bbb7d17899f44f73a284a80e0f5d2a9ed9f84e7e205a305400ac91e4d",
+    "eval/A14/scene_summary.csv": "78d27d26bb8635df9fca6bc391953dc5ae86a15de898db89c4842e7bbe527c9f",
+    "eval/A14/scg_block_summary.csv": "99b8e99984a4b24a3c2ff5e93e770edcc01c00d7c7b4d446ffbaf736031d1c05",
+    "eval/A14/thick_only/block_confusions.csv": "8b4d3cd83f897653ec05bfa007dafcd71487a6cc7bb33d93bf9f06bad7dbd685",
+    "eval/A14/thick_only/eval_summary.json": "2c576bd1162466d7388d00ef640508cd4a1800c6672e42e15033c6e4a3fff8b1",
+    "eval/A14/thick_only/metrics.csv": "eb5af936f1bc264110f85f56acda933c7db3133fa99d3b54d42263cff54e2d85",
+    "eval/A14/thick_only/scene_summary.csv": "3761c6ffeece8116aa62f63703483e3e9cf276f1ec0260767aa20e0fdfd07a69",
+    "eval/A15/block_confusions.csv": "e802a857ebcc3950e4bcf8e01ece54487f0272f7ff71b808d84c9900ce9f79ed",
+    "eval/A15/cloud_mask_binned_metrics.json": "cba9087fe2fb82b9c1a9641aa8f7fc554aa40908619cc599a9b863e74aab63b8",
+    "eval/A15/eval_summary.json": "2288114493705506c3e447dcb7c990c4fe1e2f62a42a5e7a07888a68a8e4760e",
+    "eval/A15/metrics.csv": "e8110d7967c7083ad465edf8ff9bb382197c766a9ac206b6294fe2456f095ae8",
+    "eval/A15/scene_summary.csv": "fd5ec0eaec2616c8daf6f07cfb242d2f9bbfa37ba938683414afa6a0b1640559",
+    "eval/A15/scg_block_summary.csv": "3b4e19fb99a480567cc33eb4f32719ad621fe99592de442d85ffd44fa4fb1600",
+    "eval/A15/thick_only/block_confusions.csv": "e3df0166dbf0631aba7d2040c710571dfe85662e2ef315838b7c69c9fde03190",
+    "eval/A15/thick_only/eval_summary.json": "663066f62c39ef06cd94b2dd29f1e92072439bf743474b208bc5ee3ac1fd9bd7",
+    "eval/A15/thick_only/metrics.csv": "ebd2b305862abcce6a7beb2760e051d8311ea746d26a686ca408edca911261c2",
+    "eval/A15/thick_only/scene_summary.csv": "8c9e88bdc6e7eb62077ac4310074de0681841929908a6121526942991a088745",
+    "eval/CACstar13/block_confusions.csv": "96f4ae41f1871003da10cac8e6bbccdf98a433bb68f35abe8e402f7c7862f0d7",
+    "eval/CACstar13/cloud_mask_binned_metrics.json": "76ec08f569a57034801d7101f2f9efc92c8c9e72c91f0d76d2eea200fdc83271",
+    "eval/CACstar13/eval_summary.json": "ce3494656bfdb748dcc8df257ca28f9c2abe710239764b48a0c3c4378256b8fc",
+    "eval/CACstar13/metrics.csv": "bf4ca8fc0a2f129c84e605cb5c963898f3152885680119d6ad06ee7260a0f614",
+    "eval/CACstar13/scene_summary.csv": "2e4d71116aea0aa6a3a623d53a2edd52b416748f4ccd53ca3edf0307ea5b4cb0",
+    "eval/CACstar13/scg_block_summary.csv": "3c6063a85eb28ab632bd4f50af2335f6c2b431fa91085530be9dba58e63bd7b9",
+    "eval/CACstar13/thick_only/block_confusions.csv": "f08d4f65ae1748f8e33bedd84bfc9cbd1db1c041c5fc73d0c2a8430641cf3d5b",
+    "eval/CACstar13/thick_only/eval_summary.json": "263359d99d385f2f0c4506bcc98b5ed86ca3c573a13fe3bc8fb4cdf7d0d22252",
+    "eval/CACstar13/thick_only/metrics.csv": "ae9bb37e87259a73fa25df064a19d9d107ca42681a96d6e3276e9c5315a93afb",
+    "eval/CACstar13/thick_only/scene_summary.csv": "8c99dca91398a7063739ddae73acf08c72cd5ae17c011cd8cbd7024c366708f0",
+    "eval/CACstar14/block_confusions.csv": "877510e95ddebc1cd200fa2b00f3ba9dfa56eafca663a89971f4d5f1aa417645",
+    "eval/CACstar14/cloud_mask_binned_metrics.json": "74ad7dcd1a9cc2ee8e4652560bff035828474e587ba4aa0fe6dbc45188e55ed7",
+    "eval/CACstar14/eval_summary.json": "83e30f51107c55de1400f1ac777a08c3f34dfa9cdda504a012e089c634525f01",
+    "eval/CACstar14/metrics.csv": "7125d54d655f3d1fe38927f61619d88efbf8029607bd142a3c7dd451098e1350",
+    "eval/CACstar14/scene_summary.csv": "7a88cd9f86e8064f8d542d77a31de6dcea801fe848076e63e3d33c0322c87a27",
+    "eval/CACstar14/scg_block_summary.csv": "a45b1a790df0c4df688af871cfc27b3e2735c77a5ce19a2c176f55ac4352d958",
+    "eval/CACstar14/thick_only/block_confusions.csv": "eeabb9558fc89bd9dba2248e5bf45256f8341bb8fac82cd31adc6f6a75bc186a",
+    "eval/CACstar14/thick_only/eval_summary.json": "687c33e1c8a60d4671c01ba235807d1ee81b0888abf8727535e03a771d06f78b",
+    "eval/CACstar14/thick_only/metrics.csv": "81aff97aad8a04b8ab24c27d697330a6b62ce28b1eb97018333ead65f2127a08",
+    "eval/CACstar14/thick_only/scene_summary.csv": "99a97b8dadf38efbfaa05d391480dc2b427ee5a6dba1a38ac16c709d4c92bbc6",
+    "eval/CACstar15/block_confusions.csv": "959feec5b39690701f8ec41ae3ee7f5269c36b6a0436537eacc4437ab0337aff",
+    "eval/CACstar15/cloud_mask_binned_metrics.json": "71035b284762746d2eb564cd78948309a68c05743188b2e64676689a930da18f",
+    "eval/CACstar15/eval_summary.json": "88796dbcd2d86997d99ae050150f1750c2f7252c3cb4a7613a8eb3d57372fa58",
+    "eval/CACstar15/metrics.csv": "5ca11a11d42c3fe9827160c2f9726e3063773b03ddd5e7e80a229f98550b5b06",
+    "eval/CACstar15/scene_summary.csv": "8262af9affc3fae406ea041f052fbcf6ddf5ac09895df7d60cd614a809b7aec6",
+    "eval/CACstar15/scg_block_summary.csv": "c908e41be172fa17a509303a240000dc9f941178b64d7d66a122e8b4da34118a",
+    "eval/CACstar15/thick_only/block_confusions.csv": "742119383d072bb662377f1fb46cca2f7aaeb9b6dc56e344b920c2cec19a5b94",
+    "eval/CACstar15/thick_only/eval_summary.json": "f84699f95059c506c8794e2182e9a656de45d2e37b1ac1a9c7dc44f1ced6d077",
+    "eval/CACstar15/thick_only/metrics.csv": "0bfebf4f77558ab09765655214cc086236fdc330f99141c02dcc4f75e1a2e987",
+    "eval/CACstar15/thick_only/scene_summary.csv": "46af5a2063f99acca32f771f2f76bbe688a3c952f4e0dccc3e52606e98d1a3c2"
+  },
+  "notes": [
+    "All reported values are fractions in [0,1] in JSON/CSV; percentages in the markdown.",
+    "S1/S2/S3/SCG values are means over the 3 eval cloud seeds; F_cloud is the mean over S1-S3 x 3 seeds.",
+    "Mean ± SD over the 3 training seeds (sample SD, ddof=1).",
+    "OCM-R + A (E10) and OCM-R + CAC* (E11) use the same OCM class-map cache (zero-leak dedup by input content hash)."
+  ]
+}

@@ -1,0 +1,35 @@
+[13:48:09] START host=ip-172-31-29-120 nvme_free_gb=216.46
+[13:48:11] OBJECTS 1024 total_bytes=189150105600 (176.16 GiB)
+[13:49:11] download 50/1024 9.28/189.15 GB 153.7 MB/s
+[13:50:12] download 100/1024 18.43/189.15 GB 152.6 MB/s
+[13:51:06] download 150/1024 27.73/189.15 GB 157.9 MB/s
+[13:52:03] download 200/1024 37.09/189.15 GB 159.9 MB/s
+[13:53:01] download 250/1024 46.47/189.15 GB 160.4 MB/s
+[13:53:58] download 300/1024 55.71/189.15 GB 160.5 MB/s
+[13:54:55] download 350/1024 64.99/189.15 GB 160.6 MB/s
+[13:55:51] download 400/1024 74.33/189.15 GB 161.4 MB/s
+[13:56:48] download 450/1024 83.50/189.15 GB 161.6 MB/s
+[13:57:43] download 500/1024 92.58/189.15 GB 161.7 MB/s
+[13:58:41] download 550/1024 101.81/189.15 GB 161.4 MB/s
+[13:59:39] download 600/1024 111.04/189.15 GB 161.3 MB/s
+[14:00:33] download 650/1024 120.32/189.15 GB 162.0 MB/s
+[14:01:32] download 700/1024 129.40/189.15 GB 161.5 MB/s
+[14:02:29] download 750/1024 138.53/189.15 GB 161.4 MB/s
+[14:03:23] download 800/1024 147.67/189.15 GB 161.8 MB/s
+[14:04:19] download 850/1024 156.95/189.15 GB 162.1 MB/s
+[14:05:17] download 900/1024 166.31/189.15 GB 162.0 MB/s
+[14:06:17] download 950/1024 175.64/189.15 GB 161.8 MB/s
+[14:07:11] download 1000/1024 184.79/189.15 GB 162.1 MB/s
+[14:07:34] download 1024/1024 189.15/189.15 GB 162.6 MB/s
+[14:08:23] md5 verify 100/1024 elapsed=49.6s mismatches=0
+[14:09:20] md5 verify 200/1024 elapsed=106.5s mismatches=0
+[14:10:18] md5 verify 300/1024 elapsed=163.8s mismatches=0
+[14:11:14] md5 verify 400/1024 elapsed=220.7s mismatches=0
+[14:12:12] md5 verify 500/1024 elapsed=277.7s mismatches=0
+[14:13:07] md5 verify 600/1024 elapsed=333.6s mismatches=0
+[14:14:04] md5 verify 700/1024 elapsed=390.5s mismatches=0
+[14:15:01] md5 verify 800/1024 elapsed=446.8s mismatches=0
+[14:15:58] md5 verify 900/1024 elapsed=504.3s mismatches=0
+[14:16:55] md5 verify 1000/1024 elapsed=560.7s mismatches=0
+[14:17:07] md5 verify 1024/1024 elapsed=573.3s mismatches=0
+[14:17:07] STAGE_TRAIN_DONE {"task": "stage_train_extra_20261219", "completed_utc": "2026-12-19T14:17:07Z", "hostname": "ip-172-31-29-120", "bucket": "paper1-forty-20261125-7a4c", "prefix": "forty_v1/v72-staging-20261130/train/", "dir": "/opt/dlami/nvme/ext_v31_all/EXTRA_20261219/data_root/train", "files": 1024, "bytes": 189150105600, "md5_verified_all_against_etag": true, "nvme_free_gb_after": 40.3, "elapsed_seconds": 1736.4}

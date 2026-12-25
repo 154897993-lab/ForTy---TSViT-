@@ -1,0 +1,60 @@
+[PASS   ] G4.read_contract.main: sha=7b770ac9ecbb2233… rows=3500 scope=P2_PRE3000_CAC_20261120_V1_VALIDATION_MAIN
+[PASS   ] G4.read_contract.derived: sha=bf1b45858539111a… rows=3500 scope=P2_PRE3000_CAC_20261120_V1_VALIDATION_DERIVED
+[PASS   ] G2.load_protocol: fingerprint=4682d2e643bff291…
+[PASS   ] G2.delivery.wrapper: f538394303b21acc… vs f538394303b21acc…
+[PASS   ] G2.delivery.eval_manifest: 6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340
+[PASS   ] G2.delivery.engine: a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210
+[PASS   ] G2.delivery.training_cloud: 6214cb52a8d1be82e84d3a7f8221cc6a066d11f2039eb8c8c4647baa15d9763e
+[PASS   ] G1.data_manifest: 996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919
+[PASS   ] G1.data_index: 723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a
+[PASS   ] G2.lineage_location: outside: []
+[PASS   ] G2.runtime_configs.all_cac: {'A': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'D': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_ind': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_ind_D': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_ovl': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_ovl_D': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'G': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_mul': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'CAC': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json'}
+[PASS   ] G2.cloud_probability: 1.0
+[PASS   ] G2.cac_values: alpha=1.0 lambda=1.0 T=1.0
+[PASS   ] G2.cac_mask: valid_label_mask_shared_with_both_segmentation_terms / audit_only_skip_backward_optimizer_bn
+[PASS   ] G2.cac_forward_order: ['clean', 'cloud']
+[PASS   ] G2.cac_value_status: LOCKED_BY_SIGN_PRE_MAGNITUDE_CHECK
+[PASS   ] G2.training_betas: [0.9, 0.9999]
+[PASS   ] G2.official_test_sealed: SEALED
+[PASS   ] G2.cac_source_present: 798df33ad323b3097a4fa143340680cea4a22f6d974db7e577727c3edc6a80cb
+[PASS   ] G4.A1.synthetic_legal: accepted CAC/20261113
+[PASS   ] G4.A2.old_B50_rejected: rejected: Group/seed outside frozen CAC matrix
+[PASS   ] G4.A2.old_B30_rejected: rejected: Group/seed outside frozen CAC matrix
+[PASS   ] G4.A3.out_of_scope_seed: rejected: Group/seed outside frozen CAC matrix
+[PASS   ] G4.A3.out_of_scope_group: rejected: Group/seed outside frozen CAC matrix
+[PASS   ] G4.A4.tampered_source: rejected: Source drift cac.py
+[PASS   ] G4.A5.official_test_allowed: rejected: Official test remains sealed
+[PASS   ] G4.A5.split_test: rejected: Official test remains sealed
+[PASS   ] G4.A8.repeat_read: 7b770ac9ecbb2233… / 7b770ac9ecbb2233…
+[PASS   ] G5.train_root: /root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/train exists=False empty=False
+[PASS   ] G5.main_root: /root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/main exists=False empty=False
+[PASS   ] G5.derived_root: /root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/derived exists=False empty=False
+[PASS   ] G5.no_root_collision: train/main/derived distinct
+[PASS   ] G5.old_results_present: ['/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1', '/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train']
+[PASS   ] G4.A7.matrix: [{"group": "CAC", "delivery_group": "CAC", "seed": 20261113, "core": false, "variant": "additive"}, {"group": "CAC", "delivery_group": "CAC", "seed": 20261114, "core": false, "variant": "additive"}, {"group": "CAC", "delivery_group": "CAC", "seed": 20261115, "core": false, "variant": "additive"}]
+[PASS   ] G4.A7.duplicate: rejected: Duplicate group/seed
+[PASS   ] G7.dry_run: rc=0 count=3 output_created=False
+[PASS   ] G3.applied_fraction: 640/640 = 1.0000
+[PASS   ] G3.seasons: min=2 max=4
+[PASS   ] G3.coverage_range: min=0.0000 max=0.6998
+[PASS   ] G3.sample_size: 640 samples from 20 batches
+[PASS   ] G9.hand_kl: 0.7940834165 vs 0.7940832376
+[PASS   ] G9.kl_gradient_isolation: clean=None, cloud_nonzero=128
+[PASS   ] G9.mask_exclusion: 0.7590466142 vs 0.7590464950
+[PASS   ] G9.all_ignore_refused: No valid pixels for segmentation loss
+[PASS   ] G10.contract_identity: rc=0 fail=0 checks=13
+[PASS   ] G9.true_path: rc=0 pairs=True order=True forwards=2 val_clean_only=True
+[PASS   ] G10.pair_audit: 32/32 applied, ids=32
+[PASS   ] G6.gpu_5090: NVIDIA GeForce RTX 5090, 32607 MiB, 4 MiB, 595.71.05
+[PASS   ] G6.gpu_idle: used=4 MiB
+[PASS   ] G6.disk: free=121.4 GiB
+[PASS   ] G6.torch: 2.8.0+cu128 cuda=True
+[PASS   ] G8.ack_signed: SIGNED_BY_BOTH_PARTIES
+[PASS   ] G8.ack_consents: both exact
+[PASS   ] G8.ack_binds_pw: ['protocol', 'wrapper']
+[PASS   ] G8.times: 2026-11-20T16:18:08+08:00 / 2026-11-20T16:18:08+08:00
+[PASS   ] G8.sign_before_preflight: prepared=2026-11-20T16:18:06+08:00 ruan=2026-11-20T16:18:08+08:00 gaohui=2026-11-20T16:18:08+08:00 preflight=2026-11-20T16:28:13+08:00
+[PASS   ] G8.delegation_record: 14_阮侧代填授权记录_CAC_20261120.json exists=True
+[PENDING] G8.leader_release: PENDING: 组长独立复核后的书面放行是技术预检之后的独立行为；本报告不作放行证据
+[PENDING] G8.launch_receipt: PENDING: 开跑回执须在组长放行后按实际时间生成
+{"fail_count": 0, "pass_count": 57, "skip_count": 0, "pending_count": 2}

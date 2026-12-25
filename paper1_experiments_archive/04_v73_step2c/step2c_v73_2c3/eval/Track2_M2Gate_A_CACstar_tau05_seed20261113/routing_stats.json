@@ -1,0 +1,282 @@
+{
+  "split": "validation",
+  "official_test_accessed": false,
+  "routing_rule": "clean if g < tau (expert A); cloud if g >= tau (expert CAC*)",
+  "main_tau": 0.5,
+  "clean_total": 19661,
+  "clean_misrouted_count": 82,
+  "clean_misrouted_rate_pct": 0.41706932505976296,
+  "cloud_total": 176949,
+  "cloud_misrouted_count": 71,
+  "cloud_misrouted_rate_pct": 0.040124555662931126,
+  "per_scene": {
+    "S1": {
+      "total": 58983,
+      "misrouted_count": 53,
+      "misrouted_rate_pct": 0.08985639930149365,
+      "routed_to_cac_count": 58930,
+      "routed_to_cac_pct": 99.9101436006985
+    },
+    "S2": {
+      "total": 58983,
+      "misrouted_count": 9,
+      "misrouted_rate_pct": 0.015258633843649866,
+      "routed_to_cac_count": 58974,
+      "routed_to_cac_pct": 99.98474136615636
+    },
+    "S3": {
+      "total": 58983,
+      "misrouted_count": 9,
+      "misrouted_rate_pct": 0.015258633843649866,
+      "routed_to_cac_count": 58974,
+      "routed_to_cac_pct": 99.98474136615636
+    }
+  },
+  "per_scenario": {
+    "S0": {
+      "total": 19661,
+      "misrouted_to_cac_count": 82,
+      "misrouted_to_cac_rate_pct": 0.41706932505976296
+    },
+    "S1:20261201": {
+      "total": 19661,
+      "misrouted_to_a_count": 18,
+      "misrouted_to_a_rate_pct": 0.0915518030618992,
+      "routed_to_cac_count": 19643,
+      "routed_to_cac_pct": 99.9084481969381
+    },
+    "S1:20261202": {
+      "total": 19661,
+      "misrouted_to_a_count": 20,
+      "misrouted_to_a_rate_pct": 0.10172422562433243,
+      "routed_to_cac_count": 19641,
+      "routed_to_cac_pct": 99.89827577437566
+    },
+    "S1:20261203": {
+      "total": 19661,
+      "misrouted_to_a_count": 15,
+      "misrouted_to_a_rate_pct": 0.07629316921824933,
+      "routed_to_cac_count": 19646,
+      "routed_to_cac_pct": 99.92370683078175
+    },
+    "S2:20261201": {
+      "total": 19661,
+      "misrouted_to_a_count": 3,
+      "misrouted_to_a_rate_pct": 0.015258633843649866,
+      "routed_to_cac_count": 19658,
+      "routed_to_cac_pct": 99.98474136615636
+    },
+    "S2:20261202": {
+      "total": 19661,
+      "misrouted_to_a_count": 3,
+      "misrouted_to_a_rate_pct": 0.015258633843649866,
+      "routed_to_cac_count": 19658,
+      "routed_to_cac_pct": 99.98474136615636
+    },
+    "S2:20261203": {
+      "total": 19661,
+      "misrouted_to_a_count": 3,
+      "misrouted_to_a_rate_pct": 0.015258633843649866,
+      "routed_to_cac_count": 19658,
+      "routed_to_cac_pct": 99.98474136615636
+    },
+    "S3:20261201": {
+      "total": 19661,
+      "misrouted_to_a_count": 3,
+      "misrouted_to_a_rate_pct": 0.015258633843649866,
+      "routed_to_cac_count": 19658,
+      "routed_to_cac_pct": 99.98474136615636
+    },
+    "S3:20261202": {
+      "total": 19661,
+      "misrouted_to_a_count": 3,
+      "misrouted_to_a_rate_pct": 0.015258633843649866,
+      "routed_to_cac_count": 19658,
+      "routed_to_cac_pct": 99.98474136615636
+    },
+    "S3:20261203": {
+      "total": 19661,
+      "misrouted_to_a_count": 3,
+      "misrouted_to_a_rate_pct": 0.015258633843649866,
+      "routed_to_cac_count": 19658,
+      "routed_to_cac_pct": 99.98474136615636
+    }
+  },
+  "tau_table": {
+    "0.3": {
+      "tau": 0.3,
+      "clean_misrouted_count": 113,
+      "clean_misrouted_rate_pct": 0.5747418747774783,
+      "cloud_misrouted_count": 66,
+      "cloud_misrouted_rate_pct": 0.037298882728921894,
+      "per_scene": {
+        "S1": {
+          "misrouted_count": 48,
+          "misrouted_rate_pct": 0.08137938049946594
+        },
+        "S2": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        },
+        "S3": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        }
+      }
+    },
+    "0.5": {
+      "tau": 0.5,
+      "clean_misrouted_count": 82,
+      "clean_misrouted_rate_pct": 0.41706932505976296,
+      "cloud_misrouted_count": 71,
+      "cloud_misrouted_rate_pct": 0.040124555662931126,
+      "per_scene": {
+        "S1": {
+          "misrouted_count": 53,
+          "misrouted_rate_pct": 0.08985639930149365
+        },
+        "S2": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        },
+        "S3": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        }
+      }
+    },
+    "0.7": {
+      "tau": 0.7,
+      "clean_misrouted_count": 66,
+      "clean_misrouted_rate_pct": 0.33568994456029705,
+      "cloud_misrouted_count": 73,
+      "cloud_misrouted_rate_pct": 0.04125482483653482,
+      "per_scene": {
+        "S1": {
+          "misrouted_count": 55,
+          "misrouted_rate_pct": 0.09324720682230474
+        },
+        "S2": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        },
+        "S3": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        }
+      }
+    },
+    "0.9": {
+      "tau": 0.9,
+      "clean_misrouted_count": 55,
+      "clean_misrouted_rate_pct": 0.2797416204669142,
+      "cloud_misrouted_count": 83,
+      "cloud_misrouted_rate_pct": 0.04690617070455329,
+      "per_scene": {
+        "S1": {
+          "misrouted_count": 63,
+          "misrouted_rate_pct": 0.10681043690554906
+        },
+        "S2": {
+          "misrouted_count": 10,
+          "misrouted_rate_pct": 0.016954037604055405
+        },
+        "S3": {
+          "misrouted_count": 10,
+          "misrouted_rate_pct": 0.016954037604055405
+        }
+      }
+    }
+  },
+  "gate_stats": {
+    "S0": {
+      "n": 19661,
+      "mean": 0.005723843816667795,
+      "p05": 7.039308002276812e-06,
+      "p95": 0.0017618897836655378,
+      "min": 2.7084143261468796e-10,
+      "max": 0.9999973773956299
+    },
+    "S1:20261201": {
+      "n": 19661,
+      "mean": 0.9990479350090027,
+      "p05": 0.9998912811279297,
+      "p95": 0.9999916553497314,
+      "min": 0.00011378389899618924,
+      "max": 0.9999995231628418
+    },
+    "S1:20261202": {
+      "n": 19661,
+      "mean": 0.9989845752716064,
+      "p05": 0.9998897314071655,
+      "p95": 0.9999915361404419,
+      "min": 5.769498966401443e-05,
+      "max": 0.9999994039535522
+    },
+    "S1:20261203": {
+      "n": 19661,
+      "mean": 0.999205470085144,
+      "p05": 0.9998902082443237,
+      "p95": 0.9999916553497314,
+      "min": 0.00042550431680865586,
+      "max": 1.0
+    },
+    "S2:20261201": {
+      "n": 19661,
+      "mean": 0.9998401403427124,
+      "p05": 0.9999666213989258,
+      "p95": 0.9999979734420776,
+      "min": 0.0666748508810997,
+      "max": 0.9999997615814209
+    },
+    "S2:20261202": {
+      "n": 19661,
+      "mean": 0.999836266040802,
+      "p05": 0.999967098236084,
+      "p95": 0.9999979734420776,
+      "min": 0.0666748508810997,
+      "max": 0.9999996423721313
+    },
+    "S2:20261203": {
+      "n": 19661,
+      "mean": 0.9998401403427124,
+      "p05": 0.9999665021896362,
+      "p95": 0.9999979734420776,
+      "min": 0.0666748508810997,
+      "max": 0.9999997615814209
+    },
+    "S3:20261201": {
+      "n": 19661,
+      "mean": 0.9998285174369812,
+      "p05": 0.9999454021453857,
+      "p95": 0.9999954700469971,
+      "min": 0.0666748508810997,
+      "max": 0.9999998807907104
+    },
+    "S3:20261202": {
+      "n": 19661,
+      "mean": 0.9998305439949036,
+      "p05": 0.9999455213546753,
+      "p95": 0.9999955892562866,
+      "min": 0.0666748508810997,
+      "max": 0.9999997615814209
+    },
+    "S3:20261203": {
+      "n": 19661,
+      "mean": 0.9998235702514648,
+      "p05": 0.9999451637268066,
+      "p95": 0.9999955892562866,
+      "min": 0.0666748508810997,
+      "max": 0.9999996423721313
+    }
+  },
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "gate_checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c3/train/M2_multiscale_seed20261113/epoch_12.pt",
+  "gate_checkpoint_sha256": "f1260d1a327d1a6a8237daabaaec96033b6bd52fb396254a619ed18c133a9c56",
+  "expert_a_checkpoint": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/A/best.pt",
+  "expert_a_checkpoint_sha256": "8fb2a79fdcdfab4904303b532a8eebd4edd37378bc969e9e1d25449dfe2441af",
+  "expert_cac_checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_5.pt",
+  "expert_cac_checkpoint_sha256": "f6eb1d24fb10eebefd25c8d2eb8b7185f3427cbfe171c7dfb8c9ca107b02520f",
+  "expert_cac_group": "CAC",
+  "expert_cac_epoch": 5
+}

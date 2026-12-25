@@ -1,0 +1,603 @@
+{
+  "purpose": "production_inputs",
+  "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "train_manifest_sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+  "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+  "monitor_val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+  "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "configuration": {
+    "epochs": 25,
+    "seed": 20261113,
+    "batch_size": 32,
+    "base_channels": 16,
+    "precision": "float32",
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "forward_order": [
+      "clean",
+      "cloud"
+    ]
+  },
+  "initialization": {
+    "A": {
+      "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+      "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+    },
+    "G": {
+      "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+      "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+    },
+    "DualSup": {
+      "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+      "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+    },
+    "CAC": {
+      "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+      "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+    }
+  },
+  "epoch": 1,
+  "batch_index": 0,
+  "sample_ids": [
+    70622,
+    123674,
+    122937,
+    36041,
+    122114,
+    179220,
+    133245,
+    15938,
+    150264,
+    164340,
+    84067,
+    59614,
+    86548,
+    180074,
+    17400,
+    55080,
+    147340,
+    107518,
+    131590,
+    150604,
+    85155,
+    160584,
+    17581,
+    191267,
+    116898,
+    141725,
+    4707,
+    107394,
+    29370,
+    34959,
+    88268,
+    1211
+  ],
+  "geometry": [
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 2
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 2
+    },
+    {
+      "hflip": 1,
+      "vflip": 0,
+      "rot_k": 3
+    },
+    {
+      "hflip": 1,
+      "vflip": 0,
+      "rot_k": 2
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 1
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 3
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 2
+    },
+    {
+      "hflip": 0,
+      "vflip": 0,
+      "rot_k": 2
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 2
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 1
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 3
+    },
+    {
+      "hflip": 0,
+      "vflip": 0,
+      "rot_k": 0
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 3
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 2
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 1
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 1
+    },
+    {
+      "hflip": 0,
+      "vflip": 0,
+      "rot_k": 0
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 0
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 2
+    },
+    {
+      "hflip": 1,
+      "vflip": 0,
+      "rot_k": 2
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 3
+    },
+    {
+      "hflip": 0,
+      "vflip": 0,
+      "rot_k": 2
+    },
+    {
+      "hflip": 1,
+      "vflip": 0,
+      "rot_k": 0
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 2
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 1
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 2
+    },
+    {
+      "hflip": 0,
+      "vflip": 1,
+      "rot_k": 0
+    },
+    {
+      "hflip": 0,
+      "vflip": 0,
+      "rot_k": 2
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 1
+    },
+    {
+      "hflip": 1,
+      "vflip": 0,
+      "rot_k": 1
+    },
+    {
+      "hflip": 1,
+      "vflip": 0,
+      "rot_k": 1
+    },
+    {
+      "hflip": 1,
+      "vflip": 1,
+      "rot_k": 2
+    }
+  ],
+  "training_cloud_params": [
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1,
+        3
+      ],
+      "coverage": 0.2729788095132988,
+      "alpha_op": 0.6,
+      "overlap": true,
+      "sample_id": 70622
+    },
+    {
+      "applied": true,
+      "seasons": [
+        1,
+        3
+      ],
+      "coverage": 0.21716399287386426,
+      "alpha_op": 0.85,
+      "overlap": true,
+      "sample_id": 123674
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0
+      ],
+      "coverage": 0.22368417213157693,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 122937
+    },
+    {
+      "applied": true,
+      "seasons": [
+        1
+      ],
+      "coverage": 0.582154145468868,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 36041
+    },
+    {
+      "applied": true,
+      "seasons": [
+        1,
+        2,
+        3
+      ],
+      "coverage": 0.22255352073753767,
+      "alpha_op": 0.6,
+      "overlap": true,
+      "sample_id": 122114
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1
+      ],
+      "coverage": 0.46042887723445514,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 179220
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1
+      ],
+      "coverage": 0.3498814367799843,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 133245
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        3
+      ],
+      "coverage": 0.4280333083114952,
+      "alpha_op": 0.85,
+      "overlap": true,
+      "sample_id": 15938
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1
+      ],
+      "coverage": 0.48512771725218284,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 150264
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        2,
+        3
+      ],
+      "coverage": 0.41276721554870566,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 164340
+    },
+    {
+      "applied": true,
+      "seasons": [
+        1,
+        3
+      ],
+      "coverage": 0.34836336697178094,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 84067
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1,
+        3
+      ],
+      "coverage": 0.6415810407339307,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 59614
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1,
+        2
+      ],
+      "coverage": 0.44398430808890993,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 86548
+    },
+    {
+      "applied": true,
+      "seasons": [
+        1
+      ],
+      "coverage": 0.48669303113787965,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 180074
+    },
+    {
+      "applied": true,
+      "seasons": [
+        2,
+        3
+      ],
+      "coverage": 0.642623008951427,
+      "alpha_op": 0.85,
+      "overlap": false,
+      "sample_id": 17400
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0
+      ],
+      "coverage": 0.279887884214481,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 55080
+    },
+    {
+      "applied": true,
+      "seasons": [
+        2,
+        3
+      ],
+      "coverage": 0.29324758601015866,
+      "alpha_op": 0.35,
+      "overlap": true,
+      "sample_id": 147340
+    },
+    {
+      "applied": true,
+      "seasons": [
+        2,
+        3
+      ],
+      "coverage": 0.6171899940756964,
+      "alpha_op": 0.85,
+      "overlap": true,
+      "sample_id": 107518
+    },
+    {
+      "applied": true,
+      "seasons": [
+        2
+      ],
+      "coverage": 0.29826368935130143,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 131590
+    },
+    {
+      "applied": true,
+      "seasons": [
+        2
+      ],
+      "coverage": 0.2745989475283513,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 150604
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        3
+      ],
+      "coverage": 0.4689897816715814,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 85155
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0
+      ],
+      "coverage": 0.38033136259259537,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 160584
+    },
+    {
+      "applied": true,
+      "seasons": [
+        1
+      ],
+      "coverage": 0.5548537800460621,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 17581
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1,
+        3
+      ],
+      "coverage": 0.5630199889122142,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 191267
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1,
+        2
+      ],
+      "coverage": 0.33497659345093345,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 116898
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        2,
+        3
+      ],
+      "coverage": 0.3863821376470561,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 141725
+    },
+    {
+      "applied": true,
+      "seasons": [
+        1
+      ],
+      "coverage": 0.4772132517842083,
+      "alpha_op": 0.85,
+      "overlap": false,
+      "sample_id": 4707
+    },
+    {
+      "applied": true,
+      "seasons": [
+        3
+      ],
+      "coverage": 0.27766323952950195,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 107394
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        1
+      ],
+      "coverage": 0.38832943329324143,
+      "alpha_op": 0.85,
+      "overlap": true,
+      "sample_id": 29370
+    },
+    {
+      "applied": true,
+      "seasons": [
+        0,
+        3
+      ],
+      "coverage": 0.39490104742681786,
+      "alpha_op": 0.6,
+      "overlap": false,
+      "sample_id": 34959
+    },
+    {
+      "applied": true,
+      "seasons": [
+        1
+      ],
+      "coverage": 0.21955683719439045,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 88268
+    },
+    {
+      "applied": true,
+      "seasons": [
+        2
+      ],
+      "coverage": 0.6005126858133036,
+      "alpha_op": 0.35,
+      "overlap": false,
+      "sample_id": 1211
+    }
+  ],
+  "soft_mask_sha256": {
+    "DualSup": "3ce975a3970063bdd17aa69183586a490a80eea8c74c8a24d6f18b7ec40d6c61",
+    "CAC": "3ce975a3970063bdd17aa69183586a490a80eea8c74c8a24d6f18b7ec40d6c61"
+  },
+  "cloud_tensor_sha256": {
+    "DualSup": "f1d833bd3321361c4fcf84a56b2f98928beaaa0d841da4ed86157d831187a30b",
+    "CAC": "f1d833bd3321361c4fcf84a56b2f98928beaaa0d841da4ed86157d831187a30b"
+  },
+  "dualsup_cac_cloud_max_abs_delta": 0.0,
+  "dualsup_cac_mask_max_abs_delta": 0.0,
+  "official_test_accessed": false,
+  "passed": true
+}

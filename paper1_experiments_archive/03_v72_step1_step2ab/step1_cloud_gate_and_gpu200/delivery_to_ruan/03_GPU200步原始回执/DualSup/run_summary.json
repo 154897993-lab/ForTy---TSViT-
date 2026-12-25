@@ -1,0 +1,54 @@
+{
+  "protocol_version": "P1-v7.2",
+  "purpose": "research",
+  "git_commit": "39dbfc0",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+  "train_manifest_sha256": "9437e1beb63c43dfca599f990c7ddb2e6552e862bf96cbba77ddf463668513b1",
+  "val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+  "group": "DualSup",
+  "seed": 20261113,
+  "device": "cuda:0",
+  "precision": "float32",
+  "batch_size": 32,
+  "steps_completed": 200,
+  "timing_seconds": {
+    "data_load_s": 85.0555,
+    "forward_backward_s": 78.2446,
+    "validation_s": 92.7394,
+    "checkpoint_save_s": 0.3142,
+    "total_wall_s": 258.4223,
+    "sec_per_step_compute": 0.39122,
+    "sec_per_step_total": 0.8165
+  },
+  "peak_vram_allocated_mb": 1862.01,
+  "peak_vram_reserved_mb": 2322.0,
+  "selected_last3_epoch": null,
+  "best_pt_sha256": "23be56e8c5b04de45d9ace6573107a4a706b2d338d8bccefc9d970af92d168ed",
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 94,
+      "steps_in_epoch": 94,
+      "mean_loss": 3.6595400774732547,
+      "val_forest_macro_f1": 0.321839479376115,
+      "val_miou": 0.1912137546282837
+    },
+    {
+      "epoch": 2,
+      "global_step": 188,
+      "steps_in_epoch": 94,
+      "mean_loss": 2.872086816645683,
+      "val_forest_macro_f1": 0.37241353345794304,
+      "val_miou": 0.22233724710491146
+    },
+    {
+      "epoch": 3,
+      "global_step": 200,
+      "steps_in_epoch": 12,
+      "mean_loss": 2.6891603668530784,
+      "val_forest_macro_f1": 0.3683776764431553,
+      "val_miou": 0.22381040054532483
+    }
+  ]
+}

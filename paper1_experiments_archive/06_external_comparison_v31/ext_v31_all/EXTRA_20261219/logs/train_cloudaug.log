@@ -1,0 +1,108 @@
+[15:06:10] START A+CloudAug scale=20k seed=20261113 params={'trunk': 1969544, 'refinement': 0, 'total': 1969544, 'refinement_over_trunk': 0.0} train_len=20000 steps/ep=625 total_steps=15625 warmup=625
+[15:09:52] A+CloudAug e1 step 200/625 g=200 loss=1.7113 lr=3.216e-04
+[15:13:08] A+CloudAug e1 step 400/625 g=400 loss=1.1416 lr=6.416e-04
+[15:16:24] A+CloudAug e1 step 600/625 g=600 loss=1.1188 lr=9.616e-04
+[15:16:48] A+CloudAug e1 done loss=1.5114 wall=637.7s
+[15:19:40] A+CloudAug e2 step 175/625 g=800 loss=0.8677 lr=9.997e-04
+[15:22:54] A+CloudAug e2 step 375/625 g=1000 loss=1.1500 lr=9.985e-04
+[15:26:10] A+CloudAug e2 step 575/625 g=1200 loss=0.8407 lr=9.964e-04
+[15:26:59] A+CloudAug e2 done loss=1.0619 wall=610.7s
+[15:29:25] A+CloudAug e3 step 150/625 g=1400 loss=1.0319 lr=9.935e-04
+[15:32:40] A+CloudAug e3 step 350/625 g=1600 loss=1.1755 lr=9.897e-04
+[15:35:55] A+CloudAug e3 step 550/625 g=1800 loss=0.9598 lr=9.851e-04
+[15:37:09] A+CloudAug e3 done loss=0.9645 wall=610.3s
+[15:39:12] A+CloudAug e4 step 125/625 g=2000 loss=0.9411 lr=9.796e-04
+[15:42:26] A+CloudAug e4 step 325/625 g=2200 loss=0.8076 lr=9.733e-04
+[15:45:40] A+CloudAug e4 step 525/625 g=2400 loss=1.0412 lr=9.662e-04
+[15:47:17] A+CloudAug e4 done loss=0.9166 wall=607.8s
+[15:48:55] A+CloudAug e5 step 100/625 g=2600 loss=0.8181 lr=9.583e-04
+[15:52:11] A+CloudAug e5 step 300/625 g=2800 loss=0.8511 lr=9.495e-04
+[15:55:27] A+CloudAug e5 step 500/625 g=3000 loss=0.7326 lr=9.400e-04
+[15:57:29] A+CloudAug e5 done loss=0.8876 wall=611.7s
+[15:58:43] A+CloudAug e6 step 75/625 g=3200 loss=0.9129 lr=9.297e-04
+[16:01:58] A+CloudAug e6 step 275/625 g=3400 loss=0.8056 lr=9.187e-04
+[16:05:13] A+CloudAug e6 step 475/625 g=3600 loss=0.7937 lr=9.070e-04
+[16:07:39] A+CloudAug e6 done loss=0.8705 wall=610.0s
+[16:08:28] A+CloudAug e7 step 50/625 g=3800 loss=0.8711 lr=8.945e-04
+[16:11:44] A+CloudAug e7 step 250/625 g=4000 loss=0.7965 lr=8.814e-04
+[16:14:59] A+CloudAug e7 step 450/625 g=4200 loss=0.8247 lr=8.676e-04
+[16:17:50] A+CloudAug e7 done loss=0.8555 wall=611.1s
+[16:18:16] A+CloudAug e8 step 25/625 g=4400 loss=0.8385 lr=8.532e-04
+[16:21:28] A+CloudAug e8 step 225/625 g=4600 loss=0.8826 lr=8.381e-04
+[16:24:44] A+CloudAug e8 step 425/625 g=4800 loss=0.8503 lr=8.225e-04
+[16:27:59] A+CloudAug e8 step 625/625 g=5000 loss=0.8295 lr=8.063e-04
+[16:27:59] A+CloudAug e8 done loss=0.8421 wall=609.1s
+[16:31:15] A+CloudAug e9 step 200/625 g=5200 loss=0.7675 lr=7.896e-04
+[16:34:31] A+CloudAug e9 step 400/625 g=5400 loss=0.8677 lr=7.724e-04
+[16:37:46] A+CloudAug e9 step 600/625 g=5600 loss=0.7813 lr=7.547e-04
+[16:38:11] A+CloudAug e9 done loss=0.8293 wall=612.1s
+[16:41:02] A+CloudAug e10 step 175/625 g=5800 loss=0.7228 lr=7.366e-04
+[16:44:17] A+CloudAug e10 step 375/625 g=6000 loss=0.7011 lr=7.181e-04
+[16:47:31] A+CloudAug e10 step 575/625 g=6200 loss=0.9347 lr=6.992e-04
+[16:48:20] A+CloudAug e10 done loss=0.8193 wall=608.3s
+[16:50:47] A+CloudAug e11 step 150/625 g=6400 loss=0.7698 lr=6.800e-04
+[16:54:02] A+CloudAug e11 step 350/625 g=6600 loss=0.8503 lr=6.604e-04
+[16:57:18] A+CloudAug e11 step 550/625 g=6800 loss=0.6434 lr=6.406e-04
+[16:58:32] A+CloudAug e11 done loss=0.8057 wall=612.0s
+[17:00:35] A+CloudAug e12 step 125/625 g=7000 loss=0.7698 lr=6.206e-04
+[17:03:50] A+CloudAug e12 step 325/625 g=7200 loss=0.9215 lr=6.003e-04
+[17:07:06] A+CloudAug e12 step 525/625 g=7400 loss=0.6424 lr=5.799e-04
+[17:08:44] A+CloudAug e12 done loss=0.7943 wall=612.0s
+[17:10:22] A+CloudAug e13 step 100/625 g=7600 loss=0.7347 lr=5.593e-04
+[17:13:38] A+CloudAug e13 step 300/625 g=7800 loss=0.9225 lr=5.387e-04
+[17:16:54] A+CloudAug e13 step 500/625 g=8000 loss=0.9213 lr=5.180e-04
+[17:18:57] A+CloudAug e13 done loss=0.7879 wall=613.3s
+[17:20:11] A+CloudAug e14 step 75/625 g=8200 loss=0.9056 lr=4.972e-04
+[17:23:27] A+CloudAug e14 step 275/625 g=8400 loss=0.7525 lr=4.765e-04
+[17:26:44] A+CloudAug e14 step 475/625 g=8600 loss=0.9581 lr=4.558e-04
+[17:29:10] A+CloudAug e14 done loss=0.7782 wall=613.2s
+[17:30:00] A+CloudAug e15 step 50/625 g=8800 loss=0.8919 lr=4.353e-04
+[17:33:15] A+CloudAug e15 step 250/625 g=9000 loss=0.7357 lr=4.148e-04
+[17:36:31] A+CloudAug e15 step 450/625 g=9200 loss=0.6717 lr=3.945e-04
+[17:39:22] A+CloudAug e15 done loss=0.7688 wall=611.8s
+[17:39:48] A+CloudAug e16 step 25/625 g=9400 loss=0.8946 lr=3.744e-04
+[17:43:02] A+CloudAug e16 step 225/625 g=9600 loss=0.6114 lr=3.545e-04
+[17:46:17] A+CloudAug e16 step 425/625 g=9800 loss=0.9034 lr=3.349e-04
+[17:49:32] A+CloudAug e16 step 625/625 g=10000 loss=0.6933 lr=3.156e-04
+[17:49:33] A+CloudAug e16 done loss=0.7625 wall=610.3s
+[17:52:48] A+CloudAug e17 step 200/625 g=10200 loss=0.8319 lr=2.966e-04
+[17:56:02] A+CloudAug e17 step 400/625 g=10400 loss=0.8596 lr=2.780e-04
+[17:59:17] A+CloudAug e17 step 600/625 g=10600 loss=1.0440 lr=2.597e-04
+[17:59:41] A+CloudAug e17 done loss=0.7533 wall=608.4s
+[18:02:33] A+CloudAug e18 step 175/625 g=10800 loss=0.7071 lr=2.420e-04
+[18:05:48] A+CloudAug e18 step 375/625 g=11000 loss=0.7862 lr=2.246e-04
+[18:09:04] A+CloudAug e18 step 575/625 g=11200 loss=0.6907 lr=2.078e-04
+[18:09:53] A+CloudAug e18 done loss=0.7443 wall=611.4s
+[18:12:20] A+CloudAug e19 step 150/625 g=11400 loss=0.8299 lr=1.915e-04
+[18:15:36] A+CloudAug e19 step 350/625 g=11600 loss=0.6676 lr=1.757e-04
+[18:18:52] A+CloudAug e19 step 550/625 g=11800 loss=0.7314 lr=1.605e-04
+[18:20:06] A+CloudAug e19 done loss=0.7388 wall=613.3s
+[18:22:09] A+CloudAug e20 step 125/625 g=12000 loss=0.7185 lr=1.459e-04
+[18:25:25] A+CloudAug e20 step 325/625 g=12200 loss=0.8618 lr=1.320e-04
+[18:28:40] A+CloudAug e20 step 525/625 g=12400 loss=0.7081 lr=1.187e-04
+[18:30:18] A+CloudAug e20 done loss=0.7332 wall=612.4s
+[18:31:56] A+CloudAug e21 step 100/625 g=12600 loss=0.6793 lr=1.061e-04
+[18:35:11] A+CloudAug e21 step 300/625 g=12800 loss=0.6473 lr=9.414e-05
+[18:38:26] A+CloudAug e21 step 500/625 g=13000 loss=0.8442 lr=8.294e-05
+[18:40:29] A+CloudAug e21 done loss=0.7291 wall=610.8s
+[18:41:44] A+CloudAug e22 step 75/625 g=13200 loss=0.8220 lr=7.248e-05
+[18:44:58] A+CloudAug e22 step 275/625 g=13400 loss=0.7626 lr=6.278e-05
+[18:48:13] A+CloudAug e22 step 475/625 g=13600 loss=0.7618 lr=5.386e-05
+[18:50:39] A+CloudAug e22 done loss=0.7244 wall=609.4s
+[18:51:28] A+CloudAug e23 step 50/625 g=13800 loss=0.5808 lr=4.572e-05
+[18:54:42] A+CloudAug e23 step 250/625 g=14000 loss=0.5527 lr=3.839e-05
+[18:57:57] A+CloudAug e23 step 450/625 g=14200 loss=0.8002 lr=3.188e-05
+[19:08:24] A+CloudAug e23 VAL19661 S0=60.0928% planted=39.3255%
+[19:08:24] A+CloudAug e23 done loss=0.7208 wall=1065.4s
+[19:08:50] A+CloudAug e24 step 25/625 g=14400 loss=0.6756 lr=2.620e-05
+[19:12:04] A+CloudAug e24 step 225/625 g=14600 loss=0.6251 lr=2.136e-05
+[19:15:20] A+CloudAug e24 step 425/625 g=14800 loss=0.7643 lr=1.737e-05
+[19:18:36] A+CloudAug e24 step 625/625 g=15000 loss=0.8127 lr=1.423e-05
+[19:26:04] A+CloudAug e24 VAL19661 S0=60.0477% planted=39.2547%
+[19:26:04] A+CloudAug e24 done loss=0.7189 wall=1059.8s
+[19:29:21] A+CloudAug e25 step 200/625 g=15200 loss=0.7195 lr=1.196e-05
+[19:32:37] A+CloudAug e25 step 400/625 g=15400 loss=0.6883 lr=1.055e-05
+[19:35:54] A+CloudAug e25 step 600/625 g=15600 loss=0.6353 lr=1.001e-05
+[19:43:51] A+CloudAug e25 VAL19661 S0=59.9720% planted=39.3672%
+[19:43:51] A+CloudAug e25 done loss=0.7166 wall=1066.8s
+[19:43:51] TRAIN_DONE A+CloudAug scale=20k seed=20261113 selected_epoch=23 S0=60.0928% best_sha=002f5de9a4f44d5fe216ac2ed29cbb682bda704bf32fe05bc3c0c51c25894238 elapsed=16660.5s

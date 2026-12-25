@@ -1,0 +1,246 @@
+{
+  "document": "P1 v7.2 Step 2B 160k Go/No-Go Decision Summary",
+  "generated_date": "2026-12-03",
+  "verdict": "NO_GO_160K_PIVOT_TO_20K_DIAGNOSTIC_ROUTE",
+  "verdict_zh": "不放行 160k，按项目方案 §6.3 转入 20k 诊断路线（Step 2C）",
+  "passed_rules": 3,
+  "total_rules": 4,
+  "official_test_accessed": false,
+  "split": "validation (19,661 tiles, 1,663 1-degree blocks)",
+  "provenance": {
+    "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "train_manifest_sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+    "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "train_seeds": [
+      20261113,
+      20261114,
+      20261115
+    ],
+    "eval_cloud_seeds": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "epochs": 25,
+    "batch_size": 32,
+    "precision": "FP32",
+    "kl_warmup_mode": "epoch",
+    "model_selection": "Last 3 epochs (23-25) on full val_19661 S0 clear-sky 3-class forest Macro-F1 (tie-break earlier epoch)"
+  },
+  "rules_evaluation": {
+    "R1_effect_and_ci": {
+      "threshold": "mean delta_F_cloud >= +0.750 pp AND joint 95% CI lower > 0",
+      "observed_mean_pp": 0.605932,
+      "observed_sd_pp": 0.280353,
+      "observed_joint_ci95_pp": [
+        0.261692,
+        0.948096
+      ],
+      "gap_to_threshold_pp": -0.144068,
+      "ci_lower_gt_0": true,
+      "mean_ge_075": false,
+      "status": "FAIL"
+    },
+    "R2_three_of_three": {
+      "threshold": "3/3 training seeds have delta_F_cloud > 0",
+      "observed_per_seed_pp": {
+        "20261113": 0.845432,
+        "20261114": 0.674802,
+        "20261115": 0.297562
+      },
+      "positive_count": 3,
+      "status": "PASS"
+    },
+    "R3_s0_tradeoff": {
+      "threshold": "mean S0 drop (DualSup - CAC) <= +0.500 pp",
+      "observed_mean_s0_drop_pp": 0.031123,
+      "observed_mean_cac_minus_dualsup_s0_pp": -0.031123,
+      "status": "PASS"
+    },
+    "R4_second_generator_SCG": {
+      "threshold": "mean SCG delta (CAC - DualSup) > 0",
+      "observed_mean_pp": 0.940087,
+      "observed_sd_pp": 1.037761,
+      "observed_joint_ci95_pp": [
+        0.392371,
+        1.445691
+      ],
+      "observed_per_seed_pp": {
+        "20261113": 0.074047,
+        "20261114": 2.090344,
+        "20261115": 0.65587
+      },
+      "status": "PASS"
+    }
+  },
+  "audit_notes": [
+    "Ruan's joint bootstrap script used resampling seed 20261113 (same as Step 2A) instead of 20261202 written in frozen doc. This has zero effect on the verdict because R1 fails strictly on the deterministic point estimate (+0.606 pp < +0.750 pp), and CI lower bound (+0.262 pp) is well above zero.",
+    "G and A+R on seeds 20261114 and 20261115 have exact verified S0, F_cloud, SCG (for G) and best_pt SHA-256 locally in ruan_2b_verification.log; their individual S1/S2/S3 breakdowns remain on the AWS instance.",
+    "Fig. 3 paired Delta-NLL and 4-cloud permutation results currently reflect seed 20261113 (1,655 spatial blocks, 2,000 draws).",
+    "Epoch 24 synchronized S0 dip occurred only on seed 20261113 (CAC -1.36 pp, DualSup -0.75 pp) and did not appear on seeds 20261114 or 20261115."
+  ],
+  "five_group_summary_pct": {
+    "A": {
+      "S0": {
+        "n": 3,
+        "mean_pct": 63.3307104598018,
+        "sd_pct": 0.854672064919928
+      },
+      "S1": {
+        "n": 3,
+        "mean_pct": 46.6685055457294,
+        "sd_pct": 3.8553048695643586
+      },
+      "S2": {
+        "n": 3,
+        "mean_pct": 30.170529284133334,
+        "sd_pct": 6.4618053324490665
+      },
+      "S3": {
+        "n": 3,
+        "mean_pct": 41.96765524134513,
+        "sd_pct": 3.0547600160916835
+      },
+      "F_cloud": {
+        "n": 3,
+        "mean_pct": 39.602230023735956,
+        "sd_pct": 4.435524890241293
+      },
+      "SCG": {
+        "n": 3,
+        "mean_pct": 31.078601180467636,
+        "sd_pct": 7.583113434454579
+      }
+    },
+    "G": {
+      "S0": {
+        "n": 3,
+        "mean_pct": 61.06904133699166,
+        "sd_pct": 0.45016993575378556
+      },
+      "S1": {
+        "n": 1,
+        "mean_pct": 51.12761032003159,
+        "sd_pct": null
+      },
+      "S2": {
+        "n": 1,
+        "mean_pct": 37.903576862889835,
+        "sd_pct": null
+      },
+      "S3": {
+        "n": 1,
+        "mean_pct": 43.889060828789326,
+        "sd_pct": null
+      },
+      "F_cloud": {
+        "n": 3,
+        "mean_pct": 45.40034977907897,
+        "sd_pct": 1.0331585392851645
+      },
+      "SCG": {
+        "n": 3,
+        "mean_pct": 42.63856013022844,
+        "sd_pct": 1.2001768593238928
+      }
+    },
+    "DualSup": {
+      "S0": {
+        "n": 3,
+        "mean_pct": 61.57725739245657,
+        "sd_pct": 0.24218961669976594
+      },
+      "S1": {
+        "n": 3,
+        "mean_pct": 60.71370384348437,
+        "sd_pct": 0.17430470866165237
+      },
+      "S2": {
+        "n": 3,
+        "mean_pct": 59.404167438393884,
+        "sd_pct": 0.25885239579805136
+      },
+      "S3": {
+        "n": 3,
+        "mean_pct": 59.224734504954625,
+        "sd_pct": 0.10021458301057382
+      },
+      "F_cloud": {
+        "n": 3,
+        "mean_pct": 59.78086859561097,
+        "sd_pct": 0.15363526852027706
+      },
+      "SCG": {
+        "n": 3,
+        "mean_pct": 56.36859553479459,
+        "sd_pct": 1.302747543841191
+      }
+    },
+    "CAC": {
+      "S0": {
+        "n": 3,
+        "mean_pct": 61.546134336081124,
+        "sd_pct": 0.05815177851729976
+      },
+      "S1": {
+        "n": 3,
+        "mean_pct": 60.91874172903613,
+        "sd_pct": 0.12557400517816178
+      },
+      "S2": {
+        "n": 3,
+        "mean_pct": 60.14531260306054,
+        "sd_pct": 0.19000438831634742
+      },
+      "S3": {
+        "n": 3,
+        "mean_pct": 60.09634832345747,
+        "sd_pct": 0.14510948908620874
+      },
+      "F_cloud": {
+        "n": 3,
+        "mean_pct": 60.38680088518471,
+        "sd_pct": 0.1447856842418871
+      },
+      "SCG": {
+        "n": 3,
+        "mean_pct": 57.30868265365715,
+        "sd_pct": 0.8730271581750043
+      }
+    },
+    "A+R": {
+      "S0": {
+        "n": 3,
+        "mean_pct": 63.33072411557541,
+        "sd_pct": 0.8546747052818296
+      },
+      "S1": {
+        "n": 1,
+        "mean_pct": 59.57551918765298,
+        "sd_pct": null
+      },
+      "S2": {
+        "n": 1,
+        "mean_pct": 54.18793460299397,
+        "sd_pct": null
+      },
+      "S3": {
+        "n": 1,
+        "mean_pct": 57.04408870869053,
+        "sd_pct": null
+      },
+      "F_cloud": {
+        "n": 3,
+        "mean_pct": 56.9312824999264,
+        "sd_pct": 1.529205110316386
+      },
+      "SCG": {
+        "n": 0,
+        "mean_pct": null,
+        "sd_pct": null
+      }
+    }
+  }
+}

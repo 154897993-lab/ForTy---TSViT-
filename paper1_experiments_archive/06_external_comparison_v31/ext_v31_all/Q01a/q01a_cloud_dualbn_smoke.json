@@ -1,0 +1,23 @@
+{
+  "steps": 200,
+  "elapsed_seconds": 194.40886709500046,
+  "samples_per_s": 32.92030911775519,
+  "loss_first": 4.338619232177734,
+  "loss_last": 3.3572511672973633,
+  "loss_mean_last20": 3.2480071544647218,
+  "loss_finite": true,
+  "peak_vram_allocated_mb": 1764.14501953125,
+  "peak_vram_reserved_mb": 2176.0,
+  "host_memory_peak": {
+    "vmhwm_gb": 2.410633087158203
+  },
+  "dual_bn_pairs": 18,
+  "bn_pairs_with_distinct_running_mean": 18,
+  "bn_clean_cloud_running_mean_max_abs_diff": 0.8542949557304382,
+  "params": {
+    "total": 1972488,
+    "bn_affine_total": 5888,
+    "shared_non_bn": 1966600
+  },
+  "protocol": "ForestUNetDualBN strict float32 (TF32 disabled), Adam(lr=1e-3, wd=0), warmup 1ep+cosine, bs=32, train_20k dual views, CE_clean+CE_cloud"
+}

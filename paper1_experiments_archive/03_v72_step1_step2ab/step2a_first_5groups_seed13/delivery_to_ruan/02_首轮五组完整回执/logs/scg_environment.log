@@ -1,0 +1,27 @@
+Collecting kornia==0.9.2
+  Downloading kornia-0.9.2-py3-none-any.whl.metadata (25 kB)
+Collecting kornia-rs==0.2.0
+  Downloading kornia_rs-0.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (19 kB)
+Downloading kornia-0.9.2-py3-none-any.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 36.9 MB/s eta 0:00:00
+Downloading kornia_rs-0.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 78.4 MB/s eta 0:00:00
+Installing collected packages: kornia-rs, kornia
+Successfully installed kornia-0.9.2 kornia-rs-0.2.0
+Collecting satellite-cloud-generator@ git+https://github.com/strath-ai/SatelliteCloudGenerator.git@d0787cbdc1b39a7976f89aa085f1430f3207eda6
+  Cloning https://github.com/strath-ai/SatelliteCloudGenerator.git (to revision d0787cbdc1b39a7976f89aa085f1430f3207eda6) to /tmp/pip-install-y5eqaxx1/satellite-cloud-generator_c8292b3bb7a4410096b16ac351f4dab4
+  Running command git clone --filter=blob:none --quiet https://github.com/strath-ai/SatelliteCloudGenerator.git /tmp/pip-install-y5eqaxx1/satellite-cloud-generator_c8292b3bb7a4410096b16ac351f4dab4
+  Running command git rev-parse -q --verify 'sha^d0787cbdc1b39a7976f89aa085f1430f3207eda6'
+  Running command git fetch -q https://github.com/strath-ai/SatelliteCloudGenerator.git d0787cbdc1b39a7976f89aa085f1430f3207eda6
+  Resolved https://github.com/strath-ai/SatelliteCloudGenerator.git to commit d0787cbdc1b39a7976f89aa085f1430f3207eda6
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Building wheels for collected packages: satellite-cloud-generator
+  Building wheel for satellite-cloud-generator (setup.py): started
+  Building wheel for satellite-cloud-generator (setup.py): finished with status 'done'
+  Created wheel for satellite-cloud-generator: filename=satellite_cloud_generator-0.4-py3-none-any.whl size=18314 sha256=dde31fa735e2098303ac97ce7d593b605dfda0e17ca623f2b4a8dc3e05662427
+  Stored in directory: /home/ubuntu/.cache/pip/wheels/42/f2/c6/0229c9ddf485294b77b741656de296c5fb174a9c0bc0e80a72
+Successfully built satellite-cloud-generator
+Installing collected packages: satellite-cloud-generator
+Successfully installed satellite-cloud-generator-0.4
+SCG environment passed 0.4

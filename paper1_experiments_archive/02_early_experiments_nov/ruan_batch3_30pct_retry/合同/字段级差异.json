@@ -1,0 +1,911 @@
+{
+  "pre3000_protocol_mainB_retry_30pct_REVIEW.json": [
+    {
+      "field": "B_mul_seeds",
+      "old_present": true,
+      "new_present": false,
+      "old": [
+        20261113
+      ],
+      "new": null
+    },
+    {
+      "field": "authorization",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "leader_written_approval_ref": null,
+        "joint_confirmation_ref": null,
+        "signed": false
+      }
+    },
+    {
+      "field": "batch_status",
+      "old_present": true,
+      "new_present": true,
+      "old": "TECHNICAL_AGREEMENT_BATCH32_CPU_THREADS4; joint signature pending; provisional start authorized by user 2026-11-18",
+      "new": "batch 32 carried over; retry joint sign-off pending"
+    },
+    {
+      "field": "change_evidence",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "required_39_original_sha256": null,
+        "independent_recalculation_sha256": "52bf370b3279cf6c3d8ed150dd13d9bb88cebb7c655b058d113cfd5a360cdb72",
+        "parameter_table_sha256": "fa99d1664cf441a959ff7625d83e37997bd0288118a808dfc7c7452a482e53b5"
+      }
+    },
+    {
+      "field": "clouds.settings.probability",
+      "old_present": true,
+      "new_present": true,
+      "old": 0.5,
+      "new": 0.3
+    },
+    {
+      "field": "delivery.protocol",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/P2_eval_contract_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry_REVIEW.json"
+    },
+    {
+      "field": "delivery.scope",
+      "old_present": true,
+      "new_present": true,
+      "old": "P2_PRE3000_ATOMIC10_PROVISIONAL_20261118",
+      "new": "P2_PRE3000_MAINB_RETRY_20261119_V1"
+    },
+    {
+      "field": "execution_allowed",
+      "old_present": true,
+      "new_present": true,
+      "old": true,
+      "new": false
+    },
+    {
+      "field": "freeze_status",
+      "old_present": true,
+      "new_present": true,
+      "old": "PROVISIONAL_USER_AUTHORIZED_PENDING_RUAN_SIGNATURE",
+      "new": "DRAFT_NOT_APPROVED_NOT_SIGNED"
+    },
+    {
+      "field": "frozen",
+      "old_present": true,
+      "new_present": true,
+      "old": true,
+      "new": false
+    },
+    {
+      "field": "groups_core",
+      "old_present": true,
+      "new_present": false,
+      "old": [
+        "A",
+        "D",
+        "B_ind",
+        "B_ind+D",
+        "B_ovl",
+        "B_ovl+D",
+        "G"
+      ],
+      "new": null
+    },
+    {
+      "field": "matrix_note",
+      "old_present": true,
+      "new_present": false,
+      "old": "核心7组×3种子=21次；B_mul仅20261113一次；全部100 epochs；core与B_mul使用两个不同输出根。",
+      "new": null
+    },
+    {
+      "field": "planned_P2_runs",
+      "old_present": true,
+      "new_present": false,
+      "old": 22,
+      "new": null
+    },
+    {
+      "field": "provisional_authorization",
+      "old_present": true,
+      "new_present": false,
+      "old": {
+        "authorized_by": "高辉（项目执行方）",
+        "authorized_at": "2026-11-18T02:25:00+08:00",
+        "instruction": "用户明确指示：生成待签署协议候选，然后启动训练；后续由用户单独取得阮同意。",
+        "joint_signature": false,
+        "ruan_consent": "PENDING",
+        "note": "本文件不是共同冻结协议。frozen=true 仅为运行器加载所必需，含义是本次临时执行的配置固定；checkpoint 会同时记录 runtime_protocol_sha256 与 delivery protocol SHA256，便于后续补签或重跑判定。"
+      },
+      "new": null
+    },
+    {
+      "field": "retry_plan",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "allowed_group_seed_pairs": [
+          [
+            "B_ind",
+            20261113
+          ],
+          [
+            "B_ind",
+            20261114
+          ],
+          [
+            "B_ind",
+            20261115
+          ]
+        ],
+        "fresh_initialization": true,
+        "reuse_results_only": [
+          "A",
+          "G",
+          "D"
+        ],
+        "output_root": "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train",
+        "run_dirs": [
+          "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train/B_ind_seed20261113",
+          "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train/B_ind_seed20261114",
+          "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train/B_ind_seed20261115"
+        ],
+        "no_third_run": true
+      }
+    },
+    {
+      "field": "stage",
+      "old_present": true,
+      "new_present": true,
+      "old": "p2_pre3000_atomic10_provisional_20261118",
+      "new": "p2_pre3000_mainB_retry_20261119_v1"
+    },
+    {
+      "field": "version",
+      "old_present": true,
+      "new_present": true,
+      "old": "P2_PRE3000_ATOMIC10_PROVISIONAL_20261118",
+      "new": "P2_PRE3000_MAINB_RETRY_20261119_V1"
+    }
+  ],
+  "P2_eval_wrapper_mainB_retry_REVIEW.json": [
+    {
+      "field": "authorization.authorized_at",
+      "old_present": true,
+      "new_present": false,
+      "old": "2026-11-18T02:25:00+08:00",
+      "new": null
+    },
+    {
+      "field": "authorization.authorized_by",
+      "old_present": true,
+      "new_present": false,
+      "old": "高辉（项目执行方）",
+      "new": null
+    },
+    {
+      "field": "authorization.joint_confirmation_ref",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "authorization.leader_written_approval_ref",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "authorization.note",
+      "old_present": true,
+      "new_present": false,
+      "old": "临时执行；用户明确表示后续单独取得阮同意。",
+      "new": null
+    },
+    {
+      "field": "authorization.ruan_consent",
+      "old_present": true,
+      "new_present": false,
+      "old": "PENDING",
+      "new": null
+    },
+    {
+      "field": "authorization.signed",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": false
+    },
+    {
+      "field": "execution_allowed",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": false
+    },
+    {
+      "field": "note",
+      "old_present": true,
+      "new_present": true,
+      "old": "这是高辉执行侧为临时 P2 训练创建的交付哈希包装器，不是阮签署的 P2 正式评价合同。frozen=false、P2_allowed=false。checkpoint provenance 会记录本文件 SHA256；若阮最终合同字节不同，正式评估前需按最终合同核对或重跑受影响作业。",
+      "new": "重试训练血缘包装器草案；保留兼容 version。组长批准、双方签字和预检完成后方可启用。"
+    },
+    {
+      "field": "revision",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "P2_PRE3000_MAINB_RETRY_20261119_V1"
+    },
+    {
+      "field": "scope",
+      "old_present": true,
+      "new_present": true,
+      "old": "P2_PRE3000_ATOMIC10_PROVISIONAL_20261118",
+      "new": "P2_PRE3000_MAINB_RETRY_20261119_V1"
+    },
+    {
+      "field": "stage",
+      "old_present": true,
+      "new_present": true,
+      "old": "p2_pre3000_atomic10_provisional_20261118",
+      "new": "p2_pre3000_mainB_retry_20261119_v1"
+    },
+    {
+      "field": "status",
+      "old_present": true,
+      "new_present": true,
+      "old": "PROVISIONAL_NOT_RUAN_SIGNED",
+      "new": "DRAFT_NOT_APPROVED_NOT_SIGNED"
+    }
+  ],
+  "P2_eval_contract_mainB_retry_v3_REVIEW.json": [
+    {
+      "field": "P2_allowed",
+      "old_present": true,
+      "new_present": true,
+      "old": true,
+      "new": false
+    },
+    {
+      "field": "allowed_group_seed_pairs",
+      "old_present": true,
+      "new_present": true,
+      "old": [
+        [
+          "A",
+          20261113
+        ],
+        [
+          "D",
+          20261113
+        ],
+        [
+          "B_ind",
+          20261113
+        ],
+        [
+          "B_ind_D",
+          20261113
+        ],
+        [
+          "B_ovl",
+          20261113
+        ],
+        [
+          "B_ovl_D",
+          20261113
+        ],
+        [
+          "G",
+          20261113
+        ],
+        [
+          "A",
+          20261114
+        ],
+        [
+          "D",
+          20261114
+        ],
+        [
+          "B_ind",
+          20261114
+        ],
+        [
+          "B_ind_D",
+          20261114
+        ],
+        [
+          "B_ovl",
+          20261114
+        ],
+        [
+          "B_ovl_D",
+          20261114
+        ],
+        [
+          "G",
+          20261114
+        ],
+        [
+          "A",
+          20261115
+        ],
+        [
+          "D",
+          20261115
+        ],
+        [
+          "B_ind",
+          20261115
+        ],
+        [
+          "B_ind_D",
+          20261115
+        ],
+        [
+          "B_ovl",
+          20261115
+        ],
+        [
+          "B_ovl_D",
+          20261115
+        ],
+        [
+          "G",
+          20261115
+        ],
+        [
+          "B_mul",
+          20261113
+        ]
+      ],
+      "new": [
+        [
+          "B_ind",
+          20261113
+        ],
+        [
+          "B_ind",
+          20261114
+        ],
+        [
+          "B_ind",
+          20261115
+        ]
+      ]
+    },
+    {
+      "field": "authorization.by",
+      "old_present": true,
+      "new_present": false,
+      "old": "阮业诚",
+      "new": null
+    },
+    {
+      "field": "authorization.instruction",
+      "old_present": true,
+      "new_present": false,
+      "old": "P2文件仍是临时包装器，需要接成正式评估合同（帮我正式评估啊）",
+      "new": null
+    },
+    {
+      "field": "authorization.joint_confirmation_ref",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "authorization.leader_written_approval_ref",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "authorization.scope",
+      "old_present": true,
+      "new_present": false,
+      "old": "fixed validation evaluation of completed P2 100-epoch checkpoints; no training or official test authorization",
+      "new": null
+    },
+    {
+      "field": "authorization.signed",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": false
+    },
+    {
+      "field": "authorization.status",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "DRAFT_NOT_APPROVED_NOT_SIGNED"
+    },
+    {
+      "field": "completion_rule",
+      "old_present": true,
+      "new_present": true,
+      "old": "Partial matrix may be reported as per-seed validation results only. No three-seed gate or complete P2 success until all required cells exist.",
+      "new": "三粒旧种子齐全才可给重试三种子判定；缺失或 NA 不放行；仅验证集。"
+    },
+    {
+      "field": "contract_revision",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "v3-mainB-retry-REVIEW-20261119"
+    },
+    {
+      "field": "execution_allowed",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": false
+    },
+    {
+      "field": "frozen",
+      "old_present": true,
+      "new_present": true,
+      "old": true,
+      "new": false
+    },
+    {
+      "field": "retry_output_root",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/validation/main"
+    },
+    {
+      "field": "runtime_configs.A",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_ind",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_ind_D",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_mul",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_ovl",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_ovl_D",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.D",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.G",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "scope",
+      "old_present": true,
+      "new_present": true,
+      "old": "P2_PRE3000_ATOMIC10_FORMAL_VALIDATION_20261118",
+      "new": "P2_PRE3000_MAINB_RETRY_20261119_V1_VALIDATION_MAIN"
+    },
+    {
+      "field": "stage_mapping.explanation",
+      "old_present": true,
+      "new_present": true,
+      "old": "Original training stage remains in checkpoint lineage; native evaluator uses the already frozen asset namespace without renaming any asset.",
+      "new": "新 B_ind 权重使用本轮训练 stage/scope；场景沿用旧冻结 validation 资产及旧 stage。A/G/D 按旧归档复用。"
+    },
+    {
+      "field": "stage_mapping.training_checkpoint_stage",
+      "old_present": true,
+      "new_present": true,
+      "old": "p2_pre3000_atomic10_provisional_20261118",
+      "new": "p2_pre3000_mainB_retry_20261119_v1"
+    },
+    {
+      "field": "training_delivery.confirmation_path",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/ruan_countersigned_20261118_v1/02_阮业诚协议冻结确认.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/joint_ack_SIGNED.json"
+    },
+    {
+      "field": "training_delivery.confirmation_sha256",
+      "old_present": true,
+      "new_present": true,
+      "old": "e1b6687a237f44786bbe1191967811ce4c5a37ed24da3b123934edc1eee4b253",
+      "new": null
+    },
+    {
+      "field": "training_delivery.path",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/P2_eval_contract_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry_REVIEW.json"
+    },
+    {
+      "field": "training_delivery.runtime_path",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "training_delivery.runtime_sha256",
+      "old_present": true,
+      "new_present": true,
+      "old": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a",
+      "new": "e26db9b29d2a3fb836ccdf1abb3248583092cb0433a8555524818c03c9cef196"
+    },
+    {
+      "field": "training_delivery.sha256",
+      "old_present": true,
+      "new_present": true,
+      "old": "1e48b94ab5ed486e12f411cefee1a784b396f1cbd6a4524ec07ef264217e6118",
+      "new": "6e652265bc952369dd2baa39638c6a620875d54a0be07a3726a8e202d900c423"
+    }
+  ],
+  "P2_derived_contract_mainB_retry_v3_REVIEW.json": [
+    {
+      "field": "P2_allowed",
+      "old_present": true,
+      "new_present": true,
+      "old": true,
+      "new": false
+    },
+    {
+      "field": "allowed_group_seed_pairs",
+      "old_present": true,
+      "new_present": true,
+      "old": [
+        [
+          "A",
+          20261113
+        ],
+        [
+          "D",
+          20261113
+        ],
+        [
+          "B_ind",
+          20261113
+        ],
+        [
+          "B_ind_D",
+          20261113
+        ],
+        [
+          "B_ovl",
+          20261113
+        ],
+        [
+          "B_ovl_D",
+          20261113
+        ],
+        [
+          "G",
+          20261113
+        ],
+        [
+          "A",
+          20261114
+        ],
+        [
+          "D",
+          20261114
+        ],
+        [
+          "B_ind",
+          20261114
+        ],
+        [
+          "B_ind_D",
+          20261114
+        ],
+        [
+          "B_ovl",
+          20261114
+        ],
+        [
+          "B_ovl_D",
+          20261114
+        ],
+        [
+          "G",
+          20261114
+        ],
+        [
+          "A",
+          20261115
+        ],
+        [
+          "D",
+          20261115
+        ],
+        [
+          "B_ind",
+          20261115
+        ],
+        [
+          "B_ind_D",
+          20261115
+        ],
+        [
+          "B_ovl",
+          20261115
+        ],
+        [
+          "B_ovl_D",
+          20261115
+        ],
+        [
+          "G",
+          20261115
+        ],
+        [
+          "B_mul",
+          20261113
+        ]
+      ],
+      "new": [
+        [
+          "B_ind",
+          20261113
+        ],
+        [
+          "B_ind",
+          20261114
+        ],
+        [
+          "B_ind",
+          20261115
+        ]
+      ]
+    },
+    {
+      "field": "authorization.by",
+      "old_present": true,
+      "new_present": false,
+      "old": "阮业诚",
+      "new": null
+    },
+    {
+      "field": "authorization.instruction",
+      "old_present": true,
+      "new_present": false,
+      "old": "P2文件仍是临时包装器，需要接成正式评估合同（帮我正式评估啊）",
+      "new": null
+    },
+    {
+      "field": "authorization.joint_confirmation_ref",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "authorization.leader_written_approval_ref",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": null
+    },
+    {
+      "field": "authorization.scope",
+      "old_present": true,
+      "new_present": false,
+      "old": "fixed validation evaluation of completed P2 100-epoch checkpoints; no training or official test authorization",
+      "new": null
+    },
+    {
+      "field": "authorization.signed",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": false
+    },
+    {
+      "field": "authorization.status",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "DRAFT_NOT_APPROVED_NOT_SIGNED"
+    },
+    {
+      "field": "completion_rule",
+      "old_present": true,
+      "new_present": true,
+      "old": "Partial matrix may be reported as per-seed validation results only. No three-seed gate or complete P2 success until all required cells exist.",
+      "new": "三粒旧种子齐全才可给重试三种子判定；缺失或 NA 不放行；仅验证集。"
+    },
+    {
+      "field": "contract_revision",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "v3-mainB-retry-REVIEW-20261119"
+    },
+    {
+      "field": "execution_allowed",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": false
+    },
+    {
+      "field": "frozen",
+      "old_present": true,
+      "new_present": true,
+      "old": true,
+      "new": false
+    },
+    {
+      "field": "retry_output_root",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/validation/derived"
+    },
+    {
+      "field": "runtime_configs.A",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_ind",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_ind_D",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_mul",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_ovl",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.B_ovl_D",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.D",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "runtime_configs.G",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "scope",
+      "old_present": true,
+      "new_present": true,
+      "old": "P2_PRE3000_ATOMIC10_FORMAL_VALIDATION_20261118",
+      "new": "P2_PRE3000_MAINB_RETRY_20261119_V1_VALIDATION_DERIVED"
+    },
+    {
+      "field": "stage_mapping.explanation",
+      "old_present": true,
+      "new_present": true,
+      "old": "Original training stage remains in checkpoint lineage; native evaluator uses the already frozen asset namespace without renaming any asset.",
+      "new": "新 B_ind 权重使用本轮训练 stage/scope；场景沿用旧冻结 validation 资产及旧 stage。A/G/D 按旧归档复用。"
+    },
+    {
+      "field": "stage_mapping.training_checkpoint_stage",
+      "old_present": true,
+      "new_present": true,
+      "old": "p2_pre3000_atomic10_provisional_20261118",
+      "new": "p2_pre3000_mainB_retry_20261119_v1"
+    },
+    {
+      "field": "training_delivery.confirmation_path",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/ruan_countersigned_20261118_v1/02_阮业诚协议冻结确认.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/joint_ack_SIGNED.json"
+    },
+    {
+      "field": "training_delivery.confirmation_sha256",
+      "old_present": true,
+      "new_present": true,
+      "old": "e1b6687a237f44786bbe1191967811ce4c5a37ed24da3b123934edc1eee4b253",
+      "new": null
+    },
+    {
+      "field": "training_delivery.path",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/P2_eval_contract_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry_REVIEW.json"
+    },
+    {
+      "field": "training_delivery.runtime_path",
+      "old_present": true,
+      "new_present": true,
+      "old": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "field": "training_delivery.runtime_sha256",
+      "old_present": true,
+      "new_present": true,
+      "old": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a",
+      "new": "e26db9b29d2a3fb836ccdf1abb3248583092cb0433a8555524818c03c9cef196"
+    },
+    {
+      "field": "training_delivery.sha256",
+      "old_present": true,
+      "new_present": true,
+      "old": "1e48b94ab5ed486e12f411cefee1a784b396f1cbd6a4524ec07ef264217e6118",
+      "new": "6e652265bc952369dd2baa39638c6a620875d54a0be07a3726a8e202d900c423"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "protocol": "step3_160k_fastcheck_v1",
+  "split": "validation",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "val_manifest": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/val_2000.csv",
+  "samples": 2000,
+  "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/fastcheck/CACstar14_stage1_80k.pt",
+  "checkpoint_sha256": "bf0450b06f96481112729501ecf175bbceb8a0af72c7ea8b557a2f9d06625f7e",
+  "group": "CAC",
+  "seed": 20261114,
+  "epoch": 16,
+  "global_step": 80096,
+  "S0": 70.653,
+  "F_cloud": 70.075,
+  "S0_planted": 56.347,
+  "elapsed_seconds": 1347.6,
+  "ref_model": "A14",
+  "ref_S0": 70.124,
+  "delta_vs_ref_pp": 0.529
+}

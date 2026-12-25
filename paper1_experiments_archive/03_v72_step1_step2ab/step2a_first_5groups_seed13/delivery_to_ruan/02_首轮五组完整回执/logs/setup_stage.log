@@ -1,0 +1,10 @@
+2026-11-30T17:04:07Z SETUP
+Cloning into '/home/ubuntu/paper1-v72/step2a_seed20261113/repo'...
+cloud_haze_v2.py: OK
+train_20k.csv: OK
+val_2000.csv: OK
+validation_manifest.csv: OK
+norm_stats.json: OK
+train_parent.csv: OK
+2026-11-30T17:04:21Z DATA_STAGING
+2026-11-30T17:08:48Z DATA_VERIFIED_20000_19661

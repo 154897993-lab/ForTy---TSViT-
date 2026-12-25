@@ -1,0 +1,18 @@
+{
+  "case": {
+    "id": "depthwise_zero_w1",
+    "architecture": "depthwise_zero",
+    "boundary_weight": 1
+  },
+  "seed": 20261115,
+  "completed_epochs": 100,
+  "best_epoch": 76,
+  "macro_f1": 0.7129604637776468,
+  "forest_macro_f1": 0.569427256477978,
+  "miou": 0.578118135591204,
+  "boundary_miou": 0.3498836551015712,
+  "best_sha256": "68e1c02b89ac18b344df77b6dfff7add1324e5775c9cabe505fb7dda9078418e",
+  "last_sha256": "a4d7b7d930be77ad02c1e245522de5db13d741f9d082629e7b3ba0e23da52339",
+  "initial_trunk_sha256": "c39ae28929e1efa6df3c69d73bfa76a214d9c94b8b1f894e2b8b71626dd70f13",
+  "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_followup_20261119_v1/runs/depthwise_zero_w1_seed20261115"
+}

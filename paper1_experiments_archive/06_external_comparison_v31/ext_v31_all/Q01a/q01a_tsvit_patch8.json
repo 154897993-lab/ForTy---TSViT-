@@ -1,0 +1,53 @@
+{
+  "patch_size": 8,
+  "warmup_steps": 50,
+  "timed_steps": 200,
+  "micro_batch_size": 8,
+  "grad_accum": 4,
+  "eff_batch_size": 32,
+  "samples_per_s": 29.941690107436358,
+  "sec_per_optimizer_step": 1.0687439448200167,
+  "timed_seconds": 213.74878896400332,
+  "timed_samples": 6400,
+  "loss_first": 4.286164283752441,
+  "loss_last": 3.5591821670532227,
+  "loss_finite": true,
+  "peak_vram_allocated_mb": 2397.734375,
+  "peak_vram_reserved_mb": 2624.0,
+  "host_memory_peak": {
+    "vmhwm_gb": 1.7357330322265625
+  },
+  "torch_peak_vram_allocated_gb": 2.3415374755859375,
+  "params": {
+    "total": 1182144,
+    "total_m": 1.182144
+  },
+  "model_config": {
+    "model": "TSViTSeasonDense",
+    "official_repo": "michaeltrs/DeepSatModels",
+    "official_commit": "53e655936be088522ec419b3ead38684c20ae1ec",
+    "adaptation": "official TSViTdense.TSViT architecture; only date encoding replaced by fixed four-season nn.Embedding(4,dim) (no day-of-year features, no dummy date channel)",
+    "img_res": 128,
+    "patch_size": 8,
+    "num_classes": 8,
+    "max_seq_len": 4,
+    "num_channels": 10,
+    "dim": 128,
+    "temporal_depth": 4,
+    "spatial_depth": 4,
+    "heads": 4,
+    "dim_head": 32,
+    "mlp_dim": 256,
+    "dropout": 0.1,
+    "emb_dropout": 0.1,
+    "pool": "cls"
+  },
+  "protocol": {
+    "precision": "bfloat16 autocast",
+    "optimizer": "AdamW(lr=5e-4, wd=0.01)",
+    "scheduler": "warmup 3ep + cosine to 5e-6 (15,625 total steps)",
+    "dataloader": "real train_20k DataLoader batch=8 shuffle, num_workers=2, prefetch_factor=1, persistent_workers=False, pin_memory=False",
+    "step": "4 micro-batches x 8 = eff_bs 32 distinct samples; dual view clean+cloud; CE_V(clean)+CE_V(cloud); one optimizer step; wall time includes data loading",
+    "gpu_sync": "torch.cuda.synchronize() before/after timed 200 steps"
+  }
+}

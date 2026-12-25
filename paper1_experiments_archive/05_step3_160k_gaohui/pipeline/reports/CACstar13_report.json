@@ -1,0 +1,21 @@
+{
+  "model": "CACstar13",
+  "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar13_ft/epoch_5.pt",
+  "checkpoint_sha256": "178b0f9de2708bd98949b9c8153018b4b2278cdcdbdb969220e4c8adeb0d2e85",
+  "split": "validation",
+  "official_test_accessed": false,
+  "S0": 70.522,
+  "A_model": "A13",
+  "A_S0": 70.032,
+  "delta_S0_pp": 0.49,
+  "F_cloud": 69.266,
+  "F_cloud_gate_58.5": true,
+  "SCG": 65.226,
+  "SCG_blocks": 4989,
+  "SCG_gate_52.0": true,
+  "A_plus_R_F_cloud": null,
+  "F_cloud_gate_A_plus_R_1.5": null,
+  "F_cloud_extra_gate_pending": "F_cloud >= A+R_160k + 1.5 pp (A+R_160k not yet available)",
+  "eval_summary": "/home/ubuntu/paper1-v72/step3_160k_gaohui/eval/CACstar13_ep5/eval_summary.json",
+  "timestamp_utc": "2026-12-08T16:27:46+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "model": "Adapter13",
+  "protocol": "step3_160k_track1_first_eval_v1.1",
+  "split": "validation",
+  "official_test_accessed": false,
+  "S0": 70.032,
+  "A13_S0": 70.032,
+  "delta_S0_pp": 0.0,
+  "F_cloud": 66.739,
+  "SCG": 62.626,
+  "gates": {
+    "delta_S0_vs_A13_ge_-0.10_pp": true,
+    "F_cloud_ge_58.5": true,
+    "SCG_ge_52.0": true
+  },
+  "PASS_ALL": true,
+  "F_cloud_extra_gate_pending": "F_cloud >= A+R_160k + 1.5 pp (A+R_160k not yet available)",
+  "eval_summary": "/home/ubuntu/paper1-v72/step3_160k_gaohui/eval/Adapter13_ep24/eval_summary.json",
+  "scg_check": "/home/ubuntu/paper1-v72/step3_160k_gaohui/scg/Adapter13_ep24/scg_interface_check.json",
+  "timestamp_utc": "2026-12-07T07:54:12+00:00"
+}

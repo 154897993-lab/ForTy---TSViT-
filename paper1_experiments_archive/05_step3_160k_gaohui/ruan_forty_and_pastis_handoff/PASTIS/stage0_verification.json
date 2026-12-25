@@ -1,0 +1,11 @@
+{
+  "stage": "data",
+  "status": "verified_for_G0_review",
+  "cache_hashes_verified": 2433,
+  "all_44_channel_inputs": true,
+  "finite": true,
+  "train_only_fold_norms_recomputed": 5,
+  "sealed_fold_test_manifests": 5,
+  "pastis_test_evaluated": false,
+  "forty_official_test_accessed": false
+}

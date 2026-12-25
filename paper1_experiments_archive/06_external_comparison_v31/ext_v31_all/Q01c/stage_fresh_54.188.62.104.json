@@ -1,0 +1,45 @@
+{
+  "task": "stage_fresh_server_wave2",
+  "generated_utc": "2026-12-17T04:15:07Z",
+  "hostname": "ip-172-31-17-24",
+  "out": "/home/ubuntu/paper1-v72/ext_v31_all",
+  "nvme": "/opt/dlami/nvme/ext_v31_all",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "pastis_test_accessed": false,
+  "free_gb_before": {
+    "nvme": 216.4577980041504,
+    "root": 6.748966217041016
+  },
+  "weights": {
+    "DualSup13": "5c8159d9254fba1bff175da18dfde6e4ff02bdb0b32724216040783e67cc50d2",
+    "DualSup14": "5ce24cfed2bb145b41be72d58cc6c3b70cf8cb63d1046f731682f7718816d3b0",
+    "DualSup15": "6718816da097b0ef3218b9824154cef691c078d5359e261c5151ebd9f7e5041b"
+  },
+  "validation": {
+    "files": 1024,
+    "bytes": 23188992000,
+    "dir": "/opt/dlami/nvme/ext_v31_all/data_root/validation",
+    "md5_verified_all_against_etag": true
+  },
+  "train": {
+    "files": 1024,
+    "bytes": 189150105600,
+    "dir": "/opt/dlami/nvme/ext_v31_all/data_root/train",
+    "md5_verified_all_against_etag": true
+  },
+  "manifests": {
+    "train_parent.csv": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "val_2000.csv": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "train_20k.csv": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+    "validation_manifest.csv": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats.json": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0"
+  },
+  "free_gb_after": {
+    "nvme": 18.699459075927734,
+    "root": 6.6013641357421875
+  },
+  "elapsed_seconds": 1946.8707847595215,
+  "completed_utc": "2026-12-17T04:47:34Z"
+}

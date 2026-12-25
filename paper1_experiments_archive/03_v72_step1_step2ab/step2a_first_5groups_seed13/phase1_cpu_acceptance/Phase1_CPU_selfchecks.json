@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "git_head": "7ae2a6f369f4094ce5919dc504323137b80fb342",
+  "purpose": "interface_smoke",
+  "device": "cpu",
+  "official_test_accessed": false,
+  "temporary_files_removed": true,
+  "validation_samples": [
+    30314,
+    98046,
+    119361
+  ],
+  "fixture_manifest_hashes": {
+    "validation": "74c95b51da63031f949a013270cc6093bb08c201c6a5b5c5e0e3ab9eca3f508c",
+    "monitor": "5b3df9d62a2484af4362c00ba1e9977da24dde754ff107e02d56b9c9f17cd9eb",
+    "training_fixture": "e6de7e398a2adaf5c8b127d030ff4e54d6803bb3af9b2ccdbe0549f5b76e1084"
+  },
+  "elapsed_seconds": 201.6,
+  "checks": {
+    "engine_200": {
+      "passed": true,
+      "seconds": 37.9
+    },
+    "legacy_cpu_verify_V0": {
+      "passed": true,
+      "seconds": 18.53
+    },
+    "old_training_path": {
+      "passed": true,
+      "seconds": 7.94
+    },
+    "legacy_real_val_manifest_timing": {
+      "passed": true,
+      "seconds": 7.98
+    },
+    "train_dual_validation_A": {
+      "passed": true,
+      "seconds": 9.55
+    },
+    "train_dual_validation_DualSup": {
+      "passed": true,
+      "seconds": 10.49
+    },
+    "train_dual_validation_CAC": {
+      "passed": true,
+      "seconds": 10.84
+    },
+    "offline_selection": {
+      "passed": true,
+      "seconds": 5.22
+    },
+    "earlier_epoch_tie_break": {
+      "passed": true,
+      "seconds": 5.13
+    },
+    "strict_full_selection_guard": {
+      "passed": true,
+      "seconds": 6.82
+    },
+    "first_batch_parity_32": {
+      "passed": true,
+      "seconds": 12.26
+    },
+    "peer_parity_round_trip": {
+      "passed": true,
+      "seconds": 11.83
+    },
+    "regular_eval_A": {
+      "passed": true,
+      "seconds": 5.55
+    },
+    "regular_eval_DualSup": {
+      "passed": true,
+      "seconds": 5.48
+    },
+    "regular_eval_CAC": {
+      "passed": true,
+      "seconds": 5.44
+    },
+    "A_S0_pred_export": {
+      "passed": true,
+      "samples": 3
+    },
+    "paired_block_bootstrap": {
+      "passed": true,
+      "seconds": 4.32
+    },
+    "paired_Fig3_en": {
+      "passed": true,
+      "seconds": 8.73
+    },
+    "paired_Fig3_zh": {
+      "passed": true,
+      "seconds": 9.71
+    },
+    "external_SCG_real_validation": {
+      "passed": true,
+      "seconds": 6.34
+    },
+    "sealed_split_rejected_before_read": {
+      "passed": true,
+      "seconds": 4.16
+    },
+    "sealed_archive_path_rejected": {
+      "passed": true
+    },
+    "synthetic_formula_and_V0_metric_isolation": {
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,186 @@
+[12:55:59] START Cloud-DualBN scale=20k seed=20261115 params={'total': 1972488, 'bn_affine_total': 5888, 'shared_non_bn': 1966600} train_len=20000 steps/ep=625 total_steps=15625 warmup=625
+[12:57:40] Cloud-DualBN e1 step 100/625 g=100 loss=3.3580 lr=1.616e-04 ce_clean=1.8569 ce_cloud=1.9339
+[12:59:18] Cloud-DualBN e1 step 200/625 g=200 loss=3.4523 lr=3.216e-04 ce_clean=1.7015 ce_cloud=1.7776
+[13:01:03] Cloud-DualBN e1 step 300/625 g=300 loss=2.5501 lr=4.816e-04 ce_clean=1.5945 ce_cloud=1.6726
+[13:02:45] Cloud-DualBN e1 step 400/625 g=400 loss=2.5234 lr=6.416e-04 ce_clean=1.4994 ce_cloud=1.5810
+[13:04:25] Cloud-DualBN e1 step 500/625 g=500 loss=1.8361 lr=8.016e-04 ce_clean=1.4174 ce_cloud=1.5025
+[13:06:04] Cloud-DualBN e1 step 600/625 g=600 loss=2.2981 lr=9.616e-04 ce_clean=1.3526 ce_cloud=1.4400
+[13:06:28] Cloud-DualBN e1 done loss=2.7674 wall=629.4s
+[13:07:44] Cloud-DualBN e2 step 75/625 g=700 loss=2.0512 lr=9.999e-04 ce_clean=0.9694 ce_cloud=1.0663
+[13:09:24] Cloud-DualBN e2 step 175/625 g=800 loss=2.0439 lr=9.997e-04 ce_clean=0.9526 ce_cloud=1.0454
+[13:11:03] Cloud-DualBN e2 step 275/625 g=900 loss=2.0111 lr=9.992e-04 ce_clean=0.9404 ce_cloud=1.0282
+[13:12:43] Cloud-DualBN e2 step 375/625 g=1000 loss=2.4655 lr=9.985e-04 ce_clean=0.9284 ce_cloud=1.0181
+[13:14:24] Cloud-DualBN e2 step 475/625 g=1100 loss=1.8101 lr=9.976e-04 ce_clean=0.9186 ce_cloud=1.0073
+[13:16:04] Cloud-DualBN e2 step 575/625 g=1200 loss=1.7836 lr=9.964e-04 ce_clean=0.9150 ce_cloud=1.0021
+[13:16:54] Cloud-DualBN e2 done loss=1.9090 wall=625.2s
+[13:17:44] Cloud-DualBN e3 step 50/625 g=1300 loss=1.7438 lr=9.951e-04 ce_clean=0.8573 ce_cloud=0.9431
+[13:19:23] Cloud-DualBN e3 step 150/625 g=1400 loss=1.8199 lr=9.935e-04 ce_clean=0.8362 ce_cloud=0.9176
+[13:21:03] Cloud-DualBN e3 step 250/625 g=1500 loss=1.7589 lr=9.917e-04 ce_clean=0.8427 ce_cloud=0.9251
+[13:22:42] Cloud-DualBN e3 step 350/625 g=1600 loss=1.8214 lr=9.897e-04 ce_clean=0.8419 ce_cloud=0.9215
+[13:24:21] Cloud-DualBN e3 step 450/625 g=1700 loss=1.4377 lr=9.875e-04 ce_clean=0.8416 ce_cloud=0.9184
+[13:26:00] Cloud-DualBN e3 step 550/625 g=1800 loss=1.3689 lr=9.851e-04 ce_clean=0.8424 ce_cloud=0.9187
+[13:27:14] Cloud-DualBN e3 done loss=1.7699 wall=620.2s
+[13:27:40] Cloud-DualBN e4 step 25/625 g=1900 loss=2.1642 lr=9.825e-04 ce_clean=0.8315 ce_cloud=0.9129
+[13:29:20] Cloud-DualBN e4 step 125/625 g=2000 loss=1.6463 lr=9.796e-04 ce_clean=0.8243 ce_cloud=0.9056
+[13:30:59] Cloud-DualBN e4 step 225/625 g=2100 loss=1.8733 lr=9.766e-04 ce_clean=0.8323 ce_cloud=0.9086
+[13:32:39] Cloud-DualBN e4 step 325/625 g=2200 loss=2.1127 lr=9.733e-04 ce_clean=0.8251 ce_cloud=0.9004
+[13:34:18] Cloud-DualBN e4 step 425/625 g=2300 loss=2.1915 lr=9.699e-04 ce_clean=0.8284 ce_cloud=0.9020
+[13:35:58] Cloud-DualBN e4 step 525/625 g=2400 loss=1.6323 lr=9.662e-04 ce_clean=0.8276 ce_cloud=0.9015
+[13:37:37] Cloud-DualBN e4 step 625/625 g=2500 loss=2.3529 lr=9.623e-04 ce_clean=0.8264 ce_cloud=0.9006
+[13:37:38] Cloud-DualBN e4 done loss=1.7270 wall=623.7s
+[13:39:18] Cloud-DualBN e5 step 100/625 g=2600 loss=1.5521 lr=9.583e-04 ce_clean=0.8061 ce_cloud=0.8796
+[13:40:58] Cloud-DualBN e5 step 200/625 g=2700 loss=2.1635 lr=9.540e-04 ce_clean=0.8044 ce_cloud=0.8772
+[13:42:37] Cloud-DualBN e5 step 300/625 g=2800 loss=1.6915 lr=9.495e-04 ce_clean=0.8047 ce_cloud=0.8749
+[13:44:17] Cloud-DualBN e5 step 400/625 g=2900 loss=1.5369 lr=9.449e-04 ce_clean=0.8031 ce_cloud=0.8729
+[13:45:57] Cloud-DualBN e5 step 500/625 g=3000 loss=1.9577 lr=9.400e-04 ce_clean=0.8057 ce_cloud=0.8753
+[13:47:36] Cloud-DualBN e5 step 600/625 g=3100 loss=1.4859 lr=9.350e-04 ce_clean=0.8030 ce_cloud=0.8723
+[13:48:02] Cloud-DualBN e5 done loss=1.6740 wall=624.0s
+[13:49:17] Cloud-DualBN e6 step 75/625 g=3200 loss=1.7584 lr=9.297e-04 ce_clean=0.8167 ce_cloud=0.8824
+[13:50:56] Cloud-DualBN e6 step 175/625 g=3300 loss=2.0276 lr=9.243e-04 ce_clean=0.7974 ce_cloud=0.8668
+[13:52:36] Cloud-DualBN e6 step 275/625 g=3400 loss=1.4917 lr=9.187e-04 ce_clean=0.7907 ce_cloud=0.8589
+[13:54:15] Cloud-DualBN e6 step 375/625 g=3500 loss=1.4154 lr=9.129e-04 ce_clean=0.7858 ce_cloud=0.8548
+[13:55:55] Cloud-DualBN e6 step 475/625 g=3600 loss=1.5077 lr=9.070e-04 ce_clean=0.7861 ce_cloud=0.8532
+[13:57:35] Cloud-DualBN e6 step 575/625 g=3700 loss=1.9674 lr=9.008e-04 ce_clean=0.7863 ce_cloud=0.8527
+[13:58:25] Cloud-DualBN e6 done loss=1.6402 wall=623.3s
+[13:59:15] Cloud-DualBN e7 step 50/625 g=3800 loss=1.3822 lr=8.945e-04 ce_clean=0.7809 ce_cloud=0.8499
+[14:00:55] Cloud-DualBN e7 step 150/625 g=3900 loss=1.6625 lr=8.881e-04 ce_clean=0.7817 ce_cloud=0.8460
+[14:02:35] Cloud-DualBN e7 step 250/625 g=4000 loss=1.5038 lr=8.814e-04 ce_clean=0.7848 ce_cloud=0.8498
+[14:04:15] Cloud-DualBN e7 step 350/625 g=4100 loss=1.8006 lr=8.746e-04 ce_clean=0.7857 ce_cloud=0.8516
+[14:05:55] Cloud-DualBN e7 step 450/625 g=4200 loss=1.4853 lr=8.676e-04 ce_clean=0.7843 ce_cloud=0.8488
+[14:07:35] Cloud-DualBN e7 step 550/625 g=4300 loss=1.4710 lr=8.605e-04 ce_clean=0.7773 ce_cloud=0.8407
+[14:08:50] Cloud-DualBN e7 done loss=1.6191 wall=624.8s
+[14:09:16] Cloud-DualBN e8 step 25/625 g=4400 loss=1.5087 lr=8.532e-04 ce_clean=0.7724 ce_cloud=0.8467
+[14:10:55] Cloud-DualBN e8 step 125/625 g=4500 loss=1.4508 lr=8.457e-04 ce_clean=0.7737 ce_cloud=0.8393
+[14:12:34] Cloud-DualBN e8 step 225/625 g=4600 loss=1.4041 lr=8.381e-04 ce_clean=0.7800 ce_cloud=0.8430
+[14:14:13] Cloud-DualBN e8 step 325/625 g=4700 loss=1.8378 lr=8.304e-04 ce_clean=0.7742 ce_cloud=0.8359
+[14:15:53] Cloud-DualBN e8 step 425/625 g=4800 loss=1.5610 lr=8.225e-04 ce_clean=0.7671 ce_cloud=0.8293
+[14:17:32] Cloud-DualBN e8 step 525/625 g=4900 loss=1.5079 lr=8.145e-04 ce_clean=0.7645 ce_cloud=0.8270
+[14:19:12] Cloud-DualBN e8 step 625/625 g=5000 loss=1.1661 lr=8.063e-04 ce_clean=0.7611 ce_cloud=0.8232
+[14:19:12] Cloud-DualBN e8 done loss=1.5843 wall=621.9s
+[14:20:52] Cloud-DualBN e9 step 100/625 g=5100 loss=1.5206 lr=7.980e-04 ce_clean=0.7533 ce_cloud=0.8172
+[14:22:31] Cloud-DualBN e9 step 200/625 g=5200 loss=1.5872 lr=7.896e-04 ce_clean=0.7547 ce_cloud=0.8194
+[14:24:11] Cloud-DualBN e9 step 300/625 g=5300 loss=1.6104 lr=7.811e-04 ce_clean=0.7556 ce_cloud=0.8187
+[14:25:50] Cloud-DualBN e9 step 400/625 g=5400 loss=1.3148 lr=7.724e-04 ce_clean=0.7521 ce_cloud=0.8143
+[14:27:30] Cloud-DualBN e9 step 500/625 g=5500 loss=1.8143 lr=7.636e-04 ce_clean=0.7503 ce_cloud=0.8107
+[14:29:10] Cloud-DualBN e9 step 600/625 g=5600 loss=2.1879 lr=7.547e-04 ce_clean=0.7502 ce_cloud=0.8099
+[14:29:35] Cloud-DualBN e9 done loss=1.5597 wall=622.8s
+[14:30:50] Cloud-DualBN e10 step 75/625 g=5700 loss=1.4707 lr=7.457e-04 ce_clean=0.7307 ce_cloud=0.7920
+[14:32:30] Cloud-DualBN e10 step 175/625 g=5800 loss=1.6281 lr=7.366e-04 ce_clean=0.7362 ce_cloud=0.7924
+[14:34:10] Cloud-DualBN e10 step 275/625 g=5900 loss=1.7769 lr=7.274e-04 ce_clean=0.7408 ce_cloud=0.7967
+[14:35:50] Cloud-DualBN e10 step 375/625 g=6000 loss=1.4747 lr=7.181e-04 ce_clean=0.7410 ce_cloud=0.7959
+[14:37:30] Cloud-DualBN e10 step 475/625 g=6100 loss=1.2803 lr=7.087e-04 ce_clean=0.7368 ce_cloud=0.7920
+[14:39:10] Cloud-DualBN e10 step 575/625 g=6200 loss=1.5436 lr=6.992e-04 ce_clean=0.7364 ce_cloud=0.7918
+[14:40:01] Cloud-DualBN e10 done loss=1.5290 wall=626.1s
+[14:40:51] Cloud-DualBN e11 step 50/625 g=6300 loss=1.3942 lr=6.896e-04 ce_clean=0.7302 ce_cloud=0.7882
+[14:42:31] Cloud-DualBN e11 step 150/625 g=6400 loss=1.3677 lr=6.800e-04 ce_clean=0.7241 ce_cloud=0.7837
+[14:44:11] Cloud-DualBN e11 step 250/625 g=6500 loss=1.5819 lr=6.702e-04 ce_clean=0.7235 ce_cloud=0.7812
+[14:45:50] Cloud-DualBN e11 step 350/625 g=6600 loss=1.4136 lr=6.604e-04 ce_clean=0.7244 ce_cloud=0.7814
+[14:47:30] Cloud-DualBN e11 step 450/625 g=6700 loss=1.3869 lr=6.505e-04 ce_clean=0.7276 ce_cloud=0.7837
+[14:49:09] Cloud-DualBN e11 step 550/625 g=6800 loss=1.5592 lr=6.406e-04 ce_clean=0.7241 ce_cloud=0.7796
+[14:50:23] Cloud-DualBN e11 done loss=1.5068 wall=622.2s
+[14:50:49] Cloud-DualBN e12 step 25/625 g=6900 loss=1.7316 lr=6.306e-04 ce_clean=0.7057 ce_cloud=0.7557
+[14:52:28] Cloud-DualBN e12 step 125/625 g=7000 loss=1.6876 lr=6.206e-04 ce_clean=0.7069 ce_cloud=0.7613
+[14:54:07] Cloud-DualBN e12 step 225/625 g=7100 loss=1.4971 lr=6.105e-04 ce_clean=0.7087 ce_cloud=0.7615
+[14:55:46] Cloud-DualBN e12 step 325/625 g=7200 loss=1.5975 lr=6.003e-04 ce_clean=0.7138 ce_cloud=0.7677
+[14:57:26] Cloud-DualBN e12 step 425/625 g=7300 loss=1.9059 lr=5.901e-04 ce_clean=0.7156 ce_cloud=0.7699
+[14:59:05] Cloud-DualBN e12 step 525/625 g=7400 loss=1.1633 lr=5.799e-04 ce_clean=0.7168 ce_cloud=0.7704
+[15:00:44] Cloud-DualBN e12 step 625/625 g=7500 loss=1.2023 lr=5.696e-04 ce_clean=0.7183 ce_cloud=0.7712
+[15:00:44] Cloud-DualBN e12 done loss=1.4895 wall=621.0s
+[15:02:24] Cloud-DualBN e13 step 100/625 g=7600 loss=1.2674 lr=5.593e-04 ce_clean=0.6968 ce_cloud=0.7493
+[15:04:03] Cloud-DualBN e13 step 200/625 g=7700 loss=1.4961 lr=5.490e-04 ce_clean=0.6915 ce_cloud=0.7437
+[15:05:43] Cloud-DualBN e13 step 300/625 g=7800 loss=1.7003 lr=5.387e-04 ce_clean=0.7032 ce_cloud=0.7542
+[15:07:23] Cloud-DualBN e13 step 400/625 g=7900 loss=1.0788 lr=5.283e-04 ce_clean=0.7069 ce_cloud=0.7577
+[15:09:02] Cloud-DualBN e13 step 500/625 g=8000 loss=1.4558 lr=5.180e-04 ce_clean=0.7066 ce_cloud=0.7575
+[15:10:41] Cloud-DualBN e13 step 600/625 g=8100 loss=1.5430 lr=5.076e-04 ce_clean=0.7090 ce_cloud=0.7593
+[15:11:06] Cloud-DualBN e13 done loss=1.4674 wall=621.5s
+[15:12:21] Cloud-DualBN e14 step 75/625 g=8200 loss=1.3899 lr=4.972e-04 ce_clean=0.6941 ce_cloud=0.7375
+[15:14:01] Cloud-DualBN e14 step 175/625 g=8300 loss=1.2416 lr=4.869e-04 ce_clean=0.6975 ce_cloud=0.7440
+[15:15:40] Cloud-DualBN e14 step 275/625 g=8400 loss=1.5568 lr=4.765e-04 ce_clean=0.7003 ce_cloud=0.7481
+[15:17:22] Cloud-DualBN e14 step 375/625 g=8500 loss=1.2799 lr=4.662e-04 ce_clean=0.7006 ce_cloud=0.7502
+[15:19:02] Cloud-DualBN e14 step 475/625 g=8600 loss=1.8077 lr=4.558e-04 ce_clean=0.7021 ce_cloud=0.7526
+[15:20:41] Cloud-DualBN e14 step 575/625 g=8700 loss=1.5954 lr=4.455e-04 ce_clean=0.7019 ce_cloud=0.7519
+[15:21:32] Cloud-DualBN e14 done loss=1.4538 wall=625.7s
+[15:22:22] Cloud-DualBN e15 step 50/625 g=8800 loss=1.4253 lr=4.353e-04 ce_clean=0.7224 ce_cloud=0.7689
+[15:24:02] Cloud-DualBN e15 step 150/625 g=8900 loss=1.4575 lr=4.250e-04 ce_clean=0.7036 ce_cloud=0.7529
+[15:25:41] Cloud-DualBN e15 step 250/625 g=9000 loss=1.2804 lr=4.148e-04 ce_clean=0.6975 ce_cloud=0.7454
+[15:27:20] Cloud-DualBN e15 step 350/625 g=9100 loss=1.2914 lr=4.046e-04 ce_clean=0.6980 ce_cloud=0.7467
+[15:29:00] Cloud-DualBN e15 step 450/625 g=9200 loss=1.1624 lr=3.945e-04 ce_clean=0.6972 ce_cloud=0.7451
+[15:30:40] Cloud-DualBN e15 step 550/625 g=9300 loss=1.3393 lr=3.844e-04 ce_clean=0.6940 ce_cloud=0.7423
+[15:31:55] Cloud-DualBN e15 done loss=1.4330 wall=623.0s
+[15:32:21] Cloud-DualBN e16 step 25/625 g=9400 loss=1.2031 lr=3.744e-04 ce_clean=0.6693 ce_cloud=0.7080
+[15:34:00] Cloud-DualBN e16 step 125/625 g=9500 loss=1.3610 lr=3.644e-04 ce_clean=0.6783 ce_cloud=0.7208
+[15:35:40] Cloud-DualBN e16 step 225/625 g=9600 loss=1.4372 lr=3.545e-04 ce_clean=0.6935 ce_cloud=0.7367
+[15:37:18] Cloud-DualBN e16 step 325/625 g=9700 loss=1.7809 lr=3.447e-04 ce_clean=0.6875 ce_cloud=0.7320
+[15:38:58] Cloud-DualBN e16 step 425/625 g=9800 loss=1.1661 lr=3.349e-04 ce_clean=0.6855 ce_cloud=0.7298
+[15:40:37] Cloud-DualBN e16 step 525/625 g=9900 loss=1.3419 lr=3.252e-04 ce_clean=0.6829 ce_cloud=0.7278
+[15:42:16] Cloud-DualBN e16 step 625/625 g=10000 loss=1.3817 lr=3.156e-04 ce_clean=0.6833 ce_cloud=0.7287
+[15:42:17] Cloud-DualBN e16 done loss=1.4120 wall=622.0s
+[15:43:57] Cloud-DualBN e17 step 100/625 g=10100 loss=1.2557 lr=3.060e-04 ce_clean=0.6848 ce_cloud=0.7289
+[15:45:37] Cloud-DualBN e17 step 200/625 g=10200 loss=1.2976 lr=2.966e-04 ce_clean=0.6801 ce_cloud=0.7254
+[15:47:16] Cloud-DualBN e17 step 300/625 g=10300 loss=1.3328 lr=2.872e-04 ce_clean=0.6769 ce_cloud=0.7212
+[15:48:57] Cloud-DualBN e17 step 400/625 g=10400 loss=1.5184 lr=2.780e-04 ce_clean=0.6764 ce_cloud=0.7199
+[15:50:36] Cloud-DualBN e17 step 500/625 g=10500 loss=1.3465 lr=2.688e-04 ce_clean=0.6777 ce_cloud=0.7219
+[15:52:16] Cloud-DualBN e17 step 600/625 g=10600 loss=1.3030 lr=2.597e-04 ce_clean=0.6766 ce_cloud=0.7201
+[15:52:41] Cloud-DualBN e17 done loss=1.3969 wall=624.2s
+[15:53:56] Cloud-DualBN e18 step 75/625 g=10700 loss=1.3439 lr=2.508e-04 ce_clean=0.6747 ce_cloud=0.7180
+[15:55:36] Cloud-DualBN e18 step 175/625 g=10800 loss=1.6540 lr=2.420e-04 ce_clean=0.6722 ce_cloud=0.7155
+[15:57:16] Cloud-DualBN e18 step 275/625 g=10900 loss=1.7643 lr=2.332e-04 ce_clean=0.6734 ce_cloud=0.7182
+[15:58:55] Cloud-DualBN e18 step 375/625 g=11000 loss=1.7240 lr=2.246e-04 ce_clean=0.6734 ce_cloud=0.7173
+[16:00:35] Cloud-DualBN e18 step 475/625 g=11100 loss=1.3534 lr=2.161e-04 ce_clean=0.6724 ce_cloud=0.7157
+[16:02:15] Cloud-DualBN e18 step 575/625 g=11200 loss=1.5441 lr=2.078e-04 ce_clean=0.6711 ce_cloud=0.7151
+[16:03:05] Cloud-DualBN e18 done loss=1.3834 wall=624.1s
+[16:03:56] Cloud-DualBN e19 step 50/625 g=11300 loss=1.4453 lr=1.996e-04 ce_clean=0.6365 ce_cloud=0.6790
+[16:05:35] Cloud-DualBN e19 step 150/625 g=11400 loss=1.4849 lr=1.915e-04 ce_clean=0.6539 ce_cloud=0.7001
+[16:07:15] Cloud-DualBN e19 step 250/625 g=11500 loss=1.4926 lr=1.835e-04 ce_clean=0.6630 ce_cloud=0.7084
+[16:08:55] Cloud-DualBN e19 step 350/625 g=11600 loss=1.4900 lr=1.757e-04 ce_clean=0.6684 ce_cloud=0.7133
+[16:10:35] Cloud-DualBN e19 step 450/625 g=11700 loss=1.2851 lr=1.680e-04 ce_clean=0.6681 ce_cloud=0.7119
+[16:12:15] Cloud-DualBN e19 step 550/625 g=11800 loss=1.0968 lr=1.605e-04 ce_clean=0.6646 ce_cloud=0.7084
+[16:13:29] Cloud-DualBN e19 done loss=1.3738 wall=624.2s
+[16:13:55] Cloud-DualBN e20 step 25/625 g=11900 loss=1.2958 lr=1.532e-04 ce_clean=0.6894 ce_cloud=0.7317
+[16:15:34] Cloud-DualBN e20 step 125/625 g=12000 loss=1.3896 lr=1.459e-04 ce_clean=0.6669 ce_cloud=0.7096
+[16:17:14] Cloud-DualBN e20 step 225/625 g=12100 loss=1.2630 lr=1.389e-04 ce_clean=0.6568 ce_cloud=0.6981
+[16:18:53] Cloud-DualBN e20 step 325/625 g=12200 loss=1.3521 lr=1.320e-04 ce_clean=0.6550 ce_cloud=0.6970
+[16:20:32] Cloud-DualBN e20 step 425/625 g=12300 loss=1.7833 lr=1.253e-04 ce_clean=0.6585 ce_cloud=0.7003
+[16:22:11] Cloud-DualBN e20 step 525/625 g=12400 loss=1.7398 lr=1.187e-04 ce_clean=0.6582 ce_cloud=0.6997
+[16:23:50] Cloud-DualBN e20 step 625/625 g=12500 loss=1.3422 lr=1.123e-04 ce_clean=0.6601 ce_cloud=0.7014
+[16:23:50] Cloud-DualBN e20 done loss=1.3615 wall=620.8s
+[16:25:30] Cloud-DualBN e21 step 100/625 g=12600 loss=1.2968 lr=1.061e-04 ce_clean=0.6477 ce_cloud=0.6905
+[16:27:10] Cloud-DualBN e21 step 200/625 g=12700 loss=1.3932 lr=1.000e-04 ce_clean=0.6553 ce_cloud=0.6981
+[16:28:50] Cloud-DualBN e21 step 300/625 g=12800 loss=1.0098 lr=9.414e-05 ce_clean=0.6524 ce_cloud=0.6938
+[16:30:29] Cloud-DualBN e21 step 400/625 g=12900 loss=1.5277 lr=8.845e-05 ce_clean=0.6497 ce_cloud=0.6900
+[16:32:08] Cloud-DualBN e21 step 500/625 g=13000 loss=1.4889 lr=8.294e-05 ce_clean=0.6531 ce_cloud=0.6930
+[16:33:48] Cloud-DualBN e21 step 600/625 g=13100 loss=1.3599 lr=7.762e-05 ce_clean=0.6525 ce_cloud=0.6923
+[16:34:14] Cloud-DualBN e21 done loss=1.3468 wall=623.5s
+[16:35:29] Cloud-DualBN e22 step 75/625 g=13200 loss=1.5912 lr=7.248e-05 ce_clean=0.6464 ce_cloud=0.6906
+[16:37:09] Cloud-DualBN e22 step 175/625 g=13300 loss=1.6553 lr=6.754e-05 ce_clean=0.6526 ce_cloud=0.6939
+[16:38:49] Cloud-DualBN e22 step 275/625 g=13400 loss=1.4274 lr=6.278e-05 ce_clean=0.6494 ce_cloud=0.6911
+[16:40:28] Cloud-DualBN e22 step 375/625 g=13500 loss=1.0032 lr=5.822e-05 ce_clean=0.6460 ce_cloud=0.6868
+[16:42:09] Cloud-DualBN e22 step 475/625 g=13600 loss=1.4265 lr=5.386e-05 ce_clean=0.6473 ce_cloud=0.6878
+[16:43:48] Cloud-DualBN e22 step 575/625 g=13700 loss=1.3478 lr=4.969e-05 ce_clean=0.6494 ce_cloud=0.6886
+[16:44:38] Cloud-DualBN e22 done loss=1.3395 wall=624.7s
+[16:45:29] Cloud-DualBN e23 step 50/625 g=13800 loss=1.0170 lr=4.572e-05 ce_clean=0.6465 ce_cloud=0.6891
+[16:47:09] Cloud-DualBN e23 step 150/625 g=13900 loss=1.1949 lr=4.196e-05 ce_clean=0.6615 ce_cloud=0.7034
+[16:48:49] Cloud-DualBN e23 step 250/625 g=14000 loss=1.4970 lr=3.839e-05 ce_clean=0.6498 ce_cloud=0.6915
+[16:50:29] Cloud-DualBN e23 step 350/625 g=14100 loss=1.4496 lr=3.503e-05 ce_clean=0.6451 ce_cloud=0.6856
+[16:52:09] Cloud-DualBN e23 step 450/625 g=14200 loss=1.5403 lr=3.188e-05 ce_clean=0.6464 ce_cloud=0.6868
+[16:53:49] Cloud-DualBN e23 step 550/625 g=14300 loss=1.5556 lr=2.894e-05 ce_clean=0.6444 ce_cloud=0.6849
+[17:02:22] Cloud-DualBN e23 VAL19661 S0=63.0827% planted=42.6467%
+[17:02:22] Cloud-DualBN e23 done loss=1.3318 wall=1063.4s
+[17:02:48] Cloud-DualBN e24 step 25/625 g=14400 loss=1.1961 lr=2.620e-05 ce_clean=0.6504 ce_cloud=0.6858
+[17:04:27] Cloud-DualBN e24 step 125/625 g=14500 loss=1.3456 lr=2.368e-05 ce_clean=0.6479 ce_cloud=0.6866
+[17:06:07] Cloud-DualBN e24 step 225/625 g=14600 loss=1.5707 lr=2.136e-05 ce_clean=0.6479 ce_cloud=0.6877
+[17:07:47] Cloud-DualBN e24 step 325/625 g=14700 loss=1.5460 lr=1.926e-05 ce_clean=0.6432 ce_cloud=0.6816
+[17:09:26] Cloud-DualBN e24 step 425/625 g=14800 loss=1.2243 lr=1.737e-05 ce_clean=0.6447 ce_cloud=0.6834
+[17:11:05] Cloud-DualBN e24 step 525/625 g=14900 loss=1.0892 lr=1.570e-05 ce_clean=0.6440 ce_cloud=0.6827
+[17:12:45] Cloud-DualBN e24 step 625/625 g=15000 loss=1.3024 lr=1.423e-05 ce_clean=0.6436 ce_cloud=0.6823
+[17:20:13] Cloud-DualBN e24 VAL19661 S0=62.8613% planted=42.2462%
+[17:20:13] Cloud-DualBN e24 done loss=1.3259 wall=1070.6s
+[17:21:53] Cloud-DualBN e25 step 100/625 g=15100 loss=1.1928 lr=1.299e-05 ce_clean=0.6543 ce_cloud=0.6932
+[17:23:33] Cloud-DualBN e25 step 200/625 g=15200 loss=1.5994 lr=1.196e-05 ce_clean=0.6501 ce_cloud=0.6886
+[17:25:13] Cloud-DualBN e25 step 300/625 g=15300 loss=1.5746 lr=1.115e-05 ce_clean=0.6455 ce_cloud=0.6835
+[17:26:53] Cloud-DualBN e25 step 400/625 g=15400 loss=1.5451 lr=1.055e-05 ce_clean=0.6448 ce_cloud=0.6829
+[17:28:32] Cloud-DualBN e25 step 500/625 g=15500 loss=1.4364 lr=1.017e-05 ce_clean=0.6468 ce_cloud=0.6847
+[17:30:11] Cloud-DualBN e25 step 600/625 g=15600 loss=1.4145 lr=1.001e-05 ce_clean=0.6440 ce_cloud=0.6825
+[17:37:49] Cloud-DualBN e25 VAL19661 S0=63.1145% planted=43.4259%
+[17:37:50] Cloud-DualBN e25 done loss=1.3255 wall=1056.7s
+[17:37:50] TRAIN_DONE Cloud-DualBN scale=20k seed=20261115 selected_epoch=25 S0=63.1145% best_sha=1ca84f33f9532534623bf9c7d50e348a25939d84db107749d09cc3bd329b4450 elapsed=16910.9s

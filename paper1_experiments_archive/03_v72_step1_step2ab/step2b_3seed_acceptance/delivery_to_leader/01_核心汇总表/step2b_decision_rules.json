@@ -1,0 +1,61 @@
+{
+  "rule_version": "1.0",
+  "status": "FROZEN",
+  "frozen_utc": "2026-12-01T23:53:03Z",
+  "frozen_beijing": "2026-12-02T07:53:03+08:00",
+  "scope": {
+    "experiment": "P1 v7.2 Step 2B, 20k, three training seeds",
+    "seeds": [20261113, 20261114, 20261115],
+    "groups": ["CAC", "DualSup"],
+    "split": "validation (19,661 tiles, 1,663 one-degree blocks)",
+    "official_test": "sealed; official_test_accessed must stay false"
+  },
+  "metric_definitions": {
+    "F_cloud": "per eval_summary.json: average the three frozen eval cloud seeds (20261201/02/03) within each scene, then equal-weight average S1/S2/S3 forest Macro F1 (natural/planted/tree_crops)",
+    "F_cloud_delta_pp": "100 * (CAC F_cloud - DualSup F_cloud), same training seed",
+    "S0_drop_pp": "100 * (DualSup S0 - CAC S0); positive means CAC lower clean accuracy",
+    "SCG_delta_pp": "100 * (CAC mean_forest_macro_f1_across_cloud_seeds - DualSup ...), SatelliteCloudGenerator zero fine-tuning"
+  },
+  "rules": {
+    "R1_effect_and_ci": {
+      "condition": "mean F_cloud_delta_pp over the three seeds >= 0.75 AND the joint three-seed paired spatial-block bootstrap 95% CI lower bound > 0",
+      "mean_threshold_pp": 0.75,
+      "ci_lower_threshold_pp": 0.0
+    },
+    "R2_three_of_three": {
+      "condition": "F_cloud_delta_pp > 0 for all three seeds (3/3 same direction)",
+      "per_seed_threshold_pp": 0.0
+    },
+    "R3_s0_tradeoff": {
+      "condition": "mean S0_drop_pp over the three seeds <= +0.50 pp",
+      "threshold_pp": 0.5
+    },
+    "R4_second_generator": {
+      "condition": "mean SCG_delta_pp over the three seeds > 0",
+      "threshold_pp": 0.0
+    }
+  },
+  "decision": "ALL FOUR rules must pass. Any failure means no 160k release; no post-hoc threshold or metric changes.",
+  "bootstrap": {
+    "unit": "1-degree spatial block",
+    "resampling": "paired percentile bootstrap",
+    "repeats": 2000,
+    "batch_size": 32,
+    "joint_mean_ci_seed": 20261202,
+    "per_seed_ci_seed": 20261113,
+    "joint_ci": "one shared block-weight draw per replicate for all three seeds; per seed re-weight block confusions, compute F_cloud, form CAC-DualSup delta, average the three seed deltas; percentile 2.5/97.5",
+    "per_seed_ci": "reported for transparency only; R1 uses the joint three-seed CI"
+  },
+  "pairability_checks": [
+    "same generator, validation manifest, norm stats, cloud engine SHA-256, eval cloud seeds, alpha_op, target_coverage",
+    "same training provenance: git_commit, train_manifest_sha256, monitor/select manifest SHA-256, training_config",
+    "within each seed, CAC and DualSup share initial_trunk_sha256 and initial_head_sha256",
+    "identical block ids and target supports between CAC and DualSup, and across all three seeds"
+  ],
+  "artifacts": {
+    "judge": "tools/judge_2b.py",
+    "per_class_extractor": "tools/per_class_2b.py",
+    "verification": "judge_2b.py per-seed bootstrap reproduces the official Step 2A paired_bootstrap.json (delta and CI) to 1e-9; joint CI with three identical seeds equals the per-seed CI"
+  },
+  "authorization": "Frozen before any Step 2B CAC-DualSup pairing or three-seed decision; seed 20261113 Step 2A values were already published and the rules were pre-registered in the execution plan before 2B started."
+}

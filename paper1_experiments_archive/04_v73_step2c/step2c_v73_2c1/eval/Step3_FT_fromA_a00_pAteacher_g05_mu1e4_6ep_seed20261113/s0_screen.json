@@ -1,0 +1,108 @@
+{
+  "split": "validation",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "samples": 19661,
+  "elapsed_seconds": 303.0,
+  "rows": [
+    {
+      "name": "epoch_1",
+      "s0": 62.615,
+      "s0_natural": 74.863,
+      "s0_planted": 43.702,
+      "s0_tree_crops": 69.279,
+      "pass_s0": false,
+      "source": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_1.pt"
+    },
+    {
+      "name": "epoch_2",
+      "s0": 61.655,
+      "s0_natural": 74.542,
+      "s0_planted": 41.157,
+      "s0_tree_crops": 69.267,
+      "pass_s0": false,
+      "source": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_2.pt"
+    },
+    {
+      "name": "epoch_3",
+      "s0": 62.654,
+      "s0_natural": 75.353,
+      "s0_planted": 43.466,
+      "s0_tree_crops": 69.144,
+      "pass_s0": false,
+      "source": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_3.pt"
+    },
+    {
+      "name": "epoch_4",
+      "s0": 62.992,
+      "s0_natural": 75.085,
+      "s0_planted": 44.538,
+      "s0_tree_crops": 69.353,
+      "pass_s0": false,
+      "source": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_4.pt"
+    },
+    {
+      "name": "epoch_5",
+      "s0": 63.268,
+      "s0_natural": 75.101,
+      "s0_planted": 44.947,
+      "s0_tree_crops": 69.755,
+      "pass_s0": false,
+      "source": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_5.pt"
+    },
+    {
+      "name": "epoch_6",
+      "s0": 63.275,
+      "s0_natural": 74.759,
+      "s0_planted": 45.151,
+      "s0_tree_crops": 69.915,
+      "pass_s0": false,
+      "source": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_6.pt"
+    },
+    {
+      "name": "epoch_last_recal",
+      "s0": 63.042,
+      "s0_natural": 75.158,
+      "s0_planted": 44.269,
+      "s0_tree_crops": 69.699,
+      "pass_s0": false,
+      "source": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_last_recal.pt"
+    },
+    {
+      "name": "wiseft_t0.30",
+      "s0": 63.941,
+      "s0_natural": 75.668,
+      "s0_planted": 45.53,
+      "s0_tree_crops": 70.625,
+      "pass_s0": true,
+      "source": "wiseft(best.pt,epoch_last_recal.pt,t=0.3)"
+    },
+    {
+      "name": "wiseft_t0.50",
+      "s0": 63.757,
+      "s0_natural": 75.556,
+      "s0_planted": 45.252,
+      "s0_tree_crops": 70.463,
+      "pass_s0": true,
+      "source": "wiseft(best.pt,epoch_last_recal.pt,t=0.5)"
+    },
+    {
+      "name": "wiseft_t0.70",
+      "s0": 63.514,
+      "s0_natural": 75.412,
+      "s0_planted": 44.909,
+      "s0_tree_crops": 70.219,
+      "pass_s0": true,
+      "source": "wiseft(best.pt,epoch_last_recal.pt,t=0.7)"
+    },
+    {
+      "name": "wiseft_t0.85",
+      "s0": 63.295,
+      "s0_natural": 75.291,
+      "s0_planted": 44.611,
+      "s0_tree_crops": 69.984,
+      "pass_s0": false,
+      "source": "wiseft(best.pt,epoch_last_recal.pt,t=0.85)"
+    }
+  ]
+}

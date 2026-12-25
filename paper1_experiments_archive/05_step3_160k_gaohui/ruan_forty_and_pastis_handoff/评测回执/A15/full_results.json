@@ -1,0 +1,19 @@
+{
+  "model": "A15",
+  "seed": 20261115,
+  "checkpoint_sha256": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d",
+  "selected_epoch": 23,
+  "samples": 19661,
+  "split": "validation",
+  "official_test_accessed": false,
+  "scores": {
+    "S0": 0.7016234672962266,
+    "S1": 0.5090298297498355,
+    "S2": 0.3149802490195153,
+    "S3": 0.4491258467861125,
+    "F_cloud": 0.42437864185182117,
+    "SCG": 0.36437382124395407
+  },
+  "s3_destination": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/plain-A-val19661/A15",
+  "s3_readback_verified": true
+}

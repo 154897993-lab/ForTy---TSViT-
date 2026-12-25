@@ -1,0 +1,136 @@
+diff --git a/cloud_haze_v2.py b/cloud_haze_v2.py
+index 9744971..81cb3dc 100644
+--- a/cloud_haze_v2.py
++++ b/cloud_haze_v2.py
+@@ -2,10 +2,10 @@
+ 
+ Physically isolated from the legacy fe65c15f engine (no imports from ruan_vendor
+ or cloud_haze/cloud_haze.py). Strictly adheres to P1 v7.2 §2.2 & §3.2:
+-- 256x256 4-octave continuous non-periodic fractal canvas, directly cropped to
++- 256x256 6-octave continuous non-periodic fractal canvas, directly cropped to
+   128x128 (zero np.roll / zero circular wrap).
+-- Smoothstep feathering anchored at delta = 0.12 * std(F), producing continuous
+-  soft mask M in [0, 1] (zero hard truncation via np.where(..., 0.0)).
++- Quantile-anchored soft mask with a 0.25 * std(F) feather half-width and an
++  affine cloud core, preserving density variation without an M=1 plateau.
+ - Linear reflectance mixing in [0, 1] with 10-band SWIR-decaying cloud albedo A
+   and three optical strength tiers alpha_op in {0.35, 0.60, 0.85}.
+ - Frozen evaluation scenarios S0/S1/S2/S3 (paired S2/S3: S2 IoU < 0.35,
+@@ -23,7 +23,9 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+ 
+ import numpy as np
+ 
+-__version__ = "2.0.0-v7.2"
++__version__ = "2.1.0-v7.2"
++# Keep the previously frozen random streams and season assignments.
++_SEED_NAMESPACE = "2.0.0-v7.2"
+ 
+ # Exact v7.2 §2.2 constants
+ SEASONS: Tuple[str, ...] = ("DJF", "MAM", "JJA", "SON")
+@@ -43,17 +45,13 @@ EVAL_SCENES: Tuple[str, ...] = ("S0", "S1", "S2", "S3")
+ 
+ DEFAULT_CANVAS_SIZE: int = 256
+ DEFAULT_TILE_SIZE: int = 128
+-# 4-octave fractal scales (spacing in pixels, fBm weight) on the 256x256 canvas
+-OCTAVE_SPECS: Tuple[Tuple[int, float], ...] = (
+-    (64, 0.52),
+-    (32, 0.27),
+-    (16, 0.14),
+-    (8, 0.07),
++# Nominal wavelength is twice the coarsest interpolation lattice spacing.
++BASE_WAVELENGTH_PX = 96.0
++N_OCTAVES = 6
++OCTAVE_SPECS: Tuple[Tuple[float, float], ...] = tuple(
++    (BASE_WAVELENGTH_PX / (2 ** (i + 1)), 0.5**i) for i in range(N_OCTAVES)
+ )
+-# Smoothstep feathering unit delta = 0.12 * std(F); transition spans +-FEATHER_DELTA_MULT * delta
+-# around the quantile threshold tau so M >= 0.5 <=> F >= tau exactly and 0.05 < M < 0.95 >= 15%.
+-DELTA_STD_FACTOR: float = 0.12
+-FEATHER_DELTA_MULT: float = 4.5
++DELTA_STD_FACTOR: float = 0.25
+ 
+ S2_MAX_IOU: float = 0.35
+ S3_MIN_IOU: float = 0.75
+@@ -68,7 +66,7 @@ def source_sha256() -> str:
+ def derived_seed(*tokens: object) -> int:
+     """Platform-independent 64-bit deterministic seed from arbitrary tokens."""
+     h = hashlib.sha256()
+-    h.update(__version__.encode("utf-8"))
++    h.update(_SEED_NAMESPACE.encode("utf-8"))
+     for token in tokens:
+         h.update(b"\x1f")
+         h.update(str(token).encode("utf-8"))
+@@ -84,9 +82,9 @@ def smoothstep(x: np.ndarray) -> np.ndarray:
+ def generate_fractal_canvas(
+     seed: int,
+     canvas_size: int = DEFAULT_CANVAS_SIZE,
+-    octaves: Sequence[Tuple[int, float]] = OCTAVE_SPECS,
++    octaves: Sequence[Tuple[float, float]] = OCTAVE_SPECS,
+ ) -> np.ndarray:
+-    """Generate a 2D 4-octave continuous fractal field without circular wrapping.
++    """Generate a 2D continuous fractal field without circular wrapping.
+ 
+     Uses smoothstep-interpolated value noise on a non-periodic lattice of size
+     canvas_size x canvas_size (default 256x256). Never calls np.roll or FFT wrap.
+@@ -131,17 +129,12 @@ def field_to_soft_mask(
+     field: np.ndarray,
+     target_coverage: float,
+     delta_std_factor: float = DELTA_STD_FACTOR,
+-    feather_mult: float = FEATHER_DELTA_MULT,
+ ) -> np.ndarray:
+-    """Convert a continuous 2D field to a smoothstep-feathered soft mask M in [0, 1].
+-
+-    Threshold tau is set to the (1 - target_coverage) quantile of F.
+-    With delta = delta_std_factor * std(F) (0.12 * std(F)) and symmetric half-width
+-    half_w = feather_mult * delta:
+-        M = smoothstep((F - (tau - half_w)) / (2 * half_w))
+-    Properties:
+-    - M >= 0.5 holds iff F >= tau, matching target_coverage with near-zero bias.
+-    - Strictly continuous smoothstep transition (no hard binary truncation).
++    """Map F monotonically to M with the coverage quantile anchored at M=0.5.
++
++    The lower feather runs from 0 to 0.5 and the upper feather from 0.5
++    to 0.80, with matching slopes at the anchor. Above the upper feather,
++    an affine ramp retains relative density variations and stays below 1.
+     """
+     field = np.asarray(field, dtype=np.float64)
+     if field.ndim != 2 or field.size == 0 or not np.isfinite(field).all():
+@@ -157,11 +150,21 @@ def field_to_soft_mask(
+     if sigma <= 1e-12:
+         raise ValueError("Degenerate constant fractal field")
+     tau = float(np.quantile(field, 1.0 - float(target_coverage)))
+-    delta = float(delta_std_factor) * sigma
+-    half_w = float(feather_mult) * delta
+-    u = (field - (tau - half_w)) / (2.0 * half_w)
+-    soft = smoothstep(u).astype(np.float32)
+-    return np.clip(soft, 0.0, 1.0)
++    half_w = float(delta_std_factor) * sigma
++    if not np.isfinite(half_w) or half_w <= 0:
++        raise ValueError("Feather half-width must be finite and positive")
++    offset = (field - tau) / half_w
++    below = offset < 0.0
++    core = offset > 1.0
++    soft = np.empty_like(field)
++    soft[below] = smoothstep(0.5 * (offset[below] + 1.0))
++    upper_feather = ~(below | core)
++    soft[upper_feather] = 0.5 + 0.30 * (1.0 - (1.0 - offset[upper_feather])**2.5)
++    soft[core] = 0.80 + 0.19 * (offset[core] - 1.0) / max(float(offset.max()) - 1.0, 1.0)
++    soft = soft.astype(np.float32)
++    # Float32 values just below the quantile must not round up to the core.
++    soft[below] = np.minimum(soft[below], np.nextafter(np.float32(0.5), np.float32(0.0)))
++    return soft
+ 
+ 
+ def binary_mask(soft_mask: np.ndarray, threshold: float = 0.5) -> np.ndarray:
+diff --git a/verify_cloud_v2_gate.py b/verify_cloud_v2_gate.py
+index ecabad9..a33e7a9 100644
+--- a/verify_cloud_v2_gate.py
++++ b/verify_cloud_v2_gate.py
+@@ -169,6 +169,7 @@ def check_3_coverage_and_overlap(n_samples: int = 200) -> Dict[str, object]:
+         "s2_iou_mean": float(np.mean(s2_ious)),
+         "s2_iou_max": max_s2_iou,
+         "s3_iou_mean": float(np.mean(s3_ious)),
++        "s3_iou_median": float(np.median(s3_ious)),
+         "s3_iou_min": min_s3_iou,
+         "thresholds": {"max_cov_err": 0.03, "s2_iou_max": 0.35, "s3_iou_min": 0.75},
+     }

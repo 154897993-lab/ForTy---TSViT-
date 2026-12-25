@@ -1,0 +1,6 @@
+{
+  "parent_run": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/depthwise_zero_w0_seed20261113",
+  "parent_epochs": 30,
+  "source_last_sha256": "d074f39146f569e93dcf7c8f88d29c2b05140711ae9bdd6426a2b6fd6755e53d",
+  "source_best_sha256": "8b5c3fbf78b1b93250debf8d11c83a5789b2f6c206683ce274b313f01bd8e4a3"
+}

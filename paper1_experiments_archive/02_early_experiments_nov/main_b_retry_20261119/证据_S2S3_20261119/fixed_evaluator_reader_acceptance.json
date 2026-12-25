@@ -1,0 +1,8 @@
+{
+  "status": "ACCEPTED_V2_1_READER_ALL9000_ROWS_PASS",
+  "rows": 9000,
+  "stage": "p2_pre3000_atomic10_review_v1_20261118",
+  "frozen": false,
+  "P2_allowed": false,
+  "official_test_accessed": false
+}

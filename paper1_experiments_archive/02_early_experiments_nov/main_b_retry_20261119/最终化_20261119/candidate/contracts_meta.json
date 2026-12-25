@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-11-20T01:46:14+08:00",
+  "generated_by": "高辉侧 finalize_contracts.py",
+  "remote_root": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1",
+  "protocol": {
+    "name": "pre3000_protocol_mainB_retry_30pct.json",
+    "sha256": "0df6fdce67a1d9ee561c94eb3f62a5186c211d926dc8b1d67593bd2966439a81"
+  },
+  "wrapper": {
+    "name": "P2_eval_wrapper_mainB_retry.json",
+    "sha256": "ca4ef525b4841ca146b1de76d223a6a7ef3544685fa8d36b8d8bbaa50bd809f6"
+  },
+  "ack": {
+    "name": "joint_ack_SIGNED.json",
+    "sha256": "efe8c449e5563ad40cff42ad749f512fca30511af1b81faaa2a629a0751dc00c",
+    "ruan_signed_at": "2026-11-20T01:45:32+08:00",
+    "gaohui_signed_at": "2026-11-20T01:32:11+08:00"
+  },
+  "contracts": {
+    "main": {
+      "file": "D:\\zzzzz\\Chong\\第二周\\项目工作区\\计划\\主B开发重试_20261119\\最终化_20261119\\candidate\\P2_eval_contract_mainB_retry_v3.json",
+      "name": "P2_eval_contract_mainB_retry_v3.json",
+      "sha256": "eb1b964d1bdcd6f362209b3e64739b0f8c39cff15398bd7a95623b3df5fe2a6f",
+      "scope": "P2_PRE3000_MAINB_RETRY_20261119_V1_VALIDATION_MAIN",
+      "flags": {
+        "frozen": true,
+        "P2_allowed": true,
+        "execution_allowed": true
+      }
+    },
+    "derived": {
+      "file": "D:\\zzzzz\\Chong\\第二周\\项目工作区\\计划\\主B开发重试_20261119\\最终化_20261119\\candidate\\P2_derived_contract_mainB_retry_v3.json",
+      "name": "P2_derived_contract_mainB_retry_v3.json",
+      "sha256": "6add2f55e600b5044df05606948b622f027eeed18d2d04892edd288321107f08",
+      "scope": "P2_PRE3000_MAINB_RETRY_20261119_V1_VALIDATION_DERIVED",
+      "flags": {
+        "frozen": true,
+        "P2_allowed": true,
+        "execution_allowed": true
+      }
+    }
+  },
+  "rehearsal": false,
+  "checks": {
+    "ack_signed_by_both": true,
+    "rehearsal_not_a_signature": false,
+    "ack_binds_current_pw": true,
+    "official_test_sealed": true,
+    "test_split_validation_only": true,
+    "training_sources_18": true,
+    "runtime_configs_8": true,
+    "allowed_pairs_only_bind": true,
+    "s0_mean_only_rule": true
+  },
+  "next_step": "assemble_deploy_dir.py then deploy_mainB_retry.ps1; run read_contract preflight before training."
+}

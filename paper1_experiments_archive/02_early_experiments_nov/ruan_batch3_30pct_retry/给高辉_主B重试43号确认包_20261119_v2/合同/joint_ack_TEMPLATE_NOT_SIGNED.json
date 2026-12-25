@@ -1,0 +1,36 @@
+{
+  "content_frozen": false,
+  "ruan_consent": "PENDING",
+  "gaohui_consent": "PENDING",
+  "leader_written_approval": {
+    "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md",
+    "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+    "date": "2026-11-19",
+    "scope": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE",
+    "time": null
+  },
+  "ruan_signed_at": null,
+  "gaohui_signed_at": null,
+  "intended_scope": "P2_PRE3000_MAINB_RETRY_20261119_V1",
+  "documents": [
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry_REVIEW.json",
+      "sha256": null
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json",
+      "sha256": null
+    }
+  ],
+  "note": "组长批复已绑定；签署时间与正式 P/W 哈希必须按真实定稿填写。review_documents 的哈希只用于审阅，不能替代最终 documents；本模板未签。",
+  "review_documents": [
+    {
+      "file": "pre3000_protocol_mainB_retry_30pct_REVIEW.json",
+      "sha256": "5003737686f8c07bcdfba127ae8940dfd990c663a513206a4bb33256b786b3a5"
+    },
+    {
+      "file": "P2_eval_wrapper_mainB_retry_REVIEW.json",
+      "sha256": "14bef6c34aba1b445394dfbd46198d69f888fdc65809b7c4d88bca88baa31cf9"
+    }
+  ]
+}

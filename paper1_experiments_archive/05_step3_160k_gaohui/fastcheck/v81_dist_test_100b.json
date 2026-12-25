@@ -1,0 +1,62 @@
+{
+  "protocol": "step3_160k_v81_rand_cloud_dist_gate",
+  "split": "train",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+  "train_manifest": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/train_parent.csv",
+  "seed": 20261113,
+  "batch_size": 32,
+  "batches_used": 100,
+  "samples": 3200,
+  "rand_cloud_mode": "sample",
+  "granularity": {
+    "coverage": "per_sample",
+    "alpha_op": "per_sample"
+  },
+  "coverage": {
+    "min": 0.10037528604879085,
+    "max": 0.6996747519902077,
+    "mean": 0.3992668252037286,
+    "expected_mean": 0.4,
+    "tolerance": 0.02,
+    "range": [
+      0.1,
+      0.7
+    ]
+  },
+  "alpha_op": {
+    "min": 0.3503646528432196,
+    "max": 0.849654517197009,
+    "mean": 0.6003544342826324,
+    "expected_mean": 0.6,
+    "tolerance": 0.02,
+    "range": [
+      0.35,
+      0.85
+    ]
+  },
+  "cloud_applied_fraction": 1.0,
+  "epoch_seed_check": {
+    "sample_id": 72105,
+    "alpha_seed_epoch1": 4180669743621815095,
+    "alpha_seed_epoch2": 3455026478307451042,
+    "coverage_seed_epoch1": 214312438969992747,
+    "coverage_seed_epoch2": 10329402829130543454,
+    "different": true
+  },
+  "assertions": {
+    "cloud_sha_frozen": true,
+    "train_sha_frozen": true,
+    "cov_min_ge_0.10": true,
+    "cov_max_le_0.70": true,
+    "cov_mean_within_0.02": true,
+    "alpha_min_ge_0.35": true,
+    "alpha_max_le_0.85": true,
+    "alpha_mean_within_0.02": true,
+    "applied_fraction_ge_0.999": true,
+    "epoch_seeds_differ": true
+  },
+  "passed": true,
+  "timestamp_utc": "2026-12-11T15:03:30+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "pipeline": "gaohui_step3_160k_v1",
+  "stage": "Adapter13",
+  "phase": "training",
+  "state": "running",
+  "updated_utc": "2026-12-06T08:41:13+00:00",
+  "history": [
+    {
+      "utc": "2026-12-05T12:18:47+00:00",
+      "stage": "setup",
+      "phase": "start",
+      "state": "running",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-05T12:18:47+00:00",
+      "stage": "A13",
+      "phase": "training",
+      "state": "running",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-06T08:41:13+00:00",
+      "stage": "A13",
+      "phase": "done",
+      "state": "complete",
+      "detail": ""
+    },
+    {
+      "utc": "2026-12-06T08:41:13+00:00",
+      "stage": "Adapter13",
+      "phase": "training",
+      "state": "running",
+      "detail": ""
+    }
+  ]
+}

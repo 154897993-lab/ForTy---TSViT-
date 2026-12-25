@@ -1,0 +1,11 @@
+500/5000 checked | range-published=0 | fallback=0
+1000/5000 checked | range-published=0 | fallback=0
+1500/5000 checked | range-published=396 | fallback=0
+2000/5000 checked | range-published=896 | fallback=0
+2500/5000 checked | range-published=1396 | fallback=0
+3000/5000 checked | range-published=1896 | fallback=0
+3500/5000 checked | range-published=2396 | fallback=0
+4000/5000 checked | range-published=2896 | fallback=0
+4500/5000 checked | range-published=3396 | fallback=0
+5000/5000 checked | range-published=3896 | fallback=0
+{"sha256_calls": 5000, "sha256_bytes": 5892545757, "sha256_worker_seconds": 12.162481426050363, "s3_response_body_bytes": 4598823276, "s3_get_and_read_worker_seconds": 1024.2999980059594, "published": 3896, "already_present_verified": 1103, "won_by_tar_worker": 1, "failures": 0, "wall_seconds": 33.87279547900107, "failure_examples": [], "workers": 32, "plan_source_sha256": "2a9f063ce0261698649a171094fbc660dac16f6c6b8e0c721387233516bbfebc"}

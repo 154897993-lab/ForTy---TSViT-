@@ -1,0 +1,137 @@
+{
+  "protocol": "dualsup_matched_160k_v1",
+  "provenance": {
+    "git_commit": "55aa0d5",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "monitor_val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "group": "DualSup",
+    "seed": 20261113,
+    "epochs": 25,
+    "planned_epochs": 25,
+    "batch_size": 32,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "precision": "float32",
+    "clean_bn": false,
+    "cloud_ce_weight": 1.0,
+    "kl_weight": 1.0,
+    "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+    "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21",
+    "training_config": {
+      "batch_size": 32,
+      "base_channels": 16,
+      "precision": "float32",
+      "lr": 0.001,
+      "lr_min": 1e-05,
+      "lr_warmup_epochs": 1.0,
+      "weight_decay": 0.0,
+      "grad_clip_norm": 10.0,
+      "kl_warmup_epochs": 2.0,
+      "kl_warmup_mode": "epoch",
+      "clean_bn": false,
+      "cloud_ce_weight": 1.0,
+      "kl_weight": 1.0,
+      "scale_mode": "reflectance",
+      "deterministic": true,
+      "device": "cuda:0",
+      "workers": 4,
+      "eval_batch_size": 32,
+      "storage": "tar_npz",
+      "verify_sha256": false,
+      "max_steps": null,
+      "val_limit": null,
+      "val_max_batches": null,
+      "synthetic_train_size": null,
+      "synthetic_val_size": null
+    },
+    "selection_scope": "S0_last_three",
+    "purpose": "research",
+    "scene": "S0",
+    "metric": "forest_macro_f1",
+    "tie_break": "earlier_epoch",
+    "last3_select_s0_scores": [
+      {
+        "epoch": 23,
+        "s0_forest_macro_f1": 0.6933168516697042,
+        "candidate_sha256": "8226f104ea17b4fb1b2ee022f0c98285cd647a52d490c0abff7c6e2bd380f65c"
+      },
+      {
+        "epoch": 24,
+        "s0_forest_macro_f1": 0.7022738982932687,
+        "candidate_sha256": "925ed2398489d983b32c6ef500c56eb328dfd8a4014b0b20a2d82806db305b4d"
+      },
+      {
+        "epoch": 25,
+        "s0_forest_macro_f1": 0.7031607592474441,
+        "candidate_sha256": "ed52213c78e77c33eeb026b0dda5448855972275a5d2fb406fa2f9154e084647"
+      }
+    ],
+    "selected_last3_epoch": 25,
+    "step3_160k_protocol": "dualsup_matched_160k_v1",
+    "init_ckpt": "/home/ubuntu/paper1-v72/ext_v31_all/weights/DualSup160k/DualSup13/best.pt",
+    "init_ckpt_sha256": "5c8159d9254fba1bff175da18dfde6e4ff02bdb0b32724216040783e67cc50d2",
+    "ft_epochs": 5,
+    "ft_lr": 5e-05,
+    "ft_lr_min": 1e-05,
+    "loss": "CE_V(p_clean,y) + CE_V(p_cloud,y) (DualSup native, no KL/anchor, shared BN)",
+    "validation_batch_size": 8
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 5006,
+      "mean_loss": 1.1382851374301728,
+      "monitor_val_2000_s0": 71.604,
+      "checkpoint": "/home/ubuntu/paper1-v72/ext_v31_all/E05/seed13/epoch_1.pt",
+      "sha256": "5237818081972b583140a01ff66e83607151548691e512916d0e7bd363ac0b12",
+      "elapsed_s": 5043.8
+    },
+    {
+      "epoch": 2,
+      "global_step": 10012,
+      "mean_loss": 1.1373451191856059,
+      "monitor_val_2000_s0": 71.322,
+      "checkpoint": "/home/ubuntu/paper1-v72/ext_v31_all/E05/seed13/epoch_2.pt",
+      "sha256": "c0fed062e39d1cda2dac4b5515aa6acdf5753e0af52672928cc182fb1fef0e55",
+      "elapsed_s": 10078.8
+    },
+    {
+      "epoch": 3,
+      "global_step": 15018,
+      "mean_loss": 1.1356400038616876,
+      "monitor_val_2000_s0": 71.409,
+      "checkpoint": "/home/ubuntu/paper1-v72/ext_v31_all/E05/seed13/epoch_3.pt",
+      "sha256": "14dbc69bae998b01e332c949853ac24bbf738578e90212cdcbaa1a5abbd0f514",
+      "elapsed_s": 15116.4
+    },
+    {
+      "epoch": 4,
+      "global_step": 20024,
+      "mean_loss": 1.1339720506883364,
+      "monitor_val_2000_s0": 71.341,
+      "checkpoint": "/home/ubuntu/paper1-v72/ext_v31_all/E05/seed13/epoch_4.pt",
+      "sha256": "5e5828a20f243962d2088f582d99247e45530f59d9dc346536cc94d798a47633",
+      "elapsed_s": 20098.9
+    },
+    {
+      "epoch": 5,
+      "global_step": 25030,
+      "mean_loss": 1.1326419214367913,
+      "monitor_val_2000_s0": 71.827,
+      "checkpoint": "/home/ubuntu/paper1-v72/ext_v31_all/E05/seed13/epoch_5.pt",
+      "sha256": "5b46a54c3cd78308936bef3dc3b63c9949e195f69c5405c1efe3c349a06be098",
+      "elapsed_s": 25110.2
+    }
+  ],
+  "epoch_5_sha256": "5b46a54c3cd78308936bef3dc3b63c9949e195f69c5405c1efe3c349a06be098",
+  "elapsed_seconds": 25110.2,
+  "group": "DualSup",
+  "seed": 20261113
+}

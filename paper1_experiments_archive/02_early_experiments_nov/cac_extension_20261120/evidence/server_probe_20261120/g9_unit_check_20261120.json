@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "hand_kl",
+      "status": "PASS",
+      "detail": "impl=0.7940834165 hand=0.7940832376"
+    },
+    {
+      "id": "mask_unknown_excluded",
+      "status": "PASS",
+      "detail": "0.8122249842 vs 0.8122251034"
+    },
+    {
+      "id": "all_ignore_refused",
+      "status": "PASS",
+      "detail": "No valid pixels for segmentation loss"
+    },
+    {
+      "id": "kl_gradient_isolation",
+      "status": "PASS",
+      "detail": "clean_grad=None, cloud_nonzero=128"
+    },
+    {
+      "id": "shared_trunk_cloud_path_gradient",
+      "status": "PASS",
+      "detail": "equal_to_cloud_only=True, nonfinite=0"
+    },
+    {
+      "id": "hxw_invariance",
+      "status": "PASS",
+      "detail": "0.6911371946 vs 0.6911371946"
+    },
+    {
+      "id": "ce_reference",
+      "status": "PASS",
+      "detail": "2.4836101532 vs 2.4836099148"
+    },
+    {
+      "id": "weighted_total",
+      "status": "PASS",
+      "detail": "3.7254152298 vs 3.7254152298"
+    }
+  ],
+  "fail_count": 0,
+  "torch": "2.8.0+cu128",
+  "python": "3.12.3"
+}

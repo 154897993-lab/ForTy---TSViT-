@@ -1,0 +1,161 @@
+{
+  "model": "A14",
+  "variant": "bn_only_0step",
+  "mask_scheme": "TENT BN-only 0-step",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "pastis_test_accessed": false,
+  "definition": {
+    "scope": "S1+S2+S3 x 3 EVAL_CLOUD_SEEDS pooled; valid pixels V==1 only",
+    "truth_cloud_mask": "M_pix = max over the 4 seasons of cloud_haze soft_mask M (per pixel)",
+    "bins": "M <= 0.1 ; 0.1 < M <= 0.5 ; 0.5 < M <= 0.9 ; M > 0.9",
+    "metric": "confusion matrix over pixels in bin -> forest_macro_f1, miou, per-class f1/iou (metrics_reference.summarize)"
+  },
+  "bins": {
+    "M <= 0.1": {
+      "n_pixels": 930515088,
+      "valid_classes": 8,
+      "forest_macro_f1": 0.5860770480917046,
+      "miou": 0.5491922435742589,
+      "f1": {
+        "natural": 0.7203461167709214,
+        "planted": 0.43929117277812746,
+        "tree_crops": 0.5985938547260649,
+        "other_veg": 0.787884035255487,
+        "built": 0.6451460105513271,
+        "water": 0.9174990641149151,
+        "ice": 0.746802020576795,
+        "bare": 0.7116198195751539
+      },
+      "iou": {
+        "natural": 0.5629226201019294,
+        "planted": 0.28146901274344954,
+        "tree_crops": 0.4271380261494834,
+        "other_veg": 0.6500071430224544,
+        "built": 0.4761738280106883,
+        "water": 0.847573460400513,
+        "ice": 0.5959170321360692,
+        "bare": 0.5523368260294843
+      },
+      "support": {
+        "natural": 201747769,
+        "planted": 82411624,
+        "tree_crops": 116787030,
+        "other_veg": 297892730,
+        "built": 65007300,
+        "water": 64596864,
+        "ice": 5152790,
+        "bare": 96918981
+      }
+    },
+    "0.1 < M <= 0.5": {
+      "n_pixels": 322683241,
+      "valid_classes": 8,
+      "forest_macro_f1": 0.5546149762201915,
+      "miou": 0.5305721543795926,
+      "f1": {
+        "natural": 0.6985239478507539,
+        "planted": 0.3711087632702305,
+        "tree_crops": 0.5942122175395902,
+        "other_veg": 0.7726921532219664,
+        "built": 0.6191121817885166,
+        "water": 0.9109016009559628,
+        "ice": 0.7346991621529735,
+        "bare": 0.719903261656402
+      },
+      "iou": {
+        "natural": 0.5367167123030943,
+        "planted": 0.2278290624334649,
+        "tree_crops": 0.4226898433415035,
+        "other_veg": 0.6295829976565877,
+        "built": 0.448343575505204,
+        "water": 0.8363813607250845,
+        "ice": 0.5806517629460368,
+        "bare": 0.5623819201257653
+      },
+      "support": {
+        "natural": 69579961,
+        "planted": 28742327,
+        "tree_crops": 40945152,
+        "other_veg": 102661197,
+        "built": 22839009,
+        "water": 22420561,
+        "ice": 1776109,
+        "bare": 33718925
+      }
+    },
+    "0.5 < M <= 0.9": {
+      "n_pixels": 335799325,
+      "valid_classes": 8,
+      "forest_macro_f1": 0.4537356047932192,
+      "miou": 0.4405484506286622,
+      "f1": {
+        "natural": 0.5586701131538874,
+        "planted": 0.28015477409206896,
+        "tree_crops": 0.5223819271337014,
+        "other_veg": 0.6559047637165079,
+        "built": 0.5451790364365335,
+        "water": 0.8809406724774531,
+        "ice": 0.6698568724299987,
+        "bare": 0.636499492255513
+      },
+      "iou": {
+        "natural": 0.3876073883240966,
+        "planted": 0.1628953407386826,
+        "tree_crops": 0.3535297359488704,
+        "other_veg": 0.4879897986471002,
+        "built": 0.3747396072030482,
+        "water": 0.7872153431112022,
+        "ice": 0.503597589271269,
+        "bare": 0.4668128017850286
+      },
+      "support": {
+        "natural": 72536666,
+        "planted": 29887119,
+        "tree_crops": 42734398,
+        "other_veg": 106814495,
+        "built": 23720040,
+        "water": 23250271,
+        "ice": 1859355,
+        "bare": 34996981
+      }
+    },
+    "M > 0.9": {
+      "n_pixels": 906364639,
+      "valid_classes": 8,
+      "forest_macro_f1": 0.33511062663220814,
+      "miou": 0.3608040722785924,
+      "f1": {
+        "natural": 0.4052230828724961,
+        "planted": 0.1768043509074503,
+        "tree_crops": 0.42330444611667806,
+        "other_veg": 0.5684331078004761,
+        "built": 0.5214805598133123,
+        "water": 0.8373252702219085,
+        "ice": 0.5868838669097222,
+        "bare": 0.5524338646711433
+      },
+      "iou": {
+        "natural": 0.2540938977235636,
+        "planted": 0.09697497413152027,
+        "tree_crops": 0.26847570228386863,
+        "other_veg": 0.3970705881072101,
+        "built": 0.3527045675824639,
+        "water": 0.720171556822019,
+        "ice": 0.41531184392205134,
+        "bare": 0.3816294476560423
+      },
+      "support": {
+        "natural": 196168787,
+        "planted": 80120223,
+        "tree_crops": 113172143,
+        "other_veg": 291050720,
+        "built": 63256473,
+        "water": 63055807,
+        "ice": 4901295,
+        "bare": 94639191
+      }
+    }
+  }
+}

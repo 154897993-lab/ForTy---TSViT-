@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-11-20T16:18:08+08:00",
+  "scope": "CAC finalization and joint signature entry",
+  "basis": "user-relayed Ruan authorization",
+  "executor": "高辉侧",
+  "ruan_time_recorded": "2026-11-20T16:18:08+08:00",
+  "gaohui_time_recorded": "2026-11-20T16:18:08+08:00",
+  "protocol_sha256": "4682d2e643bff29145de8df5877b33e8d7bc66e2252e2693973f6490844d4ee6",
+  "wrapper_sha256": "f538394303b21acc82ba6e580337da46d121a1da842beae81747e2d4ba1256ce",
+  "ack_sha256": "4b72aa81666e910cb2731225469094e9ee8708f31b70f4d8cd16fb28aea1dcde",
+  "not_a_substitute_for_leader_release": true,
+  "note": "经用户本次转达的阮方授权，由高辉侧在授权范围内办理联合签署；阮侧实际确认待其本人复核。"
+}

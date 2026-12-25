@@ -1,0 +1,22 @@
+[track2-scg] 1600/19661 (35.7s, 44.8 tiles/s)
+[track2-scg] 3200/19661 (70.5s, 45.4 tiles/s)
+[track2-scg] 4800/19661 (105.4s, 45.6 tiles/s)
+[track2-scg] 6400/19661 (140.2s, 45.7 tiles/s)
+[track2-scg] 8000/19661 (175.3s, 45.6 tiles/s)
+[track2-scg] 9600/19661 (210.1s, 45.7 tiles/s)
+[track2-scg] 11200/19661 (244.9s, 45.7 tiles/s)
+[track2-scg] 12800/19661 (279.8s, 45.7 tiles/s)
+[track2-scg] 14400/19661 (314.7s, 45.8 tiles/s)
+[track2-scg] 16000/19661 (349.6s, 45.8 tiles/s)
+[track2-scg] 17600/19661 (384.4s, 45.8 tiles/s)
+[track2-scg] 19200/19661 (419.2s, 45.8 tiles/s)
+[track2-scg] 19661/19661 (428.9s, 45.8 tiles/s)
+{
+  "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c3/train/M2_multiscale_seed20261113/epoch_12.pt",
+  "samples": 19661,
+  "blocks": 4989,
+  "scg_mean_f1": 55.919,
+  "scg_routed_to_cloud_count": 58932,
+  "scg_routed_to_cloud_total": 58983,
+  "scg_routed_to_cloud_pct": 99.913534
+}

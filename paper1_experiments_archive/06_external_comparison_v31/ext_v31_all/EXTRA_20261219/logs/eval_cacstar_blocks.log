@@ -1,0 +1,8 @@
+[main] worker 0 exit 0
+[main] worker 1 exit 0
+[main] worker 2 exit 0
+[main] worker 3 exit 0
+[merge] wrote /opt/dlami/nvme/ext_v31_all/EXTRA_20261219/cacstar_s1s3_blocks/eval/CACstar13 rows=14967 F_cloud=69.2660
+[merge] wrote /opt/dlami/nvme/ext_v31_all/EXTRA_20261219/cacstar_s1s3_blocks/eval/CACstar14 rows=14967 F_cloud=69.1360
+[merge] wrote /opt/dlami/nvme/ext_v31_all/EXTRA_20261219/cacstar_s1s3_blocks/eval/CACstar15 rows=14967 F_cloud=69.0577
+CACSTAR_BLOCKS_DONE {"elapsed": 1301.9421212673187}

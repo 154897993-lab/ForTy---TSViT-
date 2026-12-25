@@ -1,0 +1,169 @@
+{
+  "cloud_haze_v2_sha256": "4dcfc3d72c1363224431d16160d4050e2ac440a90467c16c0986ac9d0205b911",
+  "source_data_split": "validation",
+  "official_test_accessed": false,
+  "status": "VISUAL_CONFIRMATION_PENDING",
+  "display": {
+    "reflectance_range": [
+      0,
+      0.3
+    ],
+    "gamma": 1.0,
+    "dpi": 300,
+    "lossless": "PNG",
+    "cloud_core_rule": "M >= 0.5",
+    "RGB": [
+      "B4",
+      "B3",
+      "B2"
+    ],
+    "false_color": [
+      "B8",
+      "B4",
+      "B3"
+    ]
+  },
+  "figures": [
+    {
+      "png": "图A_98046_RGB与近红外假彩_300dpi.png",
+      "width_px": 5100,
+      "height_px": 2310,
+      "dpi": 300,
+      "sha256": "d4a71721e4909feee43a91ebdcbe1583eaa6423c9f2023a540853e197524c645",
+      "sample_id": 98046,
+      "source_npz_sha256": "4c9f2ff7d8e8edcda874447570336d1228188edccafffa5a3ad8debd8b6b8897",
+      "season": "MAM",
+      "cloud_seed": 20261201,
+      "strengths": [
+        0.35,
+        0.6,
+        0.85
+      ],
+      "core_coverage_pct": 40.00244140625,
+      "mask_identical_for_three_strengths": true,
+      "display_RGB_stats": [
+        {
+          "RGB_mean_within_cloud_core": 0.07175778597593307,
+          "RGB_channels_at_or_above_display_ceiling_pct": 0.0,
+          "false_color_channels_at_or_above_display_ceiling_pct": 0.059000651041666664
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.3055763244628906,
+          "RGB_channels_at_or_above_display_ceiling_pct": 26.810709635416668,
+          "false_color_channels_at_or_above_display_ceiling_pct": 34.17561848958333
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.4725895822048187,
+          "RGB_channels_at_or_above_display_ceiling_pct": 40.36661783854167,
+          "false_color_channels_at_or_above_display_ceiling_pct": 41.32080078125
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.6396028399467468,
+          "RGB_channels_at_or_above_display_ceiling_pct": 41.729736328125,
+          "false_color_channels_at_or_above_display_ceiling_pct": 42.43570963541667
+        }
+      ],
+      "valid_core_mean_abs_spectral_perturbation": [
+        0.0,
+        0.1933986246585846,
+        0.3315404951572418,
+        0.46968236565589905
+      ],
+      "gt_forest_support": {
+        "1": 16182,
+        "2": 0,
+        "3": 0
+      },
+      "supplement": false
+    },
+    {
+      "png": "图B_119361_MAM与SON_S2S3_300dpi.png",
+      "width_px": 5100,
+      "height_px": 2310,
+      "dpi": 300,
+      "sha256": "5a8ea2284922b8f848730cc5843df626dfedf692435929effe258af9c5d062f7",
+      "sample_id": 119361,
+      "source_npz_sha256": "866218156eec805e09e6e0e857d0970c6225ba16ebbf771b02d0daac2e85e8e1",
+      "seasons": [
+        "MAM",
+        "SON"
+      ],
+      "reference_seed": 20261201,
+      "reference_scene_seasons": [
+        "DJF",
+        "SON"
+      ],
+      "display_only_season_placement": true,
+      "alpha": 0.6,
+      "S2_IoU": 0.07840394899218428,
+      "S3_IoU": 0.8205555555555556,
+      "core_coverage_pct": {
+        "S2": {
+          "MAM": 40.00244140625,
+          "SON": 40.00244140625
+        },
+        "S3": {
+          "MAM": 40.00244140625,
+          "SON": 40.00244140625
+        }
+      },
+      "gt_forest_support": {
+        "1": 0,
+        "2": 16079,
+        "3": 0
+      }
+    },
+    {
+      "png": "附图_30314_树作物验收样例_300dpi.png",
+      "width_px": 5100,
+      "height_px": 2310,
+      "dpi": 300,
+      "sha256": "987767a4012b50bfe4b10de511d8a06e5ade68a03fbc6363468505e42410f5d7",
+      "sample_id": 30314,
+      "source_npz_sha256": "21c8444e06baf59bb92c2113be85908a4c987c5b1701bb1af1f8aa3e20443e36",
+      "season": "DJF",
+      "cloud_seed": 20261201,
+      "strengths": [
+        0.35,
+        0.6,
+        0.85
+      ],
+      "core_coverage_pct": 40.00244140625,
+      "mask_identical_for_three_strengths": true,
+      "display_RGB_stats": [
+        {
+          "RGB_mean_within_cloud_core": 0.040312252938747406,
+          "RGB_channels_at_or_above_display_ceiling_pct": 0.0,
+          "false_color_channels_at_or_above_display_ceiling_pct": 31.284586588541668
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.28157660365104675,
+          "RGB_channels_at_or_above_display_ceiling_pct": 9.145100911458332,
+          "false_color_channels_at_or_above_display_ceiling_pct": 39.849853515625
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.45390835404396057,
+          "RGB_channels_at_or_above_display_ceiling_pct": 39.794921875,
+          "false_color_channels_at_or_above_display_ceiling_pct": 59.100341796875
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.626240074634552,
+          "RGB_channels_at_or_above_display_ceiling_pct": 41.253662109375,
+          "false_color_channels_at_or_above_display_ceiling_pct": 60.056559244791664
+        }
+      ],
+      "valid_core_mean_abs_spectral_perturbation": [
+        0.0,
+        0.18109461665153503,
+        0.31044793128967285,
+        0.43980124592781067
+      ],
+      "gt_forest_support": {
+        "1": 0,
+        "2": 0,
+        "3": 16355
+      },
+      "supplement": true
+    }
+  ]
+}

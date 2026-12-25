@@ -1,0 +1,86 @@
+{
+  "status": "COMPLETED_DEVELOPMENT_ONLY",
+  "screen_trials": 16,
+  "deep_stage_entries": 18,
+  "comparisons": [
+    {
+      "case": {
+        "id": "spatial_zero_w1",
+        "architecture": "spatial_zero",
+        "boundary_weight": 1
+      },
+      "paired_deltas": [
+        {
+          "seed": 20261113,
+          "boundary_miou_pp": 2.5899826090936937,
+          "whole_miou_pp": 0.8585752492181298,
+          "forest_f1_pp": 0.788279302101591,
+          "architecture_boundary_gain_over_matched_loss_pp": 1.9728992784698418
+        },
+        {
+          "seed": 20261114,
+          "boundary_miou_pp": -0.19984613051657885,
+          "whole_miou_pp": 0.4892219795110564,
+          "forest_f1_pp": -0.2081344473921276,
+          "architecture_boundary_gain_over_matched_loss_pp": -0.943617897476895
+        },
+        {
+          "seed": 20261115,
+          "boundary_miou_pp": 0.7118545657772979,
+          "whole_miou_pp": -0.2759334511330924,
+          "forest_f1_pp": 0.3661481818001633,
+          "architecture_boundary_gain_over_matched_loss_pp": 2.3580074776166415
+        }
+      ],
+      "means": {
+        "boundary_miou_pp": 1.033997014784804,
+        "whole_miou_pp": 0.35728792586536456,
+        "forest_f1_pp": 0.31543101216987557,
+        "architecture_boundary_gain_over_matched_loss_pp": 1.1290962862031961
+      },
+      "development_S0_numerical_gate": false,
+      "three_seed_winner_search_not_confirmatory": true
+    },
+    {
+      "case": {
+        "id": "depthwise_zero_w3",
+        "architecture": "depthwise_zero",
+        "boundary_weight": 3
+      },
+      "paired_deltas": [
+        {
+          "seed": 20261113,
+          "boundary_miou_pp": 2.7392131638242057,
+          "whole_miou_pp": 1.2354695531414328,
+          "forest_f1_pp": 1.058990398814963,
+          "architecture_boundary_gain_over_matched_loss_pp": 0.6016054961447526
+        },
+        {
+          "seed": 20261114,
+          "boundary_miou_pp": 0.7667178636023564,
+          "whole_miou_pp": 1.590589433315015,
+          "forest_f1_pp": 2.5919157610123755,
+          "architecture_boundary_gain_over_matched_loss_pp": -1.0701252145331241
+        },
+        {
+          "seed": 20261115,
+          "boundary_miou_pp": 0.2542229238752136,
+          "whole_miou_pp": -1.4893045916434589,
+          "forest_f1_pp": -2.184717131823477,
+          "architecture_boundary_gain_over_matched_loss_pp": 2.1282664040581434
+        }
+      ],
+      "means": {
+        "boundary_miou_pp": 1.2533846504339252,
+        "whole_miou_pp": 0.44558479827099634,
+        "forest_f1_pp": 0.48872967600128714,
+        "architecture_boundary_gain_over_matched_loss_pp": 0.5532488952232573
+      },
+      "development_S0_numerical_gate": true,
+      "three_seed_winner_search_not_confirmatory": true
+    }
+  ],
+  "cloud_combination_training_started": false,
+  "full_allowed": false,
+  "official_test_allowed": false
+}

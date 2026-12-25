@@ -1,0 +1,31 @@
+[50/1024 tars] extracted=875 skipped=87 elapsed=13.2s
+[100/1024 tars] extracted=1719 skipped=187 elapsed=23.9s
+[150/1024 tars] extracted=2597 skipped=272 elapsed=37.7s
+[200/1024 tars] extracted=3483 skipped=370 elapsed=51.8s
+[250/1024 tars] extracted=4388 skipped=462 elapsed=67.9s
+[300/1024 tars] extracted=5260 skipped=559 elapsed=84.5s
+[350/1024 tars] extracted=6068 skipped=661 elapsed=97.7s
+[400/1024 tars] extracted=6882 skipped=735 elapsed=112.6s
+[450/1024 tars] extracted=7726 skipped=832 elapsed=127.2s
+[500/1024 tars] extracted=8544 skipped=923 elapsed=142.3s
+[550/1024 tars] extracted=9376 skipped=1036 elapsed=157.9s
+[600/1024 tars] extracted=10241 skipped=1131 elapsed=173.8s
+[650/1024 tars] extracted=11077 skipped=1224 elapsed=189.3s
+[700/1024 tars] extracted=11915 skipped=1327 elapsed=203.9s
+[750/1024 tars] extracted=12773 skipped=1421 elapsed=212.2s
+[800/1024 tars] extracted=13759 skipped=1539 elapsed=221.7s
+[850/1024 tars] extracted=14641 skipped=1647 elapsed=230.4s
+[900/1024 tars] extracted=15509 skipped=1740 elapsed=239.5s
+[950/1024 tars] extracted=16382 skipped=1842 elapsed=247.7s
+[1000/1024 tars] extracted=17255 skipped=1947 elapsed=256.7s
+[1024/1024 tars] extracted=17661 skipped=2000 elapsed=264.2s
+{
+  "manifest": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/validation_manifest.csv",
+  "out_dir": "/opt/dlami/nvme/paper1-v72-step2a/data_npz",
+  "total_rows": 19661,
+  "total_tars": 1024,
+  "extracted": 17661,
+  "already_verified": 2000,
+  "elapsed_s": 264.16
+}
+{"sha256_calls": 19661, "sha256_bytes": 23167800772, "sha256_worker_seconds": 24.63982189914168, "s3_response_body_bytes": 23054694400, "s3_get_headers_worker_seconds": 205.2563070219694, "s3_read_worker_seconds": 1575.27845805186, "stage_wall_seconds": 264.5486407310018, "succeeded": true, "workers": 16, "repository_entry_point": "stage_v72_subset_s3.py", "timing_note": "Stage wall time includes transfer, tar extraction, SHA256 and writes. Worker seconds sum parallel operations."}

@@ -1,0 +1,43 @@
+{
+  "test": "verify_frozen_a_gate_m2plus",
+  "passed": true,
+  "timestamp_utc": "2026-12-05T03:59:25+00:00",
+  "device": "cuda:0",
+  "a_checkpoint": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/A/best.pt",
+  "a_checkpoint_group": "A",
+  "a_checkpoint_seed": 20261113,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "cloud_haze_v2_hash_ok": true,
+  "modes": {
+    "multiscale_plus": {
+      "mode": "multiscale_plus",
+      "backbone_parameters_requires_grad_false": true,
+      "bn_layers": 18,
+      "backbone_eval_after_model_train": true,
+      "init_vs_A_bitwise_equal": true,
+      "init_vs_A_max_abs_diff": 0.0,
+      "forced_g0_random_adapters_bitwise_equal": true,
+      "forced_g0_random_adapters_max_abs_diff": 0.0,
+      "fake_train_steps": 3,
+      "fake_train_losses": [
+        10.545535,
+        10.364128,
+        10.17856
+      ],
+      "backbone_params_bitwise_unchanged": true,
+      "backbone_param_max_abs_diff": 0.0,
+      "bn_running_mean_max_abs_diff": 0.0,
+      "bn_running_var_max_abs_diff": 0.0,
+      "bn_num_batches_tracked_max_abs_diff": 0,
+      "gate_params": 16,
+      "gate_params_with_nonzero_grad": 16,
+      "gate_grad_max_abs": 1.01076078414917,
+      "gate_grads_finite": true,
+      "adapter_params": 80,
+      "adapter_params_with_nonzero_grad": 80,
+      "adapter_grad_max_abs": 0.5383491516113281,
+      "adapter_grads_finite": true,
+      "rejects_44_channel_input": true
+    }
+  }
+}

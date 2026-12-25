@@ -1,0 +1,13 @@
+{
+  "protocol": "step2c0_bn_recalibration_v1",
+  "generated_utc": "2026-12-04T06:28:27+00:00",
+  "frozen_cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+  "train_manifest_sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+  "checkpoints": 36,
+  "cache": null,
+  "output": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal",
+  "log": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/recalibration_log.csv",
+  "all_params_bitwise_unchanged": true,
+  "batched_single_pass": true
+}

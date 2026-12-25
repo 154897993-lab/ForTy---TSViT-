@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+  "instance": {
+    "instance_id": "i-073151d1565d3964e",
+    "instance_type": "g5.xlarge",
+    "region": "us-east-1",
+    "gpu": "NVIDIA A10G",
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "boto3": "1.44.7"
+  },
+  "purpose": "real_gpu_resume_smoke",
+  "official_test_accessed": false,
+  "full_20k_training_started": false,
+  "train_samples": 32,
+  "validation_samples": [
+    30314,
+    98046,
+    119361
+  ],
+  "group": "CAC",
+  "seed": 20261113,
+  "precision": "float32",
+  "part_1": {
+    "epoch": 1,
+    "step": 1,
+    "lr": [
+      0.001
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "global_step": 1,
+        "steps_in_epoch": 1,
+        "mean_loss": 4.37034797668457,
+        "lr": 0.001,
+        "val_forest_macro_f1": 0.02840630815946714,
+        "val_miou": 0.011126457949662369,
+        "select_s0_forest_macro_f1": null
+      }
+    ],
+    "checkpoint_sha256": "ec183c546cae9917dc433dd87579027f911ff1a977dc4e5d50ef1937d4f5c31a",
+    "log": "gpu_resume_part1_e1.log"
+  },
+  "part_2": {
+    "epoch": 2,
+    "step": 2,
+    "lr": [
+      1e-05
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "global_step": 1,
+        "steps_in_epoch": 1,
+        "mean_loss": 4.37034797668457,
+        "lr": 0.001,
+        "val_forest_macro_f1": 0.02840630815946714,
+        "val_miou": 0.011126457949662369,
+        "select_s0_forest_macro_f1": null
+      },
+      {
+        "epoch": 2,
+        "global_step": 2,
+        "steps_in_epoch": 1,
+        "mean_loss": 4.171577453613281,
+        "lr": 1e-05,
+        "val_forest_macro_f1": 0.01761109590291085,
+        "val_miou": 0.006783354421481794,
+        "select_s0_forest_macro_f1": null
+      }
+    ],
+    "checkpoint_sha256": "2fbf4f9bb8c9cf0d89432af436342ad6c9292cc3a06d7b749344a4cc02f3e0d5",
+    "log": "gpu_resume_part2_e2.log"
+  },
+  "resume_event": {
+    "event": "resume_loaded",
+    "loaded_epoch": 1,
+    "next_epoch": 2,
+    "global_step": 1,
+    "lr": [
+      0.001
+    ],
+    "history_length": 1,
+    "provenance_verified": true,
+    "train_manifest_sha256": "0ac367fbb93187cecc1d2ec529b51144532f551c7bb82d4cf5805fb77c09a5f7",
+    "monitor_val_manifest_sha256": "1b6b8fbdfd7feab749912ca70b935cca167cf6b700c39e265b407a8393f88987",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870"
+  },
+  "history_prefix_exact": true,
+  "scheduler_continuous": true,
+  "provenance_equal_between_parts": true,
+  "smoke_input_sha256": {
+    "train_manifest_sha256": "0ac367fbb93187cecc1d2ec529b51144532f551c7bb82d4cf5805fb77c09a5f7",
+    "monitor_val_manifest_sha256": "1b6b8fbdfd7feab749912ca70b935cca167cf6b700c39e265b407a8393f88987",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da"
+  },
+  "formal_input_sha256": {
+    "train_manifest_sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+    "monitor_val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da"
+  },
+  "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+  "peak_vram_allocated_mb": 1862.01,
+  "ar_isolation_report": "ar_isolation_check.json",
+  "shutdown": {
+    "state": "stop_not_confirmed",
+    "stop_request": "UnauthorizedOperation",
+    "instance_id": "i-073151d1565d3964e",
+    "region": "us-east-1"
+  },
+  "temporary_remote_test_directory_removed": true
+}

@@ -1,0 +1,486 @@
+{
+  "pre3000_protocol_mainB_retry_30pct_REVIEW.json": [
+    {
+      "field": "authorization.leader_written_approval_ref",
+      "old": null,
+      "new": {
+        "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md",
+        "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+        "date": "2026-11-19",
+        "scope": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE"
+      }
+    },
+    {
+      "field": "authorization.status",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "LEADER_43_APPROVED_PLAN_PENDING_JOINT_CONFIRMATION_NOT_EXECUTABLE"
+    },
+    {
+      "field": "change_evidence.leader_43_sha256",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0"
+    },
+    {
+      "field": "change_evidence.parameter_table_sha256",
+      "old": "fa99d1664cf441a959ff7625d83e37997bd0288118a808dfc7c7452a482e53b5",
+      "new": "244a847b4300a1a206f6d6d16aaf032dadcb651f3cfc7407a5854013c665a30e"
+    },
+    {
+      "field": "change_evidence.required_39_original_sha256",
+      "old": null,
+      "new": "599c6c624cdf8c16285478b2feb307a67efc8f20be423b46f5f56a51a6f71516"
+    },
+    {
+      "field": "change_evidence.sensitivity_table_sha256",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "fa99d1664cf441a959ff7625d83e37997bd0288118a808dfc7c7452a482e53b5"
+    },
+    {
+      "field": "d_minus_a_boundary.boundary_miou_all_strictly_positive",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": true
+    },
+    {
+      "field": "d_minus_a_boundary.boundary_miou_min_mean_pp",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": 1
+    },
+    {
+      "field": "d_minus_a_boundary.missing_or_na",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "NO_PASS"
+    },
+    {
+      "field": "d_minus_a_boundary.proposed",
+      "old_present": true,
+      "new_present": false,
+      "old": "S0",
+      "new": null
+    },
+    {
+      "field": "d_minus_a_boundary.restores_D_or_B_plus_D",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": false
+    },
+    {
+      "field": "d_minus_a_boundary.scene",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "S0"
+    },
+    {
+      "field": "d_minus_a_boundary.seed_requirement",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": [
+        20261113,
+        20261114,
+        20261115
+      ]
+    },
+    {
+      "field": "d_minus_a_boundary.status",
+      "old": "PENDING_JOINT_CONFIRMATION_NOT_USED_BY_TRAINING",
+      "new": "LEADER_APPROVED_PENDING_DUAL_ACK_ARCHIVE_ONLY"
+    },
+    {
+      "field": "d_minus_a_boundary.whole_forest_macro_f1_min_mean_pp",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": -1
+    },
+    {
+      "field": "d_minus_a_boundary.whole_metric_sign_gate",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": false
+    },
+    {
+      "field": "d_minus_a_boundary.whole_miou_min_mean_pp",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": 0
+    },
+    {
+      "field": "d_minus_a_boundary.zero_difference",
+      "old": "neutral; does not satisfy same-three-seed non-zero direction",
+      "new": "neutral"
+    },
+    {
+      "field": "freeze_status",
+      "old": "DRAFT_NOT_APPROVED_NOT_SIGNED",
+      "new": "LEADER_43_APPROVED_PLAN_PENDING_JOINT_CONFIRMATION_NOT_EXECUTABLE"
+    },
+    {
+      "field": "retry_plan.archival_eliminated_groups",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": [
+        "D",
+        "B_ind_D",
+        "B_ovl_D"
+      ]
+    },
+    {
+      "field": "retry_plan.budget_gpu_hours_max",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": 10
+    },
+    {
+      "field": "retry_plan.gpu",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "RTX 5090"
+    },
+    {
+      "field": "retry_plan.responsibilities",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "training_and_run_records": "高辉",
+        "uniform_evaluation_and_reporting": "阮业诚"
+      }
+    },
+    {
+      "field": "retry_plan.retry_gate_43",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "reference": 43,
+        "metric": "forest_macro_f1",
+        "region": "whole",
+        "comparison": "new_B_ind_minus_archived_A",
+        "seeds": [
+          20261113,
+          20261114,
+          20261115
+        ],
+        "units": "percentage_points",
+        "minimum_mean_pp": {
+          "S0": -1,
+          "S1": 2,
+          "S2": 2,
+          "S3": 2
+        },
+        "require_all_strictly_positive": {
+          "S0": false,
+          "S1": true,
+          "S2": true,
+          "S3": true
+        },
+        "missing_or_na": "NO_PASS",
+        "rounding_before_decision": false,
+        "on_retry_failure": "NO_THIRD_ROUND_SHRINK_CLAIMS_OR_STOP_EXPANSION"
+      }
+    },
+    {
+      "field": "retry_plan.risk_43",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "method": "first_order_linear_extrapolation_from_first_round_development_results",
+        "at_0.30_expected_pp": {
+          "S0": -0.96,
+          "S1": 2.24
+        },
+        "at_0.35_expected_pp": {
+          "S0": -1.12
+        },
+        "is_guarantee": false,
+        "strict_unrounded_decision": true,
+        "no_third_round": true
+      }
+    }
+  ],
+  "P2_eval_wrapper_mainB_retry_REVIEW.json": [
+    {
+      "field": "authorization.P2_allowed_compatibility_note",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "最终文件 P2_allowed=true 仅为 read_contract 兼容标志，不表示首轮 P2 完整、正式有效或授权开跑。"
+    },
+    {
+      "field": "authorization.leader_written_approval_ref",
+      "old": null,
+      "new": {
+        "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md",
+        "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+        "date": "2026-11-19",
+        "scope": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE"
+      }
+    },
+    {
+      "field": "authorization.status",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "LEADER_43_APPROVED_PLAN_PENDING_JOINT_CONFIRMATION_NOT_EXECUTABLE"
+    },
+    {
+      "field": "rules.retry_gate_43",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "reference": 43,
+        "metric": "forest_macro_f1",
+        "region": "whole",
+        "comparison": "new_B_ind_minus_archived_A",
+        "seeds": [
+          20261113,
+          20261114,
+          20261115
+        ],
+        "units": "percentage_points",
+        "minimum_mean_pp": {
+          "S0": -1,
+          "S1": 2,
+          "S2": 2,
+          "S3": 2
+        },
+        "require_all_strictly_positive": {
+          "S0": false,
+          "S1": true,
+          "S2": true,
+          "S3": true
+        },
+        "missing_or_na": "NO_PASS",
+        "rounding_before_decision": false,
+        "on_retry_failure": "NO_THIRD_ROUND_SHRINK_CLAIMS_OR_STOP_EXPANSION"
+      }
+    },
+    {
+      "field": "status",
+      "old": "DRAFT_NOT_APPROVED_NOT_SIGNED",
+      "new": "LEADER_43_APPROVED_PLAN_PENDING_JOINT_CONFIRMATION_NOT_EXECUTABLE"
+    }
+  ],
+  "P2_eval_contract_mainB_retry_v3_REVIEW.json": [
+    {
+      "field": "authorization.P2_allowed_compatibility_note",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "最终文件 P2_allowed=true 仅为 read_contract 兼容标志，不表示首轮 P2 完整、正式有效或授权开跑。"
+    },
+    {
+      "field": "authorization.leader_written_approval_ref",
+      "old": null,
+      "new": {
+        "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md",
+        "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+        "date": "2026-11-19",
+        "scope": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE"
+      }
+    },
+    {
+      "field": "authorization.status",
+      "old": "DRAFT_NOT_APPROVED_NOT_SIGNED",
+      "new": "LEADER_43_APPROVED_PLAN_PENDING_JOINT_CONFIRMATION_NOT_EXECUTABLE"
+    },
+    {
+      "field": "completion_rule",
+      "old": "三粒旧种子齐全才可给重试三种子判定；缺失或 NA 不放行；仅验证集。",
+      "new": "仅冻结 validation；按同一种子配对本轮三个新 B_ind 与首轮归档 A。任一缺项或 NA 不通过；S0 只判均值；S1–S3 另要求三个差值严格为正。G/D 仅归档复用。"
+    },
+    {
+      "field": "contract_revision",
+      "old": "v3-mainB-retry-REVIEW-20261119",
+      "new": "v3-mainB-retry-43-REVIEW-v2-20261119"
+    },
+    {
+      "field": "rules.retry_gate_43",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "reference": 43,
+        "metric": "forest_macro_f1",
+        "region": "whole",
+        "comparison": "new_B_ind_minus_archived_A",
+        "seeds": [
+          20261113,
+          20261114,
+          20261115
+        ],
+        "units": "percentage_points",
+        "minimum_mean_pp": {
+          "S0": -1,
+          "S1": 2,
+          "S2": 2,
+          "S3": 2
+        },
+        "require_all_strictly_positive": {
+          "S0": false,
+          "S1": true,
+          "S2": true,
+          "S3": true
+        },
+        "missing_or_na": "NO_PASS",
+        "rounding_before_decision": false,
+        "on_retry_failure": "NO_THIRD_ROUND_SHRINK_CLAIMS_OR_STOP_EXPANSION"
+      }
+    },
+    {
+      "field": "training_delivery.runtime_sha256",
+      "old": "e26db9b29d2a3fb836ccdf1abb3248583092cb0433a8555524818c03c9cef196",
+      "new": "5003737686f8c07bcdfba127ae8940dfd990c663a513206a4bb33256b786b3a5"
+    },
+    {
+      "field": "training_delivery.sha256",
+      "old": "6e652265bc952369dd2baa39638c6a620875d54a0be07a3726a8e202d900c423",
+      "new": "14bef6c34aba1b445394dfbd46198d69f888fdc65809b7c4d88bca88baa31cf9"
+    }
+  ],
+  "P2_derived_contract_mainB_retry_v3_REVIEW.json": [
+    {
+      "field": "authorization.P2_allowed_compatibility_note",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "最终文件 P2_allowed=true 仅为 read_contract 兼容标志，不表示首轮 P2 完整、正式有效或授权开跑。"
+    },
+    {
+      "field": "authorization.leader_written_approval_ref",
+      "old": null,
+      "new": {
+        "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md",
+        "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+        "date": "2026-11-19",
+        "scope": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE"
+      }
+    },
+    {
+      "field": "authorization.status",
+      "old": "DRAFT_NOT_APPROVED_NOT_SIGNED",
+      "new": "LEADER_43_APPROVED_PLAN_PENDING_JOINT_CONFIRMATION_NOT_EXECUTABLE"
+    },
+    {
+      "field": "completion_rule",
+      "old": "三粒旧种子齐全才可给重试三种子判定；缺失或 NA 不放行；仅验证集。",
+      "new": "仅冻结 validation；按同一种子配对本轮三个新 B_ind 与首轮归档 A。任一缺项或 NA 不通过；S0 只判均值；S1–S3 另要求三个差值严格为正。G/D 仅归档复用。"
+    },
+    {
+      "field": "contract_revision",
+      "old": "v3-mainB-retry-REVIEW-20261119",
+      "new": "v3-mainB-retry-43-REVIEW-v2-20261119"
+    },
+    {
+      "field": "rules.retry_gate_43",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": {
+        "reference": 43,
+        "metric": "forest_macro_f1",
+        "region": "whole",
+        "comparison": "new_B_ind_minus_archived_A",
+        "seeds": [
+          20261113,
+          20261114,
+          20261115
+        ],
+        "units": "percentage_points",
+        "minimum_mean_pp": {
+          "S0": -1,
+          "S1": 2,
+          "S2": 2,
+          "S3": 2
+        },
+        "require_all_strictly_positive": {
+          "S0": false,
+          "S1": true,
+          "S2": true,
+          "S3": true
+        },
+        "missing_or_na": "NO_PASS",
+        "rounding_before_decision": false,
+        "on_retry_failure": "NO_THIRD_ROUND_SHRINK_CLAIMS_OR_STOP_EXPANSION"
+      }
+    },
+    {
+      "field": "training_delivery.runtime_sha256",
+      "old": "e26db9b29d2a3fb836ccdf1abb3248583092cb0433a8555524818c03c9cef196",
+      "new": "5003737686f8c07bcdfba127ae8940dfd990c663a513206a4bb33256b786b3a5"
+    },
+    {
+      "field": "training_delivery.sha256",
+      "old": "6e652265bc952369dd2baa39638c6a620875d54a0be07a3726a8e202d900c423",
+      "new": "14bef6c34aba1b445394dfbd46198d69f888fdc65809b7c4d88bca88baa31cf9"
+    }
+  ],
+  "joint_ack_TEMPLATE_NOT_SIGNED.json": [
+    {
+      "field": "leader_written_approval.date",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "2026-11-19"
+    },
+    {
+      "field": "leader_written_approval.path",
+      "old": null,
+      "new": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md"
+    },
+    {
+      "field": "leader_written_approval.scope",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE"
+    },
+    {
+      "field": "leader_written_approval.sha256",
+      "old": null,
+      "new": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0"
+    },
+    {
+      "field": "note",
+      "old": "最终训练协议和包装器定稿后才填最终哈希；使用签名回执哈希更新评估合同。双方最终确认记录另绑正式主场景及派生评估合同哈希，避免循环。",
+      "new": "组长批复已绑定；签署时间与正式 P/W 哈希必须按真实定稿填写。review_documents 的哈希只用于审阅，不能替代最终 documents；本模板未签。"
+    },
+    {
+      "field": "review_documents",
+      "old_present": false,
+      "new_present": true,
+      "old": null,
+      "new": [
+        {
+          "file": "pre3000_protocol_mainB_retry_30pct_REVIEW.json",
+          "sha256": "5003737686f8c07bcdfba127ae8940dfd990c663a513206a4bb33256b786b3a5"
+        },
+        {
+          "file": "P2_eval_wrapper_mainB_retry_REVIEW.json",
+          "sha256": "14bef6c34aba1b445394dfbd46198d69f888fdc65809b7c4d88bca88baa31cf9"
+        }
+      ]
+    }
+  ]
+}

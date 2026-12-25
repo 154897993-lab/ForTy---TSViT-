@@ -1,0 +1,53 @@
+Running inference using cuda float32:   0%|          | 0/1200 [00:00<?, ?it/s]Running inference using cuda float32:   1%|▏         | 16/1200 [00:01<01:39, 11.87it/s]Running inference using cuda float32:   8%|▊         | 96/1200 [00:01<00:12, 85.42it/s]Running inference using cuda float32:  15%|█▍        | 176/1200 [00:01<00:06, 165.27it/s]Running inference using cuda float32:  21%|██▏       | 256/1200 [00:01<00:03, 246.80it/s]Running inference using cuda float32:  28%|██▊       | 336/1200 [00:01<00:02, 324.85it/s]Running inference using cuda float32:  35%|███▍      | 416/1200 [00:01<00:01, 395.53it/s]Running inference using cuda float32:  41%|████▏     | 496/1200 [00:02<00:01, 456.46it/s]Running inference using cuda float32:  48%|████▊     | 576/1200 [00:02<00:01, 506.61it/s]Running inference using cuda float32:  55%|█████▍    | 656/1200 [00:02<00:00, 545.13it/s]Running inference using cuda float32:  61%|██████▏   | 736/1200 [00:02<00:00, 575.11it/s]Running inference using cuda float32:  68%|██████▊   | 816/1200 [00:02<00:00, 596.73it/s]Running inference using cuda float32:  75%|███████▍  | 896/1200 [00:02<00:00, 612.20it/s]Running inference using cuda float32:  81%|████████▏ | 976/1200 [00:02<00:00, 621.29it/s]Running inference using cuda float32:  88%|████████▊ | 1056/1200 [00:02<00:00, 629.70it/s]Running inference using cuda float32:  95%|█████████▍| 1136/1200 [00:03<00:00, 636.60it/s]Running inference using cuda float32: 100%|██████████| 1200/1200 [00:03<00:00, 381.97it/s]
+Running inference using cuda float32:   0%|          | 0/1200 [00:00<?, ?it/s]Running inference using cuda float32:   4%|▍         | 48/1200 [00:00<00:02, 471.51it/s]Running inference using cuda float32:  11%|█         | 128/1200 [00:00<00:01, 580.09it/s]Running inference using cuda float32:  17%|█▋        | 208/1200 [00:00<00:01, 610.25it/s]Running inference using cuda float32:  24%|██▍       | 288/1200 [00:00<00:01, 623.96it/s]Running inference using cuda float32:  31%|███       | 368/1200 [00:00<00:01, 631.37it/s]Running inference using cuda float32:  37%|███▋      | 448/1200 [00:00<00:01, 635.06it/s]Running inference using cuda float32:  44%|████▍     | 528/1200 [00:00<00:01, 638.60it/s]Running inference using cuda float32:  51%|█████     | 608/1200 [00:00<00:00, 641.15it/s]Running inference using cuda float32:  57%|█████▋    | 688/1200 [00:01<00:00, 642.18it/s]Running inference using cuda float32:  64%|██████▍   | 768/1200 [00:01<00:00, 642.08it/s]Running inference using cuda float32:  71%|███████   | 848/1200 [00:01<00:00, 643.16it/s]Running inference using cuda float32:  77%|███████▋  | 928/1200 [00:01<00:00, 644.06it/s]Running inference using cuda float32:  84%|████████▍ | 1008/1200 [00:01<00:00, 643.53it/s]Running inference using cuda float32:  91%|█████████ | 1088/1200 [00:01<00:00, 642.77it/s]Running inference using cuda float32:  97%|█████████▋| 1168/1200 [00:01<00:00, 646.41it/s]Running inference using cuda float32: 100%|██████████| 1200/1200 [00:01<00:00, 643.64it/s]
+# Q01d 加测：重云档 α_op=0.85 与第三方 SCG 生成云（同 100 张审计图）
+
+- 生成时间（UTC）：2026-12-16T06:55:38Z；样本 = q01d 主审计同批 100 张（seed 20261216）
+- 口径与主审计完全一致：锁定的 [2,1,6] 物理反射率输入、sentinel -1.0、严格 fp32（TF32 关）、M_hat=class∈{1,2}、统计区域 O==1
+- split=validation，official_test_accessed=false
+
+## 1) 重云档 α_op = 0.85（S1/S2/S3，eval_seed=20261201，target_coverage=0.40，真值云 M≥0.5）
+
+| 场景 | Recall | Precision | IoU | Recall 灯号 |
+|---|---:|---:|---:|---|
+| S1 | 51.84% | 49.50% | 33.90% | **RED** |
+| S2 | 55.47% | 58.25% | 39.69% | **YELLOW** |
+| S3 | 55.87% | 57.84% | 39.70% | **YELLOW** |
+| S1–S3 合并 | 54.90% | 56.22% | 38.46% | RED |
+
+- S1–S3 合并细项：厚云核 M≥0.95 Recall 45.85%；羽化带 0.05<M<0.95 Recall 69.67%；晴区 M≤0.05 FPR 3.60%；class3 占比 0.52%
+- S1 逐样本 Recall：中位 44.98%，p10–p90 1.61%–100.00%，绿/黄/红=38/7/55，Recall<2% 样本 11
+- S2 逐样本 Recall：中位 58.36%，p10–p90 14.19%–96.94%，绿/黄/红=32/23/45，Recall<2% 样本 1
+- S3 逐样本 Recall：中位 62.99%，p10–p90 7.03%–99.99%，绿/黄/红=37/18/45，Recall<2% 样本 3
+- 对照：同批 α_op=0.60 主审计 S1/S2/S3 Recall = 21.48% / 21.80% / 23.21%（均值 22.14%）
+- 耗时 8.6 s
+
+## 2) 第三方 SatelliteCloudGenerator 生成云（冻结 eval_scg_v72 协议）
+
+- SCG version 0.4，commit `d0787cbdc1b3…`，SCG_OPTIONS={'noise_type': 'perlin', 'min_lvl': 0.0, 'max_lvl': 0.6, 'cloud_color': False, 'channel_offset': 0, 'channel_magnitude_shift': 0, 'blur_scaling': 0.0, 'clear_threshold': 0.0, 'return_cloud': True}
+- 云种子 [20261201, 20261202, 20261203]；每样本每种子 1 个随机季节被加云，4 季全部过 OCM（共 1200 帧）
+- 真值云：SCG 返回的通道一致 opacity mask（`mask_channel_spread_max`=0.00e+00）；主阈值 ≥0.30（=0.60×0.5，与 cloud_haze α=0.60 的 M≥0.5 等效不透明度）；replay 确定性=True
+
+| 云种子 | Recall | Precision | IoU | Recall 灯号 |
+|---|---:|---:|---:|---|
+| 20261201 | 61.73% | 48.60% | 37.34% | YELLOW |
+| 20261202 | 64.17% | 47.92% | 37.80% | YELLOW |
+| 20261203 | 63.83% | 50.86% | 39.48% | YELLOW |
+| **三种子合并** | **63.23%** | 49.10% | 38.19% | **YELLOW** |
+
+- 阈值敏感性（三种子合并）：
+
+| SCG mask 阈值 | 真值云占观测比 | Recall | Precision | IoU |
+|---:|---:|---:|---:|---:|
+| ≥0.05 | 21.21% | 63.07% | 82.80% | 55.77% |
+| ≥0.10 | 19.01% | 65.11% | 76.62% | 54.32% |
+| ≥0.20 | 15.59% | 65.19% | 62.91% | 47.09% |
+| ≥0.30 | 12.54% | 63.23% | 49.10% | 38.19% |
+| ≥0.40 | 9.49% | 59.58% | 34.99% | 28.28% |
+| ≥0.50 | 6.09% | 52.91% | 19.94% | 16.93% |
+
+- SCG 逐样本 Recall（三种子合并，阈值0.30）：中位 63.92%，p10–p90 33.63%–95.22%，绿/黄/红=28/43/29，Recall<2% 样本 0
+- class 占比（三种子合并）：class0=81.54%, class1=13.71%, class2=2.45%, class3=2.30%；class3 占比 2.30%
+- 耗时 4.9 s
+
+{"ok": true, "elapsed_s": 16.0}

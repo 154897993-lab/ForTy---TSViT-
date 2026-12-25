@@ -1,0 +1,19 @@
+[scg-2c3] 1600/19661 (43.1s, 37.2 tiles/s)
+[scg-2c3] 3200/19661 (85.4s, 37.5 tiles/s)
+[scg-2c3] 4800/19661 (127.6s, 37.6 tiles/s)
+[scg-2c3] 6400/19661 (170.2s, 37.6 tiles/s)
+[scg-2c3] 8000/19661 (212.3s, 37.7 tiles/s)
+[scg-2c3] 9600/19661 (254.6s, 37.7 tiles/s)
+[scg-2c3] 11200/19661 (297.3s, 37.7 tiles/s)
+[scg-2c3] 12800/19661 (339.7s, 37.7 tiles/s)
+[scg-2c3] 14400/19661 (382.2s, 37.7 tiles/s)
+[scg-2c3] 16000/19661 (424.6s, 37.7 tiles/s)
+[scg-2c3] 17600/19661 (467.1s, 37.7 tiles/s)
+[scg-2c3] 19200/19661 (509.3s, 37.7 tiles/s)
+[scg-2c3] 19661/19661 (521.3s, 37.7 tiles/s)
+{
+  "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c3/train/M2_plus_seed20261114/epoch_24.pt",
+  "samples": 19661,
+  "blocks": 4989,
+  "scg_mean_f1": 56.227
+}

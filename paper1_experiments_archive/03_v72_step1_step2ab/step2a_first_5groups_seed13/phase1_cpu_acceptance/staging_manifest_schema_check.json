@@ -1,0 +1,17 @@
+{
+  "purpose": "staging_schema_check_only",
+  "official_test_accessed": false,
+  "production_train_manifest_authorized": false,
+  "monitor_is_exact_subset_by_id_and_npz_sha256": true,
+  "train_validation_id_overlap": 0,
+  "manifest_rows": {
+    "train_draft": 20000,
+    "monitor_draft": 2000,
+    "validation": 19661
+  },
+  "sha256": {
+    "validation_manifest.csv": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "val_2000_DRAFT.csv": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "train_20k_DRAFT.csv": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229"
+  }
+}

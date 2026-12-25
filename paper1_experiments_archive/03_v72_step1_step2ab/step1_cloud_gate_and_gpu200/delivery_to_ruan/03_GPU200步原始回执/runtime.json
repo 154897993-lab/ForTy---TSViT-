@@ -1,0 +1,9 @@
+{
+  "python": "3.12.3",
+  "torch": "2.13.0+cu126",
+  "cuda_version": "12.6",
+  "numpy": "2.5.4",
+  "boto3": "1.44.7",
+  "gpu": "NVIDIA A10G",
+  "gpu_memory_bytes": 23686938624
+}

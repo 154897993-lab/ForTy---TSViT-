@@ -1,0 +1,8 @@
+{
+  "s3_base": "s3://paper1-forty-20261125-7a4c/pastis/v72-stage0-proxy-20261213",
+  "cache_objects": 2433,
+  "downloaded_hash_spot_checks": 5,
+  "test_manifest_locations": "sealed local manifests",
+  "pastis_test_evaluated": false,
+  "forty_official_test_accessed": false
+}

@@ -393,6 +393,12 @@ class ForTyV72Dataset(Dataset):
         verify_sha256: bool = True,
         max_open_tars: int = 32,
         limit: Optional[int] = None,
+        rand_cloud_v81: bool = False,
+        cov_min: float = 0.10,
+        cov_max: float = 0.70,
+        alpha_min: float = 0.35,
+        alpha_max: float = 0.85,
+        rand_cloud_mode: str = "sample",
     ) -> None:
         self.rows = read_v72_manifest(manifest_path, split=split, allow_test=allow_test)
         if limit is not None:
@@ -413,6 +419,19 @@ class ForTyV72Dataset(Dataset):
         self.eval_alpha = float(eval_alpha)
         self.verify_sha256 = bool(verify_sha256)
         self.max_open_tars = max(1, int(max_open_tars))
+        # v8.1 continuous random cloud concentration (external sampling; cloud_haze_v2 unchanged)
+        self.rand_cloud_v81 = bool(rand_cloud_v81)
+        self.rand_cloud_mode = str(rand_cloud_mode)
+        self.cov_min = float(cov_min)
+        self.cov_max = float(cov_max)
+        self.alpha_min = float(alpha_min)
+        self.alpha_max = float(alpha_max)
+        if self.rand_cloud_mode != "sample":
+            raise ValueError("v8.1 currently supports rand_cloud_mode='sample' only")
+        if not (0.0 <= self.cov_min < self.cov_max <= 1.0):
+            raise ValueError(f"invalid coverage range [{self.cov_min}, {self.cov_max}]")
+        if not (0.0 <= self.alpha_min < self.alpha_max <= 1.0):
+            raise ValueError(f"invalid alpha range [{self.alpha_min}, {self.alpha_max}]")
         self._s3_client = None
         self._tar_cache: OrderedDict[str, Tuple[tarfile.TarFile, Dict[str, tarfile.TarInfo]]] = OrderedDict()
 
@@ -630,7 +649,29 @@ class ForTyV72Dataset(Dataset):
         soft_mask = np.zeros((4, 128, 128), dtype=np.float32)
         cloud_params = None
         if self.mode == "dual":
-            res = v2.apply_training_cloud(x_clean_ref, sid, self.train_seed, self.epoch, obs_mask=obs)
+            if self.rand_cloud_v81:
+                # v8.1: alpha_op independently ~ U(alpha_min, alpha_max) per sample,
+                # coverage independently ~ U(cov_min, cov_max) inside apply_training_cloud.
+                # cloud_haze_v2.py is NOT modified; its external range/choices hooks are used.
+                alpha_rng = np.random.default_rng(
+                    v2.derived_seed("rand_alpha_v81", int(self.train_seed), int(self.epoch), int(sid))
+                )
+                alpha_i = float(alpha_rng.uniform(self.alpha_min, self.alpha_max))
+                cloud_params = v2.sample_training_cloud_params(
+                    self.train_seed, self.epoch, sid,
+                    coverage_range=(self.cov_min, self.cov_max),
+                    alpha_choices=(alpha_i,),
+                )
+                cloud_params = dict(cloud_params)
+                cloud_params["alpha_i"] = alpha_i
+                res = v2.apply_training_cloud(
+                    x_clean_ref, sid, self.train_seed, self.epoch, obs_mask=obs,
+                    coverage_range=(self.cov_min, self.cov_max),
+                    alpha_choices=(alpha_i,),
+                )
+            else:
+                res = v2.apply_training_cloud(x_clean_ref, sid, self.train_seed, self.epoch, obs_mask=obs)
+                cloud_params = v2.sample_training_cloud_params(self.train_seed, self.epoch, sid)
             x_cloud_ref = res.x_cloud
             soft_mask = res.soft_mask
         elif self.mode == "eval":
@@ -697,6 +738,10 @@ class ForTyV72Dataset(Dataset):
             "valid_mask": v_tensor,
             "label_raw": lbl_tensor,
             "target": target_enc,
+            # Scalar cloud metadata for the v8.1 distribution gate (training ignores these).
+            "cloud_applied": float(bool(cloud_params and cloud_params.get("applied"))),
+            "cloud_coverage": float(cloud_params.get("coverage", 0.0)) if cloud_params else 0.0,
+            "cloud_alpha_op": float(cloud_params.get("alpha_op", 0.0)) if cloud_params else 0.0,
         }
 
 
@@ -733,6 +778,12 @@ class SyntheticForTyV72Dataset(ForTyV72Dataset):
         self.eval_alpha = v2.MAIN_ALPHA
         self.verify_sha256 = False
         self.max_open_tars = 1
+        self.rand_cloud_v81 = False
+        self.rand_cloud_mode = "sample"
+        self.cov_min = 0.10
+        self.cov_max = 0.70
+        self.alpha_min = 0.35
+        self.alpha_max = 0.85
         self._s3_client = None
         self._tar_cache = OrderedDict()
 

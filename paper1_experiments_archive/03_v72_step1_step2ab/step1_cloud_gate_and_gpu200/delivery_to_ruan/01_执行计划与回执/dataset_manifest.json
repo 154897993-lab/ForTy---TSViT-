@@ -1,0 +1,33 @@
+{
+  "scope": "P1-v7.2 Step 1 single-GPU timing",
+  "git_commit": "39dbfc0f166f7f086978bce311409fc9e6b104c4",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "manifests": {
+    "train": {
+      "filename": "train_3k_DRAFT.csv",
+      "sha256": "9437e1beb63c43dfca599f990c7ddb2e6552e862bf96cbba77ddf463668513b1",
+      "rows": 3000,
+      "split": "train",
+      "source_tar_count": 957,
+      "selected_npz_bytes": 3533122663,
+      "status": "FROZEN_FOR_STEP1_PILOT_DRAFT_FOR_FORMAL_TRAINING"
+    },
+    "validation": {
+      "filename": "val_2000_DRAFT.csv",
+      "sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+      "rows": 2000,
+      "split": "validation",
+      "source_tar_count": 893,
+      "selected_npz_bytes": 2359423094,
+      "status": "FROZEN_FOR_STEP1_PILOT_DRAFT_FOR_FORMAL_TRAINING"
+    }
+  },
+  "train_val_overlap": 0,
+  "official_test_accessed": false,
+  "normalization": {
+    "filename": "norm_stats.json",
+    "remote_filename": "norm_stats_train160k_staging.json",
+    "fit_split": "train",
+    "sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0"
+  }
+}

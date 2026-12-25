@@ -1,0 +1,6 @@
+{
+  "exit_code": 0,
+  "output_root": "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train",
+  "start": "START 2026-11-20T01:48:48+08:00",
+  "end": "END 2026-11-20T07:25:56+08:00 EXIT=0"
+}

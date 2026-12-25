@@ -1,0 +1,74 @@
+{
+  "model_id": "A13",
+  "report_type": "A13_Fcloud_SCG_handoff",
+  "timestamp_utc": "2026-12-13T09:10:00Z",
+  "updated_utc": "2026-12-14T02:20:00Z",
+  "owner": "高辉侧执行 Agent (GPU-A, 184.73.81.241)",
+  "seed": 20261113,
+  "group": "A",
+  "weight": {
+    "path": "train/A13/best.pt",
+    "sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+    "selected_epoch": 24,
+    "global_step": 120144,
+    "training_completed_epochs": 25
+  },
+  "full_val_19661": {
+    "split": "validation",
+    "official_test_accessed": false,
+    "samples": 19661,
+    "plain_A": {
+      "S0_pct": 70.032,
+      "S1_pct": 53.3518,
+      "S2_pct": 35.5250,
+      "S3_pct": 47.9221,
+      "F_cloud_pct": 45.5996,
+      "SCG_pct": 37.7717,
+      "note": "full plain-A cloud eval + SCG completed 2026-12-13/14 on Oregon servers with the same checkpoint; A13 independently recomputed on a second machine with identical results; see A_3seed_plain_Fcloud_SCG_handoff.md"
+    },
+    "A_plus_R": {
+      "S0_pct": 70.0319,
+      "S1_pct": 66.7434,
+      "S2_pct": 61.7987,
+      "S3_pct": 63.8048,
+      "F_cloud_pct": 64.1156,
+      "source": "GPU-A eval/AR_160k/A13/eval_summary.json",
+      "recovery": "truth cloud mask M>=0.5 + temporal median over observed clear seasons",
+      "note": "A+R is NOT the plain-A cloud score"
+    }
+  },
+  "fastcheck_val_2000": {
+    "manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "samples": 2000,
+    "grid": {"coverage": 0.4, "alpha_op": 0.6, "cloud_seeds": 3},
+    "40k": {
+      "epoch": 8,
+      "global_step": 40048,
+      "checkpoint_sha256": "a2b8b44ad65d7a5d42ccac331285adf4c3197d831a00b38a097c4afe129abd85",
+      "S0_pct": 66.36,
+      "F_cloud_pct": 43.221,
+      "S0_planted_pct": 51.171
+    },
+    "80k": {
+      "epoch": 16,
+      "global_step": 80096,
+      "checkpoint_sha256": "2680c276ba36ac230009de751863ac1b9a4a9ecfd655f1bcd726261da42f4f17",
+      "S0_pct": 70.312,
+      "F_cloud_pct": 44.981,
+      "S0_planted_pct": 55.553
+    }
+  },
+  "missing_items": {
+    "plain_A_full_val_F_cloud": "resolved 2026-12-14: 45.5996",
+    "plain_A_SCG": "resolved 2026-12-14: 37.7717",
+    "resolution": "run on Oregon servers with identical checkpoints; A13 independently recomputed on second machine, metrics identical; see A_3seed_plain_Fcloud_SCG_handoff.md"
+  },
+  "provenance": {
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0"
+  },
+  "split": "validation",
+  "official_test_accessed": false
+}

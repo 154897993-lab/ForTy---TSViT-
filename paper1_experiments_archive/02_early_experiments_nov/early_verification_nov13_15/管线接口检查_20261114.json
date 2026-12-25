@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-14",
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.13.0+cpu",
+    "device": "cpu"
+  },
+  "checks": {
+    "channel_order_no_double_normalization": "bitwise equal raw-DN and normalized paths",
+    "delivered_label_minus1_vs_reference_minus100": {
+      "loss_abs_diff": 2.384185791015625e-07,
+      "gradient_max_abs_diff": 0.0
+    },
+    "legacy_unet_lite_with_without_sobel": "bitwise equal",
+    "legacy_edge_source": "byte-identical to delivered source",
+    "reference_metrics_vs_delivered_8_and_9_classes": "tolerance 1e-12 passed",
+    "edge_attachment_dtype_and_eval_mode": "pass",
+    "invalid_shape_and_integer_normalized_input": "rejected"
+  },
+  "models": {
+    "base": {
+      "shape": [
+        2,
+        8,
+        128,
+        128
+      ],
+      "direct_model_equivalence": "bitwise equal",
+      "all_parameter_gradients_finite": true,
+      "checkpoint_via_delivered_load_ckpt": "bitwise equal",
+      "optimizer_restore": "pass",
+      "parameter_counts": {
+        "trunk": 1969544,
+        "refinement": 0,
+        "total": 1969544,
+        "refinement_over_trunk": 0.0
+      }
+    },
+    "edge": {
+      "shape": [
+        2,
+        8,
+        128,
+        128
+      ],
+      "direct_model_equivalence": "bitwise equal",
+      "all_parameter_gradients_finite": true,
+      "checkpoint_via_delivered_load_ckpt": "bitwise equal",
+      "optimizer_restore": "pass",
+      "parameter_counts": {
+        "trunk": 1969544,
+        "refinement": 8680,
+        "total": 1978224,
+        "refinement_over_trunk": 0.004407111493828013
+      }
+    }
+  },
+  "input": "synthetic tensors only",
+  "source_sha256": {
+    "model.py": "404c4e93c772b7baa2880e115fdfcfb58241a1e770beed43b32876c3640f5ca2",
+    "edge.py": "2eeacd474e47fb69a21427d27bd95041bcab7bfff6ba8455f8ff3e6173ebf50d",
+    "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+    "forty_adapter.py": "e3ff01b68341d7f682e12243e082d17392bb15cade7288a161282a962c6a46db",
+    "metrics_reference.py": "d1f826895d73b4bb4fe48e8b0faa993bd4c555be7d87c2482456febfbce0a109"
+  },
+  "not_verified": [
+    "full train.py/evaluate.py TFRecord execution (TensorFlow/data unavailable locally)",
+    "real-data 32 samples x 2 epochs",
+    "clean 50 epochs training mIoU >=95",
+    "GPU throughput and memory",
+    "Ruan frozen independent/overlap training clouds and six-group scientific experiment"
+  ]
+}

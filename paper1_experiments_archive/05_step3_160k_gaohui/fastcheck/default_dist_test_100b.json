@@ -1,0 +1,55 @@
+{
+  "protocol": "step3_160k_default_cloud_dist_gate_100b",
+  "rand_cloud_v81": false,
+  "split": "train",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+  "train_manifest": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/train_parent.csv",
+  "seed": 20261113,
+  "batch_size": 32,
+  "batches_used": 100,
+  "samples": 3200,
+  "coverage": {
+    "min": 0.20028146453659315,
+    "max": 0.6497560639926558,
+    "mean": 0.42445011890279644,
+    "expected_mean": 0.425,
+    "tolerance": 0.02,
+    "range": [
+      0.2,
+      0.65
+    ]
+  },
+  "alpha_op": {
+    "expected_values": [
+      0.35,
+      0.6,
+      0.85
+    ],
+    "observed_unique": [
+      0.35,
+      0.6,
+      0.85
+    ],
+    "counts": {
+      "0.35": 1088,
+      "0.60": 1101,
+      "0.85": 1011
+    },
+    "no_interpolation": true
+  },
+  "cloud_applied_fraction": 1.0,
+  "assertions": {
+    "cloud_sha_frozen": true,
+    "train_sha_frozen": true,
+    "cov_min_ge_0.20": true,
+    "cov_max_le_0.65": true,
+    "cov_mean_within_0.02_of_0.425": true,
+    "alpha_exactly_three_locked_values": true,
+    "alpha_no_interpolation": true,
+    "applied_fraction_ge_0.999": true
+  },
+  "passed": true,
+  "timestamp_utc": "2026-12-11T16:01:12+00:00"
+}

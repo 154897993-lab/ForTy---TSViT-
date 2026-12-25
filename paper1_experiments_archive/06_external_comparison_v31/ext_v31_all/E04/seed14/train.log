@@ -1,0 +1,186 @@
+[19:03:38] START MT-sup scale=20k seed=20261114 params={'trunk': 1969544, 'refinement': 0, 'total': 1969544, 'refinement_over_trunk': 0.0} train_len=20000 steps/ep=625 total_steps=15625 warmup=625
+[19:05:33] MT-sup e1 step 100/625 g=100 loss=3.3721 lr=1.616e-04 ce_clean=1.7905 l_cm=0.0145 ce_1=1.8656 ce_2=1.8646
+[19:07:17] MT-sup e1 step 200/625 g=200 loss=2.8289 lr=3.216e-04 ce_clean=1.6342 l_cm=0.0129 ce_1=1.7211 ce_2=1.7209
+[19:08:59] MT-sup e1 step 300/625 g=300 loss=2.6156 lr=4.816e-04 ce_clean=1.5268 l_cm=0.0136 ce_1=1.6168 ce_2=1.6164
+[19:10:40] MT-sup e1 step 400/625 g=400 loss=2.7976 lr=6.416e-04 ce_clean=1.4460 l_cm=0.0149 ce_1=1.5365 ce_2=1.5359
+[19:12:22] MT-sup e1 step 500/625 g=500 loss=2.5553 lr=8.016e-04 ce_clean=1.3830 l_cm=0.0165 ce_1=1.4777 ce_2=1.4770
+[19:14:03] MT-sup e1 step 600/625 g=600 loss=2.2206 lr=9.616e-04 ce_clean=1.3285 l_cm=0.0181 ce_1=1.4272 ce_2=1.4269
+[19:14:28] MT-sup e1 done loss=2.7507 wall=650.5s
+[19:15:46] MT-sup e2 step 75/625 g=700 loss=1.9343 lr=9.999e-04 ce_clean=0.9991 l_cm=0.0259 ce_1=1.1137 ce_2=1.1142
+[19:17:27] MT-sup e2 step 175/625 g=800 loss=2.1456 lr=9.997e-04 ce_clean=0.9768 l_cm=0.0263 ce_1=1.0918 ce_2=1.0921
+[19:19:09] MT-sup e2 step 275/625 g=900 loss=2.0373 lr=9.992e-04 ce_clean=0.9715 l_cm=0.0265 ce_1=1.0853 ce_2=1.0852
+[19:20:51] MT-sup e2 step 375/625 g=1000 loss=2.0438 lr=9.985e-04 ce_clean=0.9613 l_cm=0.0268 ce_1=1.0750 ce_2=1.0756
+[19:22:32] MT-sup e2 step 475/625 g=1100 loss=2.1471 lr=9.976e-04 ce_clean=0.9527 l_cm=0.0268 ce_1=1.0654 ce_2=1.0656
+[19:24:14] MT-sup e2 step 575/625 g=1200 loss=2.1958 lr=9.964e-04 ce_clean=0.9422 l_cm=0.0269 ce_1=1.0543 ce_2=1.0546
+[19:25:05] MT-sup e2 done loss=2.0210 wall=636.4s
+[19:25:56] MT-sup e3 step 50/625 g=1300 loss=1.9379 lr=9.951e-04 ce_clean=0.8647 l_cm=0.0269 ce_1=0.9750 ce_2=0.9730
+[19:27:38] MT-sup e3 step 150/625 g=1400 loss=1.8012 lr=9.935e-04 ce_clean=0.8803 l_cm=0.0272 ce_1=0.9899 ce_2=0.9888
+[19:29:19] MT-sup e3 step 250/625 g=1500 loss=1.9258 lr=9.917e-04 ce_clean=0.8802 l_cm=0.0272 ce_1=0.9869 ce_2=0.9861
+[19:31:00] MT-sup e3 step 350/625 g=1600 loss=2.1409 lr=9.897e-04 ce_clean=0.8813 l_cm=0.0273 ce_1=0.9873 ce_2=0.9868
+[19:32:42] MT-sup e3 step 450/625 g=1700 loss=1.6653 lr=9.875e-04 ce_clean=0.8742 l_cm=0.0274 ce_1=0.9803 ce_2=0.9798
+[19:34:23] MT-sup e3 step 550/625 g=1800 loss=1.8918 lr=9.851e-04 ce_clean=0.8758 l_cm=0.0276 ce_1=0.9819 ce_2=0.9817
+[19:35:39] MT-sup e3 done loss=1.8824 wall=634.1s
+[19:36:05] MT-sup e4 step 25/625 g=1900 loss=1.5609 lr=9.825e-04 ce_clean=0.8442 l_cm=0.0272 ce_1=0.9612 ce_2=0.9597
+[19:37:47] MT-sup e4 step 125/625 g=2000 loss=1.6247 lr=9.796e-04 ce_clean=0.8318 l_cm=0.0264 ce_1=0.9359 ce_2=0.9367
+[19:39:29] MT-sup e4 step 225/625 g=2100 loss=1.5031 lr=9.766e-04 ce_clean=0.8357 l_cm=0.0267 ce_1=0.9366 ce_2=0.9375
+[19:41:10] MT-sup e4 step 325/625 g=2200 loss=1.8144 lr=9.733e-04 ce_clean=0.8366 l_cm=0.0268 ce_1=0.9365 ce_2=0.9369
+[19:42:51] MT-sup e4 step 425/625 g=2300 loss=2.1281 lr=9.699e-04 ce_clean=0.8391 l_cm=0.0265 ce_1=0.9389 ce_2=0.9392
+[19:44:33] MT-sup e4 step 525/625 g=2400 loss=1.7581 lr=9.662e-04 ce_clean=0.8387 l_cm=0.0265 ce_1=0.9380 ce_2=0.9383
+[19:46:14] MT-sup e4 step 625/625 g=2500 loss=1.7273 lr=9.623e-04 ce_clean=0.8426 l_cm=0.0266 ce_1=0.9414 ce_2=0.9416
+[19:46:14] MT-sup e4 done loss=1.8107 wall=634.9s
+[19:47:56] MT-sup e5 step 100/625 g=2600 loss=1.8774 lr=9.583e-04 ce_clean=0.8065 l_cm=0.0258 ce_1=0.9120 ce_2=0.9135
+[19:49:36] MT-sup e5 step 200/625 g=2700 loss=2.1426 lr=9.540e-04 ce_clean=0.8247 l_cm=0.0261 ce_1=0.9265 ce_2=0.9280
+[19:51:18] MT-sup e5 step 300/625 g=2800 loss=2.1470 lr=9.495e-04 ce_clean=0.8217 l_cm=0.0261 ce_1=0.9209 ce_2=0.9218
+[19:53:00] MT-sup e5 step 400/625 g=2900 loss=2.1317 lr=9.449e-04 ce_clean=0.8258 l_cm=0.0260 ce_1=0.9230 ce_2=0.9238
+[19:54:42] MT-sup e5 step 500/625 g=3000 loss=1.4360 lr=9.400e-04 ce_clean=0.8275 l_cm=0.0258 ce_1=0.9246 ce_2=0.9251
+[19:56:23] MT-sup e5 step 600/625 g=3100 loss=1.7708 lr=9.350e-04 ce_clean=0.8258 l_cm=0.0258 ce_1=0.9218 ce_2=0.9222
+[19:56:49] MT-sup e5 done loss=1.7749 wall=634.7s
+[19:58:06] MT-sup e6 step 75/625 g=3200 loss=1.5593 lr=9.297e-04 ce_clean=0.8177 l_cm=0.0268 ce_1=0.9109 ce_2=0.9104
+[19:59:47] MT-sup e6 step 175/625 g=3300 loss=1.7121 lr=9.243e-04 ce_clean=0.8038 l_cm=0.0261 ce_1=0.8962 ce_2=0.8959
+[20:01:28] MT-sup e6 step 275/625 g=3400 loss=1.8079 lr=9.187e-04 ce_clean=0.8010 l_cm=0.0260 ce_1=0.8891 ce_2=0.8895
+[20:03:09] MT-sup e6 step 375/625 g=3500 loss=1.5677 lr=9.129e-04 ce_clean=0.8036 l_cm=0.0257 ce_1=0.8921 ce_2=0.8930
+[20:04:51] MT-sup e6 step 475/625 g=3600 loss=1.6214 lr=9.070e-04 ce_clean=0.8068 l_cm=0.0257 ce_1=0.8957 ce_2=0.8965
+[20:06:33] MT-sup e6 step 575/625 g=3700 loss=1.9155 lr=9.008e-04 ce_clean=0.8055 l_cm=0.0255 ce_1=0.8948 ce_2=0.8955
+[20:07:23] MT-sup e6 done loss=1.7241 wall=634.4s
+[20:08:15] MT-sup e7 step 50/625 g=3800 loss=1.5392 lr=8.945e-04 ce_clean=0.8112 l_cm=0.0252 ce_1=0.9071 ce_2=0.9090
+[20:09:56] MT-sup e7 step 150/625 g=3900 loss=2.0959 lr=8.881e-04 ce_clean=0.7990 l_cm=0.0253 ce_1=0.8950 ce_2=0.8948
+[20:11:37] MT-sup e7 step 250/625 g=4000 loss=1.4041 lr=8.814e-04 ce_clean=0.7944 l_cm=0.0252 ce_1=0.8878 ce_2=0.8889
+[20:13:19] MT-sup e7 step 350/625 g=4100 loss=1.5629 lr=8.746e-04 ce_clean=0.7895 l_cm=0.0252 ce_1=0.8808 ce_2=0.8822
+[20:14:59] MT-sup e7 step 450/625 g=4200 loss=1.8070 lr=8.676e-04 ce_clean=0.7882 l_cm=0.0253 ce_1=0.8773 ce_2=0.8785
+[20:16:40] MT-sup e7 step 550/625 g=4300 loss=1.6525 lr=8.605e-04 ce_clean=0.7890 l_cm=0.0251 ce_1=0.8766 ce_2=0.8775
+[20:17:56] MT-sup e7 done loss=1.6957 wall=633.3s
+[20:18:23] MT-sup e8 step 25/625 g=4400 loss=1.9224 lr=8.532e-04 ce_clean=0.8003 l_cm=0.0256 ce_1=0.8937 ce_2=0.8954
+[20:20:04] MT-sup e8 step 125/625 g=4500 loss=1.6065 lr=8.457e-04 ce_clean=0.7862 l_cm=0.0253 ce_1=0.8708 ce_2=0.8703
+[20:21:46] MT-sup e8 step 225/625 g=4600 loss=1.5632 lr=8.381e-04 ce_clean=0.7863 l_cm=0.0250 ce_1=0.8703 ce_2=0.8704
+[20:23:28] MT-sup e8 step 325/625 g=4700 loss=1.5774 lr=8.304e-04 ce_clean=0.7871 l_cm=0.0250 ce_1=0.8708 ce_2=0.8707
+[20:25:10] MT-sup e8 step 425/625 g=4800 loss=2.0148 lr=8.225e-04 ce_clean=0.7897 l_cm=0.0249 ce_1=0.8735 ce_2=0.8732
+[20:26:52] MT-sup e8 step 525/625 g=4900 loss=1.6049 lr=8.145e-04 ce_clean=0.7816 l_cm=0.0247 ce_1=0.8649 ce_2=0.8642
+[20:28:34] MT-sup e8 step 625/625 g=5000 loss=1.6961 lr=8.063e-04 ce_clean=0.7796 l_cm=0.0246 ce_1=0.8628 ce_2=0.8627
+[20:28:34] MT-sup e8 done loss=1.6670 wall=637.5s
+[20:30:17] MT-sup e9 step 100/625 g=5100 loss=1.5018 lr=7.980e-04 ce_clean=0.7797 l_cm=0.0245 ce_1=0.8605 ce_2=0.8616
+[20:31:59] MT-sup e9 step 200/625 g=5200 loss=1.6132 lr=7.896e-04 ce_clean=0.7837 l_cm=0.0247 ce_1=0.8627 ce_2=0.8633
+[20:33:41] MT-sup e9 step 300/625 g=5300 loss=1.5271 lr=7.811e-04 ce_clean=0.7823 l_cm=0.0248 ce_1=0.8635 ce_2=0.8635
+[20:35:23] MT-sup e9 step 400/625 g=5400 loss=1.8554 lr=7.724e-04 ce_clean=0.7761 l_cm=0.0249 ce_1=0.8590 ce_2=0.8589
+[20:37:04] MT-sup e9 step 500/625 g=5500 loss=1.5995 lr=7.636e-04 ce_clean=0.7702 l_cm=0.0250 ce_1=0.8542 ce_2=0.8544
+[20:38:45] MT-sup e9 step 600/625 g=5600 loss=2.1529 lr=7.547e-04 ce_clean=0.7661 l_cm=0.0248 ce_1=0.8504 ce_2=0.8505
+[20:39:11] MT-sup e9 done loss=1.6412 wall=636.9s
+[20:40:28] MT-sup e10 step 75/625 g=5700 loss=1.8143 lr=7.457e-04 ce_clean=0.7501 l_cm=0.0243 ce_1=0.8407 ce_2=0.8403
+[20:42:09] MT-sup e10 step 175/625 g=5800 loss=1.4246 lr=7.366e-04 ce_clean=0.7561 l_cm=0.0244 ce_1=0.8413 ce_2=0.8408
+[20:43:50] MT-sup e10 step 275/625 g=5900 loss=1.6252 lr=7.274e-04 ce_clean=0.7609 l_cm=0.0246 ce_1=0.8483 ce_2=0.8476
+[20:45:32] MT-sup e10 step 375/625 g=6000 loss=1.6326 lr=7.181e-04 ce_clean=0.7583 l_cm=0.0246 ce_1=0.8427 ce_2=0.8419
+[20:47:14] MT-sup e10 step 475/625 g=6100 loss=1.5855 lr=7.087e-04 ce_clean=0.7568 l_cm=0.0244 ce_1=0.8431 ce_2=0.8424
+[20:48:56] MT-sup e10 step 575/625 g=6200 loss=1.6765 lr=6.992e-04 ce_clean=0.7564 l_cm=0.0243 ce_1=0.8410 ce_2=0.8405
+[20:49:46] MT-sup e10 done loss=1.6206 wall=635.6s
+[20:50:38] MT-sup e11 step 50/625 g=6300 loss=1.4930 lr=6.896e-04 ce_clean=0.7251 l_cm=0.0238 ce_1=0.8136 ce_2=0.8117
+[20:52:19] MT-sup e11 step 150/625 g=6400 loss=1.6412 lr=6.800e-04 ce_clean=0.7348 l_cm=0.0242 ce_1=0.8147 ce_2=0.8145
+[20:54:01] MT-sup e11 step 250/625 g=6500 loss=1.8374 lr=6.702e-04 ce_clean=0.7421 l_cm=0.0244 ce_1=0.8226 ce_2=0.8219
+[20:55:43] MT-sup e11 step 350/625 g=6600 loss=1.4635 lr=6.604e-04 ce_clean=0.7433 l_cm=0.0242 ce_1=0.8244 ce_2=0.8243
+[20:57:24] MT-sup e11 step 450/625 g=6700 loss=1.6304 lr=6.505e-04 ce_clean=0.7422 l_cm=0.0240 ce_1=0.8243 ce_2=0.8240
+[20:59:06] MT-sup e11 step 550/625 g=6800 loss=1.4512 lr=6.406e-04 ce_clean=0.7404 l_cm=0.0239 ce_1=0.8222 ce_2=0.8220
+[21:00:23] MT-sup e11 done loss=1.5884 wall=636.4s
+[21:00:49] MT-sup e12 step 25/625 g=6900 loss=1.8971 lr=6.306e-04 ce_clean=0.7324 l_cm=0.0235 ce_1=0.8159 ce_2=0.8152
+[21:02:31] MT-sup e12 step 125/625 g=7000 loss=1.6663 lr=6.206e-04 ce_clean=0.7319 l_cm=0.0232 ce_1=0.8156 ce_2=0.8146
+[21:04:12] MT-sup e12 step 225/625 g=7100 loss=1.4465 lr=6.105e-04 ce_clean=0.7326 l_cm=0.0236 ce_1=0.8177 ce_2=0.8174
+[21:05:53] MT-sup e12 step 325/625 g=7200 loss=1.4548 lr=6.003e-04 ce_clean=0.7302 l_cm=0.0239 ce_1=0.8144 ce_2=0.8138
+[21:07:34] MT-sup e12 step 425/625 g=7300 loss=1.2578 lr=5.901e-04 ce_clean=0.7346 l_cm=0.0239 ce_1=0.8156 ce_2=0.8159
+[21:09:16] MT-sup e12 step 525/625 g=7400 loss=1.8866 lr=5.799e-04 ce_clean=0.7318 l_cm=0.0237 ce_1=0.8118 ce_2=0.8125
+[21:10:58] MT-sup e12 step 625/625 g=7500 loss=1.7079 lr=5.696e-04 ce_clean=0.7334 l_cm=0.0236 ce_1=0.8135 ce_2=0.8139
+[21:10:58] MT-sup e12 done loss=1.5707 wall=635.1s
+[21:12:40] MT-sup e13 step 100/625 g=7600 loss=1.6648 lr=5.593e-04 ce_clean=0.7212 l_cm=0.0235 ce_1=0.7977 ce_2=0.7960
+[21:14:21] MT-sup e13 step 200/625 g=7700 loss=1.4235 lr=5.490e-04 ce_clean=0.7218 l_cm=0.0236 ce_1=0.7976 ce_2=0.7967
+[21:16:03] MT-sup e13 step 300/625 g=7800 loss=1.5727 lr=5.387e-04 ce_clean=0.7235 l_cm=0.0236 ce_1=0.7994 ce_2=0.7990
+[21:17:45] MT-sup e13 step 400/625 g=7900 loss=1.1712 lr=5.283e-04 ce_clean=0.7265 l_cm=0.0238 ce_1=0.8022 ce_2=0.8021
+[21:19:26] MT-sup e13 step 500/625 g=8000 loss=1.6418 lr=5.180e-04 ce_clean=0.7266 l_cm=0.0237 ce_1=0.8035 ce_2=0.8029
+[21:21:07] MT-sup e13 step 600/625 g=8100 loss=1.5148 lr=5.076e-04 ce_clean=0.7275 l_cm=0.0237 ce_1=0.8042 ce_2=0.8037
+[21:21:32] MT-sup e13 done loss=1.5547 wall=634.3s
+[21:22:49] MT-sup e14 step 75/625 g=8200 loss=1.3377 lr=4.972e-04 ce_clean=0.7101 l_cm=0.0243 ce_1=0.7819 ce_2=0.7811
+[21:24:31] MT-sup e14 step 175/625 g=8300 loss=1.6211 lr=4.869e-04 ce_clean=0.7068 l_cm=0.0237 ce_1=0.7806 ce_2=0.7800
+[21:26:12] MT-sup e14 step 275/625 g=8400 loss=2.0197 lr=4.765e-04 ce_clean=0.7126 l_cm=0.0234 ce_1=0.7880 ce_2=0.7879
+[21:27:54] MT-sup e14 step 375/625 g=8500 loss=1.8734 lr=4.662e-04 ce_clean=0.7160 l_cm=0.0236 ce_1=0.7932 ce_2=0.7930
+[21:29:35] MT-sup e14 step 475/625 g=8600 loss=1.6206 lr=4.558e-04 ce_clean=0.7173 l_cm=0.0235 ce_1=0.7938 ce_2=0.7938
+[21:31:17] MT-sup e14 step 575/625 g=8700 loss=1.2056 lr=4.455e-04 ce_clean=0.7182 l_cm=0.0235 ce_1=0.7953 ce_2=0.7953
+[21:32:08] MT-sup e14 done loss=1.5373 wall=635.0s
+[21:32:59] MT-sup e15 step 50/625 g=8800 loss=1.3601 lr=4.353e-04 ce_clean=0.7049 l_cm=0.0237 ce_1=0.7787 ce_2=0.7797
+[21:34:39] MT-sup e15 step 150/625 g=8900 loss=1.4845 lr=4.250e-04 ce_clean=0.7089 l_cm=0.0232 ce_1=0.7816 ce_2=0.7819
+[21:36:21] MT-sup e15 step 250/625 g=9000 loss=1.5853 lr=4.148e-04 ce_clean=0.7054 l_cm=0.0230 ce_1=0.7776 ce_2=0.7781
+[21:38:01] MT-sup e15 step 350/625 g=9100 loss=1.4997 lr=4.046e-04 ce_clean=0.7056 l_cm=0.0231 ce_1=0.7795 ce_2=0.7797
+[21:39:42] MT-sup e15 step 450/625 g=9200 loss=1.5429 lr=3.945e-04 ce_clean=0.7066 l_cm=0.0234 ce_1=0.7814 ce_2=0.7811
+[21:41:22] MT-sup e15 step 550/625 g=9300 loss=1.4673 lr=3.844e-04 ce_clean=0.7084 l_cm=0.0235 ce_1=0.7833 ce_2=0.7832
+[21:42:38] MT-sup e15 done loss=1.5167 wall=630.2s
+[21:43:05] MT-sup e16 step 25/625 g=9400 loss=1.4038 lr=3.744e-04 ce_clean=0.7275 l_cm=0.0227 ce_1=0.8044 ce_2=0.8038
+[21:44:46] MT-sup e16 step 125/625 g=9500 loss=1.5707 lr=3.644e-04 ce_clean=0.7107 l_cm=0.0226 ce_1=0.7868 ce_2=0.7846
+[21:46:28] MT-sup e16 step 225/625 g=9600 loss=1.7125 lr=3.545e-04 ce_clean=0.7043 l_cm=0.0227 ce_1=0.7810 ce_2=0.7799
+[21:48:09] MT-sup e16 step 325/625 g=9700 loss=1.7382 lr=3.447e-04 ce_clean=0.7035 l_cm=0.0232 ce_1=0.7802 ce_2=0.7797
+[21:49:51] MT-sup e16 step 425/625 g=9800 loss=1.4141 lr=3.349e-04 ce_clean=0.7052 l_cm=0.0235 ce_1=0.7830 ce_2=0.7824
+[21:51:33] MT-sup e16 step 525/625 g=9900 loss=1.4797 lr=3.252e-04 ce_clean=0.7013 l_cm=0.0235 ce_1=0.7792 ce_2=0.7786
+[21:53:15] MT-sup e16 step 625/625 g=10000 loss=1.1748 lr=3.156e-04 ce_clean=0.6996 l_cm=0.0234 ce_1=0.7771 ce_2=0.7764
+[21:53:15] MT-sup e16 done loss=1.4998 wall=637.6s
+[21:54:59] MT-sup e17 step 100/625 g=10100 loss=1.5658 lr=3.060e-04 ce_clean=0.6788 l_cm=0.0231 ce_1=0.7504 ce_2=0.7508
+[21:56:41] MT-sup e17 step 200/625 g=10200 loss=1.4762 lr=2.966e-04 ce_clean=0.6968 l_cm=0.0233 ce_1=0.7736 ce_2=0.7736
+[21:58:23] MT-sup e17 step 300/625 g=10300 loss=1.2770 lr=2.872e-04 ce_clean=0.6931 l_cm=0.0234 ce_1=0.7701 ce_2=0.7700
+[22:00:04] MT-sup e17 step 400/625 g=10400 loss=1.3458 lr=2.780e-04 ce_clean=0.6938 l_cm=0.0233 ce_1=0.7701 ce_2=0.7696
+[22:01:46] MT-sup e17 step 500/625 g=10500 loss=1.1473 lr=2.688e-04 ce_clean=0.6902 l_cm=0.0233 ce_1=0.7662 ce_2=0.7663
+[22:03:28] MT-sup e17 step 600/625 g=10600 loss=1.4205 lr=2.597e-04 ce_clean=0.6914 l_cm=0.0235 ce_1=0.7673 ce_2=0.7673
+[22:03:53] MT-sup e17 done loss=1.4801 wall=637.9s
+[22:05:11] MT-sup e18 step 75/625 g=10700 loss=1.1919 lr=2.508e-04 ce_clean=0.6947 l_cm=0.0232 ce_1=0.7696 ce_2=0.7699
+[22:06:52] MT-sup e18 step 175/625 g=10800 loss=1.4345 lr=2.420e-04 ce_clean=0.6845 l_cm=0.0233 ce_1=0.7590 ce_2=0.7590
+[22:08:34] MT-sup e18 step 275/625 g=10900 loss=1.3547 lr=2.332e-04 ce_clean=0.6853 l_cm=0.0233 ce_1=0.7583 ce_2=0.7587
+[22:10:16] MT-sup e18 step 375/625 g=11000 loss=1.3865 lr=2.246e-04 ce_clean=0.6816 l_cm=0.0233 ce_1=0.7529 ce_2=0.7529
+[22:11:57] MT-sup e18 step 475/625 g=11100 loss=1.4907 lr=2.161e-04 ce_clean=0.6850 l_cm=0.0234 ce_1=0.7573 ce_2=0.7570
+[22:13:40] MT-sup e18 step 575/625 g=11200 loss=1.3150 lr=2.078e-04 ce_clean=0.6837 l_cm=0.0234 ce_1=0.7565 ce_2=0.7565
+[22:14:30] MT-sup e18 done loss=1.4654 wall=636.6s
+[22:15:22] MT-sup e19 step 50/625 g=11300 loss=1.2505 lr=1.996e-04 ce_clean=0.6707 l_cm=0.0238 ce_1=0.7452 ce_2=0.7455
+[22:17:03] MT-sup e19 step 150/625 g=11400 loss=1.5181 lr=1.915e-04 ce_clean=0.6780 l_cm=0.0238 ce_1=0.7499 ce_2=0.7495
+[22:18:45] MT-sup e19 step 250/625 g=11500 loss=1.5021 lr=1.835e-04 ce_clean=0.6838 l_cm=0.0236 ce_1=0.7551 ce_2=0.7547
+[22:20:26] MT-sup e19 step 350/625 g=11600 loss=1.8555 lr=1.757e-04 ce_clean=0.6804 l_cm=0.0236 ce_1=0.7528 ce_2=0.7523
+[22:22:07] MT-sup e19 step 450/625 g=11700 loss=1.5017 lr=1.680e-04 ce_clean=0.6792 l_cm=0.0236 ce_1=0.7511 ce_2=0.7503
+[22:23:50] MT-sup e19 step 550/625 g=11800 loss=1.5241 lr=1.605e-04 ce_clean=0.6802 l_cm=0.0236 ce_1=0.7524 ce_2=0.7519
+[22:25:06] MT-sup e19 done loss=1.4525 wall=636.2s
+[22:25:33] MT-sup e20 step 25/625 g=11900 loss=1.3062 lr=1.532e-04 ce_clean=0.6762 l_cm=0.0247 ce_1=0.7480 ce_2=0.7452
+[22:27:15] MT-sup e20 step 125/625 g=12000 loss=1.7986 lr=1.459e-04 ce_clean=0.6596 l_cm=0.0238 ce_1=0.7353 ce_2=0.7337
+[22:28:57] MT-sup e20 step 225/625 g=12100 loss=1.5064 lr=1.389e-04 ce_clean=0.6705 l_cm=0.0239 ce_1=0.7425 ce_2=0.7419
+[22:30:37] MT-sup e20 step 325/625 g=12200 loss=1.2443 lr=1.320e-04 ce_clean=0.6783 l_cm=0.0239 ce_1=0.7504 ce_2=0.7505
+[22:32:19] MT-sup e20 step 425/625 g=12300 loss=2.1008 lr=1.253e-04 ce_clean=0.6783 l_cm=0.0238 ce_1=0.7501 ce_2=0.7502
+[22:34:00] MT-sup e20 step 525/625 g=12400 loss=1.1385 lr=1.187e-04 ce_clean=0.6744 l_cm=0.0237 ce_1=0.7473 ce_2=0.7470
+[22:35:42] MT-sup e20 step 625/625 g=12500 loss=2.0095 lr=1.123e-04 ce_clean=0.6753 l_cm=0.0236 ce_1=0.7469 ce_2=0.7467
+[22:35:42] MT-sup e20 done loss=1.4457 wall=635.6s
+[22:37:24] MT-sup e21 step 100/625 g=12600 loss=1.3098 lr=1.061e-04 ce_clean=0.6748 l_cm=0.0235 ce_1=0.7503 ce_2=0.7499
+[22:39:06] MT-sup e21 step 200/625 g=12700 loss=1.1870 lr=1.000e-04 ce_clean=0.6654 l_cm=0.0233 ce_1=0.7382 ce_2=0.7373
+[22:40:46] MT-sup e21 step 300/625 g=12800 loss=1.2029 lr=9.414e-05 ce_clean=0.6629 l_cm=0.0233 ce_1=0.7350 ce_2=0.7345
+[22:42:28] MT-sup e21 step 400/625 g=12900 loss=1.4537 lr=8.845e-05 ce_clean=0.6666 l_cm=0.0235 ce_1=0.7386 ce_2=0.7383
+[22:44:09] MT-sup e21 step 500/625 g=13000 loss=1.4710 lr=8.294e-05 ce_clean=0.6677 l_cm=0.0234 ce_1=0.7402 ce_2=0.7399
+[22:45:51] MT-sup e21 step 600/625 g=13100 loss=1.2520 lr=7.762e-05 ce_clean=0.6679 l_cm=0.0234 ce_1=0.7397 ce_2=0.7398
+[22:46:16] MT-sup e21 done loss=1.4332 wall=634.3s
+[22:47:34] MT-sup e22 step 75/625 g=13200 loss=1.5017 lr=7.248e-05 ce_clean=0.6516 l_cm=0.0236 ce_1=0.7246 ce_2=0.7256
+[22:49:15] MT-sup e22 step 175/625 g=13300 loss=1.6067 lr=6.754e-05 ce_clean=0.6631 l_cm=0.0233 ce_1=0.7335 ce_2=0.7339
+[22:50:58] MT-sup e22 step 275/625 g=13400 loss=1.4060 lr=6.278e-05 ce_clean=0.6617 l_cm=0.0230 ce_1=0.7338 ce_2=0.7337
+[22:52:39] MT-sup e22 step 375/625 g=13500 loss=1.3632 lr=5.822e-05 ce_clean=0.6605 l_cm=0.0232 ce_1=0.7334 ce_2=0.7336
+[22:54:21] MT-sup e22 step 475/625 g=13600 loss=1.6450 lr=5.386e-05 ce_clean=0.6631 l_cm=0.0234 ce_1=0.7349 ce_2=0.7346
+[22:56:04] MT-sup e22 step 575/625 g=13700 loss=1.2506 lr=4.969e-05 ce_clean=0.6638 l_cm=0.0235 ce_1=0.7360 ce_2=0.7356
+[22:56:55] MT-sup e22 done loss=1.4234 wall=638.6s
+[22:57:46] MT-sup e23 step 50/625 g=13800 loss=1.6888 lr=4.572e-05 ce_clean=0.6570 l_cm=0.0234 ce_1=0.7366 ce_2=0.7355
+[22:59:27] MT-sup e23 step 150/625 g=13900 loss=1.3189 lr=4.196e-05 ce_clean=0.6621 l_cm=0.0234 ce_1=0.7376 ce_2=0.7387
+[23:01:08] MT-sup e23 step 250/625 g=14000 loss=1.2821 lr=3.839e-05 ce_clean=0.6588 l_cm=0.0233 ce_1=0.7351 ce_2=0.7352
+[23:02:50] MT-sup e23 step 350/625 g=14100 loss=1.2915 lr=3.503e-05 ce_clean=0.6605 l_cm=0.0234 ce_1=0.7358 ce_2=0.7363
+[23:04:31] MT-sup e23 step 450/625 g=14200 loss=1.2837 lr=3.188e-05 ce_clean=0.6562 l_cm=0.0233 ce_1=0.7309 ce_2=0.7307
+[23:06:14] MT-sup e23 step 550/625 g=14300 loss=1.3868 lr=2.894e-05 ce_clean=0.6595 l_cm=0.0234 ce_1=0.7347 ce_2=0.7345
+[23:14:55] MT-sup e23 VAL19661 S0=62.1155% planted=45.3109%
+[23:14:56] MT-sup e23 done loss=1.4195 wall=1080.5s
+[23:15:23] MT-sup e24 step 25/625 g=14400 loss=1.1395 lr=2.620e-05 ce_clean=0.6472 l_cm=0.0235 ce_1=0.7081 ce_2=0.7116
+[23:17:05] MT-sup e24 step 125/625 g=14500 loss=1.5139 lr=2.368e-05 ce_clean=0.6735 l_cm=0.0236 ce_1=0.7458 ce_2=0.7462
+[23:18:49] MT-sup e24 step 225/625 g=14600 loss=1.4538 lr=2.136e-05 ce_clean=0.6655 l_cm=0.0236 ce_1=0.7379 ce_2=0.7379
+[23:20:32] MT-sup e24 step 325/625 g=14700 loss=1.2592 lr=1.926e-05 ce_clean=0.6591 l_cm=0.0234 ce_1=0.7321 ce_2=0.7319
+[23:22:16] MT-sup e24 step 425/625 g=14800 loss=1.1903 lr=1.737e-05 ce_clean=0.6581 l_cm=0.0235 ce_1=0.7303 ce_2=0.7304
+[23:23:58] MT-sup e24 step 525/625 g=14900 loss=1.5576 lr=1.570e-05 ce_clean=0.6589 l_cm=0.0235 ce_1=0.7314 ce_2=0.7315
+[23:25:40] MT-sup e24 step 625/625 g=15000 loss=1.4665 lr=1.423e-05 ce_clean=0.6590 l_cm=0.0235 ce_1=0.7316 ce_2=0.7316
+[23:33:08] MT-sup e24 VAL19661 S0=59.8078% planted=40.4326%
+[23:33:08] MT-sup e24 done loss=1.4141 wall=1092.2s
+[23:34:50] MT-sup e25 step 100/625 g=15100 loss=1.1798 lr=1.299e-05 ce_clean=0.6621 l_cm=0.0237 ce_1=0.7289 ce_2=0.7294
+[23:36:30] MT-sup e25 step 200/625 g=15200 loss=1.6326 lr=1.196e-05 ce_clean=0.6598 l_cm=0.0234 ce_1=0.7286 ce_2=0.7284
+[23:38:11] MT-sup e25 step 300/625 g=15300 loss=1.5098 lr=1.115e-05 ce_clean=0.6601 l_cm=0.0237 ce_1=0.7315 ce_2=0.7311
+[23:39:53] MT-sup e25 step 400/625 g=15400 loss=1.4477 lr=1.055e-05 ce_clean=0.6631 l_cm=0.0237 ce_1=0.7342 ce_2=0.7338
+[23:41:33] MT-sup e25 step 500/625 g=15500 loss=1.5859 lr=1.017e-05 ce_clean=0.6599 l_cm=0.0236 ce_1=0.7313 ce_2=0.7312
+[23:43:14] MT-sup e25 step 600/625 g=15600 loss=1.8385 lr=1.001e-05 ce_clean=0.6588 l_cm=0.0235 ce_1=0.7297 ce_2=0.7295
+[23:50:59] MT-sup e25 VAL19661 S0=60.1338% planted=41.6800%
+[23:51:00] MT-sup e25 done loss=1.4115 wall=1071.6s
+[23:51:00] TRAIN_DONE MT-sup scale=20k seed=20261114 selected_epoch=23 S0=62.1155% best_sha=df7c1103f5816d1d30b5c950659ad489b416b92c027f952c40dc981aa498a899 elapsed=17242.1s

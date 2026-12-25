@@ -1,0 +1,152 @@
+{
+ "20261113_A": {
+  "best_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/A/best.pt",
+   "sha256": "8fb2a79fdcdfab4904303b532a8eebd4edd37378bc969e9e1d25449dfe2441af"
+  },
+  "selected_last3_epoch": 23,
+  "last3_candidates": {
+   "23": {
+    "sha256": "77cadb026368885a96ef80dfa9830a4041b268bdf2c21a1163ea4a91a47f9a83",
+    "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/A/epoch_23.pt"
+   },
+   "24": {
+    "sha256": "0f0a97c650a0e6a363f090e88e7c1d3c08cdf211257796739ff29185566551a7",
+    "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/A/epoch_24.pt"
+   },
+   "25": {
+    "sha256": "bc7da7236d0cf468f9b4c3357721922b342d541433bfabc57155b11d4f90b0fb",
+    "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/A/epoch_25.pt"
+   }
+  },
+  "last_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/A/last.pt",
+   "sha256": "eefa49f882a108ca6283905ec71fedc8e7a26ac793773854ee5faef568e73246"
+  }
+ },
+ "20261113_CAC": {
+  "best_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/CAC/best.pt",
+   "sha256": "8275ef5943e9bddd2e445ea174d9176115a7e46be330c847417bb450437a9471"
+  },
+  "selected_last3_epoch": 23,
+  "last3_candidates": {
+   "23": {
+    "sha256": "a2d0d64e66a479030379f5810445e4e487c3f23108fcdb96242545443d239575",
+    "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/CAC/epoch_23.pt"
+   },
+   "24": {
+    "sha256": "9661af56eec62d8c405870f06a13326090e67cc6d65c812a602a2854e8942fdb",
+    "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/CAC/epoch_24.pt"
+   },
+   "25": {
+    "sha256": "8051d43bf3f704c20db18afbe5c2e31113c2e2c7e7b15714232425e00a39a630",
+    "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/CAC/epoch_25.pt"
+   }
+  },
+  "last_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/train/CAC/last.pt",
+   "sha256": "0c91809b93235c0a91167e5e52678579ae53852ac837aa3e2adddcbae3c4fe3e"
+  }
+ },
+ "20261114_A": {
+  "best_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/A/best.pt",
+   "sha256": "2571072a5e2655c66b36bae2fe9f4bc64f5dc533bdec21d12b36b0a5eb378772"
+  },
+  "selected_last3_epoch": 25,
+  "last3_candidates": {
+   "23": {
+    "sha256": "09c09224335969c0478de8c96af7b274265c81c65a7c98068a7d1a98d8a2f84d",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/A/epoch_23.pt"
+   },
+   "24": {
+    "sha256": "02e2dabe6bcc3da915e907cd1f02a055448fa7416feea9aa4cf63c92e2f5b29e",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/A/epoch_24.pt"
+   },
+   "25": {
+    "sha256": "a8bc9face09ace6cb559ec21dc05ddaf93654af30eed50a7e63e735f03863695",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/A/epoch_25.pt"
+   }
+  },
+  "last_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/A/last.pt",
+   "sha256": "dfc6d74646074e89f4c758e86510882ca4f731b0fc396677d854b9148a143455"
+  }
+ },
+ "20261114_CAC": {
+  "best_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/CAC/best.pt",
+   "sha256": "00a44641af42e119c0f0cbf33ceef96fbe756c58b0232a4d1f3bca09dbec704e"
+  },
+  "selected_last3_epoch": 25,
+  "last3_candidates": {
+   "23": {
+    "sha256": "504905fc6f1e0710902d27f2684eefdfd4e093e42e72453f37dae77049f5fd93",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/CAC/epoch_23.pt"
+   },
+   "24": {
+    "sha256": "d6201173067410e2f5abf4aca8202a6aa65384a3fcc5ac6e9088b8ab9ddba716",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/CAC/epoch_24.pt"
+   },
+   "25": {
+    "sha256": "bec0529a3c16b5374f8ba70d807b85eae394d0bfab06c916be305eb45a6edc60",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/CAC/epoch_25.pt"
+   }
+  },
+  "last_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/CAC/last.pt",
+   "sha256": "f776dab2b223e31587135e098cbe3d90bfdb1ca59b0d5990d34a0c14c8c93d10"
+  }
+ },
+ "20261115_A": {
+  "best_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/A/best.pt",
+   "sha256": "38fccd6462d6fd8cb45b348a004bc0c3377e1605e5114f38e55e32b1aa1f8dc8"
+  },
+  "selected_last3_epoch": 23,
+  "last3_candidates": {
+   "23": {
+    "sha256": "8caa41da5b46e0795876f6ab93b2f0080aa14cae2528df2fb8dae45bec7d71d5",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/A/epoch_23.pt"
+   },
+   "24": {
+    "sha256": "5b08cdf0dbc9b8fd8755e495a1f078c593492d5149fb669c7ea17165e847158a",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/A/epoch_24.pt"
+   },
+   "25": {
+    "sha256": "1eb18f0fe6925a709f4bb055cff312efc132c443ef2ec2877e6dcc5c0dff81aa",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/A/epoch_25.pt"
+   }
+  },
+  "last_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/A/last.pt",
+   "sha256": "145e5357e822df6213c59b547af5be9f00a9952f6a1b6ef4a1d5e1acb1849e85"
+  }
+ },
+ "20261115_CAC": {
+  "best_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/CAC/best.pt",
+   "sha256": "4f761a444a188970d55b1ad3a8f248981558d5588ee6b13e8bd7fd292fef3ff2"
+  },
+  "selected_last3_epoch": 24,
+  "last3_candidates": {
+   "23": {
+    "sha256": "3bfad5ad5666e69317a1d5bd56ec632f717f198b2d03e1fc91a61ff775e9629e",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/CAC/epoch_23.pt"
+   },
+   "24": {
+    "sha256": "16148e47c19f3ae6ff154247df2667cc332280a3bbb4f7fbe77f5b0b5326cb9a",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/CAC/epoch_24.pt"
+   },
+   "25": {
+    "sha256": "1c18e8e9d47d7ec951f4d99ec47ad6da2ace36e80894118e8c60835652c5fec0",
+    "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/CAC/epoch_25.pt"
+   }
+  },
+  "last_pt": {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/CAC/last.pt",
+   "sha256": "7c60440ec223f4143fa0441a7b9efdce19a7382b314528ed8d2824054fa62594"
+  }
+ }
+}

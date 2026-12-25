@@ -1,0 +1,110 @@
+[
+  {
+    "case": {
+      "id": "A_w0",
+      "architecture": "A",
+      "boundary_weight": 0
+    },
+    "seed": 20261114,
+    "completed_epochs": 100,
+    "best_epoch": 51,
+    "macro_f1": 0.714997014893196,
+    "forest_macro_f1": 0.5769213945153505,
+    "miou": 0.5795780492411245,
+    "boundary_miou": 0.34263257554034726,
+    "best_sha256": "fcb91a6f1a7032a9d96916fe9b47fccfc6e70181b4e12448bd7689c0e972b702",
+    "last_sha256": "d91d1735afca25b51b05f84458ed47c7c54ad84f752533c053d43ea4e3d3af8a",
+    "initial_trunk_sha256": "bd29a59afd4b8b71e757fd9b14244b48e6bbee9cf51185fa05ae2c6e31bac4e8",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w0_seed20261114"
+  },
+  {
+    "case": {
+      "id": "D_original_w0",
+      "architecture": "D_original",
+      "boundary_weight": 0
+    },
+    "seed": 20261114,
+    "completed_epochs": 100,
+    "best_epoch": 78,
+    "macro_f1": 0.7172251276322799,
+    "forest_macro_f1": 0.5991571291197684,
+    "miou": 0.5800085937836496,
+    "boundary_miou": 0.3270449625544336,
+    "best_sha256": "55c01e9459d5d246ebdf2fbd918aa0df3550d63e374e8697d46adccf68b95615",
+    "last_sha256": "57983b04c4ab2766373a5ed698488f529c7bff44e48e1e9acf8eb61725c52df8",
+    "initial_trunk_sha256": "bd29a59afd4b8b71e757fd9b14244b48e6bbee9cf51185fa05ae2c6e31bac4e8",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/D_original_w0_seed20261114"
+  },
+  {
+    "case": {
+      "id": "A_w0",
+      "architecture": "A",
+      "boundary_weight": 0
+    },
+    "seed": 20261115,
+    "completed_epochs": 100,
+    "best_epoch": 69,
+    "macro_f1": 0.723407856102439,
+    "forest_macro_f1": 0.5881292667064295,
+    "miou": 0.5910928989359331,
+    "boundary_miou": 0.3548814380138423,
+    "best_sha256": "82659bafe21a2922aac2c15be69955853b0b3e09a629c268eae8b74282a7583d",
+    "last_sha256": "89d1f1e846b71ebd05fdac2d46d3c9724c31524ff57be4c70ecb4bf02554b1f6",
+    "initial_trunk_sha256": "c39ae28929e1efa6df3c69d73bfa76a214d9c94b8b1f894e2b8b71626dd70f13",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w0_seed20261115"
+  },
+  {
+    "case": {
+      "id": "D_original_w0",
+      "architecture": "D_original",
+      "boundary_weight": 0
+    },
+    "seed": 20261115,
+    "completed_epochs": 100,
+    "best_epoch": 69,
+    "macro_f1": 0.7203748777875281,
+    "forest_macro_f1": 0.5728530529054997,
+    "miou": 0.5893022626755906,
+    "boundary_miou": 0.34580138699755847,
+    "best_sha256": "e042ab6626bef08790a456724970f8264250d77ba332f0dda2fadf03c605a2d3",
+    "last_sha256": "ff0c9bbeb06b44260eccd4122c11e0bc8aeb25979fdea496d5d9433c4e783dc1",
+    "initial_trunk_sha256": "c39ae28929e1efa6df3c69d73bfa76a214d9c94b8b1f894e2b8b71626dd70f13",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/D_original_w0_seed20261115"
+  },
+  {
+    "case": {
+      "id": "A_w0",
+      "architecture": "A",
+      "boundary_weight": 0
+    },
+    "seed": 20261113,
+    "completed_epochs": 100,
+    "best_epoch": 71,
+    "macro_f1": 0.7061818440419153,
+    "forest_macro_f1": 0.5655302115488486,
+    "miou": 0.5713853099322442,
+    "boundary_miou": 0.3307808861918846,
+    "best_sha256": "dc86b33c634a88a83bd8348a41093aeb5072120d7b24c9beb16c64121c90825a",
+    "last_sha256": "ec5143c53254198e69f611d176afc9a46e5e8ff03b44abd1d260289b5122cf7a",
+    "initial_trunk_sha256": "8186238027c9f0e73e79c6ed9f5934fce4e1caeb2504f1380feb6b2f013831d3",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w0_seed20261113"
+  },
+  {
+    "case": {
+      "id": "D_original_w0",
+      "architecture": "D_original",
+      "boundary_weight": 0
+    },
+    "seed": 20261113,
+    "completed_epochs": 100,
+    "best_epoch": 88,
+    "macro_f1": 0.7229155867458336,
+    "forest_macro_f1": 0.5836791725818588,
+    "miou": 0.5884631879089353,
+    "boundary_miou": 0.33870293693704884,
+    "best_sha256": "34f3bf5ab15b10993de80f83401af2ad367bf465b38aaf81cdd608c9e0777581",
+    "last_sha256": "fa268f5f47b2ccd7636629df4eec977992a63cd45eb7350c9da147e980fdc6ab",
+    "initial_trunk_sha256": "8186238027c9f0e73e79c6ed9f5934fce4e1caeb2504f1380feb6b2f013831d3",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/D_original_w0_seed20261113"
+  }
+]

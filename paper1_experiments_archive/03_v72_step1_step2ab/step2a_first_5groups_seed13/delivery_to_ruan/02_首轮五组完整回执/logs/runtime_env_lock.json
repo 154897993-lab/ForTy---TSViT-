@@ -1,0 +1,12 @@
+{
+  "os": "Ubuntu 24.04.5 LTS",
+  "python": "3.12.3",
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "numpy": "2.5.4",
+  "gpu": "NVIDIA A10G",
+  "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+  "instance_id": "i-073151d1565d3964e",
+  "region": "us-east-1",
+  "instance_type": "g5.xlarge"
+}

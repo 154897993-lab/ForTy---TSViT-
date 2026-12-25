@@ -1,0 +1,36 @@
+{
+  "start_utc": "2026-12-17T00:37:34Z",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "free_gb_before": {
+    "nvme": 188.27963638305664,
+    "root": 37.75429916381836
+  },
+  "pastis_cache_deleted_bytes": 7062429678,
+  "val_move": {
+    "files": 1024,
+    "bytes": 23188992000,
+    "dest": "/home/ubuntu/paper1-v72/ext_v31_all/data/validation",
+    "symlink": "/opt/dlami/nvme/ext_v31_all/data_root/validation",
+    "sha256_verified_all": true
+  },
+  "train_download": {
+    "files": 1024,
+    "bytes": 189150105600,
+    "dir": "/opt/dlami/nvme/ext_v31_all/data_root/train"
+  },
+  "manifests": {
+    "train_parent.csv": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "val_2000.csv": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "train_20k.csv": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+    "validation_manifest.csv": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats.json": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0"
+  },
+  "free_gb_after": {
+    "nvme": 40.29654312133789,
+    "root": 16.104000091552734
+  },
+  "elapsed_seconds": 1513.2266778945923,
+  "completed_utc": "2026-12-17T01:02:47Z"
+}

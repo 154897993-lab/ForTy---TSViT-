@@ -1,0 +1,173 @@
+{
+ "all_passed": false,
+ "w0": 0.1,
+ "tests": {
+  "V0_zero_gradient": {
+   "passed": true,
+   "details": {
+    "A": {
+     "delta_loss": 0.0,
+     "delta_aux_denom": 0.0,
+     "max_grad_clean_invalid": 0.0,
+     "max_grad_cloud_invalid": 0.0
+    },
+    "DualSup": {
+     "delta_loss": 0.0,
+     "delta_aux_denom": 0.0,
+     "max_grad_clean_invalid": 0.0,
+     "max_grad_cloud_invalid": 0.0
+    },
+    "CAC": {
+     "delta_loss": 0.0,
+     "delta_aux_denom": 0.0,
+     "max_grad_clean_invalid": 0.0,
+     "max_grad_cloud_invalid": 0.0
+    },
+    "M-CAC": {
+     "delta_loss": 0.0,
+     "delta_aux_denom": 0.0,
+     "max_grad_clean_invalid": 0.0,
+     "max_grad_cloud_invalid": 0.0
+    },
+    "P-CAC": {
+     "delta_loss": 0.0,
+     "delta_aux_denom": 0.0,
+     "max_grad_clean_invalid": 0.0,
+     "max_grad_cloud_invalid": 0.0
+    },
+    "VF-CAC": {
+     "delta_loss": 0.0,
+     "delta_aux_denom": 0.0,
+     "max_grad_clean_invalid": 0.0,
+     "max_grad_cloud_invalid": 0.0
+    },
+    "Mask-CE": {
+     "delta_loss": 0.0,
+     "delta_aux_denom": 0.0,
+     "max_grad_clean_invalid": 0.0,
+     "max_grad_cloud_invalid": 0.0
+    }
+   }
+  },
+  "teacher_detach": {
+   "passed": true,
+   "details": {
+    "CAC": {
+     "teacher_stopgrad_max_err": 0.0,
+     "weight_requires_grad": false
+    },
+    "U-CAC": {
+     "teacher_stopgrad_max_err": 0.0,
+     "weight_requires_grad": false
+    },
+    "M-CAC": {
+     "teacher_stopgrad_max_err": 0.0,
+     "weight_requires_grad": false
+    },
+    "P-CAC": {
+     "teacher_stopgrad_max_err": 0.0,
+     "weight_requires_grad": false
+    },
+    "VF-CAC": {
+     "teacher_stopgrad_max_err": 0.0,
+     "weight_requires_grad": false
+    },
+    "Mask-CE": {
+     "teacher_stopgrad_max_err": 0.0,
+     "weight_requires_grad": false
+    }
+   }
+  },
+  "weight_bounds": {
+   "passed": true,
+   "details": {
+    "CAC": {
+     "min": 1.0,
+     "max": 1.0,
+     "count": 426
+    },
+    "U-CAC": {
+     "min": 1.0,
+     "max": 1.0,
+     "count": 426
+    },
+    "M-CAC": {
+     "min": 0.10000000149011612,
+     "max": 1.0,
+     "count": 426
+    },
+    "P-CAC": {
+     "min": 0.0039983405731618404,
+     "max": 0.6707204580307007,
+     "count": 426
+    },
+    "VF-CAC": {
+     "min": 0.0031204025726765394,
+     "max": 0.6429286599159241,
+     "count": 426
+    },
+    "Mask-CE": {
+     "min": 0.10000000149011612,
+     "max": 1.0,
+     "count": 426
+    }
+   }
+  },
+  "mask_ce_reuses_m_cac": {
+   "passed": true,
+   "details": {
+    "aux_denom": 343.57177734375,
+    "eta": 0.685,
+    "aux_kl": 0.7476682662963867,
+    "aux_ce": 2.513000965118408,
+    "weight_min": 0.10000000149011612,
+    "weight_max": 1.0
+   }
+  },
+  "refactor_equivalence": {
+   "passed": true,
+   "details": {
+    "A": {
+     "total": 2.4692108631134033,
+     "aux": 0.0
+    },
+    "G": {
+     "total": 2.4692108631134033,
+     "aux": 0.0
+    },
+    "DualSup": {
+     "total": 4.992776393890381,
+     "aux": 0.0
+    },
+    "CAC": {
+     "total": 5.503109931945801,
+     "aux": 0.7450125217437744
+    },
+    "U-CAC": {
+     "total": 5.503109931945801,
+     "aux": 0.7450125217437744
+    },
+    "M-CAC": {
+     "total": 5.504929065704346,
+     "aux": 0.7476682662963867
+    },
+    "P-CAC": {
+     "total": 5.503856182098389,
+     "aux": 0.7461020946502686
+    },
+    "VF-CAC": {
+     "total": 5.508186340332031,
+     "aux": 0.7524231672286987
+    },
+    "Mask-CE": {
+     "total": 6.714181900024414,
+     "aux": 2.513000965118408
+    }
+   }
+  },
+  "weight_stats_support": {
+   "passed": false,
+   "error": "ImportError: cannot import name 'merge_per_class_weight_stats' from 'v72_losses' (/home/ubuntu/paper1-v72/step2c_dev/repo/v72_losses.py)"
+  }
+ }
+}

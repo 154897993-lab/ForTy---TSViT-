@@ -1,0 +1,13 @@
+PULL_MONITOR_START 2026-12-02T14:27:54Z
+SSH_FAIL 2026-12-02T15:44:54Z
+PULL_START 2026-12-02T15:55:00Z
+DOWNLOAD_DONE 2026-12-02T15:55:40Z
+<stdin>:20: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+TAR_SHA AC_3seed_acceptance_20261202.tar.gz OK
+TAR_SHA SCG_blocks_raw.tar.gz OK
+PACKAGE_EXTRACTED D:\zzzzz\Chong\第二周\交付物_高辉\验证\v72_step2B_20261202\downloads\AC_3seed_acceptance_20261202
+PACKAGE_SHA_OK
+SCG_BLOCK_STATUS {'20261113_A': 'included', '20261113_CAC': 'included', '20261114_A': 'included', '20261114_CAC': 'included', '20261115_A': 'included', '20261115_CAC': 'included'}
+AR_INTERFACE_ALL_PASSED True
+PULL_DONE
+PULL_DONE 2026-12-02T15:55:41Z

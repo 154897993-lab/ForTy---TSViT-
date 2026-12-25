@@ -1,0 +1,51 @@
+{
+  "status": "STOPPED_AFTER_SCREEN_NO_DEEP_USER_SHUTDOWN",
+  "time": 1795017336.1837504,
+  "time_local": "2026-11-18T23:55:36+0800",
+  "reason": "user instructed no deep validation after screening; server shutdown at 12 (midnight)",
+  "screen_completed": 16,
+  "screen_epochs": 30,
+  "screen_file": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/screen_30ep.json",
+  "screen_sha256": "65b64608e5487da656a6e7fcbbfbbefc57c850a7b9c23753fe7919faeca30cb7",
+  "promotion_file": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/promotion_decision.json",
+  "promotion_sha256": "3239b0784bf214bbb83e2dd0867c2ec1fbfa12340c2193e817b18018e43be829",
+  "promoted_case_ids": [
+    "spatial_zero_w1",
+    "depthwise_zero_w3"
+  ],
+  "deep_case_ids": [
+    "A_w0",
+    "A_w1",
+    "A_w3",
+    "D_original_w0",
+    "depthwise_zero_w3",
+    "spatial_zero_w1"
+  ],
+  "runner_pid": 21719,
+  "runner_stopped_at_promotion": true,
+  "runner_killed_for_shutdown": true,
+  "deep_started": false,
+  "deep_tasks_file": false,
+  "deep_lanes_started": false,
+  "deep_100ep_exists": false,
+  "completion_exists": false,
+  "run_histories": {
+    "A_w0_seed20261113": 30,
+    "A_w1_seed20261113": 30,
+    "A_w3_seed20261113": 30,
+    "D_original_w0_seed20261113": 30,
+    "depthwise_zero_w0_seed20261113": 30,
+    "depthwise_zero_w1_seed20261113": 30,
+    "depthwise_zero_w3_seed20261113": 30,
+    "gated_original_w0_seed20261113": 30,
+    "gated_original_w1_seed20261113": 30,
+    "gated_original_w3_seed20261113": 30,
+    "highres_zero_w0_seed20261113": 30,
+    "highres_zero_w1_seed20261113": 30,
+    "highres_zero_w3_seed20261113": 30,
+    "spatial_zero_w0_seed20261113": 30,
+    "spatial_zero_w1_seed20261113": 30,
+    "spatial_zero_w3_seed20261113": 30
+  },
+  "next_steps": "deep validation not executed; screen results preserved; do not auto-run deep/full/test on resume"
+}

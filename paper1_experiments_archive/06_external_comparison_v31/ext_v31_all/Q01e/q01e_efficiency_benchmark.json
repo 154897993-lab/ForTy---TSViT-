@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "task": "Q01e Block C efficiency benchmark (new external methods; A10G)",
+    "generated_utc": "2026-12-19T09:38:52Z",
+    "hostname": "ip-172-31-29-120",
+    "split": "validation",
+    "official_test_accessed": false,
+    "test_20148_accessed": false,
+    "pastis_test_accessed": false,
+    "gpu_name": "NVIDIA A10G",
+    "gpu_total_memory_mb": 22609.1875,
+    "torch_version": "2.13.0+cu126",
+    "warmup_iterations": 20,
+    "n_latency_tiles": 100,
+    "throughput_batch_size": 32,
+    "throughput_repeats": 10,
+    "latency_protocol": "batch=1 forward on precomputed GPU tile; torch.cuda.synchronize() before/after every tile; P50/P95 over 100 tiles",
+    "throughput_protocol": "batch=32 forward x10 after 3 warmups; 100-tile latency buffer released before throughput/peak VRAM; peak VRAM measured after reset_peak_memory_stats; batch32 input tensor resident on GPU counted (same protocol as E10/E11 benchmark)",
+    "tile_source": "first 100 validation_manifest tiles; S1 scene eval_seed=20261201 alpha_op=0.60 target_coverage=0.40; standardized reflectance; same construction as E10/E11 benchmark",
+    "flops_method": "torch.utils.flop_counter.FlopCounterMode, batch=1 single forward (device-independent); GFLOPs; backward not counted",
+    "precision": "float32 (ForestUNet / ForestUNetDualBN; TF32 disabled); bfloat16 autocast (TSViTSeasonDense patch=8 per Q01e spec)",
+    "strict_fp32_tf32_disabled": true,
+    "weights": {
+      "A13": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+      "E01_best": "afb5167d53af2b36fad7e79f5108a41460de5a78757d0a97e682f73b771ce2c1",
+      "E07_epoch23": "2d6e7fe442adfe8ad422f4d56be22238f934be74eeb6e8d989e7b90fdb5dbf6d"
+    },
+    "flops_raw_g": {
+      "forestunet": 1.92937984,
+      "dualbns_clean": 1.92937984,
+      "tsvit_patch8": 6.719275008
+    },
+    "notes": [
+      "Cloud-JSD (E03) and MT-sup (E04) use the identical ForestUNet inference graph (single forward, shared BN); no E03/E04 checkpoints are stored on server A (they remain on shut-down B/C NVMe). Their efficiency equals the ForestUNet reference row; no separate weights are required for architecture latency/FLOPs.",
+      "DualSup / DualSup-Matched (E05/E06) inference is also identical ForestUNet single forward; same reference row.",
+      "TSViT-A / TSViT-DualSup / TSViT-CAC-LN share the identical TSViTSeasonDense patch=8 inference graph; measured with E07 epoch_23 weight, BF16 autocast per instruction.",
+      "TENT row reused from Q01b measured on the same A10G and same model class; TENT has 2 forward passes (grad pass + no_grad pass) per tile and no meaningful batch=1 mode.",
+      "U-TILISE-10B + A (E12) blocked: A_20k seed13 best.pt missing and E12 training/eval not run; field left null."
+    ]
+  },
+  "pipelines": {
+    "forestunet (A/DualSup/DualSup-Matched/Cloud-JSD/MT-sup ref)": {
+      "model": "ForestUNet",
+      "params": 1969544,
+      "params_m": 1.969544,
+      "flops_g": 1.92937984,
+      "forward_calls_per_tile": 1,
+      "weight": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/weights/A13/best.pt",
+      "weight_sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+      "precision": "float32",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 1.8542309990152717,
+        "p95": 1.904212035879027,
+        "mean": 1.8583236195263453,
+        "min": 1.8026320030912757,
+        "max": 1.9816530111711472
+      },
+      "throughput_batch32_tiles_per_s": 2566.1152371888793,
+      "batch32_elapsed_s_for_32tiles": 0.012470211600884795,
+      "peak_vram_allocated_mb": 401.64453125,
+      "peak_vram_reserved_mb": 464.0
+    },
+    "ForestUNetDualBN (Cloud Dual-BN E01/E02, clean_bn main)": {
+      "model": "ForestUNetDualBN",
+      "params": 1972488,
+      "params_m": 1.972488,
+      "flops_g": 1.92937984,
+      "forward_calls_per_tile": 1,
+      "weight": "/home/ubuntu/paper1-v72/ext_v31_all/E01/seed13/best.pt",
+      "weight_sha256": "afb5167d53af2b36fad7e79f5108a41460de5a78757d0a97e682f73b771ce2c1",
+      "precision": "float32",
+      "fixed_bn_branch": "clean_bn",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 1.8956620042445138,
+        "p95": 1.9528875578544103,
+        "mean": 1.8979424200369976,
+        "min": 1.838333992054686,
+        "max": 1.9773319945670664
+      },
+      "throughput_batch32_tiles_per_s": 2566.1862330589997,
+      "batch32_elapsed_s_for_32tiles": 0.012469866601168177,
+      "peak_vram_allocated_mb": 434.53564453125,
+      "peak_vram_reserved_mb": 532.0
+    },
+    "TSViTSeasonDense (TSViT-A/DualSup/CAC-LN, patch=8 BF16)": {
+      "model": "TSViTSeasonDense",
+      "params": 1182144,
+      "params_m": 1.182144,
+      "flops_g": 6.719275008,
+      "forward_calls_per_tile": 1,
+      "weight": "/home/ubuntu/paper1-v72/ext_v31_all/E07/checkpoints/epoch_23.pt",
+      "weight_sha256": "2d6e7fe442adfe8ad422f4d56be22238f934be74eeb6e8d989e7b90fdb5dbf6d",
+      "precision": "bfloat16 autocast",
+      "official_commit": "53e655936be088522ec419b3ead38684c20ae1ec",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 5.901910990360193,
+        "p95": 5.976390576688573,
+        "mean": 5.8988101201248355,
+        "min": 5.770738003775477,
+        "max": 6.0522940184455365
+      },
+      "throughput_batch32_tiles_per_s": 814.6998347782645,
+      "batch32_elapsed_s_for_32tiles": 0.039278269902570176,
+      "peak_vram_allocated_mb": 876.63720703125,
+      "peak_vram_reserved_mb": 1320.0
+    },
+    "pure_A (E10/E11 benchmark)": {
+      "model": "pure_A",
+      "params_m": 1.969544,
+      "params": null,
+      "flops_g": 1.92937984,
+      "forward_calls_per_tile": 1,
+      "neural_model_forward_passes_per_tile": 1,
+      "description": "A13 single forward (input standardized observed-cloudy tile already on GPU)",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 1.8783849973260658,
+        "p95": 1.9221955506509403,
+        "mean": 1.8765946498751873,
+        "min": 1.8200380000052974,
+        "max": 1.95404099940788
+      },
+      "throughput_batch32_tiles_per_s": 2567.6678779460017,
+      "batch32_elapsed_s_for_32tiles": 0.12462670999957481,
+      "peak_vram_allocated_mb": 474.763671875,
+      "peak_vram_reserved_mb": 542.0,
+      "source": "E10/E11 latency_benchmark.json (reused)"
+    },
+    "pure_CACstar (E10/E11 benchmark)": {
+      "model": "pure_CACstar",
+      "params_m": 1.969544,
+      "params": null,
+      "flops_g": 1.92937984,
+      "forward_calls_per_tile": 1,
+      "neural_model_forward_passes_per_tile": 1,
+      "description": "CAC*13 single forward (input standardized observed-cloudy tile already on GPU)",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 1.8732750013441546,
+        "p95": 1.917809001133719,
+        "mean": 1.8722631800119416,
+        "min": 1.793547002307605,
+        "max": 1.9211100006941706
+      },
+      "throughput_batch32_tiles_per_s": 2568.327359727814,
+      "batch32_elapsed_s_for_32tiles": 0.12459470899921143,
+      "peak_vram_allocated_mb": 474.763671875,
+      "peak_vram_reserved_mb": 542.0,
+      "source": "E10/E11 latency_benchmark.json (reused)"
+    },
+    "oracle_R_A (E10/E11 benchmark)": {
+      "model": "oracle_R_A",
+      "params_m": 1.969544,
+      "params": null,
+      "flops_g": 1.92937984,
+      "forward_calls_per_tile": 1,
+      "neural_model_forward_passes_per_tile": 1,
+      "description": "truth mask M>=0.5 -> restore_cloudy_ref -> Z-score -> A13 forward (includes H2D copy in infer)",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 19.795562002400402,
+        "p95": 20.177930050340365,
+        "mean": 19.82506102987827,
+        "min": 19.465751000097953,
+        "max": 20.441829998162575
+      },
+      "throughput_batch32_tiles_per_s": 50.44713438417968,
+      "batch32_elapsed_s_for_32tiles": 6.343274081002164,
+      "peak_vram_allocated_mb": 553.888671875,
+      "peak_vram_reserved_mb": 638.0,
+      "source": "E10/E11 latency_benchmark.json (reused)"
+    },
+    "ocm_R_A (E10)": {
+      "model": "ocm_R_A",
+      "params_m": 16.370688,
+      "params": null,
+      "flops_g": null,
+      "forward_calls_per_tile": 5,
+      "neural_model_forward_passes_per_tile": 9,
+      "description": "4-season OCM detection (2 model ensemble) -> class in {1,2} mask -> restore_cloudy_ref -> Z-score -> A13 forward",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 48.17300600188901,
+        "p95": 48.664193001059175,
+        "mean": 48.17476509986591,
+        "min": 47.288187000958715,
+        "max": 48.81999899953371
+      },
+      "throughput_batch32_tiles_per_s": 36.92294246960448,
+      "batch32_elapsed_s_for_32tiles": 8.666698225999426,
+      "peak_vram_allocated_mb": 553.888671875,
+      "peak_vram_reserved_mb": 662.0,
+      "source": "E10/E11 latency_benchmark.json (reused)"
+    },
+    "oracle_R_CACstar (E10/E11 benchmark)": {
+      "model": "oracle_R_CACstar",
+      "params_m": 1.969544,
+      "params": null,
+      "flops_g": 1.92937984,
+      "forward_calls_per_tile": 1,
+      "neural_model_forward_passes_per_tile": 1,
+      "description": "truth mask M>=0.5 -> restore_cloudy_ref -> Z-score -> CAC*13 forward",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 19.53615250022267,
+        "p95": 19.76956454818719,
+        "mean": 19.540578429914603,
+        "min": 19.25146600115113,
+        "max": 20.03388199955225
+      },
+      "throughput_batch32_tiles_per_s": 52.13520466291976,
+      "batch32_elapsed_s_for_32tiles": 6.137887097000203,
+      "peak_vram_allocated_mb": 554.763671875,
+      "peak_vram_reserved_mb": 636.0,
+      "source": "E10/E11 latency_benchmark.json (reused)"
+    },
+    "ocm_R_CACstar (E11)": {
+      "model": "ocm_R_CACstar",
+      "params_m": 16.370688,
+      "params": null,
+      "flops_g": null,
+      "forward_calls_per_tile": 5,
+      "neural_model_forward_passes_per_tile": 9,
+      "description": "4-season OCM detection -> class in {1,2} mask -> restore_cloudy_ref -> Z-score -> CAC*13 forward",
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 48.06892950000474,
+        "p95": 48.57489550176979,
+        "mean": 48.04296828006045,
+        "min": 47.08706299788901,
+        "max": 48.8513710006373
+      },
+      "throughput_batch32_tiles_per_s": 36.88030287403701,
+      "batch32_elapsed_s_for_32tiles": 8.676718331000302,
+      "peak_vram_allocated_mb": 553.888671875,
+      "peak_vram_reserved_mb": 662.0,
+      "source": "E10/E11 latency_benchmark.json (reused)"
+    },
+    "TENT-Episodic-PostUpdate (E13, bs=32)": {
+      "model": "ForestUNet + episodic BN affine TENT",
+      "params": 1969544,
+      "params_m": 1.969544,
+      "flops_g": 3.85875968,
+      "flops_note": "2 forward passes per tile (1 grad pass + 1 no_grad pass); backward not counted",
+      "forward_calls_per_tile": 2,
+      "batch1_latency_applicable": false,
+      "batch1_latency_note": "not applicable: TENT-Episodic-PostUpdate requires bs=32 batch-stat BN; Q01b measured bs=32 only",
+      "batch32_step_p50_ms": 49.681996499998604,
+      "batch32_step_p95_ms": 49.79311489993279,
+      "per_tile_equivalent_p50_ms": 1.5525623906249564,
+      "throughput_batch32_tiles_per_s": 644.3151168654178,
+      "peak_vram_allocated_mb": 948.00830078125,
+      "peak_vram_reserved_mb": 1356.0,
+      "source": "Q01b q01b_report.json (same A10G, reused)"
+    },
+    "U-TILISE-10B + A (E12)": {
+      "model": "U-TILISE-10B + A_20k",
+      "status": "BLOCKED_MISSING_ASSETS",
+      "params": null,
+      "params_m": null,
+      "flops_g": null,
+      "forward_calls_per_tile": null,
+      "note": "E12 not run: A_20k seed13 best.pt missing (checked S3/local/historical); U-TILISE-10B adaptation/training not executed. No efficiency numbers fabricated."
+    }
+  }
+}

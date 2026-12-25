@@ -1,0 +1,12 @@
+{
+  "scenes": "S0/S1 separate; S2/S3 paired by stage:validation:sample_id",
+  "coverage_tolerance": 0.02,
+  "minimum_pass_rate": 0.95,
+  "S3_iou_min": 0.6,
+  "max_attempts": 50,
+  "S2_iou_cap": null,
+  "failed_samples": "retain all fallback rows; never postfilter",
+  "regions": "cloud=season union, noncloud=complement, unknown GT ignored only during evaluation",
+  "NA": "zero GT support null; forest requires all three; macro over support>0; ddof=1 only with >=2 seeds",
+  "derived_rules": "same pair_id, base field, seasons, physical seed; intensity uses fixedcov.4; coverage uses fixedmedium; strict .7heavy"
+}

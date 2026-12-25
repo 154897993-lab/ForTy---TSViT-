@@ -1,0 +1,54 @@
+{
+  "split": "validation",
+  "validation_rows": 19661,
+  "validation_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "curve_jobs": 27,
+  "heatmap_jobs": 18,
+  "supplemental_grid_rows": 28,
+  "cloud_seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "heatmap_seed": 20261201,
+  "main_coverage_plot": {
+    "fixed_alpha_op": "0.60",
+    "scenes": [
+      "S1",
+      "S3"
+    ],
+    "coverage": [
+      "0.20",
+      "0.40",
+      "0.60",
+      "0.80"
+    ]
+  },
+  "missing_at_80_percent": [
+    "S2",
+    "F_cloud"
+  ],
+  "completed_anchor": [
+    "0.40",
+    "0.60"
+  ],
+  "S3_high_coverage_protocol": "frozen S3 geometry isolated from the S2 feasibility check",
+  "official_test_accessed": false,
+  "files": {
+    "val_19661_scan45.csv": "bfae7f50e8b2cb2fd2856a937e668899e6213b09a74fe9390f1880887d0c52e5",
+    "val_19661_appendix_grid.csv": "c77d6a99413ccf6f171130081597663100411a1bc5f7289febc8b182baec2c20",
+    "val_19661_val_rand.csv": "a0248e83fa561bfbc63080efc5a598ff34854c82c933870129314ffa02cc3d36"
+  },
+  "val_rand_ranges": {
+    "coverage": [
+      "0.10",
+      "0.70"
+    ],
+    "alpha_op": [
+      "0.35",
+      "0.85"
+    ]
+  },
+  "val_rand_sampler": "SHA-256 derived independent uniform draw per sample, cloud seed and field",
+  "rand_rows": 58983
+}

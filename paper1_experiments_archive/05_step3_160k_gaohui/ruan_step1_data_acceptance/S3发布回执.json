@@ -1,0 +1,26 @@
+{
+  "train_20k.csv": {
+    "uri": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-step2-data-20261130/manifests/train_20k.csv",
+    "bytes": 5585596,
+    "sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+    "version": null
+  },
+  "val_2000.csv": {
+    "uri": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-step2-data-20261130/manifests/val_2000.csv",
+    "bytes": 584777,
+    "sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "version": null
+  },
+  "norm_stats.json": {
+    "uri": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-step2-data-20261130/manifests/norm_stats.json",
+    "bytes": 3383,
+    "sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "version": null
+  },
+  "dataset_manifest.json": {
+    "uri": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-step2-data-20261130/manifests/dataset_manifest.json",
+    "bytes": 2947,
+    "sha256": "6ca9f25af9bb421032052abf09bfaeb120395c9d8fba05cb0de2110c24500730",
+    "version": null
+  }
+}

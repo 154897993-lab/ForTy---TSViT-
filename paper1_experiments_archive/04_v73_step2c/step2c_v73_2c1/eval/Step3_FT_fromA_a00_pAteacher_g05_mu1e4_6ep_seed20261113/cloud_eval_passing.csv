@@ -1,0 +1,4 @@
+name,s0,s1,s2,s3,f_cloud,s0_natural,s0_planted,s0_tree_crops,fcloud_planted,pass_both,source
+wiseft_t0.30,63.941,47.658,29.717,42.468,39.948,75.668,45.53,70.625,25.4,False,"wiseft(best.pt,epoch_last_recal.pt,t=0.3)"
+wiseft_t0.50,63.757,51.082,36.521,45.31,44.304,75.556,45.252,70.463,26.943,False,"wiseft(best.pt,epoch_last_recal.pt,t=0.5)"
+wiseft_t0.70,63.513,54.441,44.463,49.745,49.55,75.412,44.908,70.219,29.007,False,"wiseft(best.pt,epoch_last_recal.pt,t=0.7)"

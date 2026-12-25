@@ -1,0 +1,1414 @@
+{
+  "task": "Q01b",
+  "generated_utc": "2026-12-16T13:58:01Z",
+  "hostname": "ip-172-31-29-120",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "pastis_test_accessed": false,
+  "stage_wave1_manifest_sha256": "f6bec72e14fbcc6dfcc19aa5a61e992db2158ae41e88be844b73514a1274d025",
+  "forestunet_tent_episodic_postupdate_bs32": {
+    "checkpoint": {
+      "path": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/weights/A13/best.pt",
+      "sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+      "group": "A",
+      "seed": 20261113,
+      "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0"
+    },
+    "batch_size": 32,
+    "n_warmup": 3,
+    "n_timed": 20,
+    "device": "NVIDIA A10G",
+    "strict_fp32_tf32_disabled": {
+      "cudnn_allow_tf32": false,
+      "matmul_allow_tf32": false
+    },
+    "model": {
+      "bn2d_layers": 18,
+      "trainable_tensors": 36,
+      "trainable_numel": 2944,
+      "total_params": 1969544
+    },
+    "input": {
+      "source": "first 32 validation_manifest samples (shards 0/1), S0 clean standardized",
+      "sample_ids": [
+        96774,
+        89128,
+        162200,
+        130553,
+        169298,
+        190116,
+        78363,
+        9914,
+        178650,
+        88128,
+        184002,
+        30549,
+        180341,
+        64935,
+        7285,
+        80733,
+        169321,
+        125417,
+        128962,
+        198060,
+        70538,
+        146351,
+        45796,
+        184166,
+        195194,
+        104468,
+        67491,
+        175028,
+        188453,
+        3349,
+        183075,
+        151621
+      ],
+      "shape": [
+        32,
+        4,
+        128,
+        128,
+        10
+      ],
+      "entropy_mask": "obs.any(axis=(0,3)) per sample; no labels/oracle masks used",
+      "observed_pixels_min_max": [
+        16384,
+        16384
+      ]
+    },
+    "episodic_step_ms": {
+      "n": 20,
+      "p50": 49.681996499998604,
+      "p95": 49.79311489993279,
+      "mean": 49.66513924999845,
+      "min": 49.50522199999341,
+      "max": 49.901754999950754,
+      "sd": 0.1019831806219306
+    },
+    "throughput_samples_per_s": 644.3151168654178,
+    "steps_per_s": 20.134847402044308,
+    "peak_vram_allocated_mb": 948.00830078125,
+    "peak_vram_reserved_mb": 1356.0,
+    "vram_base_allocated_mb": 120.06982421875,
+    "diagnostic_one_step": {
+      "loss_pre": 0.6057592630386353,
+      "grad_norm": 0.27127505919772366,
+      "pred_changed_frac": 0.0006389617919921875,
+      "logit_mean_abs_diff_pre_post": 0.002719221403822303,
+      "max_bn_affine_weight_delta": 0.00010001659393310547,
+      "source_running_stats_unchanged": true
+    },
+    "estimate_one_seed": {
+      "scenarios": 13,
+      "validation_samples": 19661,
+      "batches_per_scenario": 615,
+      "total_batches": 7995,
+      "estimated_gpu_seconds": 397.0727883037376,
+      "estimated_gpu_hours": 0.11029799675103821,
+      "note": "pure TENT-Episodic-PostUpdate GPU step (reset weights+new Adam+2 forwards+backward); excludes CPU scene generation / data loading / scoring overhead"
+    },
+    "protocol": {
+      "reset_each_batch": "load_state_dict(source checkpoint, strict=True); fresh Adam(lr=1e-4, betas=(0.9,0.999))",
+      "bn_mode": "all BatchNorm2d: module.train() + track_running_stats=False (batch stats; source running stats untouched)",
+      "requires_grad": "only BatchNorm2d weight/bias; all other params frozen; all other modules eval",
+      "loss": "Shannon entropy mean over inference-visible observed pixels; no labels/oracle masks",
+      "two_pass": "logits_pre scored as BN-only 0-step baseline; logits_post no_grad with same batch-stat rule"
+    }
+  },
+  "pastis_utae_normalization_audit": {
+    "utae_commit": "987874e27a98bb399277f2d55eb010744d26f881",
+    "architecture": "UTAE(input_dim=11, out_conv=[32, 19]) from official utae-paps commit",
+    "stage_manifest_sha256": "f6bec72e14fbcc6dfcc19aa5a61e992db2158ae41e88be844b73514a1274d025",
+    "folds": {
+      "fold1": {
+        "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold1/best.pt",
+        "sha256": "c7983707c1395d8f937a293af0d27b9f3cd13e954925bb9218ac4cfdbb318b8b",
+        "bytes": 13225565,
+        "checkpoint_epoch": 75,
+        "best_epoch": 75,
+        "config_fold": 1,
+        "config_group": "A",
+        "config_seed": 20261113,
+        "config_stage": "Fold1-clean-A",
+        "config_val_manifest_sha256": "7a875414ef98d1a0e9b7b547b5c2d1a0c52b921dce2894d97b952a296513d4d4",
+        "total_params": 1087545,
+        "norm_layer_counts": {
+          "GroupNorm": 13,
+          "BatchNorm2d": 14,
+          "BatchNorm1d": 1
+        },
+        "norm_affine_params_by_type": {
+          "GroupNorm": 2176,
+          "BatchNorm2d": 1254,
+          "BatchNorm1d": 256
+        },
+        "total_norm_affine_params": 3686,
+        "norm_layers": [
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.4",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv1.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv2.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.up.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv1.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv2.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.in_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.out_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm1d",
+            "name": "temporal_encoder.mlp.1",
+            "num_features": 128,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.4",
+            "num_features": 19,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 38
+          }
+        ]
+      },
+      "fold2": {
+        "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold2/best.pt",
+        "sha256": "0ce356ef58566aea769cb4aba535b5a95bc210d96729bc677bc8958a0dd2d402",
+        "bytes": 13225309,
+        "checkpoint_epoch": 73,
+        "best_epoch": 73,
+        "config_fold": 2,
+        "config_group": "A",
+        "config_seed": 20261113,
+        "config_stage": "clean-only-A",
+        "config_val_manifest_sha256": "8541a8fa68df7dcf175a5e0f64583de2d6c58281c378859adec76fcbd32d704d",
+        "total_params": 1087545,
+        "norm_layer_counts": {
+          "GroupNorm": 13,
+          "BatchNorm2d": 14,
+          "BatchNorm1d": 1
+        },
+        "norm_affine_params_by_type": {
+          "GroupNorm": 2176,
+          "BatchNorm2d": 1254,
+          "BatchNorm1d": 256
+        },
+        "total_norm_affine_params": 3686,
+        "norm_layers": [
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.4",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv1.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv2.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.up.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv1.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv2.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.in_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.out_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm1d",
+            "name": "temporal_encoder.mlp.1",
+            "num_features": 128,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.4",
+            "num_features": 19,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 38
+          }
+        ]
+      },
+      "fold3": {
+        "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold3/best.pt",
+        "sha256": "77bc0a12687768d66c5db0ef1fa9184950156206f8f1b1ac6474daf6363bfa94",
+        "bytes": 13224221,
+        "checkpoint_epoch": 65,
+        "best_epoch": 65,
+        "config_fold": 3,
+        "config_group": "A",
+        "config_seed": 20261113,
+        "config_stage": "clean-only-A",
+        "config_val_manifest_sha256": "ff3c73d339a7a1125ef119ad36603041b9573a67958730d0c9699835d84c86c4",
+        "total_params": 1087545,
+        "norm_layer_counts": {
+          "GroupNorm": 13,
+          "BatchNorm2d": 14,
+          "BatchNorm1d": 1
+        },
+        "norm_affine_params_by_type": {
+          "GroupNorm": 2176,
+          "BatchNorm2d": 1254,
+          "BatchNorm1d": 256
+        },
+        "total_norm_affine_params": 3686,
+        "norm_layers": [
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.4",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv1.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv2.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.up.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv1.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv2.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.in_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.out_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm1d",
+            "name": "temporal_encoder.mlp.1",
+            "num_features": 128,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.4",
+            "num_features": 19,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 38
+          }
+        ]
+      },
+      "fold4": {
+        "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold4/best.pt",
+        "sha256": "d9eb0535903b6f95ec3c79c5b5b14ea8335f147ddb6254d66786cf4774b3492a",
+        "bytes": 13228445,
+        "checkpoint_epoch": 96,
+        "best_epoch": 96,
+        "config_fold": 4,
+        "config_group": "A",
+        "config_seed": 20261113,
+        "config_stage": "clean-only-A",
+        "config_val_manifest_sha256": "0a17452fc1f61ae906b808ecf9cfd3ba71df4915fb8574c24f0d14350122fdba",
+        "total_params": 1087545,
+        "norm_layer_counts": {
+          "GroupNorm": 13,
+          "BatchNorm2d": 14,
+          "BatchNorm1d": 1
+        },
+        "norm_affine_params_by_type": {
+          "GroupNorm": 2176,
+          "BatchNorm2d": 1254,
+          "BatchNorm1d": 256
+        },
+        "total_norm_affine_params": 3686,
+        "norm_layers": [
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.4",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv1.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv2.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.up.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv1.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv2.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.in_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.out_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm1d",
+            "name": "temporal_encoder.mlp.1",
+            "num_features": 128,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.4",
+            "num_features": 19,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 38
+          }
+        ]
+      },
+      "fold5": {
+        "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold5/best.pt",
+        "sha256": "c0a0dc779ac3c6d28d1dcc5053a89fb463b1735e842b22b2d1ad6b8ce4dc5b68",
+        "bytes": 13227613,
+        "checkpoint_epoch": 90,
+        "best_epoch": 90,
+        "config_fold": 5,
+        "config_group": "A",
+        "config_seed": 20261113,
+        "config_stage": "clean-only-A",
+        "config_val_manifest_sha256": "df43ba32fe97bbe98b97dc9f3b0d5ec9fdb9bc886f4fc1c211964cc089564e2d",
+        "total_params": 1087545,
+        "norm_layer_counts": {
+          "GroupNorm": 13,
+          "BatchNorm2d": 14,
+          "BatchNorm1d": 1
+        },
+        "norm_affine_params_by_type": {
+          "GroupNorm": 2176,
+          "BatchNorm2d": 1254,
+          "BatchNorm1d": 256
+        },
+        "total_norm_affine_params": 3686,
+        "norm_layers": [
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "in_conv.conv.conv.4",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.0.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv1.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.1.conv2.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.down.conv.1",
+            "num_channels": 64,
+            "num_groups": 4,
+            "affine": true,
+            "params": 128
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv1.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "down_blocks.2.conv2.conv.1",
+            "num_channels": 128,
+            "num_groups": 4,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.up.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv1.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.0.conv2.conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.1.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.skip_conv.1",
+            "num_features": 64,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 128
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.up.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv1.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "up_blocks.2.conv2.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.in_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "GroupNorm",
+            "name": "temporal_encoder.out_norm",
+            "num_channels": 128,
+            "num_groups": 16,
+            "affine": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm1d",
+            "name": "temporal_encoder.mlp.1",
+            "num_features": 128,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 256
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.1",
+            "num_features": 32,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 64
+          },
+          {
+            "type": "BatchNorm2d",
+            "name": "out_conv.conv.conv.4",
+            "num_features": 19,
+            "affine": true,
+            "track_running_stats": true,
+            "params": 38
+          }
+        ]
+      }
+    },
+    "all_folds_same_norm_architecture": true,
+    "summary": {
+      "norm_layer_counts": {
+        "GroupNorm": 13,
+        "BatchNorm2d": 14,
+        "BatchNorm1d": 1
+      },
+      "norm_affine_params_by_type": {
+        "GroupNorm": 2176,
+        "BatchNorm2d": 1254,
+        "BatchNorm1d": 256
+      },
+      "norm_affine_param_shares": {
+        "GroupNorm": 0.5903418339663592,
+        "BatchNorm2d": 0.3402061855670103,
+        "BatchNorm1d": 0.0694519804666305
+      },
+      "total_norm_affine_params": 3686,
+      "total_params": 1087545,
+      "groupnorm_layers": 13,
+      "batch_norm2d_layers": 14,
+      "batch_norm1d_layers": 1,
+      "batch_norm3d_layers": 0,
+      "groupnorm_affine_params": 2176,
+      "batch_norm2d_affine_params": 1254,
+      "groupnorm_affine_share": 0.5903418339663592,
+      "batch_norm2d_affine_share": 0.3402061855670103,
+      "groupnorm_covers": "in_conv (2), down_blocks encoder (9), temporal_encoder in_norm/out_norm (2)",
+      "batch_norm2d_covers": "up_blocks decoder (12), out_conv (2)",
+      "groupnorm_dominant_over_bn2d": true
+    },
+    "q01b_red_flag_groupnorm": true,
+    "stopped_before_E14": true,
+    "stop_reason": "PASTIS U-TAE normalization main body is NOT predominantly BatchNorm2d: 13 GroupNorm layers (2,176 affine params, 59.0% of norm affine params) cover in_conv, all down_blocks encoder and temporal_encoder, vs 14 BatchNorm2d layers (1,254 affine params, 34.0%) only in up_blocks/out_conv, plus 1 BatchNorm1d (256 affine params, 6.9%). Per 08 §0.2-8 / §3.5: stop and confirm naming/adaptation before running E14 (e.g. TENT-GN adaptation) and whether only GroupNorm affine params or all norm affine params are updated.",
+    "prediction_diff_before_after": null,
+    "prediction_diff_status": "not run; stopped per GroupNorm red-flag rule awaiting user confirmation of TENT-GN protocol before E14"
+  },
+  "elapsed_seconds": 5.629418611526489
+}

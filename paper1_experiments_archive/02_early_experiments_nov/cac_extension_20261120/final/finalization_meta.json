@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-11-20T16:18:06+08:00",
+  "final": {
+    "protocol": {
+      "file": "pre3000_protocol_cac_20261120.json",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+      "sha256": "4682d2e643bff29145de8df5877b33e8d7bc66e2252e2693973f6490844d4ee6"
+    },
+    "wrapper": {
+      "file": "P2_eval_wrapper_cac_20261120.json",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/P2_eval_wrapper_cac_20261120.json",
+      "sha256": "f538394303b21acc82ba6e580337da46d121a1da842beae81747e2d4ba1256ce"
+    },
+    "ack": {
+      "file": "joint_ack_SIGNED.json",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/joint_ack_SIGNED.json",
+      "sha256": null
+    }
+  },
+  "review": {
+    "protocol_sha256": "57cf8ec32721aaaae7a93eeb5b1f2f13ff90c306607430eece5e5ee2d00c32d9",
+    "wrapper_sha256": "94056f7ce0be3ebc413d67f6c1422c5a8d8dd89d2e9b227d871a79a17b8eb008"
+  },
+  "checks": {
+    "alpha": 1.0,
+    "lambda": 1.0,
+    "temperature": 1.0,
+    "cloud_probability": 1.0,
+    "training_seeds": [
+      20261113,
+      20261114,
+      20261115
+    ],
+    "official_test_sealed": true,
+    "value_status": "LOCKED_BY_SIGN_PRE_MAGNITUDE_CHECK"
+  },
+  "ready_for_joint_ack": true,
+  "do_not_deploy_until_signed": true
+}

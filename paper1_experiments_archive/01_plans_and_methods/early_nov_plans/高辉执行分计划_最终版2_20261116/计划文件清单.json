@@ -1,0 +1,104 @@
+{
+  "kind": "personal_execution_plan_only",
+  "created_date": "2026-11-16",
+  "resource_assumption": "one_machine_one_formal_training_job",
+  "scientific_training_started_by_plan_creation": false,
+  "basis_snapshot": "依据_总计划最终版2_原文快照.md",
+  "basis_sha256": "7c0620bef3cc4d4911c6441442f5272cbbb7b311a15d9158e953f617e6db505b",
+  "entry": "00_总入口与执行规则.md",
+  "files": [
+    {
+      "name": "00_总入口与执行规则.md",
+      "bytes": 10272,
+      "sha256": "8f661839e9415547c938ce113f6517919e946348ff44f08dfd843fa9b516b38c"
+    },
+    {
+      "name": "01_S0_现状核对与已完成任务签收.md",
+      "bytes": 4708,
+      "sha256": "12dc6e439a1453d94a3954b9037876fde7552158ff780ab7b38e83d926952b1b"
+    },
+    {
+      "name": "02_S1_新增组与指标契约接入.md",
+      "bytes": 6523,
+      "sha256": "e0891043034bc212df6e43ad2d3a2407e18f69900900b9b202b03df960e6ffbf"
+    },
+    {
+      "name": "03_S2_500验收与pre3000冻结.md",
+      "bytes": 8891,
+      "sha256": "9005257d67ddd9365ff9bb55793f85f61065c33174902428b3faddd95d4871a0"
+    },
+    {
+      "name": "04_S3_单机P2正式预实验.md",
+      "bytes": 8393,
+      "sha256": "3cfea60d22384cfcd5190e0947b3e9b96418a4faa9d51a834e335460a8af3628"
+    },
+    {
+      "name": "05_S4_统一评估与全量决策材料.md",
+      "bytes": 6679,
+      "sha256": "28eac2371ea444b6d67d8e3fd1134af179fc55051e95d7076cd0702fa1acaaf0"
+    },
+    {
+      "name": "06_S5_全量前置预算与单机训练.md",
+      "bytes": 6259,
+      "sha256": "9b23ec691502c9554792dabc0333eda9d79d3abacf58cd21565f0b0fa18d879e"
+    },
+    {
+      "name": "07_S6_最终冻结与一次性test交接.md",
+      "bytes": 5075,
+      "sha256": "4a01e3d1348b538a1ed91eabf12f11eb85bb4c102b4f5b6fd94b1887931f00a3"
+    },
+    {
+      "name": "08_S7_图表写作与最终归档.md",
+      "bytes": 5511,
+      "sha256": "689ef9004009cc24f46e400690396cdc095c134887b90037c44ebb0a52745648"
+    },
+    {
+      "name": "09_单机排程与耗时预算.md",
+      "bytes": 4974,
+      "sha256": "003f927ad3283511cbd43f9f7866fba8f1cc13426249c38bd4e69b4620028582"
+    },
+    {
+      "name": "10_交付验收与异常记录模板.md",
+      "bytes": 5554,
+      "sha256": "b3eead850fc2699de3bea219f29f7fc65de7dec8a631eead22da3b60d1044826"
+    },
+    {
+      "name": "11_给执行agent的任务指令.md",
+      "bytes": 7076,
+      "sha256": "01af1b323ff00427b2dbc73a91a92be45aecb7e546ac1afdb9ecce686a11beda"
+    },
+    {
+      "name": "12_官方test物理封存规则_20261117.md",
+      "bytes": 2201,
+      "sha256": "629ec3fe3ea7405d39c577f3786f207e55d05e115b34ea7e5311a2ec81e816cd"
+    },
+    {
+      "name": "13_G均值口径_原始有效光学像素_20261117.md",
+      "bytes": 2167,
+      "sha256": "4f944f61383178f67415d03e9e53977cb2c1647bce5ae09e7a7ff683f56a7051"
+    },
+    {
+      "name": "14_30至32号复审通过后的执行调整_20261118.md",
+      "bytes": 6693,
+      "sha256": "692639385f38b69a6d496b3a448dfd25583245aa83cb426b66dc46326b672a0c"
+    },
+    {
+      "name": "依据_总计划最终版2_原文快照.md",
+      "bytes": 49940,
+      "sha256": "7c0620bef3cc4d4911c6441442f5272cbbb7b311a15d9158e953f617e6db505b"
+    },
+    {
+      "name": "执行状态与待交接事项.md",
+      "bytes": 28872,
+      "sha256": "3a1cfda3e38e92d615572932e23d07f6e4ee2cdc95780462615c625f2be556d8"
+    },
+    {
+      "name": "P2_默认22次训练矩阵.csv",
+      "bytes": 1286,
+      "sha256": "98dd65e03bc3a37f10d4ced4155ed8d4b1c7f91a6f64b825fa2dbae4bcc56a63"
+    }
+  ],
+  "revised_date": "2026-11-18",
+  "current_test_policy": "12_官方test物理封存规则_20261117.md",
+  "current_stage_delta": "14_30至32号复审通过后的执行调整_20261118.md"
+}

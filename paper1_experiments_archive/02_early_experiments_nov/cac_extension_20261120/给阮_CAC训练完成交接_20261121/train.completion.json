@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "output_root": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/train",
+  "start": "START 2026-11-20T17:33:35+08:00",
+  "end": "END 2026-11-21T04:40:25+08:00 EXIT=0",
+  "generated_post_hoc": true,
+  "reason": "run_cac.sh printed END but did not write train.completion.json",
+  "evidence": {
+    "train_end": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/train.end.txt",
+    "train_end_sha256": "e99cdfb08ed1b52239df2ee7ebf7a8b938fda18f6ae04776e968f3387d95cc61",
+    "console_log": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/run_cac.console.log",
+    "console_log_sha256": "f8be2d87b0b657ae9013090f1d0ea708260b53767efb39ee85295a3b8344531e"
+  },
+  "generated_at": "2026-11-21T04:41:57+08:00"
+}

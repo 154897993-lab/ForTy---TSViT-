@@ -1,0 +1,627 @@
+{
+ "config": {
+  "20261113_A": {
+   "training_config_sha256": "6da88455e0f57a0ccc105ea1327560e7c76e33e35827467c1aea31cbe7215683",
+   "checkpoint_sha256": "8fb2a79fdcdfab4904303b532a8eebd4edd37378bc969e9e1d25449dfe2441af",
+   "config": {
+    "batch_size": 32,
+    "base_channels": 16,
+    "precision": "float32",
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "weight_decay": 0.0,
+    "grad_clip_norm": 10.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "scale_mode": "reflectance",
+    "deterministic": true,
+    "device": "cuda:0",
+    "workers": 4,
+    "eval_batch_size": 32,
+    "storage": "tar_npz",
+    "verify_sha256": false,
+    "max_steps": null,
+    "val_limit": null,
+    "val_max_batches": null,
+    "synthetic_train_size": null,
+    "synthetic_val_size": null
+   }
+  },
+  "20261113_CAC": {
+   "training_config_sha256": "6da88455e0f57a0ccc105ea1327560e7c76e33e35827467c1aea31cbe7215683",
+   "checkpoint_sha256": "8275ef5943e9bddd2e445ea174d9176115a7e46be330c847417bb450437a9471",
+   "config": {
+    "batch_size": 32,
+    "base_channels": 16,
+    "precision": "float32",
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "weight_decay": 0.0,
+    "grad_clip_norm": 10.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "scale_mode": "reflectance",
+    "deterministic": true,
+    "device": "cuda:0",
+    "workers": 4,
+    "eval_batch_size": 32,
+    "storage": "tar_npz",
+    "verify_sha256": false,
+    "max_steps": null,
+    "val_limit": null,
+    "val_max_batches": null,
+    "synthetic_train_size": null,
+    "synthetic_val_size": null
+   }
+  },
+  "20261114_A": {
+   "training_config_sha256": "6da88455e0f57a0ccc105ea1327560e7c76e33e35827467c1aea31cbe7215683",
+   "checkpoint_sha256": "2571072a5e2655c66b36bae2fe9f4bc64f5dc533bdec21d12b36b0a5eb378772",
+   "config": {
+    "batch_size": 32,
+    "base_channels": 16,
+    "precision": "float32",
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "weight_decay": 0.0,
+    "grad_clip_norm": 10.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "scale_mode": "reflectance",
+    "deterministic": true,
+    "device": "cuda:0",
+    "workers": 4,
+    "eval_batch_size": 32,
+    "storage": "tar_npz",
+    "verify_sha256": false,
+    "max_steps": null,
+    "val_limit": null,
+    "val_max_batches": null,
+    "synthetic_train_size": null,
+    "synthetic_val_size": null
+   }
+  },
+  "20261114_CAC": {
+   "training_config_sha256": "6da88455e0f57a0ccc105ea1327560e7c76e33e35827467c1aea31cbe7215683",
+   "checkpoint_sha256": "00a44641af42e119c0f0cbf33ceef96fbe756c58b0232a4d1f3bca09dbec704e",
+   "config": {
+    "batch_size": 32,
+    "base_channels": 16,
+    "precision": "float32",
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "weight_decay": 0.0,
+    "grad_clip_norm": 10.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "scale_mode": "reflectance",
+    "deterministic": true,
+    "device": "cuda:0",
+    "workers": 4,
+    "eval_batch_size": 32,
+    "storage": "tar_npz",
+    "verify_sha256": false,
+    "max_steps": null,
+    "val_limit": null,
+    "val_max_batches": null,
+    "synthetic_train_size": null,
+    "synthetic_val_size": null
+   }
+  },
+  "20261115_A": {
+   "training_config_sha256": "6da88455e0f57a0ccc105ea1327560e7c76e33e35827467c1aea31cbe7215683",
+   "checkpoint_sha256": "38fccd6462d6fd8cb45b348a004bc0c3377e1605e5114f38e55e32b1aa1f8dc8",
+   "config": {
+    "batch_size": 32,
+    "base_channels": 16,
+    "precision": "float32",
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "weight_decay": 0.0,
+    "grad_clip_norm": 10.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "scale_mode": "reflectance",
+    "deterministic": true,
+    "device": "cuda:0",
+    "workers": 4,
+    "eval_batch_size": 32,
+    "storage": "tar_npz",
+    "verify_sha256": false,
+    "max_steps": null,
+    "val_limit": null,
+    "val_max_batches": null,
+    "synthetic_train_size": null,
+    "synthetic_val_size": null
+   }
+  },
+  "20261115_CAC": {
+   "training_config_sha256": "6da88455e0f57a0ccc105ea1327560e7c76e33e35827467c1aea31cbe7215683",
+   "checkpoint_sha256": "4f761a444a188970d55b1ad3a8f248981558d5588ee6b13e8bd7fd292fef3ff2",
+   "config": {
+    "batch_size": 32,
+    "base_channels": 16,
+    "precision": "float32",
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "weight_decay": 0.0,
+    "grad_clip_norm": 10.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "scale_mode": "reflectance",
+    "deterministic": true,
+    "device": "cuda:0",
+    "workers": 4,
+    "eval_batch_size": 32,
+    "storage": "tar_npz",
+    "verify_sha256": false,
+    "max_steps": null,
+    "val_limit": null,
+    "val_max_batches": null,
+    "synthetic_train_size": null,
+    "synthetic_val_size": null
+   }
+  }
+ },
+ "confusion_integrity_seed20261114_A": {
+  "20261113_A": 10,
+  "20261113_CAC": 10,
+  "20261114_A": 10,
+  "20261114_CAC": 10,
+  "20261115_A": 10,
+  "20261115_CAC": 10
+ },
+ "scenes": {
+  "20261113_A": {
+   "S1": {
+    "forest_macro_f1": 0.44047366966814744,
+    "forest_macro_f1_by_class": {
+     "natural": 0.5423952123953167,
+     "planted": 0.2922643926424139,
+     "tree_crops": 0.48676140396671164
+    },
+    "nonforest_macro_f1": 0.6928389509360942,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.6772111643694937,
+     "built": 0.5736466483253508,
+     "water": 0.8757777197739184,
+     "ice": 0.606154501840972,
+     "bare": 0.7314047203707356
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.5105150310862328,
+    "nonforest_to_forest_rate": 0.014253889684852875,
+    "forest_to_otherveg_rate": 0.47173718161267925,
+    "forest_to_built_rate": 0.025911710790019988,
+    "predicted_forest_rate": 0.21895127674753237,
+    "predicted_otherveg_rate": 0.5395433668196412
+   },
+   "S2": {
+    "forest_macro_f1": 0.24773415556100895,
+    "forest_macro_f1_by_class": {
+     "natural": 0.3125273243037559,
+     "planted": 0.15761968277431618,
+     "tree_crops": 0.2730554596049547
+    },
+    "nonforest_macro_f1": 0.604629768976657,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.5844240785909901,
+     "built": 0.48193427514064896,
+     "water": 0.8091720581448073,
+     "ice": 0.49420368326896397,
+     "bare": 0.6534147497378746
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.7647497870039275,
+    "nonforest_to_forest_rate": 0.005134538976221771,
+    "forest_to_otherveg_rate": 0.7147012538454351,
+    "forest_to_built_rate": 0.025893560066709478,
+    "predicted_forest_rate": 0.10425279797237041,
+    "predicted_otherveg_rate": 0.6386921720628885
+   },
+   "S3": {
+    "forest_macro_f1": 0.40001258708108955,
+    "forest_macro_f1_by_class": {
+     "natural": 0.4775421966176748,
+     "planted": 0.26563863452179054,
+     "tree_crops": 0.4568569301038033
+    },
+    "nonforest_macro_f1": 0.6193582790504407,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.6301854476761886,
+     "built": 0.525692652115473,
+     "water": 0.7881132838614837,
+     "ice": 0.5372504662198625,
+     "bare": 0.6155495453791956
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.5701710521876056,
+    "nonforest_to_forest_rate": 0.014244567806085358,
+    "forest_to_otherveg_rate": 0.5115473866191959,
+    "forest_to_built_rate": 0.024537899484811134,
+    "predicted_forest_rate": 0.19325019351007722,
+    "predicted_otherveg_rate": 0.5263302157303217
+   }
+  },
+  "20261113_CAC": {
+   "S1": {
+    "forest_macro_f1": 0.6101301673342218,
+    "forest_macro_f1_by_class": {
+     "natural": 0.7433101733331013,
+     "planted": 0.40239938102073664,
+     "tree_crops": 0.6846809476488271
+    },
+    "nonforest_macro_f1": 0.7766092738600324,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.8359300539073523,
+     "built": 0.6670883942479987,
+     "water": 0.9178617180984419,
+     "ice": 0.6804169041345548,
+     "bare": 0.7817492989118148
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.14793635528557952,
+    "nonforest_to_forest_rate": 0.03251701932406884,
+    "forest_to_otherveg_rate": 0.1145130417580263,
+    "forest_to_built_rate": 0.027587592221367547,
+    "predicted_forest_rate": 0.3855222416795572,
+    "predicted_otherveg_rate": 0.37227454570661817
+   },
+   "S2": {
+    "forest_macro_f1": 0.6028512898972429,
+    "forest_macro_f1_by_class": {
+     "natural": 0.737599657225552,
+     "planted": 0.3927680266848772,
+     "tree_crops": 0.6781861857812999
+    },
+    "nonforest_macro_f1": 0.7708228920848413,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.8316859663661708,
+     "built": 0.6612789896720862,
+     "water": 0.9171673371508108,
+     "ice": 0.6644370289337429,
+     "bare": 0.7795451383013962
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.15794247810538647,
+    "nonforest_to_forest_rate": 0.030602129293664432,
+    "forest_to_otherveg_rate": 0.12155132454184642,
+    "forest_to_built_rate": 0.03039463800559439,
+    "predicted_forest_rate": 0.3801221961479723,
+    "predicted_otherveg_rate": 0.3742737920741676
+   },
+   "S3": {
+    "forest_macro_f1": 0.6009032990023322,
+    "forest_macro_f1_by_class": {
+     "natural": 0.7376818217122322,
+     "planted": 0.38643042463423294,
+     "tree_crops": 0.6785976506605315
+    },
+    "nonforest_macro_f1": 0.7690904081148923,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.8314084814191466,
+     "built": 0.6598856822651175,
+     "water": 0.9167576266080725,
+     "ice": 0.6582411936720955,
+     "bare": 0.7791590566100294
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.15917477349897155,
+    "nonforest_to_forest_rate": 0.03030035089165164,
+    "forest_to_otherveg_rate": 0.12260072271920956,
+    "forest_to_built_rate": 0.03058490659814463,
+    "predicted_forest_rate": 0.3794196139999138,
+    "predicted_otherveg_rate": 0.37555262361255853
+   }
+  },
+  "20261114_A": {
+   "S1": {
+    "forest_macro_f1": 0.5109525840646115,
+    "forest_macro_f1_by_class": {
+     "natural": 0.6335719608882598,
+     "planted": 0.3183575402420073,
+     "tree_crops": 0.5809282510635675
+    },
+    "nonforest_macro_f1": 0.7181104617395925,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.7119806023369267,
+     "built": 0.6008252469236316,
+     "water": 0.8848569231330318,
+     "ice": 0.69590500465752,
+     "bare": 0.6969845316468523
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.3500855912806616,
+    "nonforest_to_forest_rate": 0.026674366023227678,
+    "forest_to_otherveg_rate": 0.3074930364148531,
+    "forest_to_built_rate": 0.025449440922972456,
+    "predicted_forest_rate": 0.295123997852283,
+    "predicted_otherveg_rate": 0.4333789590528208
+   },
+   "S2": {
+    "forest_macro_f1": 0.3733095803217761,
+    "forest_macro_f1_by_class": {
+     "natural": 0.4841439562870245,
+     "planted": 0.19289897039717654,
+     "tree_crops": 0.442885814281127
+    },
+    "nonforest_macro_f1": 0.6303404215520334,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.6007846899081607,
+     "built": 0.5217942453312442,
+     "water": 0.8269553634053075,
+     "ice": 0.6057911052961021,
+     "bare": 0.5963767038193523
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.5678668202357974,
+    "nonforest_to_forest_rate": 0.015034625542136202,
+    "forest_to_otherveg_rate": 0.4894106578485021,
+    "forest_to_built_rate": 0.03688357880728245,
+    "predicted_forest_rate": 0.19469245502460594,
+    "predicted_otherveg_rate": 0.48266095643852064
+   },
+   "S3": {
+    "forest_macro_f1": 0.4548689811748215,
+    "forest_macro_f1_by_class": {
+     "natural": 0.540433372958195,
+     "planted": 0.29344208705382563,
+     "tree_crops": 0.5307314835124438
+    },
+    "nonforest_macro_f1": 0.6195999562800727,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.6191576884895604,
+     "built": 0.5153340824699084,
+     "water": 0.8212955841716791,
+     "ice": 0.5785940726732628,
+     "bare": 0.5636183535959524
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.48065700750652013,
+    "nonforest_to_forest_rate": 0.01972685889951931,
+    "forest_to_otherveg_rate": 0.382570850418996,
+    "forest_to_built_rate": 0.04858540287793994,
+    "predicted_forest_rate": 0.2349276770930192,
+    "predicted_otherveg_rate": 0.4211528774591449
+   }
+  },
+  "20261114_CAC": {
+   "S1": {
+    "forest_macro_f1": 0.609670138617732,
+    "forest_macro_f1_by_class": {
+     "natural": 0.7465006763926598,
+     "planted": 0.4018741611548635,
+     "tree_crops": 0.6806355783056725
+    },
+    "nonforest_macro_f1": 0.7804144997726306,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.8364693271269381,
+     "built": 0.6469323607813647,
+     "water": 0.9192163985624456,
+     "ice": 0.723439809976241,
+     "bare": 0.7760146024161636
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.13309170960953917,
+    "nonforest_to_forest_rate": 0.03942911217839513,
+    "forest_to_otherveg_rate": 0.10544678756242996,
+    "forest_to_built_rate": 0.021995076093662788,
+    "predicted_forest_rate": 0.39585114144385286,
+    "predicted_otherveg_rate": 0.3771963620835237
+   },
+   "S2": {
+    "forest_macro_f1": 0.6022182913815489,
+    "forest_macro_f1_by_class": {
+     "natural": 0.7426538166422249,
+     "planted": 0.389220745568522,
+     "tree_crops": 0.6747803119338996
+    },
+    "nonforest_macro_f1": 0.7748257223386588,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.8330394982094033,
+     "built": 0.6408254675017371,
+     "water": 0.9171025626703423,
+     "ice": 0.7101945231050046,
+     "bare": 0.7729665602068065
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.1397109236481632,
+    "nonforest_to_forest_rate": 0.03855333286119939,
+    "forest_to_otherveg_rate": 0.11077877954530878,
+    "forest_to_built_rate": 0.02305805870441856,
+    "predicted_forest_rate": 0.39250147914293265,
+    "predicted_otherveg_rate": 0.37943991846638037
+   },
+   "S3": {
+    "forest_macro_f1": 0.6024437338854529,
+    "forest_macro_f1_by_class": {
+     "natural": 0.7427287223163432,
+     "planted": 0.3900895303238305,
+     "tree_crops": 0.6745129490161851
+    },
+    "nonforest_macro_f1": 0.7746247050699513,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.8325362641232649,
+     "built": 0.6390451691764935,
+     "water": 0.9173209423683146,
+     "ice": 0.712673302723862,
+     "bare": 0.7715478469578216
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.14020412482625597,
+    "nonforest_to_forest_rate": 0.038490565403372166,
+    "forest_to_otherveg_rate": 0.11140743988128339,
+    "forest_to_built_rate": 0.02290942261823455,
+    "predicted_forest_rate": 0.3922533099685657,
+    "predicted_otherveg_rate": 0.3808284607272456
+   }
+  },
+  "20261115_A": {
+   "S1": {
+    "forest_macro_f1": 0.4486289126391232,
+    "forest_macro_f1_by_class": {
+     "natural": 0.5838517221666985,
+     "planted": 0.24763099169351518,
+     "tree_crops": 0.514404024057156
+    },
+    "nonforest_macro_f1": 0.6798634229177024,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.6752099802124092,
+     "built": 0.5692851711261656,
+     "water": 0.8617705010309606,
+     "ice": 0.6625850772837525,
+     "bare": 0.6304663849352242
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.4152509193196218,
+    "nonforest_to_forest_rate": 0.028153569095431707,
+    "forest_to_otherveg_rate": 0.36197980520324435,
+    "forest_to_built_rate": 0.021707745929049962,
+    "predicted_forest_rate": 0.2678972471754024,
+    "predicted_otherveg_rate": 0.4512571012869753
+   },
+   "S2": {
+    "forest_macro_f1": 0.2840721426412151,
+    "forest_macro_f1_by_class": {
+     "natural": 0.4205304472313758,
+     "planted": 0.12271633223088403,
+     "tree_crops": 0.30896964846138547
+    },
+    "nonforest_macro_f1": 0.5799293494152039,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.5637526336161925,
+     "built": 0.44738666597419635,
+     "water": 0.775832681787843,
+     "ice": 0.60352173757001,
+     "bare": 0.5091530281277773
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.6503654052092598,
+    "nonforest_to_forest_rate": 0.016483744753206724,
+    "forest_to_otherveg_rate": 0.525774413672535,
+    "forest_to_built_rate": 0.03551527161192571,
+    "predicted_forest_rate": 0.15998258454088135,
+    "predicted_otherveg_rate": 0.48651410675139184
+   },
+   "S3": {
+    "forest_macro_f1": 0.4041480889844429,
+    "forest_macro_f1_by_class": {
+     "natural": 0.5203916092162585,
+     "planted": 0.21754709702424133,
+     "tree_crops": 0.4745055607128288
+    },
+    "nonforest_macro_f1": 0.5930096919411225,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.6209479282256787,
+     "built": 0.44803265055261116,
+     "water": 0.7799754157950513,
+     "ice": 0.6073288251097416,
+     "bare": 0.5087636400225298
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.5299959235814412,
+    "nonforest_to_forest_rate": 0.01838031836889643,
+    "forest_to_otherveg_rate": 0.35692451755018784,
+    "forest_to_built_rate": 0.06416686799790598,
+    "predicted_forest_rate": 0.21290926912311084,
+    "predicted_otherveg_rate": 0.4080688182459444
+   }
+  },
+  "20261115_CAC": {
+   "S1": {
+    "forest_macro_f1": 0.6077619459191301,
+    "forest_macro_f1_by_class": {
+     "natural": 0.7505041877869848,
+     "planted": 0.3865823011589082,
+     "tree_crops": 0.6861993488114972
+    },
+    "nonforest_macro_f1": 0.7850796803918106,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.837820933014703,
+     "built": 0.658001960239149,
+     "water": 0.9202860328909225,
+     "ice": 0.7333557821291065,
+     "bare": 0.7759336936851721
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.11717614055574033,
+    "nonforest_to_forest_rate": 0.0470039074046589,
+    "forest_to_otherveg_rate": 0.09356795556144708,
+    "forest_to_built_rate": 0.017585656097695582,
+    "predicted_forest_rate": 0.40701857756251664,
+    "predicted_otherveg_rate": 0.3679199716111123
+   },
+   "S2": {
+    "forest_macro_f1": 0.5992897968130246,
+    "forest_macro_f1_by_class": {
+     "natural": 0.7473983571665453,
+     "planted": 0.3701436154544744,
+     "tree_crops": 0.6803274178180541
+    },
+    "nonforest_macro_f1": 0.7817108405054698,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.8348443590989438,
+     "built": 0.6531039317025139,
+     "water": 0.9188465085633206,
+     "ice": 0.727134521172211,
+     "bare": 0.7746248819903601
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.12146948300579985,
+    "nonforest_to_forest_rate": 0.04733916980935837,
+    "forest_to_otherveg_rate": 0.09636524634367942,
+    "forest_to_built_rate": 0.018982898945606536,
+    "predicted_forest_rate": 0.4053601502425203,
+    "predicted_otherveg_rate": 0.3682603806981546
+   },
+   "S3": {
+    "forest_macro_f1": 0.5995434168159393,
+    "forest_macro_f1_by_class": {
+     "natural": 0.7475847310944035,
+     "planted": 0.37008107820152536,
+     "tree_crops": 0.680964441151889
+    },
+    "nonforest_macro_f1": 0.7818147568612377,
+    "nonforest_f1_by_class": {
+     "other_veg": 0.8344866987662883,
+     "built": 0.6528662553197673,
+     "water": 0.9188765242534568,
+     "ice": 0.7287141526715417,
+     "bare": 0.7741301532951347
+    },
+    "forest_support": 119425911.0,
+    "nonforest_support": 157836566.0,
+    "forest_to_nonforest_rate": 0.12221285881587289,
+    "nonforest_to_forest_rate": 0.04712285956179085,
+    "forest_to_otherveg_rate": 0.09697496327520862,
+    "forest_to_built_rate": 0.01915304348540131,
+    "predicted_forest_rate": 0.4049168158204593,
+    "predicted_otherveg_rate": 0.36862343499393413
+   }
+  }
+ },
+ "config_sha256_common": "6da88455e0f57a0ccc105ea1327560e7c76e33e35827467c1aea31cbe7215683"
+}

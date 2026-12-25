@@ -1,0 +1,13 @@
+{
+  "task": "stage_train_extra_20261219",
+  "completed_utc": "2026-12-19T14:17:07Z",
+  "hostname": "ip-172-31-29-120",
+  "bucket": "paper1-forty-20261125-7a4c",
+  "prefix": "forty_v1/v72-staging-20261130/train/",
+  "dir": "/opt/dlami/nvme/ext_v31_all/EXTRA_20261219/data_root/train",
+  "files": 1024,
+  "bytes": 189150105600,
+  "md5_verified_all_against_etag": true,
+  "nvme_free_gb_after": 40.3,
+  "elapsed_seconds": 1736.4
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "frozen_baseline_all_36_confusions_exact_across_pilots": true,
+  "class_weight_identical_across_seeds": true,
+  "pixel_change_counts_reconcile": true,
+  "checkpoints": {
+    "global_seed20261113.pt": "ba9ccae591edf34dd9e0a833a756c4d51000b3b063af31c4256a65e99dfd548b",
+    "local_seed20261113.pt": "c9eb33836d37bed11c5976a4264346bc5ed7b6da209c5630bc910619da1a0951",
+    "global_seed20261114.pt": "6980238a55ed0a38d39b082cbf85f7f53b92cabfc4df40ce23da2a70facc66a6",
+    "local_seed20261114.pt": "720bd0e137fa4c1f9b4b914187657a8e1fcc72e1c34e0846ff645471d90ed69b",
+    "global_seed20261115.pt": "144ba1a06194b4d0a05c2ba40cc30a2f37e66dfad22d885b996a1ef2a0f0fedc",
+    "local_seed20261115.pt": "dbc8ba9fc8d6f40c2afa9f59b77d9cfaacd51a46f13219d8fc077243ff73a389"
+  },
+  "seconds": 219.00364097580314
+}

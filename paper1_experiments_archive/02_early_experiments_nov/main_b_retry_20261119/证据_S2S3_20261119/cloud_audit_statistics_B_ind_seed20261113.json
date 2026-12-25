@@ -1,0 +1,24 @@
+{
+  "group": "B_ind",
+  "seed": 20261113,
+  "source_file": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ind_seed20261113/cloud_audit.jsonl",
+  "source_bytes": 185771359,
+  "source_sha256": "98a4eef88671532e2a70ed1259fffd68d58d55899e3344290806049a356d0f44",
+  "epochs": 100,
+  "sample_epochs": 300000,
+  "applied": 150256,
+  "applied_fraction": 0.5008533333333334,
+  "mean_coverage_per_disturbed_season": 0.3992463957703592,
+  "level_distribution": {
+    "light": 50192,
+    "medium": 50308,
+    "heavy": 49756
+  },
+  "seasons_count_distribution": {
+    "2": 49941,
+    "3": 50436,
+    "4": 49879
+  },
+  "note": "Computed by streaming the training cloud audit; counts are per sample-epoch over 3,000 samples x 100 epochs. Coverage mean is over disturbed seasons of applied samples.",
+  "computed_at": "2026-11-19T18:00:00+08:00"
+}

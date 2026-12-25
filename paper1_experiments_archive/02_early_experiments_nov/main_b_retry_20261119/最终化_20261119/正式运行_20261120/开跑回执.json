@@ -1,0 +1,24 @@
+{
+  "launch_time": "2026-11-20T01:48:35+08:00",
+  "machine": "NVIDIA GeForce RTX 5090, 32607 MiB, 595.71.05",
+  "protocol_sha256": "0df6fdce67a1d9ee561c94eb3f62a5186c211d926dc8b1d67593bd2966439a81",
+  "wrapper_sha256": "ca4ef525b4841ca146b1de76d223a6a7ef3544685fa8d36b8d8bbaa50bd809f6",
+  "ack_sha256": "efe8c449e5563ad40cff42ad749f512fca30511af1b81faaa2a629a0751dc00c",
+  "main_contract_sha256": "eb1b964d1bdcd6f362209b3e64739b0f8c39cff15398bd7a95623b3df5fe2a6f",
+  "derived_contract_sha256": "6add2f55e600b5044df05606948b622f027eeed18d2d04892edd288321107f08",
+  "leader_43_sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+  "ruan_signed_at": "2026-11-20T01:45:32+08:00",
+  "gaohui_signed_at": "2026-11-20T01:32:11+08:00",
+  "preflight_report": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/preflight_report.json",
+  "preflight_fail_count": 0,
+  "groups": [
+    "B_ind"
+  ],
+  "seeds": [
+    20261113,
+    20261114,
+    20261115
+  ],
+  "output_root": "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train",
+  "official_test": "SEALED"
+}

@@ -1,0 +1,21 @@
+{
+  "seed": 20261216,
+  "allocation": {
+    "1": 34,
+    "2": 33,
+    "3": 33
+  },
+  "n_samples": 100,
+  "strata_counts": {
+    "1": 34,
+    "2": 33,
+    "3": 33
+  },
+  "distinct_shards": 97,
+  "members_fetched_now": 100,
+  "members_preexisting": 0,
+  "total_npz_bytes": 117780539,
+  "errors": [],
+  "elapsed_s": 71.0,
+  "index_csv": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/q01d/audit_100_samples.csv"
+}

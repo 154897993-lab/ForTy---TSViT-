@@ -1,0 +1,51 @@
+{
+  "engine_version": "2.1.0-v7.2",
+  "cloud_haze_v2_sha256": "4dcfc3d72c1363224431d16160d4050e2ac440a90467c16c0986ac9d0205b911",
+  "check_1_no_seam": {
+    "passed": false,
+    "n_samples": 200,
+    "mask_agg_row_max_over_median": 1.1632560456121555,
+    "mask_agg_col_max_over_median": 1.1154547854607644,
+    "reflectance_agg_row_max_over_median": 1.1159100749068749,
+    "reflectance_agg_col_max_over_median": 1.0889975169979214,
+    "per_sample_local_5line_median_ratio": 2.7585113155182275,
+    "per_sample_local_5line_p95_ratio": 4.259693816589839,
+    "threshold": 2.5
+  },
+  "check_2_feathering": {
+    "passed": true,
+    "n_samples": 200,
+    "mean_transition_fraction": 0.458692626953125,
+    "min_transition_fraction": 0.4066162109375,
+    "threshold": 0.15
+  },
+  "check_3_coverage_overlap": {
+    "passed": true,
+    "n_samples": 200,
+    "max_coverage_abs_error": 2.4414062499977796e-05,
+    "s2_iou_mean": 0.2314759695939233,
+    "s2_iou_max": 0.34897602140578365,
+    "s3_iou_mean": 0.8333244325366274,
+    "s3_iou_median": 0.8291934489617696,
+    "s3_iou_min": 0.7500667556742323,
+    "thresholds": {
+      "max_cov_err": 0.03,
+      "s2_iou_max": 0.35,
+      "s3_iou_min": 0.75
+    }
+  },
+  "check_4_spectral_monotonicity": {
+    "passed": true,
+    "n_samples": 32,
+    "finite_and_in_01": true,
+    "max_formula_abs_error": 0.0,
+    "monotonic_toward_albedo": true
+  },
+  "check_5_repro_and_zero_leakage": {
+    "passed": true,
+    "regen_max_abs_delta": 0.0,
+    "inference_input_channels": 40,
+    "rejects_mask_channel_leakage": true
+  },
+  "all_automated_checks_passed": false
+}

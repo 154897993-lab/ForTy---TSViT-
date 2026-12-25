@@ -1,0 +1,190 @@
+{
+  "as_of": "2026-11-19",
+  "remote_paths_verified_live": false,
+  "original_diagnosis_39_status": "ORIGINAL_ATTACHED_AND_SHA256_VERIFIED_AGAINST_43",
+  "archive_inputs": [
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\02_协议原件与真实确认记录\\pre3000_protocol_PROVISIONAL_20261118.json",
+      "sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\02_协议原件与真实确认记录\\P2_eval_contract_PROVISIONAL_20261118.json",
+      "sha256": "1e48b94ab5ed486e12f411cefee1a784b396f1cbd6a4524ec07ef264217e6118"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1\\11_来源与预测服务器索引.json",
+      "sha256": "509cac8b12259fa25998b86da74c4dd5c2b54f479435b07c1dcf34b419cfb099"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\03_执行与复核范围\\P2_derived_contract_FROZEN_20261118_v1.json",
+      "sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\03_执行与复核范围\\P2_eval_contract_FROZEN_20261118_v2.json",
+      "sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1\\per_run\\main_four_scenes\\A_seed20261113\\confusion_matrices.json",
+      "sha256": "2cf7f44a389916b2039d944d86af04e86b6ba9e562c1a89e779bdd15b680f0ac"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1\\per_run\\main_four_scenes\\A_seed20261114\\confusion_matrices.json",
+      "sha256": "6b9e74684e2fd216dd487bae52324e301444eb83568c13c4ad46bf18322dbb11"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1\\per_run\\main_four_scenes\\A_seed20261115\\confusion_matrices.json",
+      "sha256": "94b3fe02870119fee880936a23f608684e668d5d19152f2a2e6e403b005b34e3"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1\\per_run\\main_four_scenes\\B_ind_seed20261113\\confusion_matrices.json",
+      "sha256": "7464f7ece12cb8ec863075af1be57cf7b57272cd7030b72140b9de7c0a7e4d2b"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1\\per_run\\main_four_scenes\\B_ind_seed20261114\\confusion_matrices.json",
+      "sha256": "deac9848eb2197e67cec8d42ed149844c9edcb9d1a6bc53c6b3eec7160588b4b"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1\\per_run\\main_four_scenes\\B_ind_seed20261115\\confusion_matrices.json",
+      "sha256": "3fadfe64aa2a4aea0ec4470d083f89436aba87703c321cf0da70675854e34dcb"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\audit.json",
+      "sha256": "fefc461205293c8d3b9fc3ad077d498fe7e66b17fd2e828a88501f33d9eef972"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\derived_manifest.csv",
+      "sha256": "5247b58c4d1f7d4655daa87ff93e50eaf6de98b025c49ec34c2b01f8691994eb"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\eval_manifest.csv",
+      "sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\independent_audit.json",
+      "sha256": "57a8885eb8b80c0aa45498d8b198f91f6ced4a17895d65db30ac1b0a5c1a74ce"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\independent_pair_audit.csv",
+      "sha256": "c7a8ebbb4acf7f7afd4465751de05b63d4dfbc4f6073512e616aa4db9e3bcc9e"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\manifest_S0.csv",
+      "sha256": "9907f20caf03f32741bcd16a86b883d5c32bf111a917d1fad35a7c56b2923a4a"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\manifest_S1.csv",
+      "sha256": "6d90c1cdee09ea3ac6f8fa04f7b436386489add8949d151cfe15dc156c819b50"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\pair_audit_rows.csv",
+      "sha256": "bf7fa294269c4998b5d2f7016965bda3b87521eb87c69a75d63805d1d09f8eaa"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S2.csv",
+      "sha256": "06c5fa0abbd8eb40e453593c899a30d4c9ffc3873029cae1da1290a79c8a0576"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S2_coverage_0.2.csv",
+      "sha256": "16e4c9c69fe537c82f0a56560234fee5f78a39ec1d640a756385b64aa7c578e5"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S2_coverage_0.4.csv",
+      "sha256": "a153582df04be2d873ef7d19a0944870931de3616170aa718b929cdc43379a78"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S2_coverage_0.7.csv",
+      "sha256": "2805d725b3c5645990de1ca93eca2d629da7bb0dae9ffa28ff4c0883da7932d2"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S2_intensity_heavy.csv",
+      "sha256": "106597d9978a99df168fa13c5f0233de4f445246e646cb0a784acb0cad54ca0a"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S2_intensity_light.csv",
+      "sha256": "dedd920e9aeac6281c67240c948562c52b91d3ebd625cf46adb6b3e978421490"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S2_intensity_medium.csv",
+      "sha256": "7be4a584311b3d1be1a19c30b871c7dfeeb93f29d136a8832968ceac1371b6c2"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S2_strict.csv",
+      "sha256": "48ba0f4e0a10479bb87630417ac31d5b30814bf3460e707fa3c209da700a33fe"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S3.csv",
+      "sha256": "026544e4fee5ee41c7d5c5b5cfaed2814b7c6fd0199cb7cdc00328e59561ea25"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S3_coverage_0.2.csv",
+      "sha256": "6d8aa25264a71209e82d499f3e610caba2d2cfd75d6c4e5d32322a8cfe1fab41"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S3_coverage_0.4.csv",
+      "sha256": "f93914c2cd970f324f9ae6fa583983431143687fb7b04d386b746e3827856c28"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S3_coverage_0.7.csv",
+      "sha256": "1180957d08a2167283e7511f54f0fc38de73f68bd45080b19a11270315a27558"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S3_intensity_heavy.csv",
+      "sha256": "fafe4505ab4dce177e542f6f55e03c8e084faa63ada4a4ff7ff2f08836f5da45"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S3_intensity_light.csv",
+      "sha256": "08ea29efe6e18a36f17a4c14959c2075569d680276582a56a07d24cfe8ccbaf9"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S3_intensity_medium.csv",
+      "sha256": "a70dd5b66699b9c358bd59c92a5916007ca3102fe6a2476270493e75cf7ca4ff"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\paired_manifest_S3_strict.csv",
+      "sha256": "8c26d215c98eec21489b04a1738a52c3aa11a6ab126f006c671aa2f1df235ca6"
+    },
+    {
+      "local_path": "D:\\codex工作区\\森林\\ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\region_derivation_manifest.csv",
+      "sha256": "8ed1b09379d9145cc7ef4eef436b5cb8f92910fecf94aa2df65163ea35fef757"
+    }
+  ],
+  "review_drafts": [
+    {
+      "file": "pre3000_protocol_mainB_retry_30pct_REVIEW.json",
+      "sha256": "5003737686f8c07bcdfba127ae8940dfd990c663a513206a4bb33256b786b3a5",
+      "proposed_remote_path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json"
+    },
+    {
+      "file": "P2_eval_wrapper_mainB_retry_REVIEW.json",
+      "sha256": "14bef6c34aba1b445394dfbd46198d69f888fdc65809b7c4d88bca88baa31cf9",
+      "proposed_remote_path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry_REVIEW.json"
+    },
+    {
+      "file": "P2_derived_contract_mainB_retry_v3_REVIEW.json",
+      "sha256": "9b73247dd1e30154553989de51d5cc2a3d5508546e22ecff0ef57e1b09657e8e",
+      "proposed_remote_path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_derived_contract_mainB_retry_v3_REVIEW.json"
+    },
+    {
+      "file": "P2_eval_contract_mainB_retry_v3_REVIEW.json",
+      "sha256": "0df43e8e7ee53292cbf4a0fa58ed0723bb39bf209a26e0dbd31d75c1085dd747",
+      "proposed_remote_path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_contract_mainB_retry_v3_REVIEW.json"
+    }
+  ],
+  "agd_archive_checks": {
+    "group_seed_combinations": 9,
+    "phase_records": 18,
+    "prediction_manifests_row_counts_checked": true,
+    "prediction_blobs_and_remote_paths_live_checked": false
+  },
+  "training_or_eval_started": false,
+  "official_test_accessed": false,
+  "diagnosis_39": {
+    "file": "39_主B干净场景退化诊断与重试建议_20261119.md",
+    "sha256": "599c6c624cdf8c16285478b2feb307a67efc8f20be423b46f5f56a51a6f71516"
+  },
+  "leader_43": {
+    "file": "合同/43_主B开发重试组长批复_20261119.md",
+    "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0"
+  },
+  "review_only": true
+}

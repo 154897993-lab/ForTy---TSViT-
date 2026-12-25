@@ -1,0 +1,9 @@
+{
+  "release": false,
+  "scope": "P2_PRE3000_CAC_20261120_V1",
+  "approver": "",
+  "release_time": "",
+  "preflight_sha256": "",
+  "approval_reference": "",
+  "notes": "模板。只有组长书面放行后，才能把 release 改为 true、填入真实时间/批准人/预检哈希，并保存为本目录的 leader_release.json。run_cac.sh 拒绝缺失或 release!=true 的文件。"
+}

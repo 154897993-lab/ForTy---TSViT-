@@ -1,0 +1,14 @@
+{
+  "npz_sha256_calls": 20000,
+  "npz_sha256_worker_seconds": 24.089620373262733,
+  "s3_response_body_bytes": 20044900454,
+  "s3_range_worker_seconds": 3787.83934006693,
+  "range_downloaded": 17000,
+  "cache_reused": 3000,
+  "full_tar_fallback": 0,
+  "stage_wall_seconds": 199.92441679799958,
+  "expected_rows": 20000,
+  "verified_files": 20000,
+  "method": "validated S3 TAR member byte ranges; training subset only",
+  "transfer_note": "S3 response bytes exclude full TAR fallback if needed; hash time sums parallel workers"
+}

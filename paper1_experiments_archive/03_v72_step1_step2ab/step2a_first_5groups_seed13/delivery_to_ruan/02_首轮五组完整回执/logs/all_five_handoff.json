@@ -1,0 +1,28 @@
+{
+  "old_state": {
+    "commit": "c508076f0e53a92509f61d97f389fc967883895a",
+    "seed": 20261113,
+    "epochs": 25,
+    "timings": {
+      "PARITY": {
+        "start_utc": "2026-11-30T17:08:52+00:00",
+        "end_utc": "2026-11-30T17:09:08+00:00",
+        "wall_seconds": 16.00150014999963
+      }
+    },
+    "instance_id": "i-073151d1565d3964e",
+    "region": "us-east-1",
+    "official_test_accessed": false,
+    "phase": "A_TRAIN",
+    "updated_utc": "2026-11-30T17:09:08+00:00",
+    "driver_started_utc": "2026-11-30T17:08:36+00:00",
+    "child_pid": 9588,
+    "phase_started_utc": "2026-11-30T17:09:08+00:00",
+    "checkpoint_epoch": 0,
+    "real_batch_parity": true
+  },
+  "original_driver": 9476,
+  "child_pid": 9588,
+  "child_start_ticks": "2357304",
+  "prepared_utc": "2026-11-30T17:11:56+00:00"
+}

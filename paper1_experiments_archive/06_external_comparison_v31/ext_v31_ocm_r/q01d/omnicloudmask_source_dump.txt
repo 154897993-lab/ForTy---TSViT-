@@ -1,0 +1,622 @@
+# omnicloudmask 1.8.1 source dump
+
+# ==== predict_from_array ====
+def predict_from_array(
+    input_array: np.ndarray,
+    patch_size: int = 1000,
+    patch_overlap: int = 300,
+    batch_size: int = 1,
+    inference_device: Optional[Union[str, torch.device]] = None,
+    mosaic_device: Optional[Union[str, torch.device]] = None,
+    inference_dtype: Union[torch.dtype, str] = torch.float32,
+    export_confidence: bool = False,
+    softmax_output: bool = True,
+    no_data_value: int | float = 0,
+    apply_no_data_mask: bool = True,
+    custom_models: Optional[Union[list[torch.nn.Module], torch.nn.Module]] = None,
+    pred_classes: int = 4,
+    destination_model_dir: Union[str, Path, None] = None,
+    model_download_source: str = "hugging_face",
+    compile_models: bool = False,
+    compile_mode: str = "default",
+    model_version: float | None = None,
+) -> np.ndarray:
+    """Predict a cloud and cloud shadow mask from a Red, Green and NIR numpy array, with a spatial res between 10 m and 50 m.
+
+    Args:
+        input_array (np.ndarray): A numpy array with shape (3, height, width) representing the Red, Green and NIR bands.
+        patch_size (int, optional): Size of the patches for inference. Defaults to 1000.
+        patch_overlap (int, optional): Overlap between patches for inference. Defaults to 300.
+        batch_size (int, optional): Number of patches to process in a batch. Defaults to 1.
+        inference_device (Union[str, torch.device], optional): Device to use for inference (e.g., 'cpu', 'cuda', 'mps'). Defaults to None then default_device().
+        mosaic_device (Union[str, torch.device], optional): Device to use for mosaicking patches. Defaults to inference device.
+        inference_dtype (Union[torch.dtype, str], optional): Data type for inference. Defaults to torch.float32.
+        export_confidence (bool, optional): If True, exports confidence maps instead of predicted classes. Defaults to False.
+        softmax_output (bool, optional): If True, applies a softmax to the output, only used if export_confidence = True. Defaults to True.
+        no_data_value (int, optional): Value within input scenes that specifies no data region. Defaults to 0.
+        apply_no_data_mask (bool, optional): If True, applies a no-data mask to the predictions. Defaults to True.
+        custom_models Union[list[torch.nn.Module], torch.nn.Module], optional): A list or singular custom torch models to use for prediction. Defaults to None.
+        pred_classes (int, optional): Number of classes to predict. Defaults to 4, to be used with custom models. Defaults to 4.
+        destination_model_dir Union[str, Path, None]: Directory to save the model weights. Defaults to None.
+        model_download_source (str, optional): Source from which to download the model weights. Defaults to "hugging_face", can also be "google_drive".
+        compile_models (bool, optional): If True, compiles the models for faster inference. Defaults to False.
+        compile_mode (str, optional): Compilation mode for the models. Defaults to "default".
+        model_version (float, optional): Version of the model to use. Defaults to the latest available version. Can also be set to 4.0, 3.0, 2.0, or 1.0 for older models.
+    Returns:
+        np.ndarray: A numpy array with shape (1, height, width) or (4, height, width if export_confidence = True) representing the predicted cloud and cloud shadow mask.
+
+    """  # noqa: E501
+
+    if inference_device is None:
+        inference_device = default_device()
+
+    inference_device = torch.device(inference_device)
+    if mosaic_device is None:
+        mosaic_device = inference_device
+    else:
+        mosaic_device = torch.device(mosaic_device)
+
+    inference_dtype = get_torch_dtype(inference_dtype)
+
+    # Warn if using CPU with reduced precision
+    warn_cpu_reduced_precision(inference_device, inference_dtype)
+
+    with device_lock(inference_device, mosaic_device):
+        # if no custom model paths are provided, use the default models
+        models = collect_models(
+            custom_models=custom_models,
+            inference_device=inference_device,
+            inference_dtype=inference_dtype,
+            source=model_download_source,
+            destination_model_dir=destination_model_dir,
+            model_version=model_version,
+            compile_models=compile_models,
+            patch_size=patch_size,
+            batch_size=batch_size,
+            compile_mode=compile_mode,
+        )
+
+        pred_tracker = coordinator(
+            input_array=input_array,
+            models=models,
+            inference_device=inference_device,
+            mosaic_device=mosaic_device,
+            inference_dtype=inference_dtype,
+            export_confidence=export_confidence,
+            softmax_output=softmax_output,
+            patch_size=patch_size,
+            patch_overlap=patch_overlap,
+            batch_size=batch_size,
+            no_data_value=no_data_value,
+            export_to_disk=False,
+            apply_no_data_mask=apply_no_data_mask,
+            pred_classes=pred_classes,
+        )
+
+    return pred_tracker
+
+
+# ==== predict_from_batch ====
+def predict_from_batch(
+    data: Iterable[Any],
+    batch_size: int = 1,
+    load_func: Optional[Callable] = None,
+    inference_device: Optional[Union[str, torch.device]] = None,
+    inference_dtype: Union[torch.dtype, str] = torch.float32,
+    export_confidence: bool = False,
+    softmax_output: bool = True,
+    no_data_value: int | float = 0,
+    apply_no_data_mask: bool = True,
+    export_to_disk: bool = False,
+    output_dir: Optional[Union[Path, str]] = None,
+    overwrite: bool = True,
+    custom_models: Optional[Union[list[torch.nn.Module], torch.nn.Module]] = None,
+    destination_model_dir: Union[str, Path, None] = None,
+    model_download_source: str = "hugging_face",
+    compile_models: bool = False,
+    compile_mode: str = "default",
+    model_version: float | None = None,
+) -> Union[np.ndarray, list[Path]]:
+    """Predict cloud and cloud shadow masks for many same-sized images, such as the chips of an existing dataset, running several images per batch.
+
+    Each image is predicted as a single patch, so there is no patch overlap or mosaicking. All images in a call must have the same shape.
+
+    Args:
+        data (Iterable): An iterable of (3, height, width) Red, Green and NIR numpy arrays or torch tensors, e.g. a 4D array or tensor, a list of arrays or a generator. If load_func is provided, an iterable of items (usually file paths) to pass to load_func.
+        batch_size (int, optional): Number of images to process in a batch. Defaults to 1.
+        load_func (Callable, optional): A function called as load_func(input_path=item) that returns a (3, height, width) array, or an (array, rasterio profile) tuple such as the loaders in data_loaders.py. It runs on background threads, so it should return numpy arrays or CPU tensors; creating MPS tensors inside it isn't serialised with inference. It runs while saves are held back, as GDAL can crash when a JPEG2000 file is read during a GeoTIFF save, so it mustn't save predictions or wait on a call that does. Defaults to None.
+        inference_device (Union[str, torch.device], optional): Device to use for inference (e.g., 'cpu', 'cuda', 'mps'). Defaults to None then default_device().
+        inference_dtype (Union[torch.dtype, str], optional): Data type for inference. Defaults to torch.float32.
+        export_confidence (bool, optional): If True, exports confidence maps instead of predicted classes. Defaults to False.
+        softmax_output (bool, optional): If True, applies a softmax to the output, only used if export_confidence = True. Defaults to True.
+        no_data_value (int, optional): Value within input images that specifies no data region. Defaults to 0.
+        apply_no_data_mask (bool, optional): If True, applies a no-data mask to the predictions. Defaults to True.
+        export_to_disk (bool, optional): If True, saves each prediction as a GeoTIFF and returns the file paths instead of an array. Requires load_func and path-like items. Defaults to False.
+        output_dir (Optional[Union[Path, str]], optional): Directory to save the prediction files, only used if export_to_disk = True. Defaults to None, which saves next to each input file.
+        overwrite (bool, optional): If False, skips items that already have a prediction file, only used if export_to_disk = True. Defaults to True.
+        custom_models Union[list[torch.nn.Module], torch.nn.Module], optional): A list or singular custom torch models to use for prediction. Defaults to None.
+        destination_model_dir Union[str, Path, None]: Directory to save the model weights. Defaults to None.
+        model_download_source (str, optional): Source from which to download the model weights. Defaults to "hugging_face", can also be "google_drive".
+        compile_models (bool, optional): If True, compiles the models for faster inference. Defaults to False.
+        compile_mode (str, optional): Compilation mode for the models. Defaults to "default".
+        model_version (float, optional): Version of the model to use. Defaults to the latest available version. Can also be set to 4.0, 3.0, 2.0, or 1.0 for older models.
+    Returns:
+        Union[np.ndarray, list[Path]]: A numpy array with shape (N, 1, height, width) of predicted classes, or (N, classes, height, width) if export_confidence = True. If export_to_disk = True, a list of N prediction file paths instead.
+
+    """  # noqa: E501
+    if batch_size < 1:
+        raise ValueError(f"batch_size must be at least 1, found {batch_size}.")
+
+    output_paths: list[Path] = []
+    if export_to_disk:
+        if load_func is None:
+            raise ValueError(
+                "export_to_disk requires load_func, as output file names and "
+                "profiles come from the loaded files."
+            )
+        data = list(data)
+        for item in data:
+            if not isinstance(item, (str, os.PathLike)):
+                raise ValueError(
+                    "export_to_disk requires data to be file paths, "
+                    f"found item of type {type(item).__name__}."
+                )
+        output_paths = [make_output_path(item, output_dir) for item in data]
+        if not overwrite:
+            data = [
+                item
+                for item, path in zip(data, output_paths, strict=True)
+                if not path.exists()
+            ]
+            if not data:
+                return output_paths
+
+    try:
+        total: Optional[int] = len(data)  # type: ignore[arg-type]
+    except TypeError:
+        total = None
+
+    if inference_device is None:
+        inference_device = default_device()
+    inference_device = torch.device(inference_device)
+    inference_dtype = get_torch_dtype(inference_dtype)
+
+    # Warn if using CPU with reduced precision
+    warn_cpu_reduced_precision(inference_device, inference_dtype)
+
+    save_executor = ThreadPoolExecutor(max_workers=1) if export_to_disk else None
+    metadata_tags, class_stats = export_metadata(custom_models, model_version)
+    pending_saves: deque[Future] = deque()
+    results: list[np.ndarray] = []
+    output: Optional[np.ndarray] = None
+    written = 0
+    pbar: Optional[tqdm] = None
+
+    try:
+        if (
+            isinstance(data, (np.ndarray, torch.Tensor))
+            and data.ndim == 4
+            and load_func is None
+        ):
+            loaded = _iter_array_batches(data, batch_size)
+        else:
+            loaded = _iter_batches(data, load_func, batch_size)
+        batches = _prefetch(loaded, inference_device)
+        # closing() stops the background threads if an error is raised mid-loop
+        with closing(batches) as prefetched:
+            # Load the first batch before the models, so its shape can be checked
+            # and used to warm up compiled models; later batches load meanwhile
+            first = next(prefetched, None)
+            if first is None:
+                raise ValueError("data is empty, at least one image is required.")
+            image_shape = _batch_image_shape(first[0])
+
+            with device_lock(inference_device):
+                models = collect_models(
+                    custom_models=custom_models,
+                    inference_device=inference_device,
+                    inference_dtype=inference_dtype,
+                    source=model_download_source,
+                    destination_model_dir=destination_model_dir,
+                    model_version=model_version,
+                    compile_models=compile_models,
+                    patch_size=(image_shape[1], image_shape[2]),
+                    batch_size=batch_size,
+                    compile_mode=compile_mode,
+                )
+
+            model_channels = _get_model_in_channels(models[0])
+            if image_shape[0] != model_channels:
+                raise ValueError(
+                    f"Images must have {model_channels} bands (Red, Green, NIR), "
+                    f"found shape {image_shape}. If a band is unavailable, fill it "
+                    f"with zeros."
+                )
+
+            pbar = tqdm(
+                total=total,
+                desc=f"Running inference using {inference_device.type} "
+                f"{str(inference_dtype).split('.')[-1]}",
+            )
+
+            def write_out(
+                preds: torch.Tensor,
+                valid_mask: torch.Tensor,
+                profiles: list[Optional[Profile]],
+                batch_items: list[Any],
+            ) -> None:
+                """Copy a batch of predictions to the host and store or save them."""
+                nonlocal output, written
+                if save_executor is not None:
+                    batch_tags = [dict(metadata_tags)] * len(preds)
+                    if class_stats:
+                        # counted on the device, over valid input pixels whether or
+                        # not the nodata mask is applied
+                        class_preds = (
+                            preds
+                            if preds.dtype == torch.uint8
+                            else optimized_argmax(preds, dim=1, keepdim=True)
+                        )
+                        batch_tags = [
+                            {**metadata_tags, **class_stats_tags(pred, valid)}
+                            for pred, valid in zip(class_preds, valid_mask, strict=True)
+                        ]
+                    batch_preds = preds.numpy(force=True)
+                    nodata_masks = (
+                        valid_mask[:, 0].to(dtype=torch.uint8).numpy(force=True)
+                        if apply_no_data_mask
+                        else [None] * len(batch_preds)
+                    )
+                    for pred, profile, item, nodata_mask, tags in zip(
+                        batch_preds,
+                        profiles,
+                        batch_items,
+                        nodata_masks,
+                        batch_tags,
+                        strict=True,
+                    ):
+                        while len(pending_saves) >= _MAX_SAVES_IN_FLIGHT:
+                            pending_saves.popleft().result()
+                        pending_saves.append(
+                            save_executor.submit(
+                                save_prediction,
+                                make_output_path(item, output_dir),
+                                build_export_profile(profile, pred),
+                                pred,
+                                nodata_mask if apply_no_data_mask else None,
+                                tags,
+                                class_stats,
+                            )
+                        )
+                elif total is not None:
+                    if output is None:
+                        # postprocess_preds returns uint8 classes or float32 confidence
+                        output_dtype = (
+                            np.uint8 if preds.dtype == torch.uint8 else np.float32
+                        )
+                        output = np.empty((total, *preds.shape[1:]), dtype=output_dtype)
+                    # copy straight into the output, without an intermediate array
+                    torch.from_numpy(output[written : written + len(preds)]).copy_(
+                        preds
+                    )
+                    written += len(preds)
+                else:
+                    results.append(preds.numpy(force=True))
+                assert pbar is not None
+                pbar.update(len(preds))
+
+            # On CUDA, each batch's predictions are copied back on a separate
+            # stream once the next batch has been queued, so the GPU keeps working
+            # during the copy and while the host stores the results
+            copy_stream = (
+                torch.cuda.Stream(device=inference_device)
+                if inference_device.type == "cuda"
+                else None
+            )
+            pending: Optional[tuple] = None
+
+            def finish_pending() -> None:
+                if pending is None:
+                    return
+                *batch_outputs, done = pending
+                if copy_stream is None:
+                    write_out(*batch_outputs)
+                    return
+                with torch.cuda.stream(copy_stream):
+                    copy_stream.wait_event(done)
+                    write_out(*batch_outputs)
+
+            for batch, is_uint16, profiles, batch_items in chain([first], prefetched):
+                # Lock per batch rather than per call, so the lock isn't held while
+                # waiting on loaders, which may run MPS predictions themselves
+                with device_lock(inference_device, *_batch_devices(batch)):
+                    if is_uint16 is None:
+                        # collation touches MPS, so it happens here, under the lock
+                        batch, is_uint16 = _collate(batch, inference_device)
+                    preds, valid_mask = _predict_batch(
+                        batch,
+                        is_uint16,
+                        models,
+                        inference_device=inference_device,
+                        inference_dtype=inference_dtype,
+                        no_data_value=no_data_value,
+                        export_confidence=export_confidence,
+                        softmax_output=softmax_output,
+                        apply_no_data_mask=apply_no_data_mask,
+                    )
+                    if copy_stream is None:
+                        # store now, so device tensors are freed before the lock
+                        # is released
+                        write_out(preds, valid_mask, profiles, batch_items)
+                    else:
+                        done = torch.cuda.Event()
+                        done.record()
+                        # this batch is queued on the device, so finish the
+                        # previous one
+                        finish_pending()
+                        pending = (preds, valid_mask, profiles, batch_items, done)
+                    del batch, preds, valid_mask
+
+            finish_pending()
+    finally:
+        if save_executor is not None:
+            save_executor.shutdown(wait=True)
+        if pbar is not None:
+            pbar.close()
+        if inference_device.type.startswith("cuda"):
+            torch.cuda.empty_cache()
+
+    # surface any errors raised while saving
+    for future in pending_saves:
+        future.result()
+
+    if export_to_disk:
+        return output_paths
+    if output is not None:
+        return output
+    return np.concatenate(results)
+
+
+# ==== _predict_batch ====
+def _predict_batch(
+    batch: torch.Tensor,
+    is_uint16: bool,
+    models: list[torch.nn.Module],
+    inference_device: torch.device,
+    inference_dtype: torch.dtype,
+    no_data_value: int | float,
+    export_confidence: bool,
+    softmax_output: bool,
+    apply_no_data_mask: bool,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Predict a collated batch on the device. Returns the masked predictions and
+    the (B, 1, H, W) valid data mask, both on the device; intermediate tensors are
+    freed on return."""
+    # Non-blocking copies are only safe from host memory to CUDA, where stream
+    # ordering makes later work wait for the copy. A non-blocking copy from MPS to
+    # the CPU can be read before it completes.
+    non_blocking = batch.device.type == "cpu" and inference_device.type == "cuda"
+    raw_batch = _to_float32(
+        batch.to(device=inference_device, non_blocking=non_blocking), is_uint16
+    )
+    band_valid = band_valid_mask(raw_batch, no_data_value)
+    # a pixel is no data only if every band is no data
+    valid_mask = band_valid.any(dim=1, keepdim=True)
+    norm_batch = channel_norm_torch(raw_batch, valid=band_valid).to(
+        dtype=inference_dtype
+    )
+
+    preds = postprocess_preds(
+        infer_batch(models, norm_batch),
+        export_confidence=export_confidence,
+        softmax_output=softmax_output,
+        class_dim=1,
+    )
+    if apply_no_data_mask:
+        preds.masked_fill_(~valid_mask, 0)
+    # match the tiled path, which skips patches that are entirely no data
+    empty = ~valid_mask.flatten(start_dim=1).any(dim=1)
+    preds.masked_fill_(
+        empty[:, None, None, None],
+        np.nan if export_confidence and not softmax_output else 0,
+    )
+    return preds, valid_mask
+
+
+# ==== postprocess_preds ====
+def postprocess_preds(
+    preds: torch.Tensor,
+    export_confidence: bool,
+    softmax_output: bool,
+    class_dim: int = 0,
+) -> torch.Tensor:
+    """Convert raw model predictions into float32 confidence values or uint8 class
+    indices along class_dim, on the same device as preds."""
+    if export_confidence:
+        if softmax_output:
+            preds = torch.clip(
+                (torch.nn.functional.softmax(preds, class_dim) + 0.001),
+                0.001,
+                0.999,
+            )
+            # replace nan with 0, for areas with no predictions
+            preds = torch.nan_to_num(preds, nan=0.0)
+        return preds.float()
+
+    # Use optimized argmax (pairwise for CPU/MPS, standard for CUDA)
+    return optimized_argmax(preds, dim=class_dim, keepdim=True).to(dtype=torch.uint8)
+
+
+# ==== validate_input_shape ====
+def validate_input_shape(shape: tuple[int, ...]) -> None:
+    """Check an input image has 3 dimensions and is large enough for the models."""
+    if len(shape) != 3:
+        raise ValueError(
+            f"Input array must have 3 dimensions, found {len(shape)}. "
+            f"The input should be in format (bands (red,green,NIR), height, width)."
+        )
+
+    # check the width and height are greater than or equal to HARD_MINIMUM_PATCH_SIZE
+    if min(shape[1], shape[2]) < HARD_MINIMUM_PATCH_SIZE:
+        raise ValueError(
+            f"Input array must have a width and height greater than or "
+            f"equal to {HARD_MINIMUM_PATCH_SIZE} pixels, "
+            f"found shape {tuple(shape)}. "
+            f"You may add a nodata buffer to pad the input array to the minimum size. "
+            f"The input should be in format (bands (red,green,NIR), height, width)."
+        )
+    if min(shape[1], shape[2]) < SOFT_MINIMUM_PATCH_SIZE:
+        warnings.warn(
+            f"Input width or height is less than {SOFT_MINIMUM_PATCH_SIZE} pixels, "
+            f"found shape {tuple(shape)}. Small image may not provide adequate "
+            f"spatial context for the model.",
+            stacklevel=3,
+        )
+
+
+# ==== check_patch_size ====
+def check_patch_size(
+    input_array: np.ndarray,
+    no_data_value: int | float,
+    patch_size: int,
+    patch_overlap: int,
+) -> tuple[int, int]:
+    """Used to check the inputs and adjust the patch size and overlap if necessary."""
+    validate_input_shape(input_array.shape)
+
+    # if the input has a lot of no data values and the patch size is larger than
+    # half the image size, we reduce the patch size and overlap
+    if np.count_nonzero(is_nodata(input_array, no_data_value)) / input_array.size > 0.3:
+        if patch_size > min(input_array.shape[1], input_array.shape[2]) / 2:
+            patch_size = max(
+                min(input_array.shape[1], input_array.shape[2]) // 2,
+                HARD_MINIMUM_PATCH_SIZE,
+            )  # make sure the new size is at least the hard minimum
+            if patch_size // 2 < patch_overlap:
+                patch_overlap = patch_size // 2
+
+            warnings.warn(
+                f"Significant no-data areas detected. Adjusting patch size "
+                f"to {patch_size}px and overlap to {patch_overlap}px to minimize "
+                f"no-data patches.",
+                stacklevel=2,
+            )
+
+    # if the patch size is larger than the image size,
+    # we reduce the patch size and overlap
+    if patch_size > min(input_array.shape[1], input_array.shape[2]):
+        patch_size = max(
+            min(input_array.shape[1], input_array.shape[2]), HARD_MINIMUM_PATCH_SIZE
+        )  # make sure the new size is at least the hard minimum
+
+        if patch_size // 2 < patch_overlap:
+            patch_overlap = patch_size // 2
+        warnings.warn(
+            f"Patch size too large, reducing to {patch_size} and "
+            f"overlap to {patch_overlap}.",
+            stacklevel=2,
+        )
+
+    # if the patch overlap is larger than the patch size, raise an error
+    if patch_overlap >= patch_size:
+        raise ValueError(
+            f"Patch overlap {patch_overlap}px must be less than patch size "
+            f"{patch_size}px."
+        )
+
+    if patch_size < HARD_MINIMUM_PATCH_SIZE:
+        raise ValueError(
+            f"Patch size {patch_size}px must be at least {HARD_MINIMUM_PATCH_SIZE}px."
+        )
+    if patch_size < SOFT_MINIMUM_PATCH_SIZE:
+        warnings.warn(
+            f"Patch size {patch_size}px is less than {SOFT_MINIMUM_PATCH_SIZE}px. "
+            "Small patch sizes may not provide adequate spatial context for the model.",
+            stacklevel=2,
+        )
+    return patch_overlap, patch_size
+
+
+# ==== is_nodata ====
+def is_nodata(array: np.ndarray, nodata_value: Optional[int | float] = 0) -> np.ndarray:
+    """Boolean mask of the nodata values in array. NaN is always nodata, as it can
+    never be a valid reflectance, and so is any value equal to nodata_value."""
+    if np.issubdtype(array.dtype, np.floating):
+        nodata = np.isnan(array)
+        if _compares_to_nodata(nodata_value):
+            nodata |= array == nodata_value
+        return nodata
+    if _compares_to_nodata(nodata_value):
+        return array == nodata_value
+    return np.zeros(array.shape, dtype=bool)
+
+
+# ==== is_nodata_torch ====
+def is_nodata_torch(
+    tensor: torch.Tensor, nodata_value: Optional[int | float] = 0
+) -> torch.Tensor:
+    """Torch version of is_nodata."""
+    if tensor.is_floating_point():
+        nodata = torch.isnan(tensor)
+        if _compares_to_nodata(nodata_value):
+            nodata |= tensor == nodata_value
+        return nodata
+    if _compares_to_nodata(nodata_value):
+        return tensor == nodata_value
+    return torch.zeros_like(tensor, dtype=torch.bool)
+
+
+# ==== band_valid_mask ====
+def band_valid_mask(
+    batch: torch.Tensor, nodata_value: Optional[int | float] = 0
+) -> torch.Tensor:
+    """Boolean mask of values in batch that are not nodata (see is_nodata)."""
+    return ~is_nodata_torch(batch, nodata_value)
+
+
+# ==== channel_norm ====
+def channel_norm(
+    patch: np.ndarray, nodata_value: Optional[int | float] = 0
+) -> np.ndarray:
+    """Normalize each band of the input array by subtracting the nonzero mean and
+    dividing by the nonzero standard deviation then fill nodata values with 0."""
+    out_array = np.zeros(patch.shape, dtype=np.float32)
+    for id, band in enumerate(patch):
+        # Mask for valid values
+        mask = ~is_nodata(band, nodata_value)
+        # Check if there are any valid values
+        if np.any(mask):
+            masked_values = band[mask]
+            mean = masked_values.mean()
+            std = masked_values.std()
+            if std == 0:
+                std = 1  # Prevent division by zero
+            # Normalize only non-zero values
+            out_array[id][mask] = (masked_values - mean) / std
+        else:
+            continue
+
+    return out_array
+
+
+# ==== channel_norm_torch ====
+def channel_norm_torch(
+    batch: torch.Tensor,
+    nodata_value: Optional[int | float] = 0,
+    valid: Optional[torch.Tensor] = None,
+) -> torch.Tensor:
+    """Batched torch version of channel_norm. Normalize each band of each image in
+    a (B, C, H, W) batch by subtracting the nonzero mean and dividing by the nonzero
+    standard deviation then fill nodata values with 0. A precomputed valid mask from
+    band_valid_mask can be passed to avoid recomputing it."""
+    batch = batch.to(torch.float32)
+    if valid is None:
+        valid = band_valid_mask(batch, nodata_value)
+
+    count = valid.sum(dim=(2, 3), keepdim=True).clamp(min=1)
+    mean = torch.where(valid, batch, 0).sum(dim=(2, 3), keepdim=True) / count
+    centered = torch.where(valid, batch - mean, 0)
+    std = ((centered**2).sum(dim=(2, 3), keepdim=True) / count).sqrt()
+    std = torch.where(std == 0, 1, std)  # Prevent division by zero
+    return centered / std
+

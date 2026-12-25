@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云遮挡森林分割 · 外部对比实验汇报</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --subtle: #94a3b8;
+    --line: #e2e8f0;
+    --primary: #0f766e;
+    --primary-soft: #ccfbf1;
+    --primary-bg: #f0fdfa;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --rose: #dc2626;
+    --rose-bg: #fef2f2;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line); padding: 10px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+  .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+
+  .nav-pills { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-pills::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 500;
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  }
+  .nav-pill:hover { background: #f1f5f9; color: var(--ink); }
+  .nav-pill.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+  .controls { display: flex; gap: 8px; white-space: nowrap; }
+  .btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .btn:hover { background: #f8fafc; }
+  .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .deck { max-width: 1180px; margin: 22px auto 78px; padding: 0 22px; }
+  body.slide-mode .slide { display: none; animation: fadeIn 0.18s ease; }
+  body.slide-mode .slide.active { display: block; }
+  body.scroll-mode .slide { display: block; margin-bottom: 28px; }
+  body.scroll-mode .slide-footer-nav { display: none; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 30px 36px 32px; min-height: 570px;
+  }
+
+  .slide-header {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--line);
+  }
+  .kicker {
+    display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--primary);
+    background: var(--primary-bg); border: 1px solid var(--primary-soft);
+    padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+  }
+  h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
+  h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 9px; color: var(--ink); }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .slide-num { font-size: 13px; font-weight: 700; color: var(--subtle); font-variant-numeric: tabular-nums; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-2-wide { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card { background: #f8fafc; border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 17px; }
+  .card-white { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 17px; }
+  .card-teal { background: var(--primary-bg); border: 1px solid #99f6e4; border-radius: var(--radius); padding: 15px 17px; }
+  .card-blue { background: var(--blue-bg); border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 15px 17px; }
+  .card-amber { background: var(--amber-bg); border: 1px solid #fde68a; border-radius: var(--radius); padding: 15px 17px; }
+  .card-rose { background: var(--rose-bg); border: 1px solid #fecaca; border-radius: var(--radius); padding: 15px 17px; }
+
+  .kpi-val { font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; margin: 5px 0; }
+  .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .kpi-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+    background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+  }
+  .tag.ok { background: var(--green-bg); color: #065f46; border-color: #a7f3d0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 12px; font-weight: 700; color: var(--muted); background: #f8fafc; border-top: 1px solid var(--line); }
+  tr.hl-teal td { background: var(--primary-bg); font-weight: 700; color: #0f172a; }
+  tr.hl-blue td { background: var(--blue-bg); }
+  tr.hl-rose td { background: var(--rose-bg); }
+  tr.muted-row td { color: var(--muted); font-style: italic; }
+
+  .strip {
+    display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px;
+    font-size: 13px; color: #334155;
+  }
+  .strip-item { flex: 1; min-width: 200px; }
+  .strip-item strong { color: var(--ink); }
+
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  ul.clean li { position: relative; padding-left: 14px; }
+  ul.clean li::before {
+    content: ""; position: absolute; left: 0; top: 8px; width: 5.5px; height: 5.5px;
+    border-radius: 50%; background: var(--primary);
+  }
+
+  .svg-wrap { width: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 8px; }
+  .svg-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .svg-sub { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  svg { width: 100%; height: auto; display: block; }
+
+  .slide-footer-nav {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92); color: #fff; padding: 7px 15px; border-radius: 999px;
+    display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
+    z-index: 99; font-size: 13px;
+  }
+  .footer-btn {
+    border: none; background: rgba(255, 255, 255, 0.14); color: #fff; padding: 5px 12px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .footer-btn:hover { background: rgba(255, 255, 255, 0.28); }
+  .footer-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: all 0.15s; }
+  .dot.active { width: 22px; border-radius: 999px; background: #2dd4bf; }
+
+  .text-teal { color: var(--primary); }
+  .text-rose { color: var(--rose); }
+  .text-blue { color: var(--blue); }
+  .text-amber { color: var(--amber); }
+  .text-green { color: var(--green); }
+  .mt-14 { margin-top: 14px; }
+  .mt-18 { margin-top: 18px; }
+
+  @media (max-width: 920px) {
+    .grid-2, .grid-2-wide, .grid-4 { grid-template-columns: 1fr; }
+    .slide { padding: 20px 16px; min-height: auto; }
+    .topbar { flex-wrap: wrap; }
+  }
+  @media print {
+    .topbar, .slide-footer-nav { display: none !important; }
+    body.slide-mode .slide { display: block !important; page-break-after: always; box-shadow: none; margin-bottom: 18px; }
+  }
+</style>
+</head>
+<body class="slide-mode">
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>外部对比实验汇报</span>
+  </div>
+  <nav class="nav-pills" id="navPills">
+    <button class="nav-pill active" data-idx="0">1. 总览</button>
+    <button class="nav-pill" data-idx="1">2. 同主干对比</button>
+    <button class="nav-pill" data-idx="2">3. 跨主干 TSViT</button>
+    <button class="nav-pill" data-idx="3">4. 两阶段与 TENT</button>
+    <button class="nav-pill" data-idx="4">5. 效率与总结</button>
+  </nav>
+  <div class="controls">
+    <button class="btn" id="modeToggle">切换全页滚动</button>
+    <button class="btn btn-primary" onclick="window.print()">打印 / PDF</button>
+  </div>
+</header>
+
+<main class="deck">
+
+  <!-- ==================== SLIDE 1: OVERVIEW ==================== -->
+  <section class="slide active" id="slide-0">
+    <div class="slide-header">
+      <div>
+        <span class="kicker">概览</span>
+        <h1>多季节云遮挡森林分割：外部对比实验汇报</h1>
+        <p class="subtitle">ForTy 验证集（19,661 样本）&amp; PASTIS 真实云 5 折验证集 · 3 组随机种子 · 1,663 空间块 95% 置信区间</p>
+      </div>
+      <div class="slide-num">01 / 05</div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card-teal">
+        <div class="kpi-label">跨主干 Transformer（TSViT）</div>
+        <div class="kpi-val text-teal">6 / 6 全显著</div>
+        <div class="kpi-desc">无 BN 干扰下 3 种子全胜双视图，人工林 F1 <strong>+1.12 pp</strong></div>
+      </div>
+      <div class="card-blue">
+        <div class="kpi-label">16 万样本跨种子波动</div>
+        <div class="kpi-val text-blue">缩小 6.1 倍</div>
+        <div class="kpi-desc">云下标准差 <strong>0.105</strong>（同预算双视图 0.644）</div>
+      </div>
+      <div class="card-rose">
+        <div class="kpi-label">对比实用两阶段去云</div>
+        <div class="kpi-val text-rose">+18.19 pp</div>
+        <div class="kpi-desc">云下 <strong>69.15% vs 50.97%</strong>，推理快 <strong>25.8 倍</strong></div>
+      </div>
+      <div class="card-amber">
+        <div class="kpi-label">对比在线自适应（TENT）</div>
+        <div class="kpi-val text-amber">+21.84 pp</div>
+        <div class="kpi-desc">合成云与真实云双数据集均接近失效</div>
+      </div>
+    </div>
+
+    <div class="card-white mt-18">
+      <h3>四大对比维度与实验设定</h3>
+      <table>
+        <thead>
+          <tr><th>对比维度</th><th>对比方法</th><th>数据规模与评测协议</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. 同主干算法对比</strong></td><td>同预算双视图、清/云双 BN、对称 JSD、均值教师</td><td>ForTy 16 万 &amp; 2 万样本（ForestUNet，3 种子）</td></tr>
+          <tr><td><strong>2. 跨主干泛化</strong></td><td>官方时序 Transformer（TSViT，全 LayerNorm、无 BN）</td><td>ForTy 2 万样本（无后段微调，3 种子）</td></tr>
+          <tr><td><strong>3. 两阶段去云恢复</strong></td><td>理想真值去云上限、开源云检测去云（OmniCloudMask）</td><td>ForTy 16 万样本（3 种子）</td></tr>
+          <tr><td><strong>4. 在线自适应 &amp; 效率</strong></td><td>测试时自适应 TENT（附仅换批统计对照）；A10G 统一测速</td><td>ForTy 16 万样本 + PASTIS 5 折真实云</td></tr>
+        </tbody>
+      </table>
+      <div class="tag-row">
+        <span class="tag ok">✓ 独立测试集未触碰</span>
+        <span class="tag ok">✓ 统一随机云训练协议</span>
+        <span class="tag ok">✓ 2,000 次空间块配对 Bootstrap</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: SAME BACKBONE ==================== -->
+  <section class="slide" id="slide-1">
+    <div class="slide-header">
+      <div>
+        <span class="kicker">维度一 · 同主干算法对比（ForestUNet）</span>
+        <h2>16 万样本比稳定性，2 万样本看清 BN 隔离机制</h2>
+        <p class="subtitle">三类森林宏平均 F1（%，3 组种子均值 ± 标准差）</p>
+      </div>
+      <div class="slide-num">02 / 05</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-white">
+        <h3>16 万样本主对比</h3>
+        <table>
+          <thead>
+            <tr><th>方法</th><th>晴空</th><th>云下</th><th>跨云引擎</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>晴空基线</td><td>70.10 ± 0.07</td><td class="text-rose">45.74 ± 3.38</td><td class="text-rose">39.78 ± 4.68</td></tr>
+            <tr><td>随机矩形擦除</td><td>69.73 ± 0.55</td><td>52.03 ± 2.72</td><td>48.01 ± 4.29</td></tr>
+            <tr class="hl-teal"><td>本文方法（跨季蒸馏）</td><td>70.17 ± 0.32</td><td><strong>69.15 ± 0.11</strong></td><td><strong>64.83 ± 0.56</strong></td></tr>
+            <tr class="hl-blue"><td>同预算双视图监督</td><td>70.16 ± 0.56</td><td>69.42 ± 0.64</td><td>65.13 ± 1.53</td></tr>
+            <tr><td>清/云双 BN（晴空支，单种子）</td><td>70.31</td><td>68.97</td><td>65.10</td></tr>
+            <tr class="muted-row"><td>清/云双 BN（云域支·附）</td><td>70.29</td><td>69.62</td><td>65.81</td></tr>
+          </tbody>
+        </table>
+        <div class="card-amber mt-14" style="padding:10px 12px;font-size:12.5px;color:#78350f;">
+          <strong>稳定性差异：</strong>同预算双视图均值接近，但第 2 组种子跌至 <strong>69.53 / 68.68 / 63.37</strong>；本文云下 SD 低 <strong>6.1 倍</strong>，跨引擎 SD 低 <strong>2.7 倍</strong>。
+        </div>
+      </div>
+
+      <div class="card-white">
+        <h3>2 万样本机制对照</h3>
+        <table>
+          <thead>
+            <tr><th>方法（3 种子）</th><th>晴空</th><th>云下</th><th>跨云引擎</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>晴空基线</td><td><strong>63.33 ± 0.86</strong></td><td class="text-rose">39.60 ± 4.44</td><td class="text-rose">31.08 ± 7.58</td></tr>
+            <tr><td>双视图监督（共享 BN）</td><td>61.58 ± 0.24</td><td>59.78 ± 0.15</td><td>56.37 ± 1.30</td></tr>
+            <tr class="hl-teal"><td>本文方法（BN 隔离+锚定）</td><td><strong>62.67 ± 0.60</strong></td><td><strong>60.27 ± 1.10</strong></td><td>55.58 ± 0.36</td></tr>
+            <tr class="hl-blue"><td>清/云双 BN（晴空支）</td><td><strong>62.60 ± 0.45</strong></td><td>59.79 ± 0.03</td><td>55.70 ± 1.79</td></tr>
+            <tr><td>对称散度（Cloud-JSD）</td><td class="text-amber">61.50 ± 0.51</td><td>60.30 ± 0.31</td><td>57.70 ± 1.01</td></tr>
+            <tr class="hl-rose"><td>均值教师（Mean Teacher）</td><td class="text-rose">61.13 ± 1.37</td><td class="text-rose">59.21 ± 1.01</td><td class="text-rose">55.08 ± 2.64</td></tr>
+          </tbody>
+        </table>
+        <div class="card-teal mt-14" style="padding:10px 12px;font-size:12.5px;color:#134e4a;">
+          <strong>Bootstrap 检验：</strong>隔离 BN 相对对称 JSD 晴空高 <strong>+1.11 pp</strong>、相对均值教师高 <strong>+1.48 pp</strong>（95% CI 均 &gt; 0）；均值教师综合垫底。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: TSVIT ==================== -->
+  <section class="slide" id="slide-2">
+    <div class="slide-header">
+      <div>
+        <span class="kicker">维度二 · 跨主干泛化（TSViT）</span>
+        <h2>无 BN 干扰的时序 Transformer：单向蒸馏 3 种子 6 指标全显著胜出</h2>
+        <p class="subtitle">官方 TSViT（全 LayerNorm，118 万参数，无后段微调），2 万训练样本</p>
+      </div>
+      <div class="slide-num">03 / 05</div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <table>
+          <thead>
+            <tr><th>方法（TSViT，2 万样本）</th><th>晴空</th><th>云下</th><th>跨引擎</th><th>人工林（云）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>TSViT 晴空基线（单种子）</td><td>65.09</td><td class="text-rose">52.25</td><td class="text-rose">50.90</td><td class="text-rose">31.33</td></tr>
+            <tr><td>TSViT 双视图监督（3 种子）</td><td>65.46 ± 0.35</td><td>64.73 ± 0.34</td><td>63.90 ± 0.29</td><td>50.24 ± 0.37</td></tr>
+            <tr class="hl-teal"><td>TSViT + 本文单向蒸馏（3 种子）</td><td><strong>65.96 ± 0.29</strong></td><td><strong>65.24 ± 0.32</strong></td><td><strong>64.30 ± 0.44</strong></td><td><strong>51.36 ± 0.18</strong></td></tr>
+            <tr class="hl-blue"><td><strong>净增益（3/3 种子全胜）</strong></td><td class="text-green"><strong>+0.50 pp</strong></td><td class="text-green"><strong>+0.51 pp</strong></td><td class="text-green"><strong>+0.40 pp</strong></td><td class="text-green"><strong>+1.12 pp</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div class="card-teal mt-18">
+          <h3>核心意义</h3>
+          <ul class="clean">
+            <li>完全脱离 CNN 批归一化与后段微调，验证<strong>单向蒸馏本身的算法增益</strong>。</li>
+            <li>3 组随机种子全部领先，无一反例；人工林 F1 云下增益达 <strong>+1.12 pp</strong>。</li>
+            <li>重度厚云核心区仍稳定保持 <strong>64.83%</strong>（人工林 <strong>50.90%</strong>）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <div class="svg-title">
+          <span>本文单向蒸馏 − 双视图监督（95% 置信区间）</span>
+          <span class="svg-sub">2,000 次空间块 Bootstrap</span>
+        </div>
+        <svg viewBox="0 0 500 320" aria-label="TSViT Bootstrap 森林图">
+          <rect x="140" y="20" width="330" height="260" fill="#ecfdf5" opacity="0.55" />
+          <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+            <line x1="222.5" y1="20" x2="222.5" y2="280" />
+            <line x1="305" y1="20" x2="305" y2="280" />
+            <line x1="387.5" y1="20" x2="387.5" y2="280" />
+            <line x1="470" y1="20" x2="470" y2="280" />
+          </g>
+          <line x1="140" y1="20" x2="140" y2="280" stroke="#0f172a" stroke-width="2" />
+          <text x="140" y="13" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">0 基准线</text>
+          <text x="465" y="13" font-size="11" font-weight="700" fill="#059669" text-anchor="end">本文蒸馏显著更优 →</text>
+          <line x1="12" y1="152" x2="485" y2="152" stroke="#e2e8f0" stroke-width="1.5" />
+
+          <text x="128" y="50" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">宏平均 F1 · 晴空</text>
+          <line x1="162.6" y1="46" x2="282.6" y2="46" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="222.8" cy="46" r="5.5" fill="#0f766e" />
+          <text x="292" y="50" font-size="11.5" font-weight="700" fill="#0f766e">+0.50 [+0.14, +0.86]</text>
+
+          <text x="128" y="90" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">宏平均 F1 · 云下</text>
+          <line x1="169.5" y1="86" x2="281.6" y2="86" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="224.2" cy="86" r="5.5" fill="#0f766e" />
+          <text x="292" y="90" font-size="11.5" font-weight="700" fill="#0f766e">+0.51 [+0.18, +0.86]</text>
+
+          <text x="128" y="130" font-size="12" font-weight="700" fill="#0f172a" text-anchor="end">宏平均 F1 · 跨引擎</text>
+          <line x1="158.6" y1="126" x2="254.5" y2="126" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="205.2" cy="126" r="5.5" fill="#0f766e" />
+          <text x="265" y="130" font-size="11.5" font-weight="700" fill="#0f766e">+0.40 [+0.11, +0.69]</text>
+
+          <text x="128" y="185" font-size="12" font-weight="700" fill="#065f46" text-anchor="end">人工林 F1 · 晴空</text>
+          <line x1="203.9" y1="181" x2="417.4" y2="181" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+          <circle cx="310.4" cy="181" r="6" fill="#059669" />
+          <text x="310" y="170" font-size="11.5" font-weight="700" fill="#059669" text-anchor="middle">+1.03 [+0.39, +1.68]</text>
+
+          <text x="128" y="225" font-size="12" font-weight="700" fill="#065f46" text-anchor="end">人工林 F1 · 云下</text>
+          <line x1="221.8" y1="221" x2="431.2" y2="221" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+          <circle cx="325.0" cy="221" r="6" fill="#059669" />
+          <text x="325" y="210" font-size="11.5" font-weight="800" fill="#059669" text-anchor="middle">+1.12 [+0.50, +1.77]</text>
+
+          <text x="128" y="265" font-size="12" font-weight="700" fill="#065f46" text-anchor="end">人工林 F1 · 跨引擎</text>
+          <line x1="179.4" y1="261" x2="352.7" y2="261" stroke="#059669" stroke-width="4" stroke-linecap="round" />
+          <circle cx="263.3" cy="261" r="6" fill="#059669" />
+          <text x="362" y="265" font-size="11.5" font-weight="700" fill="#059669">+0.75 [+0.24, +1.29]</text>
+
+          <g fill="#475569" font-size="11" text-anchor="middle">
+            <text x="140" y="298">0.0</text><text x="222.5" y="298">+0.5</text><text x="305" y="298">+1.0</text><text x="387.5" y="298">+1.5</text><text x="470" y="298">+2.0 pp</text>
+            <text x="305" y="314" font-weight="700" fill="#334155">配对差值与 95% 置信区间（pp）</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: PARADIGMS ==================== -->
+  <section class="slide" id="slide-3">
+    <div class="slide-header">
+      <div>
+        <span class="kicker">维度三与四 · 跨范式对比</span>
+        <h2>两阶段去云恢复与在线自适应（TENT）均出现明显失效</h2>
+        <p class="subtitle">真实云检测误差引发级联掉点；双数据集证实 TENT 无法恢复被遮挡的季节物候</p>
+      </div>
+      <div class="slide-num">04 / 05</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card-white">
+        <h3>两阶段去云恢复（16 万样本，3 种子）</h3>
+        <table>
+          <thead>
+            <tr><th>管线</th><th>晴空</th><th>云下</th><th>重度厚云区</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>理想真值去云 + 晴空基线</td><td>70.10</td><td>63.46</td><td>—</td></tr>
+            <tr class="hl-rose"><td><strong>实用云检测去云（OmniCloudMask）</strong></td><td class="text-rose">69.53</td><td class="text-rose"><strong>50.97 (−12.5)</strong></td><td class="text-rose"><strong>27.04</strong></td></tr>
+            <tr><td>实用云检测去云 + 本文方法</td><td>69.66</td><td>67.51 (−1.6)</td><td>66.45</td></tr>
+            <tr class="hl-teal"><td>纯本文方法（端到端单阶段）</td><td><strong>70.17</strong></td><td><strong>69.15</strong></td><td><strong>68.43</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-white">
+        <h3>在线自适应 TENT（ForTy + PASTIS 双数据集）</h3>
+        <table>
+          <thead>
+            <tr><th>数据集 / 方法</th><th>晴空</th><th>云下</th><th>相对换批统计</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ForTy · 晴空基线</td><td>70.10</td><td>45.74</td><td>—</td></tr>
+            <tr class="hl-rose"><td><strong>ForTy · 在线自适应 TENT</strong></td><td class="text-rose"><strong>68.04 (−2.06)</strong></td><td class="text-rose"><strong>47.31</strong></td><td>+0.0012 pp</td></tr>
+            <tr><td>PASTIS 真实云 · 基线 (mIoU)</td><td>49.94</td><td>6.45</td><td>—</td></tr>
+            <tr class="hl-rose"><td><strong>PASTIS · 在线自适应 TENT</strong></td><td class="text-rose"><strong>49.51 (−0.43)</strong></td><td class="text-rose"><strong>7.45</strong></td><td>+0.002 pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="svg-wrap mt-14">
+      <div class="svg-title">
+        <span>按云遮挡强度分档的精度退化曲线（森林宏平均 F1 %）</span>
+        <span class="svg-sub">越靠右云层越厚</span>
+      </div>
+      <svg viewBox="0 0 920 185" aria-label="云遮挡强度退化曲线">
+        <g stroke="#e2e8f0" stroke-width="1">
+          <line x1="60" y1="156" x2="770" y2="156" />
+          <line x1="60" y1="117" x2="770" y2="117" stroke-dasharray="3,3" />
+          <line x1="60" y1="78" x2="770" y2="78" stroke-dasharray="3,3" />
+          <line x1="60" y1="39" x2="770" y2="39" stroke-dasharray="3,3" />
+          <line x1="60" y1="14" x2="770" y2="14" stroke-dasharray="3,3" />
+        </g>
+        <g fill="#64748b" font-size="11" text-anchor="end">
+          <text x="53" y="160">20%</text><text x="53" y="121">35%</text><text x="53" y="82">50%</text><text x="53" y="43">65%</text><text x="53" y="18">75%</text>
+        </g>
+        <g fill="#334155" font-size="11.5" font-weight="700" text-anchor="middle">
+          <text x="105" y="176">无云 / 极薄</text><text x="315" y="176">轻度薄云</text><text x="525" y="176">中度厚云</text><text x="735" y="176">重度厚云核心</text>
+        </g>
+
+        <!-- 本文方法 16万: 69.77, 69.45, 69.08, 68.43 -->
+        <polyline fill="none" stroke="#0f766e" stroke-width="3.2" points="105,27.5 315,28.3 525,29.3 735,31.0" />
+        <g fill="#0f766e"><circle cx="105" cy="27.5" r="4"/><circle cx="315" cy="28.3" r="4"/><circle cx="525" cy="29.3" r="4"/><circle cx="735" cy="31.0" r="4.5"/></g>
+        <text x="748" y="34" font-size="11" font-weight="800" fill="#0f766e">本文方法 16万 (68.4%)</text>
+
+        <!-- TSViT + 本文蒸馏 2万: 65.72, 65.19, 65.06, 64.83 -->
+        <polyline fill="none" stroke="#059669" stroke-width="2.6" points="105,38.0 315,39.4 525,39.7 735,40.3" />
+        <g fill="#059669"><circle cx="735" cy="40.3" r="3.5"/></g>
+        <text x="748" y="50" font-size="11" font-weight="700" fill="#059669">TSViT + 蒸馏 2万 (64.8%)</text>
+
+        <!-- 随机擦除 16万: 65.07, 58.68, 46.51, 32.56 -->
+        <polyline fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="4,3" points="105,39.7 315,56.2 525,87.7 735,123.7" />
+        <g fill="#64748b"><circle cx="735" cy="123.7" r="3.5"/></g>
+        <text x="748" y="124" font-size="10.5" fill="#475569">随机擦除 (32.6%)</text>
+
+        <!-- TENT: 58.42, 54.78, 42.19, 27.86 -->
+        <polyline fill="none" stroke="#d97706" stroke-width="2.8" points="105,56.9 315,66.3 525,98.8 735,135.8" />
+        <g fill="#d97706"><circle cx="735" cy="135.8" r="4"/></g>
+        <text x="748" y="139" font-size="11" font-weight="700" fill="#d97706">在线自适应 TENT (27.9%)</text>
+
+        <!-- OCM-R: 65.07, 58.73, 48.75, 27.04 -->
+        <polyline fill="none" stroke="#dc2626" stroke-width="2.8" points="105,39.7 315,56.1 525,81.9 735,137.9" />
+        <g fill="#dc2626"><circle cx="735" cy="137.9" r="4"/></g>
+        <text x="748" y="153" font-size="11" font-weight="700" fill="#dc2626">实用两阶段去云 (27.0%)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: EFFICIENCY & SUMMARY ==================== -->
+  <section class="slide" id="slide-4">
+    <div class="slide-header">
+      <div>
+        <span class="kicker">效率与总结</span>
+        <h2>推理效率实测与核心结论</h2>
+        <p class="subtitle">单张 NVIDIA A10G 统一实测；端到端单阶段兼具精度、稳定性与部署速度</p>
+      </div>
+      <div class="slide-num">05 / 05</div>
+    </div>
+
+    <div class="svg-wrap">
+      <div class="svg-title">
+        <span>单张样本端到端推理延迟对比（ms，越短越快）</span>
+        <span class="svg-sub">实用两阶段去云比本文慢 25.8 倍</span>
+      </div>
+      <svg viewBox="0 0 860 150" aria-label="延迟条形图">
+        <g font-size="12.5" font-weight="700" fill="#0f172a">
+          <text x="208" y="28" text-anchor="end" fill="#0f766e">本文方法（1.0×）</text>
+          <rect x="220" y="13" width="22" height="20" rx="5" fill="#0f766e" />
+          <text x="250" y="28" fill="#0f766e">1.87 ms · 2,568 张/秒 · 1.97M 参数</text>
+
+          <text x="208" y="61" text-anchor="end">TSViT（3.2×）</text>
+          <rect x="220" y="46" width="64" height="20" rx="5" fill="#059669" />
+          <text x="292" y="61" fill="#334155">5.90 ms · 815 张/秒 · 1.18M 参数</text>
+
+          <text x="208" y="94" text-anchor="end">理想真值去云（10.6×）</text>
+          <rect x="220" y="79" width="214" height="20" rx="5" fill="#d97706" />
+          <text x="442" y="94" fill="#92400e">19.80 ms · 50.4 张/秒</text>
+
+          <text x="208" y="127" text-anchor="end" fill="#dc2626">实用两阶段去云（25.8×）</text>
+          <rect x="220" y="112" width="520" height="20" rx="5" fill="#dc2626" />
+          <text x="748" y="127" fill="#dc2626">48.17 ms · 16.37M</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="grid-2 mt-18">
+      <div class="card-teal">
+        <h3>核心结论</h3>
+        <ul class="clean">
+          <li><strong>跨范式优势显著</strong>：云下精度高于实用两阶段去云 +18.2 pp（快 25.8×）、高于在线 TENT +21.8 pp。</li>
+          <li><strong>跨种子稳定且零额外开销</strong>：16 万样本对齐预算后，云下波动低 6.1 倍，推理仅单次前向 1.87 ms。</li>
+          <li><strong>机制与跨主干成立</strong>：2 万样本证实 BN 隔离护晴空；无 BN 的 TSViT 上 3 种子 6 指标全显著胜出。</li>
+        </ul>
+      </div>
+
+      <div class="card-white">
+        <h3>效率关键对照（A10G）</h3>
+        <table>
+          <thead>
+            <tr><th>管线</th><th>参数量</th><th>吞吐（张/秒）</th><th>显存</th><th>云下精度</th></tr>
+          </thead>
+          <tbody>
+            <tr class="hl-teal"><td>本文方法</td><td>1.97 M</td><td><strong>2,568</strong></td><td>542 MB</td><td><strong>69.15%</strong></td></tr>
+            <tr><td>TSViT</td><td>1.18 M</td><td>815</td><td>1,320 MB</td><td>65.24% (2万)</td></tr>
+            <tr><td>TENT（批=32）</td><td>1.97 M</td><td>644</td><td>1,356 MB</td><td class="text-rose">47.31%</td></tr>
+            <tr class="hl-rose"><td>实用两阶段去云</td><td>16.37 M</td><td>36.9</td><td>662 MB</td><td class="text-rose">50.97%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="slide-footer-nav" id="footerNav">
+  <button class="footer-btn" id="prevBtn">← 上一页</button>
+  <div class="dots" id="dots"></div>
+  <span id="pageLabel" style="font-variant-numeric:tabular-nums;min-width:44px;text-align:center;">1 / 5</span>
+  <button class="footer-btn" id="nextBtn">下一页 →</button>
+</div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const pills = Array.from(document.querySelectorAll('.nav-pill'));
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageLabel = document.getElementById('pageLabel');
+  const modeToggle = document.getElementById('modeToggle');
+
+  let current = 0;
+  let slideMode = true;
+
+  slides.forEach((_, idx) => {
+    const dot = document.createElement('span');
+    dot.className = 'dot' + (idx === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(idx));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = Array.from(dotsWrap.querySelectorAll('.dot'));
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= slides.length) return;
+    current = idx;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    pills.forEach((p, i) => p.classList.toggle('active', i === current));
+    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    pageLabel.textContent = (current + 1) + ' / ' + slides.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    if (slideMode) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  pills.forEach(p => p.addEventListener('click', () => goTo(Number(p.dataset.idx))));
+  prevBtn.addEventListener('click', () => goTo(current - 1));
+  nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  modeToggle.addEventListener('click', () => {
+    slideMode = !slideMode;
+    document.body.classList.toggle('slide-mode', slideMode);
+    document.body.classList.toggle('scroll-mode', !slideMode);
+    modeToggle.textContent = slideMode ? '切换全页滚动' : '切换幻灯片翻页';
+    if (!slideMode) slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else goTo(current);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!slideMode) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      if (e.target.tagName !== 'BUTTON') { e.preventDefault(); goTo(current + 1); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); goTo(current - 1);
+    }
+  });
+
+  goTo(0);
+})();
+</script>
+</body>
+</html>

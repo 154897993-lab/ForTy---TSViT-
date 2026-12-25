@@ -1,0 +1,188 @@
+[01:21:32] E07 TSViT-A patch=8 params=1182144 official_commit=53e655936be088522ec419b3ead38684c20ae1ec
+[01:22:55] E07 epoch 1 step 100/625 global=100 loss=8.2518 lr=2.693e-05
+[01:24:16] E07 epoch 1 step 200/625 global=200 loss=7.5134 lr=5.360e-05
+[01:25:39] E07 epoch 1 step 300/625 global=300 loss=6.7634 lr=8.027e-05
+[01:27:02] E07 epoch 1 step 400/625 global=400 loss=6.2544 lr=1.069e-04
+[01:28:26] E07 epoch 1 step 500/625 global=500 loss=5.8920 lr=1.336e-04
+[01:29:52] E07 epoch 1 step 600/625 global=600 loss=5.5660 lr=1.603e-04
+[01:30:16] E07 epoch 1 done loss=5.4953 wall=523.7s
+[01:31:18] E07 epoch 2 step 75/625 global=700 loss=3.7692 lr=1.869e-04
+[01:32:36] E07 epoch 2 step 175/625 global=800 loss=3.6755 lr=2.136e-04
+[01:33:55] E07 epoch 2 step 275/625 global=900 loss=3.6180 lr=2.403e-04
+[01:35:14] E07 epoch 2 step 375/625 global=1000 loss=3.5752 lr=2.669e-04
+[01:36:33] E07 epoch 2 step 475/625 global=1100 loss=3.5606 lr=2.936e-04
+[01:37:51] E07 epoch 2 step 575/625 global=1200 loss=3.5304 lr=3.203e-04
+[01:38:31] E07 epoch 2 done loss=3.5200 wall=495.1s
+[01:39:12] E07 epoch 3 step 50/625 global=1300 loss=3.2581 lr=3.469e-04
+[01:40:33] E07 epoch 3 step 150/625 global=1400 loss=3.2445 lr=3.736e-04
+[01:41:56] E07 epoch 3 step 250/625 global=1500 loss=3.2486 lr=4.003e-04
+[01:43:18] E07 epoch 3 step 350/625 global=1600 loss=3.2317 lr=4.269e-04
+[01:44:39] E07 epoch 3 step 450/625 global=1700 loss=3.2206 lr=4.536e-04
+[01:46:01] E07 epoch 3 step 550/625 global=1800 loss=3.2228 lr=4.803e-04
+[01:47:03] E07 epoch 3 done loss=3.2192 wall=512.1s
+[01:47:24] E07 epoch 4 step 25/625 global=1900 loss=3.1096 lr=5.000e-04
+[01:48:47] E07 epoch 4 step 125/625 global=2000 loss=3.0988 lr=4.999e-04
+[01:50:09] E07 epoch 4 step 225/625 global=2100 loss=3.0911 lr=4.997e-04
+[01:51:32] E07 epoch 4 step 325/625 global=2200 loss=3.0795 lr=4.993e-04
+[01:52:55] E07 epoch 4 step 425/625 global=2300 loss=3.0628 lr=4.988e-04
+[01:54:18] E07 epoch 4 step 525/625 global=2400 loss=3.0558 lr=4.982e-04
+[01:55:41] E07 epoch 4 step 625/625 global=2500 loss=3.0601 lr=4.975e-04
+[01:55:41] E07 epoch 4 done loss=3.0601 wall=518.0s
+[01:57:03] E07 epoch 5 step 100/625 global=2600 loss=2.9414 lr=4.966e-04
+[01:58:25] E07 epoch 5 step 200/625 global=2700 loss=2.9323 lr=4.956e-04
+[01:59:47] E07 epoch 5 step 300/625 global=2800 loss=2.9247 lr=4.945e-04
+[02:01:09] E07 epoch 5 step 400/625 global=2900 loss=2.9333 lr=4.932e-04
+[02:02:31] E07 epoch 5 step 500/625 global=3000 loss=2.9207 lr=4.919e-04
+[02:03:54] E07 epoch 5 step 600/625 global=3100 loss=2.9273 lr=4.904e-04
+[02:04:14] E07 epoch 5 done loss=2.9324 wall=513.1s
+[02:05:16] E07 epoch 6 step 75/625 global=3200 loss=2.8037 lr=4.887e-04
+[02:06:38] E07 epoch 6 step 175/625 global=3300 loss=2.8069 lr=4.870e-04
+[02:08:00] E07 epoch 6 step 275/625 global=3400 loss=2.8001 lr=4.851e-04
+[02:09:22] E07 epoch 6 step 375/625 global=3500 loss=2.8212 lr=4.831e-04
+[02:10:44] E07 epoch 6 step 475/625 global=3600 loss=2.8285 lr=4.810e-04
+[02:12:06] E07 epoch 6 step 575/625 global=3700 loss=2.8319 lr=4.788e-04
+[02:12:47] E07 epoch 6 done loss=2.8303 wall=512.6s
+[02:13:28] E07 epoch 7 step 50/625 global=3800 loss=2.7441 lr=4.764e-04
+[02:14:46] E07 epoch 7 step 150/625 global=3900 loss=2.7430 lr=4.740e-04
+[02:16:04] E07 epoch 7 step 250/625 global=4000 loss=2.7408 lr=4.714e-04
+[02:17:23] E07 epoch 7 step 350/625 global=4100 loss=2.7736 lr=4.687e-04
+[02:18:42] E07 epoch 7 step 450/625 global=4200 loss=2.7965 lr=4.659e-04
+[02:20:00] E07 epoch 7 step 550/625 global=4300 loss=2.7913 lr=4.630e-04
+[02:21:00] E07 epoch 7 done loss=2.7751 wall=492.5s
+[02:21:21] E07 epoch 8 step 25/625 global=4400 loss=2.8810 lr=4.599e-04
+[02:22:42] E07 epoch 8 step 125/625 global=4500 loss=2.7627 lr=4.568e-04
+[02:24:05] E07 epoch 8 step 225/625 global=4600 loss=2.7274 lr=4.536e-04
+[02:25:27] E07 epoch 8 step 325/625 global=4700 loss=2.7056 lr=4.502e-04
+[02:26:49] E07 epoch 8 step 425/625 global=4800 loss=2.7014 lr=4.468e-04
+[02:28:11] E07 epoch 8 step 525/625 global=4900 loss=2.7092 lr=4.432e-04
+[02:29:34] E07 epoch 8 step 625/625 global=5000 loss=2.7132 lr=4.395e-04
+[02:29:34] E07 epoch 8 done loss=2.7132 wall=514.1s
+[02:30:56] E07 epoch 9 step 100/625 global=5100 loss=2.6767 lr=4.358e-04
+[02:32:19] E07 epoch 9 step 200/625 global=5200 loss=2.6725 lr=4.319e-04
+[02:33:41] E07 epoch 9 step 300/625 global=5300 loss=2.6647 lr=4.280e-04
+[02:35:04] E07 epoch 9 step 400/625 global=5400 loss=2.6822 lr=4.240e-04
+[02:36:26] E07 epoch 9 step 500/625 global=5500 loss=2.6596 lr=4.199e-04
+[02:37:49] E07 epoch 9 step 600/625 global=5600 loss=2.6608 lr=4.156e-04
+[02:38:09] E07 epoch 9 done loss=2.6594 wall=515.5s
+[02:39:10] E07 epoch 10 step 75/625 global=5700 loss=2.6316 lr=4.113e-04
+[02:40:29] E07 epoch 10 step 175/625 global=5800 loss=2.6052 lr=4.070e-04
+[02:41:47] E07 epoch 10 step 275/625 global=5900 loss=2.6155 lr=4.025e-04
+[02:43:06] E07 epoch 10 step 375/625 global=6000 loss=2.6241 lr=3.980e-04
+[02:44:24] E07 epoch 10 step 475/625 global=6100 loss=2.6226 lr=3.934e-04
+[02:45:43] E07 epoch 10 step 575/625 global=6200 loss=2.6143 lr=3.887e-04
+[02:46:22] E07 epoch 10 done loss=2.6153 wall=493.0s
+[02:47:03] E07 epoch 11 step 50/625 global=6300 loss=2.5069 lr=3.839e-04
+[02:48:24] E07 epoch 11 step 150/625 global=6400 loss=2.5255 lr=3.791e-04
+[02:49:45] E07 epoch 11 step 250/625 global=6500 loss=2.5408 lr=3.742e-04
+[02:51:07] E07 epoch 11 step 350/625 global=6600 loss=2.5622 lr=3.692e-04
+[02:52:30] E07 epoch 11 step 450/625 global=6700 loss=2.5681 lr=3.642e-04
+[02:53:52] E07 epoch 11 step 550/625 global=6800 loss=2.5673 lr=3.592e-04
+[02:54:53] E07 epoch 11 done loss=2.5668 wall=510.8s
+[02:55:14] E07 epoch 12 step 25/625 global=6900 loss=2.4023 lr=3.540e-04
+[02:56:35] E07 epoch 12 step 125/625 global=7000 loss=2.5002 lr=3.488e-04
+[02:57:57] E07 epoch 12 step 225/625 global=7100 loss=2.5094 lr=3.436e-04
+[02:59:19] E07 epoch 12 step 325/625 global=7200 loss=2.5048 lr=3.383e-04
+[03:00:41] E07 epoch 12 step 425/625 global=7300 loss=2.5143 lr=3.330e-04
+[03:02:03] E07 epoch 12 step 525/625 global=7400 loss=2.5154 lr=3.276e-04
+[03:03:24] E07 epoch 12 step 625/625 global=7500 loss=2.5112 lr=3.222e-04
+[03:03:24] E07 epoch 12 done loss=2.5112 wall=511.1s
+[03:04:47] E07 epoch 13 step 100/625 global=7600 loss=2.4685 lr=3.168e-04
+[03:06:10] E07 epoch 13 step 200/625 global=7700 loss=2.4562 lr=3.113e-04
+[03:07:33] E07 epoch 13 step 300/625 global=7800 loss=2.4457 lr=3.058e-04
+[03:08:56] E07 epoch 13 step 400/625 global=7900 loss=2.4553 lr=3.003e-04
+[03:10:19] E07 epoch 13 step 500/625 global=8000 loss=2.4545 lr=2.947e-04
+[03:11:42] E07 epoch 13 step 600/625 global=8100 loss=2.4578 lr=2.891e-04
+[03:12:02] E07 epoch 13 done loss=2.4615 wall=517.9s
+[03:13:04] E07 epoch 14 step 75/625 global=8200 loss=2.3824 lr=2.835e-04
+[03:14:26] E07 epoch 14 step 175/625 global=8300 loss=2.3836 lr=2.779e-04
+[03:15:47] E07 epoch 14 step 275/625 global=8400 loss=2.4021 lr=2.723e-04
+[03:17:09] E07 epoch 14 step 375/625 global=8500 loss=2.4052 lr=2.666e-04
+[03:18:32] E07 epoch 14 step 475/625 global=8600 loss=2.4129 lr=2.610e-04
+[03:19:54] E07 epoch 14 step 575/625 global=8700 loss=2.4144 lr=2.553e-04
+[03:20:35] E07 epoch 14 done loss=2.4166 wall=512.5s
+[03:21:16] E07 epoch 15 step 50/625 global=8800 loss=2.2802 lr=2.497e-04
+[03:22:38] E07 epoch 15 step 150/625 global=8900 loss=2.3115 lr=2.440e-04
+[03:24:00] E07 epoch 15 step 250/625 global=9000 loss=2.3440 lr=2.384e-04
+[03:25:22] E07 epoch 15 step 350/625 global=9100 loss=2.3684 lr=2.327e-04
+[03:26:44] E07 epoch 15 step 450/625 global=9200 loss=2.3649 lr=2.271e-04
+[03:28:06] E07 epoch 15 step 550/625 global=9300 loss=2.3696 lr=2.215e-04
+[03:29:07] E07 epoch 15 done loss=2.3693 wall=512.1s
+[03:29:27] E07 epoch 16 step 25/625 global=9400 loss=2.2615 lr=2.159e-04
+[03:30:47] E07 epoch 16 step 125/625 global=9500 loss=2.3175 lr=2.103e-04
+[03:32:09] E07 epoch 16 step 225/625 global=9600 loss=2.3088 lr=2.047e-04
+[03:33:31] E07 epoch 16 step 325/625 global=9700 loss=2.3069 lr=1.992e-04
+[03:34:52] E07 epoch 16 step 425/625 global=9800 loss=2.3117 lr=1.937e-04
+[03:36:14] E07 epoch 16 step 525/625 global=9900 loss=2.3101 lr=1.882e-04
+[03:37:36] E07 epoch 16 step 625/625 global=10000 loss=2.3197 lr=1.828e-04
+[03:37:36] E07 epoch 16 done loss=2.3197 wall=508.3s
+[03:38:58] E07 epoch 17 step 100/625 global=10100 loss=2.3121 lr=1.774e-04
+[03:40:20] E07 epoch 17 step 200/625 global=10200 loss=2.2617 lr=1.720e-04
+[03:41:42] E07 epoch 17 step 300/625 global=10300 loss=2.2578 lr=1.667e-04
+[03:43:04] E07 epoch 17 step 400/625 global=10400 loss=2.2805 lr=1.614e-04
+[03:44:26] E07 epoch 17 step 500/625 global=10500 loss=2.2775 lr=1.562e-04
+[03:45:48] E07 epoch 17 step 600/625 global=10600 loss=2.2746 lr=1.510e-04
+[03:46:09] E07 epoch 17 done loss=2.2732 wall=512.8s
+[03:47:09] E07 epoch 18 step 75/625 global=10700 loss=2.1739 lr=1.458e-04
+[03:48:28] E07 epoch 18 step 175/625 global=10800 loss=2.2154 lr=1.408e-04
+[03:49:46] E07 epoch 18 step 275/625 global=10900 loss=2.2293 lr=1.358e-04
+[03:51:04] E07 epoch 18 step 375/625 global=11000 loss=2.2353 lr=1.308e-04
+[03:52:23] E07 epoch 18 step 475/625 global=11100 loss=2.2194 lr=1.259e-04
+[03:53:41] E07 epoch 18 step 575/625 global=11200 loss=2.2239 lr=1.211e-04
+[03:54:21] E07 epoch 18 done loss=2.2257 wall=492.1s
+[03:55:02] E07 epoch 19 step 50/625 global=11300 loss=2.2087 lr=1.163e-04
+[03:56:20] E07 epoch 19 step 150/625 global=11400 loss=2.1877 lr=1.116e-04
+[03:57:39] E07 epoch 19 step 250/625 global=11500 loss=2.1749 lr=1.070e-04
+[03:58:57] E07 epoch 19 step 350/625 global=11600 loss=2.1720 lr=1.025e-04
+[04:00:15] E07 epoch 19 step 450/625 global=11700 loss=2.1908 lr=9.803e-05
+[04:01:34] E07 epoch 19 step 550/625 global=11800 loss=2.1888 lr=9.365e-05
+[04:02:33] E07 epoch 19 done loss=2.1820 wall=492.1s
+[04:02:54] E07 epoch 20 step 25/625 global=11900 loss=2.0929 lr=8.936e-05
+[04:04:17] E07 epoch 20 step 125/625 global=12000 loss=2.1650 lr=8.515e-05
+[04:05:39] E07 epoch 20 step 225/625 global=12100 loss=2.1646 lr=8.102e-05
+[04:07:02] E07 epoch 20 step 325/625 global=12200 loss=2.1490 lr=7.699e-05
+[04:08:25] E07 epoch 20 step 425/625 global=12300 loss=2.1493 lr=7.305e-05
+[04:09:49] E07 epoch 20 step 525/625 global=12400 loss=2.1492 lr=6.920e-05
+[04:11:13] E07 epoch 20 step 625/625 global=12500 loss=2.1438 lr=6.545e-05
+[04:11:13] E07 epoch 20 done loss=2.1438 wall=519.7s
+[04:12:35] E07 epoch 21 step 100/625 global=12600 loss=2.0768 lr=6.180e-05
+[04:13:58] E07 epoch 21 step 200/625 global=12700 loss=2.1014 lr=5.824e-05
+[04:15:20] E07 epoch 21 step 300/625 global=12800 loss=2.1205 lr=5.479e-05
+[04:16:43] E07 epoch 21 step 400/625 global=12900 loss=2.1203 lr=5.144e-05
+[04:18:06] E07 epoch 21 step 500/625 global=13000 loss=2.1087 lr=4.820e-05
+[04:19:29] E07 epoch 21 step 600/625 global=13100 loss=2.1085 lr=4.506e-05
+[04:27:28] E07 VAL epoch 21 S0=64.3757% planted=51.1147%
+[04:27:28] E07 epoch 21 done loss=2.1121 wall=975.1s
+[04:28:28] E07 epoch 22 step 75/625 global=13200 loss=2.1019 lr=4.203e-05
+[04:29:47] E07 epoch 22 step 175/625 global=13300 loss=2.0712 lr=3.911e-05
+[04:31:05] E07 epoch 22 step 275/625 global=13400 loss=2.0581 lr=3.630e-05
+[04:32:24] E07 epoch 22 step 375/625 global=13500 loss=2.0569 lr=3.360e-05
+[04:33:42] E07 epoch 22 step 475/625 global=13600 loss=2.0798 lr=3.102e-05
+[04:35:00] E07 epoch 22 step 575/625 global=13700 loss=2.0821 lr=2.856e-05
+[04:43:16] E07 VAL epoch 22 S0=65.3434% planted=52.0111%
+[04:43:16] E07 epoch 22 done loss=2.0851 wall=947.5s
+[04:43:57] E07 epoch 23 step 50/625 global=13800 loss=2.0411 lr=2.621e-05
+[04:45:15] E07 epoch 23 step 150/625 global=13900 loss=2.0721 lr=2.398e-05
+[04:46:33] E07 epoch 23 step 250/625 global=14000 loss=2.0615 lr=2.186e-05
+[04:47:52] E07 epoch 23 step 350/625 global=14100 loss=2.0547 lr=1.987e-05
+[04:49:10] E07 epoch 23 step 450/625 global=14200 loss=2.0566 lr=1.800e-05
+[04:50:29] E07 epoch 23 step 550/625 global=14300 loss=2.0586 lr=1.626e-05
+[04:59:10] E07 VAL epoch 23 S0=65.0926% planted=51.6873%
+[04:59:10] E07 epoch 23 done loss=2.0659 wall=954.7s
+[04:59:31] E07 epoch 24 step 25/625 global=14400 loss=2.0941 lr=1.463e-05
+[05:00:53] E07 epoch 24 step 125/625 global=14500 loss=2.0255 lr=1.313e-05
+[05:02:15] E07 epoch 24 step 225/625 global=14600 loss=2.0429 lr=1.176e-05
+[05:03:36] E07 epoch 24 step 325/625 global=14700 loss=2.0425 lr=1.051e-05
+[05:04:58] E07 epoch 24 step 425/625 global=14800 loss=2.0401 lr=9.384e-06
+[05:06:19] E07 epoch 24 step 525/625 global=14900 loss=2.0492 lr=8.388e-06
+[05:07:41] E07 epoch 24 step 625/625 global=15000 loss=2.0532 lr=7.519e-06
+[05:15:14] E07 VAL epoch 24 S0=64.7995% planted=50.7927%
+[05:15:14] E07 epoch 24 done loss=2.0532 wall=963.1s
+[05:16:34] E07 epoch 25 step 100/625 global=15100 loss=2.0894 lr=6.778e-06
+[05:17:52] E07 epoch 25 step 200/625 global=15200 loss=2.0686 lr=6.166e-06
+[05:19:11] E07 epoch 25 step 300/625 global=15300 loss=2.0518 lr=5.682e-06
+[05:20:29] E07 epoch 25 step 400/625 global=15400 loss=2.0484 lr=5.327e-06
+[05:21:47] E07 epoch 25 step 500/625 global=15500 loss=2.0509 lr=5.101e-06
+[05:23:06] E07 epoch 25 step 600/625 global=15600 loss=2.0451 lr=5.004e-06
+[05:31:02] E07 VAL epoch 25 S0=65.0433% planted=51.3021%
+[05:31:02] E07 epoch 25 done loss=2.0448 wall=948.7s
+[05:31:04] E07_DONE gate=GREEN selected_epoch=23 selected_s0=65.0926% slope=+0.0791 ep_s0={21: 64.3757, 22: 65.3434, 23: 65.0926, 24: 64.7995, 25: 65.0433}

@@ -1,0 +1,186 @@
+[13:06:44] START Cloud-JSD scale=20k seed=20261113 params={'trunk': 1969544, 'refinement': 0, 'total': 1969544, 'refinement_over_trunk': 0.0} train_len=20000 steps/ep=625 total_steps=15625 warmup=625
+[13:08:27] Cloud-JSD e1 step 100/625 g=100 loss=3.5073 lr=1.616e-04 ce_clean=1.9485 ce_cloud=1.9884 jsd=0.0115
+[13:10:09] Cloud-JSD e1 step 200/625 g=200 loss=3.3584 lr=3.216e-04 ce_clean=1.8151 ce_cloud=1.8556 jsd=0.0104
+[13:11:53] Cloud-JSD e1 step 300/625 g=300 loss=2.6476 lr=4.816e-04 ce_clean=1.7015 ce_cloud=1.7480 jsd=0.0109
+[13:13:40] Cloud-JSD e1 step 400/625 g=400 loss=2.1615 lr=6.416e-04 ce_clean=1.6064 ce_cloud=1.6555 jsd=0.0113
+[13:15:27] Cloud-JSD e1 step 500/625 g=500 loss=2.6010 lr=8.016e-04 ce_clean=1.5236 ce_cloud=1.5775 jsd=0.0122
+[13:17:13] Cloud-JSD e1 step 600/625 g=600 loss=2.1325 lr=9.616e-04 ce_clean=1.4502 ce_cloud=1.5081 jsd=0.0135
+[13:17:39] Cloud-JSD e1 done loss=2.9353 wall=654.5s
+[13:18:58] Cloud-JSD e2 step 75/625 g=700 loss=2.2111 lr=9.999e-04 ce_clean=1.0284 ce_cloud=1.1102 jsd=0.0211
+[13:20:42] Cloud-JSD e2 step 175/625 g=800 loss=1.6841 lr=9.997e-04 ce_clean=0.9968 ce_cloud=1.0776 jsd=0.0215
+[13:22:25] Cloud-JSD e2 step 275/625 g=900 loss=1.4843 lr=9.992e-04 ce_clean=0.9781 ce_cloud=1.0611 jsd=0.0221
+[13:24:08] Cloud-JSD e2 step 375/625 g=1000 loss=2.0730 lr=9.985e-04 ce_clean=0.9655 ce_cloud=1.0473 jsd=0.0219
+[13:25:50] Cloud-JSD e2 step 475/625 g=1100 loss=1.9421 lr=9.976e-04 ce_clean=0.9575 ce_cloud=1.0376 jsd=0.0216
+[13:27:32] Cloud-JSD e2 step 575/625 g=1200 loss=1.5656 lr=9.964e-04 ce_clean=0.9469 ce_cloud=1.0250 jsd=0.0213
+[13:28:24] Cloud-JSD e2 done loss=1.9860 wall=644.9s
+[13:29:15] Cloud-JSD e3 step 50/625 g=1300 loss=1.8366 lr=9.951e-04 ce_clean=0.8962 ce_cloud=0.9813 jsd=0.0222
+[13:30:58] Cloud-JSD e3 step 150/625 g=1400 loss=2.0008 lr=9.935e-04 ce_clean=0.8792 ce_cloud=0.9573 jsd=0.0224
+[13:32:40] Cloud-JSD e3 step 250/625 g=1500 loss=1.8117 lr=9.917e-04 ce_clean=0.8798 ce_cloud=0.9558 jsd=0.0221
+[13:34:21] Cloud-JSD e3 step 350/625 g=1600 loss=2.1025 lr=9.897e-04 ce_clean=0.8734 ce_cloud=0.9473 jsd=0.0215
+[13:36:02] Cloud-JSD e3 step 450/625 g=1700 loss=1.7347 lr=9.875e-04 ce_clean=0.8722 ce_cloud=0.9457 jsd=0.0212
+[13:37:44] Cloud-JSD e3 step 550/625 g=1800 loss=1.8283 lr=9.851e-04 ce_clean=0.8666 ce_cloud=0.9395 jsd=0.0210
+[13:39:00] Cloud-JSD e3 done loss=1.8239 wall=636.7s
+[13:39:27] Cloud-JSD e4 step 25/625 g=1900 loss=1.8349 lr=9.825e-04 ce_clean=0.8101 ce_cloud=0.8734 jsd=0.0188
+[13:41:08] Cloud-JSD e4 step 125/625 g=2000 loss=1.8409 lr=9.796e-04 ce_clean=0.8377 ce_cloud=0.9093 jsd=0.0204
+[13:42:50] Cloud-JSD e4 step 225/625 g=2100 loss=1.7624 lr=9.766e-04 ce_clean=0.8376 ce_cloud=0.9080 jsd=0.0202
+[13:44:31] Cloud-JSD e4 step 325/625 g=2200 loss=1.5093 lr=9.733e-04 ce_clean=0.8404 ce_cloud=0.9100 jsd=0.0201
+[13:46:12] Cloud-JSD e4 step 425/625 g=2300 loss=1.8874 lr=9.699e-04 ce_clean=0.8360 ce_cloud=0.9055 jsd=0.0201
+[13:47:54] Cloud-JSD e4 step 525/625 g=2400 loss=1.9122 lr=9.662e-04 ce_clean=0.8356 ce_cloud=0.9044 jsd=0.0201
+[13:49:35] Cloud-JSD e4 step 625/625 g=2500 loss=1.9428 lr=9.623e-04 ce_clean=0.8345 ce_cloud=0.9043 jsd=0.0202
+[13:49:35] Cloud-JSD e4 done loss=1.7590 wall=635.0s
+[13:51:18] Cloud-JSD e5 step 100/625 g=2600 loss=1.5844 lr=9.583e-04 ce_clean=0.7938 ce_cloud=0.8598 jsd=0.0191
+[13:52:59] Cloud-JSD e5 step 200/625 g=2700 loss=2.1850 lr=9.540e-04 ce_clean=0.8005 ce_cloud=0.8666 jsd=0.0191
+[13:54:41] Cloud-JSD e5 step 300/625 g=2800 loss=1.6958 lr=9.495e-04 ce_clean=0.8030 ce_cloud=0.8676 jsd=0.0190
+[13:56:22] Cloud-JSD e5 step 400/625 g=2900 loss=1.7904 lr=9.449e-04 ce_clean=0.8039 ce_cloud=0.8684 jsd=0.0190
+[13:58:04] Cloud-JSD e5 step 500/625 g=3000 loss=1.3662 lr=9.400e-04 ce_clean=0.8034 ce_cloud=0.8685 jsd=0.0191
+[13:59:45] Cloud-JSD e5 step 600/625 g=3100 loss=1.6130 lr=9.350e-04 ce_clean=0.8070 ce_cloud=0.8714 jsd=0.0191
+[14:00:09] Cloud-JSD e5 done loss=1.7022 wall=633.6s
+[14:01:26] Cloud-JSD e6 step 75/625 g=3200 loss=1.7277 lr=9.297e-04 ce_clean=0.7995 ce_cloud=0.8624 jsd=0.0194
+[14:03:07] Cloud-JSD e6 step 175/625 g=3300 loss=1.5750 lr=9.243e-04 ce_clean=0.8030 ce_cloud=0.8660 jsd=0.0192
+[14:04:48] Cloud-JSD e6 step 275/625 g=3400 loss=1.6552 lr=9.187e-04 ce_clean=0.7966 ce_cloud=0.8556 jsd=0.0186
+[14:06:29] Cloud-JSD e6 step 375/625 g=3500 loss=1.5265 lr=9.129e-04 ce_clean=0.7986 ce_cloud=0.8582 jsd=0.0186
+[14:08:10] Cloud-JSD e6 step 475/625 g=3600 loss=1.5969 lr=9.070e-04 ce_clean=0.7996 ce_cloud=0.8595 jsd=0.0187
+[14:09:51] Cloud-JSD e6 step 575/625 g=3700 loss=1.7406 lr=9.008e-04 ce_clean=0.8008 ce_cloud=0.8602 jsd=0.0185
+[14:10:41] Cloud-JSD e6 done loss=1.6792 wall=631.7s
+[14:11:32] Cloud-JSD e7 step 50/625 g=3800 loss=1.8117 lr=8.945e-04 ce_clean=0.8031 ce_cloud=0.8623 jsd=0.0185
+[14:13:14] Cloud-JSD e7 step 150/625 g=3900 loss=1.3652 lr=8.881e-04 ce_clean=0.7821 ce_cloud=0.8414 jsd=0.0182
+[14:14:55] Cloud-JSD e7 step 250/625 g=4000 loss=1.6079 lr=8.814e-04 ce_clean=0.7791 ce_cloud=0.8394 jsd=0.0179
+[14:16:36] Cloud-JSD e7 step 350/625 g=4100 loss=1.4781 lr=8.746e-04 ce_clean=0.7824 ce_cloud=0.8411 jsd=0.0177
+[14:18:18] Cloud-JSD e7 step 450/625 g=4200 loss=1.4876 lr=8.676e-04 ce_clean=0.7850 ce_cloud=0.8429 jsd=0.0175
+[14:19:59] Cloud-JSD e7 step 550/625 g=4300 loss=1.3061 lr=8.605e-04 ce_clean=0.7847 ce_cloud=0.8417 jsd=0.0174
+[14:21:15] Cloud-JSD e7 done loss=1.6421 wall=634.2s
+[14:21:42] Cloud-JSD e8 step 25/625 g=4400 loss=1.7184 lr=8.532e-04 ce_clean=0.8130 ce_cloud=0.8604 jsd=0.0178
+[14:23:22] Cloud-JSD e8 step 125/625 g=4500 loss=1.9446 lr=8.457e-04 ce_clean=0.7825 ce_cloud=0.8376 jsd=0.0181
+[14:25:03] Cloud-JSD e8 step 225/625 g=4600 loss=1.6157 lr=8.381e-04 ce_clean=0.7750 ce_cloud=0.8325 jsd=0.0181
+[14:26:44] Cloud-JSD e8 step 325/625 g=4700 loss=1.4365 lr=8.304e-04 ce_clean=0.7677 ce_cloud=0.8226 jsd=0.0175
+[14:28:25] Cloud-JSD e8 step 425/625 g=4800 loss=1.6775 lr=8.225e-04 ce_clean=0.7687 ce_cloud=0.8228 jsd=0.0176
+[14:30:05] Cloud-JSD e8 step 525/625 g=4900 loss=1.5893 lr=8.145e-04 ce_clean=0.7693 ce_cloud=0.8233 jsd=0.0174
+[14:31:46] Cloud-JSD e8 step 625/625 g=5000 loss=1.5524 lr=8.063e-04 ce_clean=0.7714 ce_cloud=0.8252 jsd=0.0172
+[14:31:46] Cloud-JSD e8 done loss=1.6138 wall=631.3s
+[14:33:28] Cloud-JSD e9 step 100/625 g=5100 loss=1.4031 lr=7.980e-04 ce_clean=0.7699 ce_cloud=0.8238 jsd=0.0165
+[14:35:09] Cloud-JSD e9 step 200/625 g=5200 loss=1.5637 lr=7.896e-04 ce_clean=0.7657 ce_cloud=0.8195 jsd=0.0166
+[14:36:50] Cloud-JSD e9 step 300/625 g=5300 loss=1.5942 lr=7.811e-04 ce_clean=0.7613 ce_cloud=0.8164 jsd=0.0164
+[14:38:30] Cloud-JSD e9 step 400/625 g=5400 loss=1.7094 lr=7.724e-04 ce_clean=0.7672 ce_cloud=0.8211 jsd=0.0165
+[14:40:11] Cloud-JSD e9 step 500/625 g=5500 loss=1.4705 lr=7.636e-04 ce_clean=0.7596 ce_cloud=0.8136 jsd=0.0164
+[14:41:52] Cloud-JSD e9 step 600/625 g=5600 loss=1.4600 lr=7.547e-04 ce_clean=0.7589 ce_cloud=0.8128 jsd=0.0163
+[14:42:16] Cloud-JSD e9 done loss=1.5895 wall=629.8s
+[14:43:33] Cloud-JSD e10 step 75/625 g=5700 loss=1.5337 lr=7.457e-04 ce_clean=0.7671 ce_cloud=0.8204 jsd=0.0166
+[14:45:14] Cloud-JSD e10 step 175/625 g=5800 loss=1.6777 lr=7.366e-04 ce_clean=0.7628 ce_cloud=0.8161 jsd=0.0163
+[14:46:54] Cloud-JSD e10 step 275/625 g=5900 loss=1.5531 lr=7.274e-04 ce_clean=0.7619 ce_cloud=0.8155 jsd=0.0165
+[14:48:35] Cloud-JSD e10 step 375/625 g=6000 loss=1.3465 lr=7.181e-04 ce_clean=0.7569 ce_cloud=0.8115 jsd=0.0163
+[14:50:16] Cloud-JSD e10 step 475/625 g=6100 loss=1.4473 lr=7.087e-04 ce_clean=0.7542 ce_cloud=0.8091 jsd=0.0164
+[14:51:56] Cloud-JSD e10 step 575/625 g=6200 loss=1.7791 lr=6.992e-04 ce_clean=0.7507 ce_cloud=0.8046 jsd=0.0162
+[14:52:46] Cloud-JSD e10 done loss=1.5715 wall=629.9s
+[14:53:38] Cloud-JSD e11 step 50/625 g=6300 loss=1.4848 lr=6.896e-04 ce_clean=0.7366 ce_cloud=0.7897 jsd=0.0157
+[14:55:18] Cloud-JSD e11 step 150/625 g=6400 loss=1.5273 lr=6.800e-04 ce_clean=0.7424 ce_cloud=0.7923 jsd=0.0157
+[14:57:00] Cloud-JSD e11 step 250/625 g=6500 loss=1.4353 lr=6.702e-04 ce_clean=0.7450 ce_cloud=0.7959 jsd=0.0158
+[14:58:40] Cloud-JSD e11 step 350/625 g=6600 loss=1.6045 lr=6.604e-04 ce_clean=0.7455 ce_cloud=0.7958 jsd=0.0155
+[15:00:21] Cloud-JSD e11 step 450/625 g=6700 loss=1.4432 lr=6.505e-04 ce_clean=0.7430 ce_cloud=0.7934 jsd=0.0156
+[15:02:03] Cloud-JSD e11 step 550/625 g=6800 loss=1.3118 lr=6.406e-04 ce_clean=0.7422 ce_cloud=0.7918 jsd=0.0155
+[15:03:19] Cloud-JSD e11 done loss=1.5491 wall=632.7s
+[15:03:45] Cloud-JSD e12 step 25/625 g=6900 loss=1.2957 lr=6.306e-04 ce_clean=0.7158 ce_cloud=0.7643 jsd=0.0150
+[15:05:25] Cloud-JSD e12 step 125/625 g=7000 loss=1.4253 lr=6.206e-04 ce_clean=0.7203 ce_cloud=0.7694 jsd=0.0148
+[15:07:06] Cloud-JSD e12 step 225/625 g=7100 loss=1.6031 lr=6.105e-04 ce_clean=0.7255 ce_cloud=0.7755 jsd=0.0151
+[15:08:46] Cloud-JSD e12 step 325/625 g=7200 loss=1.8170 lr=6.003e-04 ce_clean=0.7298 ce_cloud=0.7788 jsd=0.0151
+[15:10:26] Cloud-JSD e12 step 425/625 g=7300 loss=1.2429 lr=5.901e-04 ce_clean=0.7273 ce_cloud=0.7755 jsd=0.0150
+[15:12:07] Cloud-JSD e12 step 525/625 g=7400 loss=1.1845 lr=5.799e-04 ce_clean=0.7275 ce_cloud=0.7757 jsd=0.0151
+[15:13:47] Cloud-JSD e12 step 625/625 g=7500 loss=1.2785 lr=5.696e-04 ce_clean=0.7277 ce_cloud=0.7759 jsd=0.0151
+[15:13:47] Cloud-JSD e12 done loss=1.5187 wall=628.2s
+[15:15:29] Cloud-JSD e13 step 100/625 g=7600 loss=1.4596 lr=5.593e-04 ce_clean=0.7165 ce_cloud=0.7609 jsd=0.0146
+[15:17:10] Cloud-JSD e13 step 200/625 g=7700 loss=1.4946 lr=5.490e-04 ce_clean=0.7220 ce_cloud=0.7686 jsd=0.0147
+[15:18:50] Cloud-JSD e13 step 300/625 g=7800 loss=1.6845 lr=5.387e-04 ce_clean=0.7166 ce_cloud=0.7629 jsd=0.0146
+[15:20:32] Cloud-JSD e13 step 400/625 g=7900 loss=1.6781 lr=5.283e-04 ce_clean=0.7201 ce_cloud=0.7667 jsd=0.0146
+[15:22:13] Cloud-JSD e13 step 500/625 g=8000 loss=1.7404 lr=5.180e-04 ce_clean=0.7189 ce_cloud=0.7650 jsd=0.0146
+[15:23:54] Cloud-JSD e13 step 600/625 g=8100 loss=1.5998 lr=5.076e-04 ce_clean=0.7185 ce_cloud=0.7651 jsd=0.0146
+[15:24:19] Cloud-JSD e13 done loss=1.5004 wall=631.2s
+[15:25:35] Cloud-JSD e14 step 75/625 g=8200 loss=1.7714 lr=4.972e-04 ce_clean=0.7135 ce_cloud=0.7580 jsd=0.0141
+[15:27:16] Cloud-JSD e14 step 175/625 g=8300 loss=1.6715 lr=4.869e-04 ce_clean=0.7034 ce_cloud=0.7499 jsd=0.0145
+[15:28:56] Cloud-JSD e14 step 275/625 g=8400 loss=1.3940 lr=4.765e-04 ce_clean=0.7080 ce_cloud=0.7548 jsd=0.0145
+[15:30:36] Cloud-JSD e14 step 375/625 g=8500 loss=1.7046 lr=4.662e-04 ce_clean=0.7099 ce_cloud=0.7569 jsd=0.0143
+[15:32:18] Cloud-JSD e14 step 475/625 g=8600 loss=1.9384 lr=4.558e-04 ce_clean=0.7105 ce_cloud=0.7558 jsd=0.0142
+[15:33:58] Cloud-JSD e14 step 575/625 g=8700 loss=1.5691 lr=4.455e-04 ce_clean=0.7114 ce_cloud=0.7558 jsd=0.0141
+[15:34:49] Cloud-JSD e14 done loss=1.4814 wall=630.1s
+[15:35:40] Cloud-JSD e15 step 50/625 g=8800 loss=1.5910 lr=4.353e-04 ce_clean=0.6862 ce_cloud=0.7324 jsd=0.0143
+[15:37:21] Cloud-JSD e15 step 150/625 g=8900 loss=1.4553 lr=4.250e-04 ce_clean=0.6881 ce_cloud=0.7326 jsd=0.0137
+[15:39:01] Cloud-JSD e15 step 250/625 g=9000 loss=1.5214 lr=4.148e-04 ce_clean=0.6966 ce_cloud=0.7391 jsd=0.0137
+[15:40:42] Cloud-JSD e15 step 350/625 g=9100 loss=1.5294 lr=4.046e-04 ce_clean=0.7028 ce_cloud=0.7460 jsd=0.0137
+[15:42:23] Cloud-JSD e15 step 450/625 g=9200 loss=1.2940 lr=3.945e-04 ce_clean=0.7026 ce_cloud=0.7461 jsd=0.0138
+[15:44:04] Cloud-JSD e15 step 550/625 g=9300 loss=1.4202 lr=3.844e-04 ce_clean=0.7036 ce_cloud=0.7470 jsd=0.0138
+[15:45:19] Cloud-JSD e15 done loss=1.4629 wall=629.8s
+[15:45:45] Cloud-JSD e16 step 25/625 g=9400 loss=1.5804 lr=3.744e-04 ce_clean=0.6813 ce_cloud=0.7197 jsd=0.0137
+[15:47:26] Cloud-JSD e16 step 125/625 g=9500 loss=1.2128 lr=3.644e-04 ce_clean=0.6952 ce_cloud=0.7362 jsd=0.0134
+[15:49:06] Cloud-JSD e16 step 225/625 g=9600 loss=1.2067 lr=3.545e-04 ce_clean=0.6901 ce_cloud=0.7330 jsd=0.0132
+[15:50:47] Cloud-JSD e16 step 325/625 g=9700 loss=1.1599 lr=3.447e-04 ce_clean=0.6923 ce_cloud=0.7341 jsd=0.0131
+[15:52:28] Cloud-JSD e16 step 425/625 g=9800 loss=1.8270 lr=3.349e-04 ce_clean=0.6937 ce_cloud=0.7355 jsd=0.0133
+[15:54:08] Cloud-JSD e16 step 525/625 g=9900 loss=1.4708 lr=3.252e-04 ce_clean=0.6927 ce_cloud=0.7350 jsd=0.0133
+[15:55:49] Cloud-JSD e16 step 625/625 g=10000 loss=1.2688 lr=3.156e-04 ce_clean=0.6950 ce_cloud=0.7380 jsd=0.0135
+[15:55:49] Cloud-JSD e16 done loss=1.4465 wall=630.2s
+[15:57:30] Cloud-JSD e17 step 100/625 g=10100 loss=1.2952 lr=3.060e-04 ce_clean=0.6934 ce_cloud=0.7375 jsd=0.0140
+[15:59:10] Cloud-JSD e17 step 200/625 g=10200 loss=1.5954 lr=2.966e-04 ce_clean=0.6866 ce_cloud=0.7266 jsd=0.0134
+[16:00:51] Cloud-JSD e17 step 300/625 g=10300 loss=1.1393 lr=2.872e-04 ce_clean=0.6892 ce_cloud=0.7290 jsd=0.0133
+[16:02:31] Cloud-JSD e17 step 400/625 g=10400 loss=1.5093 lr=2.780e-04 ce_clean=0.6945 ce_cloud=0.7346 jsd=0.0135
+[16:04:12] Cloud-JSD e17 step 500/625 g=10500 loss=1.1165 lr=2.688e-04 ce_clean=0.6905 ce_cloud=0.7301 jsd=0.0133
+[16:05:53] Cloud-JSD e17 step 600/625 g=10600 loss=1.9660 lr=2.597e-04 ce_clean=0.6881 ce_cloud=0.7281 jsd=0.0133
+[16:06:19] Cloud-JSD e17 done loss=1.4284 wall=629.7s
+[16:07:35] Cloud-JSD e18 step 75/625 g=10700 loss=1.3168 lr=2.508e-04 ce_clean=0.6563 ce_cloud=0.6948 jsd=0.0125
+[16:09:15] Cloud-JSD e18 step 175/625 g=10800 loss=1.3808 lr=2.420e-04 ce_clean=0.6813 ce_cloud=0.7196 jsd=0.0127
+[16:10:56] Cloud-JSD e18 step 275/625 g=10900 loss=1.6501 lr=2.332e-04 ce_clean=0.6835 ce_cloud=0.7211 jsd=0.0128
+[16:12:36] Cloud-JSD e18 step 375/625 g=11000 loss=1.4985 lr=2.246e-04 ce_clean=0.6827 ce_cloud=0.7195 jsd=0.0128
+[16:14:17] Cloud-JSD e18 step 475/625 g=11100 loss=1.1584 lr=2.161e-04 ce_clean=0.6769 ce_cloud=0.7142 jsd=0.0127
+[16:15:57] Cloud-JSD e18 step 575/625 g=11200 loss=1.2861 lr=2.078e-04 ce_clean=0.6767 ce_cloud=0.7144 jsd=0.0128
+[16:16:47] Cloud-JSD e18 done loss=1.4047 wall=628.6s
+[16:17:38] Cloud-JSD e19 step 50/625 g=11300 loss=1.2151 lr=1.996e-04 ce_clean=0.6859 ce_cloud=0.7245 jsd=0.0123
+[16:19:19] Cloud-JSD e19 step 150/625 g=11400 loss=1.5476 lr=1.915e-04 ce_clean=0.6787 ce_cloud=0.7179 jsd=0.0122
+[16:21:00] Cloud-JSD e19 step 250/625 g=11500 loss=1.4310 lr=1.835e-04 ce_clean=0.6756 ce_cloud=0.7135 jsd=0.0124
+[16:22:41] Cloud-JSD e19 step 350/625 g=11600 loss=1.2228 lr=1.757e-04 ce_clean=0.6703 ce_cloud=0.7091 jsd=0.0124
+[16:24:22] Cloud-JSD e19 step 450/625 g=11700 loss=1.3330 lr=1.680e-04 ce_clean=0.6746 ce_cloud=0.7135 jsd=0.0126
+[16:26:03] Cloud-JSD e19 step 550/625 g=11800 loss=1.3789 lr=1.605e-04 ce_clean=0.6738 ce_cloud=0.7114 jsd=0.0125
+[16:27:18] Cloud-JSD e19 done loss=1.3964 wall=630.9s
+[16:27:45] Cloud-JSD e20 step 25/625 g=11900 loss=1.0159 lr=1.532e-04 ce_clean=0.6567 ce_cloud=0.6904 jsd=0.0127
+[16:29:25] Cloud-JSD e20 step 125/625 g=12000 loss=1.3844 lr=1.459e-04 ce_clean=0.6703 ce_cloud=0.7025 jsd=0.0126
+[16:31:05] Cloud-JSD e20 step 225/625 g=12100 loss=2.2591 lr=1.389e-04 ce_clean=0.6722 ce_cloud=0.7073 jsd=0.0124
+[16:32:46] Cloud-JSD e20 step 325/625 g=12200 loss=1.6927 lr=1.320e-04 ce_clean=0.6709 ce_cloud=0.7081 jsd=0.0126
+[16:34:27] Cloud-JSD e20 step 425/625 g=12300 loss=1.2851 lr=1.253e-04 ce_clean=0.6692 ce_cloud=0.7065 jsd=0.0126
+[16:36:07] Cloud-JSD e20 step 525/625 g=12400 loss=1.3726 lr=1.187e-04 ce_clean=0.6703 ce_cloud=0.7076 jsd=0.0126
+[16:37:47] Cloud-JSD e20 step 625/625 g=12500 loss=1.3455 lr=1.123e-04 ce_clean=0.6677 ce_cloud=0.7052 jsd=0.0125
+[16:37:48] Cloud-JSD e20 done loss=1.3854 wall=629.3s
+[16:39:29] Cloud-JSD e21 step 100/625 g=12600 loss=1.3605 lr=1.061e-04 ce_clean=0.6474 ce_cloud=0.6852 jsd=0.0120
+[16:41:10] Cloud-JSD e21 step 200/625 g=12700 loss=1.5832 lr=1.000e-04 ce_clean=0.6591 ce_cloud=0.6975 jsd=0.0122
+[16:42:50] Cloud-JSD e21 step 300/625 g=12800 loss=1.2477 lr=9.414e-05 ce_clean=0.6670 ce_cloud=0.7050 jsd=0.0123
+[16:44:31] Cloud-JSD e21 step 400/625 g=12900 loss=1.5594 lr=8.845e-05 ce_clean=0.6682 ce_cloud=0.7060 jsd=0.0124
+[16:46:11] Cloud-JSD e21 step 500/625 g=13000 loss=1.4857 lr=8.294e-05 ce_clean=0.6659 ce_cloud=0.7026 jsd=0.0123
+[16:47:52] Cloud-JSD e21 step 600/625 g=13100 loss=1.2835 lr=7.762e-05 ce_clean=0.6648 ce_cloud=0.7011 jsd=0.0123
+[16:48:17] Cloud-JSD e21 done loss=1.3790 wall=629.5s
+[16:49:34] Cloud-JSD e22 step 75/625 g=13200 loss=1.5267 lr=7.248e-05 ce_clean=0.6751 ce_cloud=0.7146 jsd=0.0127
+[16:51:15] Cloud-JSD e22 step 175/625 g=13300 loss=1.4085 lr=6.754e-05 ce_clean=0.6593 ce_cloud=0.6981 jsd=0.0123
+[16:52:55] Cloud-JSD e22 step 275/625 g=13400 loss=1.4409 lr=6.278e-05 ce_clean=0.6551 ce_cloud=0.6932 jsd=0.0121
+[16:54:35] Cloud-JSD e22 step 375/625 g=13500 loss=1.2584 lr=5.822e-05 ce_clean=0.6539 ce_cloud=0.6913 jsd=0.0121
+[16:56:15] Cloud-JSD e22 step 475/625 g=13600 loss=1.4131 lr=5.386e-05 ce_clean=0.6588 ce_cloud=0.6959 jsd=0.0121
+[16:57:56] Cloud-JSD e22 step 575/625 g=13700 loss=1.6104 lr=4.969e-05 ce_clean=0.6602 ce_cloud=0.6966 jsd=0.0122
+[16:58:46] Cloud-JSD e22 done loss=1.3696 wall=628.9s
+[16:59:37] Cloud-JSD e23 step 50/625 g=13800 loss=1.1345 lr=4.572e-05 ce_clean=0.6487 ce_cloud=0.6929 jsd=0.0125
+[17:01:18] Cloud-JSD e23 step 150/625 g=13900 loss=1.6532 lr=4.196e-05 ce_clean=0.6529 ce_cloud=0.6911 jsd=0.0120
+[17:02:59] Cloud-JSD e23 step 250/625 g=14000 loss=1.0519 lr=3.839e-05 ce_clean=0.6541 ce_cloud=0.6922 jsd=0.0119
+[17:04:39] Cloud-JSD e23 step 350/625 g=14100 loss=1.5285 lr=3.503e-05 ce_clean=0.6540 ce_cloud=0.6918 jsd=0.0119
+[17:06:21] Cloud-JSD e23 step 450/625 g=14200 loss=1.5588 lr=3.188e-05 ce_clean=0.6543 ce_cloud=0.6913 jsd=0.0120
+[17:08:02] Cloud-JSD e23 step 550/625 g=14300 loss=1.1469 lr=2.894e-05 ce_clean=0.6560 ce_cloud=0.6921 jsd=0.0119
+[17:16:39] Cloud-JSD e23 VAL19661 S0=61.1423% planted=38.8807%
+[17:16:39] Cloud-JSD e23 done loss=1.3618 wall=1072.7s
+[17:17:05] Cloud-JSD e24 step 25/625 g=14400 loss=1.2780 lr=2.620e-05 ce_clean=0.6539 ce_cloud=0.6900 jsd=0.0118
+[17:18:45] Cloud-JSD e24 step 125/625 g=14500 loss=1.2530 lr=2.368e-05 ce_clean=0.6497 ce_cloud=0.6833 jsd=0.0117
+[17:20:26] Cloud-JSD e24 step 225/625 g=14600 loss=1.1836 lr=2.136e-05 ce_clean=0.6534 ce_cloud=0.6875 jsd=0.0117
+[17:22:06] Cloud-JSD e24 step 325/625 g=14700 loss=1.6192 lr=1.926e-05 ce_clean=0.6555 ce_cloud=0.6909 jsd=0.0118
+[17:23:46] Cloud-JSD e24 step 425/625 g=14800 loss=1.2978 lr=1.737e-05 ce_clean=0.6504 ce_cloud=0.6858 jsd=0.0118
+[17:25:26] Cloud-JSD e24 step 525/625 g=14900 loss=1.1949 lr=1.570e-05 ce_clean=0.6527 ce_cloud=0.6881 jsd=0.0118
+[17:27:06] Cloud-JSD e24 step 625/625 g=15000 loss=1.4978 lr=1.423e-05 ce_clean=0.6542 ce_cloud=0.6892 jsd=0.0117
+[17:34:34] Cloud-JSD e24 VAL19661 S0=60.6796% planted=37.8520%
+[17:34:34] Cloud-JSD e24 done loss=1.3551 wall=1075.0s
+[17:36:16] Cloud-JSD e25 step 100/625 g=15100 loss=1.3325 lr=1.299e-05 ce_clean=0.6715 ce_cloud=0.7072 jsd=0.0121
+[17:37:56] Cloud-JSD e25 step 200/625 g=15200 loss=1.2391 lr=1.196e-05 ce_clean=0.6600 ce_cloud=0.6965 jsd=0.0119
+[17:39:37] Cloud-JSD e25 step 300/625 g=15300 loss=1.6276 lr=1.115e-05 ce_clean=0.6545 ce_cloud=0.6899 jsd=0.0118
+[17:41:17] Cloud-JSD e25 step 400/625 g=15400 loss=1.3207 lr=1.055e-05 ce_clean=0.6528 ce_cloud=0.6885 jsd=0.0118
+[17:42:57] Cloud-JSD e25 step 500/625 g=15500 loss=1.3369 lr=1.017e-05 ce_clean=0.6539 ce_cloud=0.6894 jsd=0.0118
+[17:44:38] Cloud-JSD e25 step 600/625 g=15600 loss=1.2645 lr=1.001e-05 ce_clean=0.6533 ce_cloud=0.6889 jsd=0.0117
+[17:52:28] Cloud-JSD e25 VAL19661 S0=60.7969% planted=37.5405%
+[17:52:28] Cloud-JSD e25 done loss=1.3530 wall=1074.4s
+[17:52:29] TRAIN_DONE Cloud-JSD scale=20k seed=20261113 selected_epoch=23 S0=61.1423% best_sha=392a7d86fa6dc69b2c7bf40540a038135f6aaedb1f9f23e3b6dd749790b31a6d elapsed=17144.4s

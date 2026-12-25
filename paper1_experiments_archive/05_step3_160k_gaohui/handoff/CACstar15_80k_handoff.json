@@ -1,0 +1,73 @@
+{
+  "model_id": "CACstar15",
+  "report_type": "stage1_80k_milestone",
+  "timestamp_utc": "2026-12-12T11:53:36Z",
+  "owner": "高辉侧执行 Agent (GPU-A, 184.73.81.241)",
+  "instruction": "01_Step3_160k_执行Agent任务指令书.md v5.3",
+  "stage1": {
+    "group": "CAC",
+    "seed": 20261115,
+    "planned_epochs": 25,
+    "steps_per_epoch": 5006,
+    "planned_steps": 125150,
+    "milestone": {
+      "name": "80k",
+      "epoch": 16,
+      "global_step": 80096,
+      "reached_utc": "2026-12-12T09:41:32Z",
+      "wall_seconds_to_milestone": 59414,
+      "sec_per_step_to_milestone": 0.7418,
+      "mean_loss": 0.7217,
+      "val2000_s0_pct": 69.8,
+      "val2000_miou_pct": 60.747
+    },
+    "at_40k": {
+      "epoch": 8,
+      "global_step": 40048,
+      "val2000_s0_pct": 65.702,
+      "val2000_miou_pct": 58.229
+    },
+    "delta_40k_to_80k_pp": 4.098,
+    "same_seed_A15": {
+      "40k_s0_pct": 65.464,
+      "80k_s0_pct": 70.397,
+      "delta_40k_pp": 0.238,
+      "delta_80k_pp": -0.597
+    },
+    "report_only_reference_v16": {
+      "40k_pct": 63.964,
+      "80k_pct": 68.897,
+      "margin_40k_pp": 1.738,
+      "margin_80k_pp": 0.903
+    },
+    "decision": "record_only_pass_continue_training",
+    "checkpoint_at_80k": "none (last.pt overwritten each epoch; epoch_25.pt and best.pt retained at completion)"
+  },
+  "provenance": {
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "monitor_val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "sampling": {
+      "coverage": "U(0.20, 0.65)",
+      "alpha_choices": [0.35, 0.6, 0.85],
+      "granularity": "per_sample",
+      "rand_cloud_v81": false
+    },
+    "clean_bn": true,
+    "cloud_ce_weight": 0.2,
+    "kl_weight": 1.0,
+    "batch_size": 32,
+    "precision": "float32"
+  },
+  "current_progress_at_report": {
+    "epoch": 19,
+    "global_step": 90200,
+    "pct": 72.1,
+    "eta_stage1_utc": "2026-12-12T19:00:00Z",
+    "eta_stage2_utc": "2026-12-12T23:40:00Z"
+  },
+  "split": "validation",
+  "official_test_accessed": false
+}

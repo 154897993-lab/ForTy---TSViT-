@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "checks": {
+    "A": {
+      "balance": {
+        "train_only_weight_mass": [
+          10126943.0,
+          4591818.0,
+          5337961.0,
+          16063708.0,
+          4248501.0,
+          3226858.0,
+          214334.0,
+          5120998.0
+        ],
+        "train_only_pixels": [
+          9348289,
+          4077418,
+          4604372,
+          13667138,
+          3140641,
+          2910533,
+          172917,
+          4219513
+        ],
+        "scales": [
+          0.7771563529968262,
+          1.1541314125061035,
+          1.0704339742660522,
+          0.617056131362915,
+          1.1998577117919922,
+          1.376758098602295,
+          3.0,
+          1.0928744077682495
+        ]
+      },
+      "bias": {
+        "zero_init_identity_exact": true,
+        "params": 8,
+        "max_abs_adjust_init": 0.0,
+        "backbone_grads": 0,
+        "head_grads": 1,
+        "unknown_weight_zero": true,
+        "tanh_bound_check": 0.75
+      },
+      "D2": {
+        "zero_init_identity_exact": true,
+        "params": 856,
+        "max_abs_adjust_init": 0.0,
+        "backbone_grads": 0,
+        "head_grads": 8,
+        "unknown_weight_zero": true,
+        "tanh_bound_check": 0.75
+      }
+    },
+    "B": {
+      "balance": {
+        "train_only_weight_mass": [
+          10126943.0,
+          4591818.0,
+          5337961.0,
+          16063708.0,
+          4248501.0,
+          3226858.0,
+          214334.0,
+          5120998.0
+        ],
+        "train_only_pixels": [
+          9348289,
+          4077418,
+          4604372,
+          13667138,
+          3140641,
+          2910533,
+          172917,
+          4219513
+        ],
+        "scales": [
+          0.7771563529968262,
+          1.1541314125061035,
+          1.0704339742660522,
+          0.617056131362915,
+          1.1998577117919922,
+          1.376758098602295,
+          3.0,
+          1.0928744077682495
+        ]
+      },
+      "bias": {
+        "zero_init_identity_exact": true,
+        "params": 8,
+        "max_abs_adjust_init": 0.0,
+        "backbone_grads": 0,
+        "head_grads": 1,
+        "unknown_weight_zero": true,
+        "tanh_bound_check": 0.75
+      },
+      "D2": {
+        "zero_init_identity_exact": true,
+        "params": 856,
+        "max_abs_adjust_init": 0.0,
+        "backbone_grads": 0,
+        "head_grads": 8,
+        "unknown_weight_zero": true,
+        "tanh_bound_check": 0.75
+      }
+    }
+  },
+  "official_test_accessed": false,
+  "plan_sha256": "d8eed8482ba78ef955e28d3dc539843558d975bb2b17cd31b466b64cf7ba12d8",
+  "runner_sha256": "fef8c7bedc1bcc34a0fdcf469853a790e954b4e1eaf454611f8137b5b956ba81"
+}

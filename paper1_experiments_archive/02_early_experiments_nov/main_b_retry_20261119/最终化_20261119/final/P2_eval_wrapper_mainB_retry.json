@@ -1,0 +1,140 @@
+{
+  "version": "P2_PROVISIONAL_EVAL_WRAPPER_20261118",
+  "status": "FINALIZED_AWAITING_JOINT_ACK_AND_G1_G8_PRECHECK",
+  "frozen": true,
+  "P2_allowed": true,
+  "official_test_allowed": false,
+  "scope": "P2_PRE3000_MAINB_RETRY_20261119_V1",
+  "stage": "p2_pre3000_mainB_retry_20261119_v1",
+  "evaluator_version": "ruan-fixed-eval-v2.1-20261117",
+  "evaluator_source_root": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator",
+  "evaluator_sources": {
+    "common.py": "64e6c06fe2d07eb2dc6b22d7833d163079d0b3d73b2743b5da4d16732d1e6516",
+    "contracts_v2.py": "b1d81d0ec3cc697f72bf00406561bc6baf1921d63914d5f9304f3e923c16b557",
+    "evaluate_v2.py": "c2d53928714f9289ddcea1cfe58ac5f41cf5bc5707c73f117b1556fbfbc0753a",
+    "metrics_v2.py": "9ee55a3441837f02c0d06e9d3925a321c7c8e586c3507ca2a1d4d2ac9d71ae1b",
+    "paired_v2.py": "63bc6eb94f45676cf64658b6910f6b304fbe3be5e226ba4992b695a1b71a33bf",
+    "scenes_v2.py": "4f7f3a64d31ad4027cebb873665ccc5095019922ba9e577b56738e4287896136",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+    "vendor/forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e"
+  },
+  "data": {
+    "manifest": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/inputs/atomic10_candidate_manifest_3500_FOR_REVIEW.csv",
+    "manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+    "counts": {
+      "train": 3000,
+      "validation": 500,
+      "test": null
+    }
+  },
+  "eval_manifest": {
+    "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/eval_manifest.csv",
+    "sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+    "rows": 2000,
+    "unique_validation_ids": 500
+  },
+  "derived_manifest": {
+    "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/derived_manifest.csv",
+    "sha256": "5247b58c4d1f7d4655daa87ff93e50eaf6de98b025c49ec34c2b01f8691994eb",
+    "rows": 7000
+  },
+  "scene_manifests": {
+    "manifest_S0.csv": {
+      "sha256": "9907f20caf03f32741bcd16a86b883d5c32bf111a917d1fad35a7c56b2923a4a",
+      "rows": 500
+    },
+    "manifest_S1.csv": {
+      "sha256": "6d90c1cdee09ea3ac6f8fa04f7b436386489add8949d151cfe15dc156c819b50",
+      "rows": 500
+    },
+    "paired_manifest_S2.csv": {
+      "sha256": "06c5fa0abbd8eb40e453593c899a30d4c9ffc3873029cae1da1290a79c8a0576",
+      "rows": 500
+    },
+    "paired_manifest_S3.csv": {
+      "sha256": "026544e4fee5ee41c7d5c5b5cfaed2814b7c6fd0199cb7cdc00328e59561ea25",
+      "rows": 500
+    }
+  },
+  "independent_audit_sha256": "57a8885eb8b80c0aa45498d8b198f91f6ced4a17895d65db30ac1b0a5c1a74ce",
+  "region_manifest_sha256": "8ed1b09379d9145cc7ef4eef436b5cb8f92910fecf94aa2df65163ea35fef757",
+  "rules": {
+    "strict_metric": "coverage 0.70 heavy; fixed scene list",
+    "intensity_grid": "three levels at fixed coverage 0.4",
+    "coverage_grid": "0.2/0.4/0.7 at fixed medium intensity",
+    "region_layers": [
+      "cloud_union",
+      "noncloud"
+    ],
+    "boundary": "4-neighbor valid GT transition; 3x3 square dilation twice; exclude unknown neighborhood",
+    "na_policy": "zero GT support -> per-class null; macro over support>0 with valid_classes; forest macro null if any of natural/planted/tree_crops missing; planted_f1 null if planted support 0",
+    "units": "0-1 ratio internally; percentage points for reporting/thresholds; paired differences computed in ratio then multiplied by 100",
+    "statistics": "per-seed values; paired differences; mean; sample standard deviation ddof=1; no deletion of adverse seeds",
+    "retry_gate_43": {
+      "reference": 43,
+      "metric": "forest_macro_f1",
+      "region": "whole",
+      "comparison": "new_B_ind_minus_archived_A",
+      "seeds": [
+        20261113,
+        20261114,
+        20261115
+      ],
+      "units": "percentage_points",
+      "minimum_mean_pp": {
+        "S0": -1,
+        "S1": 2,
+        "S2": 2,
+        "S3": 2
+      },
+      "require_all_strictly_positive": {
+        "S0": false,
+        "S1": true,
+        "S2": true,
+        "S3": true
+      },
+      "missing_or_na": "NO_PASS",
+      "rounding_before_decision": false,
+      "on_retry_failure": "NO_THIRD_ROUND_SHRINK_CLAIMS_OR_STOP_EXPANSION"
+    }
+  },
+  "note": "主B重试训练血缘包装器最终版；43号批准方案/规则/预算，签署与预检完成后方可训练。",
+  "authorization": {
+    "leader_written_approval_ref": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md",
+      "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+      "date": "2026-11-19",
+      "scope": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE"
+    },
+    "joint_confirmation_ref": null,
+    "signed": false,
+    "status": "FINALIZED_AWAITING_JOINT_ACK_AND_G1_G8_PRECHECK",
+    "P2_allowed_compatibility_note": "最终文件 P2_allowed=true 仅为 read_contract 兼容标志，不表示首轮 P2 完整、正式有效或授权开跑。",
+    "joint_confirmation_path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/joint_ack_SIGNED.json",
+    "joint_confirmation_sha256": null,
+    "signature_status": "FINALIZED_AWAITING_JOINT_ACK",
+    "signature_binding_note": "The ack binds the exact SHA256 of this file. The ack hash is intentionally not embedded here to avoid a cyclic hash dependency; deployment requires joint_ack_SIGNED.json in the same directory."
+  },
+  "revision": "P2_PRE3000_MAINB_RETRY_20261119_V1",
+  "execution_allowed": true,
+  "finalization": {
+    "prepared_by": "高辉侧",
+    "prepared_at": "2026-11-19T23:54:37+08:00",
+    "order_reference": "43_主B开发重试组长批复_20261119.md §三.1",
+    "source_review_protocol": "pre3000_protocol_mainB_retry_30pct_REVIEW.json",
+    "source_review_protocol_sha256": "5003737686f8c07bcdfba127ae8940dfd990c663a513206a4bb33256b786b3a5",
+    "source_review_wrapper": "P2_eval_wrapper_mainB_retry_REVIEW.json",
+    "source_review_wrapper_sha256": "14bef6c34aba1b445394dfbd46198d69f888fdc65809b7c4d88bca88baa31cf9",
+    "not_a_signature": true,
+    "next_step": "Fill joint_ack_TO_SIGN.json with both parties' real consent texts and timestamps; sign_ack.py writes joint_ack_SIGNED.json; then finalize_contracts.py.",
+    "do_not_deploy_until_signed": true
+  },
+  "finalization_notes": [
+    "39号§六.3的“三种子同向”按43号§二.2解释为仅适用于S1/S2/S3；S0只判三种子均值≥−1，不要求同向。",
+    "43号§三.2引用的06号哈希ee8bb3a5…对应修订前v1；43号§三.6要求修正06号措辞后，v2 06号为244a847b…；参数值与方案未变，参数表内容以v2 06号为准。",
+    "43号§三.6的措辞“300,000个样本-轮次（3,000×100）”已落入06号。",
+    "P/W不内嵌joint_ack哈希，以避免“ack绑定P/W、P/W又绑定ack”的循环哈希；joint_ack以P/W的精确字节哈希绑定二者，两份最终评估合同再绑定ack哈希。",
+    "P/W中的authorization.signed保持false是时间顺序事实：定稿时尚未签署；签署由joint_ack_SIGNED.json记录，合同签署状态为true。"
+  ]
+}

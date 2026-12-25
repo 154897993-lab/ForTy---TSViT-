@@ -1,0 +1,65 @@
+{
+  "created_at": "2026-11-20T01:46:39+08:00",
+  "remote_dir": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1",
+  "training_root": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3",
+  "rehearsal": false,
+  "signature_status": "SIGNED_BY_BOTH_PARTIES",
+  "contracts": {
+    "protocol": {
+      "file": "pre3000_protocol_mainB_retry_30pct.json",
+      "sha256": "0df6fdce67a1d9ee561c94eb3f62a5186c211d926dc8b1d67593bd2966439a81"
+    },
+    "wrapper": {
+      "file": "P2_eval_wrapper_mainB_retry.json",
+      "sha256": "ca4ef525b4841ca146b1de76d223a6a7ef3544685fa8d36b8d8bbaa50bd809f6"
+    },
+    "ack": {
+      "file": "joint_ack_SIGNED.json",
+      "sha256": "efe8c449e5563ad40cff42ad749f512fca30511af1b81faaa2a629a0751dc00c"
+    },
+    "main_contract": {
+      "file": "P2_eval_contract_mainB_retry_v3.json",
+      "sha256": "eb1b964d1bdcd6f362209b3e64739b0f8c39cff15398bd7a95623b3df5fe2a6f"
+    },
+    "derived_contract": {
+      "file": "P2_derived_contract_mainB_retry_v3.json",
+      "sha256": "6add2f55e600b5044df05606948b622f027eeed18d2d04892edd288321107f08"
+    }
+  },
+  "evidence": {
+    "leader_43": {
+      "file": "43_主B开发重试组长批复_20261119.md",
+      "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0"
+    },
+    "diagnosis_39": {
+      "file": "39_主B干净场景退化诊断与重试建议_20261119.md",
+      "sha256": "599c6c624cdf8c16285478b2feb307a67efc8f20be423b46f5f56a51a6f71516"
+    }
+  },
+  "code": {
+    "common.py": "64e6c06fe2d07eb2dc6b22d7833d163079d0b3d73b2743b5da4d16732d1e6516",
+    "contracts_v2.py": "1c251b62836427957b3e757018b22ceef53badce460cfa55fbc4e6b36385443a",
+    "evaluate_v2.py": "c2d53928714f9289ddcea1cfe58ac5f41cf5bc5707c73f117b1556fbfbc0753a",
+    "metrics_v2.py": "9ee55a3441837f02c0d06e9d3925a321c7c8e586c3507ca2a1d4d2ac9d71ae1b",
+    "paired_v2.py": "63bc6eb94f45676cf64658b6910f6b304fbe3be5e226ba4992b695a1b71a33bf",
+    "scenes_v2.py": "4f7f3a64d31ad4027cebb873665ccc5095019922ba9e577b56738e4287896136",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+    "vendor/forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+    "evaluate_derived_shared_p2.py": "0ad48d68f0bf415b61b12bd43f5ab25ec3a567361bed147067b352646d981044"
+  },
+  "launch": {
+    "script": "run_mainB_retry.sh",
+    "groups": [
+      "B_ind"
+    ],
+    "seeds": [
+      20261113,
+      20261114,
+      20261115
+    ],
+    "device": "cuda",
+    "output_root": "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train"
+  },
+  "gate": "Do not deploy or train before both signatures, read_contract, G1-G8 and launch receipt."
+}

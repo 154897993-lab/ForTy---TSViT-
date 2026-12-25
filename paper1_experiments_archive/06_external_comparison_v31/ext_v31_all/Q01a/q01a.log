@@ -1,0 +1,7 @@
+[Q01a] patch4 samples/s= 15.339094370138167
+[Q01a] patch8 samples/s= 29.941690107436358
+[Q01a dualbn] step 50/200 loss=3.81236
+[Q01a dualbn] step 100/200 loss=3.50360
+[Q01a dualbn] step 150/200 loss=3.46101
+[Q01a dualbn] step 200/200 loss=3.35725
+{"ok": true, "gate": "YELLOW_FALLBACK_PATCH8"}

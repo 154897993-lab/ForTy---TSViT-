@@ -1,0 +1,372 @@
+{
+  "checks": [
+    {
+      "id": "G4.read_contract.main",
+      "status": "PASS",
+      "detail": "sha=7b770ac9ecbb2233… rows=3500 scope=P2_PRE3000_CAC_20261120_V1_VALIDATION_MAIN",
+      "expected": null
+    },
+    {
+      "id": "G4.read_contract.derived",
+      "status": "PASS",
+      "detail": "sha=bf1b45858539111a… rows=3500 scope=P2_PRE3000_CAC_20261120_V1_VALIDATION_DERIVED",
+      "expected": null
+    },
+    {
+      "id": "G2.load_protocol",
+      "status": "PASS",
+      "detail": "fingerprint=4682d2e643bff291…",
+      "expected": null
+    },
+    {
+      "id": "G2.delivery.wrapper",
+      "status": "PASS",
+      "detail": "f538394303b21acc… vs f538394303b21acc…",
+      "expected": null
+    },
+    {
+      "id": "G2.delivery.eval_manifest",
+      "status": "PASS",
+      "detail": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+      "expected": null
+    },
+    {
+      "id": "G2.delivery.engine",
+      "status": "PASS",
+      "detail": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+      "expected": null
+    },
+    {
+      "id": "G2.delivery.training_cloud",
+      "status": "PASS",
+      "detail": "6214cb52a8d1be82e84d3a7f8221cc6a066d11f2039eb8c8c4647baa15d9763e",
+      "expected": null
+    },
+    {
+      "id": "G1.data_manifest",
+      "status": "PASS",
+      "detail": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+      "expected": null
+    },
+    {
+      "id": "G1.data_index",
+      "status": "PASS",
+      "detail": "723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a",
+      "expected": null
+    },
+    {
+      "id": "G2.lineage_location",
+      "status": "PASS",
+      "detail": "outside: []",
+      "expected": "all in contract dir"
+    },
+    {
+      "id": "G2.runtime_configs.all_cac",
+      "status": "PASS",
+      "detail": "{'A': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'D': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_ind': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_ind_D': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_ovl': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_ovl_D': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'G': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'B_mul': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json', 'CAC': '/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json'}",
+      "expected": null
+    },
+    {
+      "id": "G2.cloud_probability",
+      "status": "PASS",
+      "detail": 1.0,
+      "expected": 1.0
+    },
+    {
+      "id": "G2.cac_values",
+      "status": "PASS",
+      "detail": "alpha=1.0 lambda=1.0 T=1.0",
+      "expected": null
+    },
+    {
+      "id": "G2.cac_mask",
+      "status": "PASS",
+      "detail": "valid_label_mask_shared_with_both_segmentation_terms / audit_only_skip_backward_optimizer_bn",
+      "expected": null
+    },
+    {
+      "id": "G2.cac_forward_order",
+      "status": "PASS",
+      "detail": "['clean', 'cloud']",
+      "expected": null
+    },
+    {
+      "id": "G2.cac_value_status",
+      "status": "PASS",
+      "detail": "LOCKED_BY_SIGN_PRE_MAGNITUDE_CHECK",
+      "expected": null
+    },
+    {
+      "id": "G2.training_betas",
+      "status": "PASS",
+      "detail": [
+        0.9,
+        0.9999
+      ],
+      "expected": null
+    },
+    {
+      "id": "G2.official_test_sealed",
+      "status": "PASS",
+      "detail": "SEALED",
+      "expected": null
+    },
+    {
+      "id": "G2.cac_source_present",
+      "status": "PASS",
+      "detail": "798df33ad323b3097a4fa143340680cea4a22f6d974db7e577727c3edc6a80cb",
+      "expected": null
+    },
+    {
+      "id": "G4.A1.synthetic_legal",
+      "status": "PASS",
+      "detail": "accepted CAC/20261113",
+      "expected": null
+    },
+    {
+      "id": "G4.A2.old_B50_rejected",
+      "status": "PASS",
+      "detail": "rejected: Group/seed outside frozen CAC matrix",
+      "expected": null
+    },
+    {
+      "id": "G4.A2.old_B30_rejected",
+      "status": "PASS",
+      "detail": "rejected: Group/seed outside frozen CAC matrix",
+      "expected": null
+    },
+    {
+      "id": "G4.A3.out_of_scope_seed",
+      "status": "PASS",
+      "detail": "rejected: Group/seed outside frozen CAC matrix",
+      "expected": null
+    },
+    {
+      "id": "G4.A3.out_of_scope_group",
+      "status": "PASS",
+      "detail": "rejected: Group/seed outside frozen CAC matrix",
+      "expected": null
+    },
+    {
+      "id": "G4.A4.tampered_source",
+      "status": "PASS",
+      "detail": "rejected: Source drift cac.py",
+      "expected": null
+    },
+    {
+      "id": "G4.A5.official_test_allowed",
+      "status": "PASS",
+      "detail": "rejected: Official test remains sealed",
+      "expected": null
+    },
+    {
+      "id": "G4.A5.split_test",
+      "status": "PASS",
+      "detail": "rejected: Official test remains sealed",
+      "expected": null
+    },
+    {
+      "id": "G4.A8.repeat_read",
+      "status": "PASS",
+      "detail": "7b770ac9ecbb2233… / 7b770ac9ecbb2233…",
+      "expected": null
+    },
+    {
+      "id": "G5.train_root",
+      "status": "PASS",
+      "detail": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/train exists=False empty=False",
+      "expected": "absent/empty"
+    },
+    {
+      "id": "G5.main_root",
+      "status": "PASS",
+      "detail": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/main exists=False empty=False",
+      "expected": "absent/empty"
+    },
+    {
+      "id": "G5.derived_root",
+      "status": "PASS",
+      "detail": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/derived exists=False empty=False",
+      "expected": "absent/empty"
+    },
+    {
+      "id": "G5.no_root_collision",
+      "status": "PASS",
+      "detail": "train/main/derived distinct",
+      "expected": null
+    },
+    {
+      "id": "G5.old_results_present",
+      "status": "PASS",
+      "detail": [
+        "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1",
+        "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train"
+      ],
+      "expected": null
+    },
+    {
+      "id": "G4.A7.matrix",
+      "status": "PASS",
+      "detail": "[{\"group\": \"CAC\", \"delivery_group\": \"CAC\", \"seed\": 20261113, \"core\": false, \"variant\": \"additive\"}, {\"group\": \"CAC\", \"delivery_group\": \"CAC\", \"seed\": 20261114, \"core\": false, \"variant\": \"additive\"}, {\"group\": \"CAC\", \"delivery_group\": \"CAC\", \"seed\": 20261115, \"core\": false, \"variant\": \"additive\"}]",
+      "expected": null
+    },
+    {
+      "id": "G4.A7.duplicate",
+      "status": "PASS",
+      "detail": "rejected: Duplicate group/seed",
+      "expected": null
+    },
+    {
+      "id": "G7.dry_run",
+      "status": "PASS",
+      "detail": "rc=0 count=3 output_created=False",
+      "expected": "rc=0 count=3 no output"
+    },
+    {
+      "id": "G3.applied_fraction",
+      "status": "PASS",
+      "detail": "640/640 = 1.0000",
+      "expected": "1.0 (probability=1.0)"
+    },
+    {
+      "id": "G3.seasons",
+      "status": "PASS",
+      "detail": "min=2 max=4",
+      "expected": null
+    },
+    {
+      "id": "G3.coverage_range",
+      "status": "PASS",
+      "detail": "min=0.0000 max=0.6998",
+      "expected": null
+    },
+    {
+      "id": "G3.sample_size",
+      "status": "PASS",
+      "detail": "640 samples from 20 batches",
+      "expected": null
+    },
+    {
+      "id": "G9.hand_kl",
+      "status": "PASS",
+      "detail": "0.7940834165 vs 0.7940832376",
+      "expected": "<1e-6"
+    },
+    {
+      "id": "G9.kl_gradient_isolation",
+      "status": "PASS",
+      "detail": "clean=None, cloud_nonzero=128",
+      "expected": null
+    },
+    {
+      "id": "G9.mask_exclusion",
+      "status": "PASS",
+      "detail": "0.7590466142 vs 0.7590464950",
+      "expected": "<1e-6"
+    },
+    {
+      "id": "G9.all_ignore_refused",
+      "status": "PASS",
+      "detail": "No valid pixels for segmentation loss",
+      "expected": null
+    },
+    {
+      "id": "G10.contract_identity",
+      "status": "PASS",
+      "detail": "rc=0 fail=0 checks=13",
+      "expected": null
+    },
+    {
+      "id": "G9.true_path",
+      "status": "PASS",
+      "detail": "rc=0 pairs=True order=True forwards=2 val_clean_only=True",
+      "expected": null
+    },
+    {
+      "id": "G10.pair_audit",
+      "status": "PASS",
+      "detail": "32/32 applied, ids=32",
+      "expected": null
+    },
+    {
+      "id": "G6.gpu_5090",
+      "status": "PASS",
+      "detail": "NVIDIA GeForce RTX 5090, 32607 MiB, 4 MiB, 595.71.05",
+      "expected": null
+    },
+    {
+      "id": "G6.gpu_idle",
+      "status": "PASS",
+      "detail": "used=4 MiB",
+      "expected": "<1024 MiB"
+    },
+    {
+      "id": "G6.disk",
+      "status": "PASS",
+      "detail": "free=121.4 GiB",
+      "expected": ">50 GiB"
+    },
+    {
+      "id": "G6.torch",
+      "status": "PASS",
+      "detail": "2.8.0+cu128 cuda=True",
+      "expected": null
+    },
+    {
+      "id": "G8.ack_signed",
+      "status": "PASS",
+      "detail": "SIGNED_BY_BOTH_PARTIES",
+      "expected": null
+    },
+    {
+      "id": "G8.ack_consents",
+      "status": "PASS",
+      "detail": "both exact",
+      "expected": null
+    },
+    {
+      "id": "G8.ack_binds_pw",
+      "status": "PASS",
+      "detail": "['protocol', 'wrapper']",
+      "expected": null
+    },
+    {
+      "id": "G8.times",
+      "status": "PASS",
+      "detail": "2026-11-20T16:18:08+08:00 / 2026-11-20T16:18:08+08:00",
+      "expected": null
+    },
+    {
+      "id": "G8.sign_before_preflight",
+      "status": "PASS",
+      "detail": "prepared=2026-11-20T16:18:06+08:00 ruan=2026-11-20T16:18:08+08:00 gaohui=2026-11-20T16:18:08+08:00 preflight=2026-11-20T16:28:13+08:00",
+      "expected": "finalization <= signatures <= preflight"
+    },
+    {
+      "id": "G8.delegation_record",
+      "status": "PASS",
+      "detail": "14_阮侧代填授权记录_CAC_20261120.json exists=True",
+      "expected": null
+    },
+    {
+      "id": "G8.leader_release",
+      "status": "PENDING",
+      "detail": "PENDING: 组长独立复核后的书面放行是技术预检之后的独立行为；本报告不作放行证据",
+      "expected": null
+    },
+    {
+      "id": "G8.launch_receipt",
+      "status": "PENDING",
+      "detail": "PENDING: 开跑回执须在组长放行后按实际时间生成",
+      "expected": null
+    }
+  ],
+  "fail_count": 0,
+  "pass_count": 57,
+  "skip_count": 0,
+  "pending_count": 2,
+  "contract_dir": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1",
+  "generated_at": "2026-11-20T16:28:13+08:00",
+  "official_test_accessed": false,
+  "training_performed": false
+}

@@ -1,0 +1,30 @@
+[50/957 tars] extracted=138 skipped=0 elapsed=52.5s
+[100/957 tars] extracted=283 skipped=0 elapsed=100.3s
+[150/957 tars] extracted=457 skipped=0 elapsed=149.1s
+[200/957 tars] extracted=635 skipped=0 elapsed=200.0s
+[250/957 tars] extracted=788 skipped=0 elapsed=248.8s
+[300/957 tars] extracted=933 skipped=0 elapsed=300.0s
+[350/957 tars] extracted=1074 skipped=0 elapsed=344.0s
+[400/957 tars] extracted=1091 skipped=157 elapsed=354.5s
+[450/957 tars] extracted=1096 skipped=307 elapsed=355.1s
+[500/957 tars] extracted=1096 skipped=470 elapsed=355.6s
+[550/957 tars] extracted=1099 skipped=623 elapsed=357.0s
+[600/957 tars] extracted=1099 skipped=766 elapsed=357.9s
+[650/957 tars] extracted=1106 skipped=903 elapsed=359.3s
+[700/957 tars] extracted=1110 skipped=1041 elapsed=361.3s
+[750/957 tars] extracted=1110 skipped=1183 elapsed=361.7s
+[800/957 tars] extracted=1115 skipped=1353 elapsed=363.5s
+[850/957 tars] extracted=1122 skipped=1533 elapsed=364.6s
+[900/957 tars] extracted=1127 skipped=1697 elapsed=365.9s
+[950/957 tars] extracted=1154 skipped=1824 elapsed=378.1s
+[957/957 tars] extracted=1174 skipped=1826 elapsed=380.6s
+{
+  "manifest": "/home/ubuntu/paper1-v72-handoff/data/train_3k_DRAFT.csv",
+  "out_dir": "/opt/dlami/nvme/paper1-v72-step1/data_npz",
+  "total_rows": 3000,
+  "total_tars": 957,
+  "extracted": 1174,
+  "already_verified": 1826,
+  "elapsed_s": 380.62
+}
+{"sha256_calls": 3000, "sha256_bytes": 3533122663, "sha256_worker_seconds": 5.181010886944932, "s3_response_body_bytes": 52066560000, "s3_get_headers_worker_seconds": 128.15054163101559, "s3_read_worker_seconds": 5827.51506557786, "stage_wall_seconds": 380.6522079410006, "succeeded": true, "workers": 16, "repository_entry_point": "stage_v72_subset_s3.py", "timing_note": "Stage wall time includes transfer, tar extraction, SHA256 and writes. Worker seconds sum parallel operations."}

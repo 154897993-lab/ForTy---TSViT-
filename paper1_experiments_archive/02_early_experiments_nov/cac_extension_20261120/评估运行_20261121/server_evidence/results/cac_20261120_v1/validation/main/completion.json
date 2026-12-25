@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "stage": "p2_pre3000_atomic10_review_v1_20261118",
+  "contract_sha256": "7b770ac9ecbb22337b42b1bfe120f8ca5157147b188f81dbcb41d87742d49b0e",
+  "runs": [
+    {
+      "group": "CAC",
+      "seed": 20261113,
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/main/CAC_seed20261113",
+      "checkpoint_sha256": "e7896f41ba2356de10ec2a0c34f43b86991925d10261621070a76b5c042208e0",
+      "predictions": 2000
+    },
+    {
+      "group": "CAC",
+      "seed": 20261114,
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/main/CAC_seed20261114",
+      "checkpoint_sha256": "acc1cb6f98bd612a2c8f68bdba0d35775fd814120af72c6fdc8fcdb8a3fbb420",
+      "predictions": 2000
+    },
+    {
+      "group": "CAC",
+      "seed": 20261115,
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/main/CAC_seed20261115",
+      "checkpoint_sha256": "2157d249127b71b2b850876d7a6bd117494b43507e16bca357b82af50539790a",
+      "predictions": 2000
+    }
+  ],
+  "official_test_accessed": false,
+  "seconds": 158.03057460393757,
+  "training_performed_by_evaluator": false
+}

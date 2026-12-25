@@ -1,0 +1,138 @@
+{
+  "protocol": "step3_160k_cacstar_ft_v1",
+  "provenance": {
+    "git_commit": "55aa0d5",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "monitor_val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "group": "CAC",
+    "seed": 20261114,
+    "epochs": 25,
+    "planned_epochs": 25,
+    "batch_size": 32,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "precision": "float32",
+    "clean_bn": true,
+    "cloud_ce_weight": 0.2,
+    "kl_weight": 1.0,
+    "initial_trunk_sha256": "b24adc26a06d9e3867313b9863a77bdfef3aae4e285332564be61b7583e58134",
+    "initial_head_sha256": "368f3fce41f26f53cd574ae8fc626e6634a13f02c2c4a7c6ca5123d839834967",
+    "training_config": {
+      "batch_size": 32,
+      "base_channels": 16,
+      "precision": "float32",
+      "lr": 0.001,
+      "lr_min": 1e-05,
+      "lr_warmup_epochs": 1.0,
+      "weight_decay": 0.0,
+      "grad_clip_norm": 10.0,
+      "kl_warmup_epochs": 2.0,
+      "kl_warmup_mode": "epoch",
+      "clean_bn": true,
+      "cloud_ce_weight": 0.2,
+      "kl_weight": 1.0,
+      "scale_mode": "reflectance",
+      "deterministic": true,
+      "device": "cuda:0",
+      "workers": 4,
+      "eval_batch_size": 32,
+      "storage": "tar_npz",
+      "verify_sha256": false,
+      "max_steps": null,
+      "val_limit": null,
+      "val_max_batches": null,
+      "synthetic_train_size": null,
+      "synthetic_val_size": null
+    },
+    "selection_scope": "S0_last_three",
+    "purpose": "research",
+    "scene": "S0",
+    "metric": "forest_macro_f1",
+    "tie_break": "earlier_epoch",
+    "last3_select_s0_scores": [
+      {
+        "epoch": 23,
+        "s0_forest_macro_f1": 0.6989625650985514,
+        "candidate_sha256": "20cdf55fc5ff85575015d629b0db6cf514ecc26d877fe81b0820defce0f02383"
+      },
+      {
+        "epoch": 24,
+        "s0_forest_macro_f1": 0.6994028684063792,
+        "candidate_sha256": "fbe413d2fca31b7cfe9e37b0e3093ab5fa7ae360707b43766529f866598124b9"
+      },
+      {
+        "epoch": 25,
+        "s0_forest_macro_f1": 0.7024319007821586,
+        "candidate_sha256": "daf4a887f4dd8b0dc5558f37b266ac8d282b1c54bfeb2cd6c9223452501ac3e5"
+      }
+    ],
+    "selected_last3_epoch": 25,
+    "step3_160k_protocol": "cacstar_clean_anchored_ft_160k_v1",
+    "init_ckpt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar14_stage1/best.pt",
+    "init_ckpt_sha256": "23e44988151e5bcc21f5dd79d540f332ef463cc39ced8ef871e0378bd0d8c4ae",
+    "anchor_ckpt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/A14/best.pt",
+    "anchor_ckpt_sha256": "ab4985d937aa743f9309ef115526c1e0c42298a60a65babbdab1c04eec7a61f2",
+    "ft_epochs": 5,
+    "ft_lr": 5e-05,
+    "ft_lr_min": 1e-05,
+    "ft_alpha": 0.1,
+    "ft_lambda": 1.0,
+    "ft_gamma": 0.5,
+    "ft_mu": 0.0
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 5006,
+      "mean_loss": 0.6736395700164571,
+      "monitor_val_2000_s0": 70.955,
+      "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar14_ft/epoch_1.pt",
+      "sha256": "735118b733e2fc95f902d8be25b0e53b2664c128fb5743fb779f68c6772e5b58",
+      "elapsed_s": 3320.1
+    },
+    {
+      "epoch": 2,
+      "global_step": 10012,
+      "mean_loss": 0.6717286173267647,
+      "monitor_val_2000_s0": 70.857,
+      "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar14_ft/epoch_2.pt",
+      "sha256": "ae116fad778edddb074edfd74d392a83386f29b54f3373ecafadd55baee64125",
+      "elapsed_s": 6645.8
+    },
+    {
+      "epoch": 3,
+      "global_step": 15018,
+      "mean_loss": 0.67036219420454,
+      "monitor_val_2000_s0": 70.939,
+      "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar14_ft/epoch_3.pt",
+      "sha256": "18c9f0427c40ba850e064d961e60905400f435b136c73f2fb194aadd2ecb2aaf",
+      "elapsed_s": 9978.7
+    },
+    {
+      "epoch": 4,
+      "global_step": 20024,
+      "mean_loss": 0.6696445162099598,
+      "monitor_val_2000_s0": 71.166,
+      "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar14_ft/epoch_4.pt",
+      "sha256": "4d751fb42b2e784a069a1377f80d36c7ad8b4a63cd3a338aaf90e0cd54b413c3",
+      "elapsed_s": 13320.2
+    },
+    {
+      "epoch": 5,
+      "global_step": 25030,
+      "mean_loss": 0.6685535516969404,
+      "monitor_val_2000_s0": 70.961,
+      "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar14_ft/epoch_5.pt",
+      "sha256": "a9d51b2538601b5b73b4153eebf1d9a39ec491d5f783d1dab3d7e5db4fda4678",
+      "elapsed_s": 16651.5
+    }
+  ],
+  "elapsed_seconds": 16651.5
+}

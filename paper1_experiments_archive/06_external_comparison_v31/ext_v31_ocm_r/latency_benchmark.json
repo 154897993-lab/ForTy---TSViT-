@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "task": "Block C end-to-end efficiency & VRAM benchmark (E10/E11 OCM-R)",
+    "generated_utc": "2026-12-16T10:34:56Z",
+    "split": "validation",
+    "official_test_accessed": false,
+    "gpu_name": "NVIDIA A10G",
+    "gpu_total_memory_mb": 22609.1875,
+    "torch_version": "2.13.0+cu126",
+    "inference_dtype": "float32",
+    "strict_fp32_tf32_disabled": true,
+    "cudnn_allow_tf32": false,
+    "matmul_allow_tf32": false,
+    "warmup_iterations": 20,
+    "n_latency_tiles": 100,
+    "throughput_batch_size": 32,
+    "throughput_repeats": 10,
+    "tile_source": "first 100 validation_manifest tiles; S1 scene eval_seed=20261201 alpha_op=0.60 target_coverage=0.40 as observed cloudy tile; oracle truth mask = scene soft_mask >= 0.5",
+    "params": {
+      "A13_m": 1.969544,
+      "CACstar13_m": 1.969544,
+      "OCM": {
+        "total_m": 14.401144,
+        "per_model_m": [
+          6.732716,
+          7.668428
+        ],
+        "n_models": 2
+      }
+    },
+    "vram_base_allocated_mb": 95.1005859375,
+    "notes": [
+      "Latency batch=1: torch.cuda.synchronize() before/after every timed tile; P50/P95 over 100 tiles.",
+      "Pure A / pure CAC* forward inputs are precomputed standardized tensors resident on GPU (their GPU memory is included in peak_vram_allocated_mb for those rows).",
+      "Oracle-R+A and OCM-R+A rows include numpy restoration, Z-score, flatten and H2D copy inside timing.",
+      "forward_calls_per_tile counts 4 season OCM detection calls + 1 segmentation call = 5 for OCM-R; each OCM call runs the 2-model ensemble (neural_model_forward_passes_per_tile = 4*2+1 = 9)."
+    ]
+  },
+  "pipelines": {
+    "pure_A": {
+      "description": "A13 single forward (input standardized observed-cloudy tile already on GPU)",
+      "params_m": 1.969544,
+      "segmentation_params_m": 1.969544,
+      "ocm_params_m": null,
+      "forward_calls_per_tile": 1,
+      "neural_model_forward_passes_per_tile": 1,
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 1.8783849973260658,
+        "p95": 1.9221955506509403,
+        "mean": 1.8765946498751873,
+        "min": 1.8200380000052974,
+        "max": 1.95404099940788
+      },
+      "throughput_batch32_tiles_per_s": 2567.6678779460017,
+      "batch32_elapsed_s_for_32tiles": 0.12462670999957481,
+      "peak_vram_allocated_mb": 474.763671875,
+      "peak_vram_reserved_mb": 542.0
+    },
+    "pure_CACstar": {
+      "description": "CAC*13 single forward (input standardized observed-cloudy tile already on GPU)",
+      "params_m": 1.969544,
+      "segmentation_params_m": 1.969544,
+      "ocm_params_m": null,
+      "forward_calls_per_tile": 1,
+      "neural_model_forward_passes_per_tile": 1,
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 1.8732750013441546,
+        "p95": 1.917809001133719,
+        "mean": 1.8722631800119416,
+        "min": 1.793547002307605,
+        "max": 1.9211100006941706
+      },
+      "throughput_batch32_tiles_per_s": 2568.327359727814,
+      "batch32_elapsed_s_for_32tiles": 0.12459470899921143,
+      "peak_vram_allocated_mb": 474.763671875,
+      "peak_vram_reserved_mb": 542.0
+    },
+    "oracle_R_A": {
+      "description": "truth mask M>=0.5 -> restore_cloudy_ref -> Z-score -> A13 forward (includes H2D copy in infer)",
+      "params_m": 1.969544,
+      "segmentation_params_m": 1.969544,
+      "ocm_params_m": null,
+      "forward_calls_per_tile": 1,
+      "neural_model_forward_passes_per_tile": 1,
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 19.795562002400402,
+        "p95": 20.177930050340365,
+        "mean": 19.82506102987827,
+        "min": 19.465751000097953,
+        "max": 20.441829998162575
+      },
+      "throughput_batch32_tiles_per_s": 50.44713438417968,
+      "batch32_elapsed_s_for_32tiles": 6.343274081002164,
+      "peak_vram_allocated_mb": 553.888671875,
+      "peak_vram_reserved_mb": 638.0
+    },
+    "ocm_R_A": {
+      "description": "4-season OCM detection (2 model ensemble) -> class in {1,2} mask -> restore_cloudy_ref -> Z-score -> A13 forward",
+      "params_m": 16.370688,
+      "segmentation_params_m": 1.969544,
+      "ocm_params_m": 14.401144,
+      "forward_calls_per_tile": 5,
+      "neural_model_forward_passes_per_tile": 9,
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 48.17300600188901,
+        "p95": 48.664193001059175,
+        "mean": 48.17476509986591,
+        "min": 47.288187000958715,
+        "max": 48.81999899953371
+      },
+      "throughput_batch32_tiles_per_s": 36.92294246960448,
+      "batch32_elapsed_s_for_32tiles": 8.666698225999426,
+      "peak_vram_allocated_mb": 553.888671875,
+      "peak_vram_reserved_mb": 662.0
+    },
+    "oracle_R_CACstar": {
+      "description": "truth mask M>=0.5 -> restore_cloudy_ref -> Z-score -> CAC*13 forward",
+      "params_m": 1.969544,
+      "segmentation_params_m": 1.969544,
+      "ocm_params_m": null,
+      "forward_calls_per_tile": 1,
+      "neural_model_forward_passes_per_tile": 1,
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 19.53615250022267,
+        "p95": 19.76956454818719,
+        "mean": 19.540578429914603,
+        "min": 19.25146600115113,
+        "max": 20.03388199955225
+      },
+      "throughput_batch32_tiles_per_s": 52.13520466291976,
+      "batch32_elapsed_s_for_32tiles": 6.137887097000203,
+      "peak_vram_allocated_mb": 554.763671875,
+      "peak_vram_reserved_mb": 636.0
+    },
+    "ocm_R_CACstar": {
+      "description": "4-season OCM detection -> class in {1,2} mask -> restore_cloudy_ref -> Z-score -> CAC*13 forward",
+      "params_m": 16.370688,
+      "segmentation_params_m": 1.969544,
+      "ocm_params_m": 14.401144,
+      "forward_calls_per_tile": 5,
+      "neural_model_forward_passes_per_tile": 9,
+      "latency_batch1_ms": {
+        "n": 100,
+        "p50": 48.06892950000474,
+        "p95": 48.57489550176979,
+        "mean": 48.04296828006045,
+        "min": 47.08706299788901,
+        "max": 48.8513710006373
+      },
+      "throughput_batch32_tiles_per_s": 36.88030287403701,
+      "batch32_elapsed_s_for_32tiles": 8.676718331000302,
+      "peak_vram_allocated_mb": 553.888671875,
+      "peak_vram_reserved_mb": 662.0
+    }
+  },
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false
+}

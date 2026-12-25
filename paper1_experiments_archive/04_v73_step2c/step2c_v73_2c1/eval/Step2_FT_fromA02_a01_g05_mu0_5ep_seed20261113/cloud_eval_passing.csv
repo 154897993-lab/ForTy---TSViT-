@@ -1,0 +1,2 @@
+name,s0,s1,s2,s3,f_cloud,s0_natural,s0_planted,s0_tree_crops,fcloud_planted,pass_both,source
+epoch_5,63.353,62.123,60.659,60.946,61.243,75.67,44.19,70.197,41.74,True,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_5.pt

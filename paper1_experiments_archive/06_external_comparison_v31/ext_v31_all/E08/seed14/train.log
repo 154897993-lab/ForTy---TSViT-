@@ -1,0 +1,186 @@
+[19:13:27] E08 TSViT-DualSup seed=20261114 patch=8 params=1182144 official_commit=53e655936be088522ec419b3ead38684c20ae1ec loss=CE_V(p_clean,y) + CE_V(p_cloud,y) release=eaf7a40cb829
+[19:15:14] E08 TSViT-DualSup epoch 1 step 100/625 global=100 loss=16.6477 lr=2.693e-05 ce_clean=8.3236 ce_cloud=8.3241 kl=0.0000
+[19:17:02] E08 TSViT-DualSup epoch 1 step 200/625 global=200 loss=15.2608 lr=5.360e-05 ce_clean=7.6096 ce_cloud=7.6512 kl=0.0000
+[19:18:49] E08 TSViT-DualSup epoch 1 step 300/625 global=300 loss=13.8166 lr=8.027e-05 ce_clean=6.8683 ce_cloud=6.9483 kl=0.0000
+[19:20:36] E08 TSViT-DualSup epoch 1 step 400/625 global=400 loss=12.8684 lr=1.069e-04 ce_clean=6.3813 ce_cloud=6.4871 kl=0.0000
+[19:22:24] E08 TSViT-DualSup epoch 1 step 500/625 global=500 loss=12.1848 lr=1.336e-04 ce_clean=6.0281 ce_cloud=6.1567 kl=0.0000
+[19:24:11] E08 TSViT-DualSup epoch 1 step 600/625 global=600 loss=11.6426 lr=1.603e-04 ce_clean=5.7495 ce_cloud=5.8931 kl=0.0000
+[19:24:38] E08 epoch 1 done loss=11.5136 wall=670.6s
+[19:25:59] E08 TSViT-DualSup epoch 2 step 75/625 global=700 loss=7.9435 lr=1.869e-04 ce_clean=3.8563 ce_cloud=4.0872 kl=0.0000
+[19:27:48] E08 TSViT-DualSup epoch 2 step 175/625 global=800 loss=7.7869 lr=2.136e-04 ce_clean=3.7906 ce_cloud=3.9963 kl=0.0000
+[19:29:37] E08 TSViT-DualSup epoch 2 step 275/625 global=900 loss=7.7254 lr=2.403e-04 ce_clean=3.7645 ce_cloud=3.9610 kl=0.0000
+[19:31:25] E08 TSViT-DualSup epoch 2 step 375/625 global=1000 loss=7.6355 lr=2.669e-04 ce_clean=3.7204 ce_cloud=3.9151 kl=0.0000
+[19:33:14] E08 TSViT-DualSup epoch 2 step 475/625 global=1100 loss=7.5428 lr=2.936e-04 ce_clean=3.6755 ce_cloud=3.8673 kl=0.0000
+[19:35:03] E08 TSViT-DualSup epoch 2 step 575/625 global=1200 loss=7.4734 lr=3.203e-04 ce_clean=3.6428 ce_cloud=3.8305 kl=0.0000
+[19:35:58] E08 epoch 2 done loss=7.4500 wall=680.0s
+[19:36:52] E08 TSViT-DualSup epoch 3 step 50/625 global=1300 loss=6.8002 lr=3.469e-04 ce_clean=3.3101 ce_cloud=3.4901 kl=0.0000
+[19:38:40] E08 TSViT-DualSup epoch 3 step 150/625 global=1400 loss=6.9037 lr=3.736e-04 ce_clean=3.3630 ce_cloud=3.5407 kl=0.0000
+[19:40:27] E08 TSViT-DualSup epoch 3 step 250/625 global=1500 loss=6.8622 lr=4.003e-04 ce_clean=3.3447 ce_cloud=3.5175 kl=0.0000
+[19:42:15] E08 TSViT-DualSup epoch 3 step 350/625 global=1600 loss=6.8609 lr=4.269e-04 ce_clean=3.3418 ce_cloud=3.5191 kl=0.0000
+[19:44:03] E08 TSViT-DualSup epoch 3 step 450/625 global=1700 loss=6.7819 lr=4.536e-04 ce_clean=3.3018 ce_cloud=3.4801 kl=0.0000
+[19:45:50] E08 TSViT-DualSup epoch 3 step 550/625 global=1800 loss=6.7755 lr=4.803e-04 ce_clean=3.2996 ce_cloud=3.4760 kl=0.0000
+[19:47:11] E08 epoch 3 done loss=6.7562 wall=673.7s
+[19:47:39] E08 TSViT-DualSup epoch 4 step 25/625 global=1900 loss=6.5826 lr=5.000e-04 ce_clean=3.1998 ce_cloud=3.3828 kl=0.0000
+[19:49:28] E08 TSViT-DualSup epoch 4 step 125/625 global=2000 loss=6.4422 lr=4.999e-04 ce_clean=3.1310 ce_cloud=3.3112 kl=0.0000
+[19:51:16] E08 TSViT-DualSup epoch 4 step 225/625 global=2100 loss=6.4271 lr=4.997e-04 ce_clean=3.1270 ce_cloud=3.3001 kl=0.0000
+[19:53:04] E08 TSViT-DualSup epoch 4 step 325/625 global=2200 loss=6.4154 lr=4.993e-04 ce_clean=3.1202 ce_cloud=3.2952 kl=0.0000
+[19:54:53] E08 TSViT-DualSup epoch 4 step 425/625 global=2300 loss=6.4469 lr=4.988e-04 ce_clean=3.1352 ce_cloud=3.3118 kl=0.0000
+[19:56:41] E08 TSViT-DualSup epoch 4 step 525/625 global=2400 loss=6.4152 lr=4.982e-04 ce_clean=3.1199 ce_cloud=3.2953 kl=0.0000
+[19:58:30] E08 TSViT-DualSup epoch 4 step 625/625 global=2500 loss=6.4217 lr=4.975e-04 ce_clean=3.1237 ce_cloud=3.2981 kl=0.0000
+[19:58:30] E08 epoch 4 done loss=6.4217 wall=678.6s
+[20:00:18] E08 TSViT-DualSup epoch 5 step 100/625 global=2600 loss=6.0506 lr=4.966e-04 ce_clean=2.9380 ce_cloud=3.1126 kl=0.0000
+[20:02:07] E08 TSViT-DualSup epoch 5 step 200/625 global=2700 loss=6.1225 lr=4.956e-04 ce_clean=2.9771 ce_cloud=3.1454 kl=0.0000
+[20:03:56] E08 TSViT-DualSup epoch 5 step 300/625 global=2800 loss=6.1286 lr=4.945e-04 ce_clean=2.9810 ce_cloud=3.1476 kl=0.0000
+[20:05:44] E08 TSViT-DualSup epoch 5 step 400/625 global=2900 loss=6.1497 lr=4.932e-04 ce_clean=2.9932 ce_cloud=3.1566 kl=0.0000
+[20:07:33] E08 TSViT-DualSup epoch 5 step 500/625 global=3000 loss=6.1550 lr=4.919e-04 ce_clean=2.9943 ce_cloud=3.1607 kl=0.0000
+[20:09:22] E08 TSViT-DualSup epoch 5 step 600/625 global=3100 loss=6.1398 lr=4.904e-04 ce_clean=2.9869 ce_cloud=3.1529 kl=0.0000
+[20:09:49] E08 epoch 5 done loss=6.1330 wall=678.9s
+[20:11:11] E08 TSViT-DualSup epoch 6 step 75/625 global=3200 loss=6.0153 lr=4.887e-04 ce_clean=2.9148 ce_cloud=3.1005 kl=0.0000
+[20:13:00] E08 TSViT-DualSup epoch 6 step 175/625 global=3300 loss=5.9256 lr=4.870e-04 ce_clean=2.8744 ce_cloud=3.0513 kl=0.0000
+[20:14:49] E08 TSViT-DualSup epoch 6 step 275/625 global=3400 loss=5.9205 lr=4.851e-04 ce_clean=2.8746 ce_cloud=3.0459 kl=0.0000
+[20:16:39] E08 TSViT-DualSup epoch 6 step 375/625 global=3500 loss=5.9448 lr=4.831e-04 ce_clean=2.8861 ce_cloud=3.0587 kl=0.0000
+[20:18:28] E08 TSViT-DualSup epoch 6 step 475/625 global=3600 loss=5.9742 lr=4.810e-04 ce_clean=2.9027 ce_cloud=3.0715 kl=0.0000
+[20:20:17] E08 TSViT-DualSup epoch 6 step 575/625 global=3700 loss=5.9633 lr=4.788e-04 ce_clean=2.8976 ce_cloud=3.0657 kl=0.0000
+[20:21:12] E08 epoch 6 done loss=5.9355 wall=683.2s
+[20:22:07] E08 TSViT-DualSup epoch 7 step 50/625 global=3800 loss=5.9443 lr=4.764e-04 ce_clean=2.8828 ce_cloud=3.0615 kl=0.0000
+[20:23:55] E08 TSViT-DualSup epoch 7 step 150/625 global=3900 loss=5.8289 lr=4.740e-04 ce_clean=2.8261 ce_cloud=3.0028 kl=0.0000
+[20:25:44] E08 TSViT-DualSup epoch 7 step 250/625 global=4000 loss=5.7943 lr=4.714e-04 ce_clean=2.8111 ce_cloud=2.9832 kl=0.0000
+[20:27:33] E08 TSViT-DualSup epoch 7 step 350/625 global=4100 loss=5.7613 lr=4.687e-04 ce_clean=2.7985 ce_cloud=2.9628 kl=0.0000
+[20:29:21] E08 TSViT-DualSup epoch 7 step 450/625 global=4200 loss=5.7566 lr=4.659e-04 ce_clean=2.7948 ce_cloud=2.9618 kl=0.0000
+[20:31:10] E08 TSViT-DualSup epoch 7 step 550/625 global=4300 loss=5.7504 lr=4.630e-04 ce_clean=2.7929 ce_cloud=2.9575 kl=0.0000
+[20:32:31] E08 epoch 7 done loss=5.7568 wall=678.9s
+[20:32:58] E08 TSViT-DualSup epoch 8 step 25/625 global=4400 loss=5.6127 lr=4.599e-04 ce_clean=2.7076 ce_cloud=2.9051 kl=0.0000
+[20:34:46] E08 TSViT-DualSup epoch 8 step 125/625 global=4500 loss=5.6740 lr=4.568e-04 ce_clean=2.7583 ce_cloud=2.9157 kl=0.0000
+[20:36:34] E08 TSViT-DualSup epoch 8 step 225/625 global=4600 loss=5.6573 lr=4.536e-04 ce_clean=2.7467 ce_cloud=2.9106 kl=0.0000
+[20:38:22] E08 TSViT-DualSup epoch 8 step 325/625 global=4700 loss=5.6705 lr=4.502e-04 ce_clean=2.7553 ce_cloud=2.9152 kl=0.0000
+[20:40:10] E08 TSViT-DualSup epoch 8 step 425/625 global=4800 loss=5.6816 lr=4.468e-04 ce_clean=2.7607 ce_cloud=2.9210 kl=0.0000
+[20:41:59] E08 TSViT-DualSup epoch 8 step 525/625 global=4900 loss=5.6410 lr=4.432e-04 ce_clean=2.7395 ce_cloud=2.9015 kl=0.0000
+[20:43:47] E08 TSViT-DualSup epoch 8 step 625/625 global=5000 loss=5.6276 lr=4.395e-04 ce_clean=2.7342 ce_cloud=2.8934 kl=0.0000
+[20:43:47] E08 epoch 8 done loss=5.6276 wall=675.7s
+[20:45:36] E08 TSViT-DualSup epoch 9 step 100/625 global=5100 loss=5.4763 lr=4.358e-04 ce_clean=2.6585 ce_cloud=2.8178 kl=0.0000
+[20:47:25] E08 TSViT-DualSup epoch 9 step 200/625 global=5200 loss=5.5111 lr=4.319e-04 ce_clean=2.6754 ce_cloud=2.8356 kl=0.0000
+[20:49:14] E08 TSViT-DualSup epoch 9 step 300/625 global=5300 loss=5.5548 lr=4.280e-04 ce_clean=2.6953 ce_cloud=2.8595 kl=0.0000
+[20:51:04] E08 TSViT-DualSup epoch 9 step 400/625 global=5400 loss=5.5468 lr=4.240e-04 ce_clean=2.6913 ce_cloud=2.8555 kl=0.0000
+[20:52:53] E08 TSViT-DualSup epoch 9 step 500/625 global=5500 loss=5.5342 lr=4.199e-04 ce_clean=2.6851 ce_cloud=2.8491 kl=0.0000
+[20:54:42] E08 TSViT-DualSup epoch 9 step 600/625 global=5600 loss=5.5157 lr=4.156e-04 ce_clean=2.6759 ce_cloud=2.8398 kl=0.0000
+[20:55:10] E08 epoch 9 done loss=5.5168 wall=682.8s
+[20:56:31] E08 TSViT-DualSup epoch 10 step 75/625 global=5700 loss=5.4139 lr=4.113e-04 ce_clean=2.6185 ce_cloud=2.7954 kl=0.0000
+[20:58:20] E08 TSViT-DualSup epoch 10 step 175/625 global=5800 loss=5.3780 lr=4.070e-04 ce_clean=2.6000 ce_cloud=2.7780 kl=0.0000
+[21:00:08] E08 TSViT-DualSup epoch 10 step 275/625 global=5900 loss=5.4210 lr=4.025e-04 ce_clean=2.6219 ce_cloud=2.7990 kl=0.0000
+[21:01:57] E08 TSViT-DualSup epoch 10 step 375/625 global=6000 loss=5.4267 lr=3.980e-04 ce_clean=2.6241 ce_cloud=2.8026 kl=0.0000
+[21:03:46] E08 TSViT-DualSup epoch 10 step 475/625 global=6100 loss=5.4351 lr=3.934e-04 ce_clean=2.6290 ce_cloud=2.8060 kl=0.0000
+[21:05:34] E08 TSViT-DualSup epoch 10 step 575/625 global=6200 loss=5.4197 lr=3.887e-04 ce_clean=2.6242 ce_cloud=2.7955 kl=0.0000
+[21:06:28] E08 epoch 10 done loss=5.4150 wall=678.2s
+[21:07:22] E08 TSViT-DualSup epoch 11 step 50/625 global=6300 loss=5.2073 lr=3.839e-04 ce_clean=2.5173 ce_cloud=2.6899 kl=0.0000
+[21:09:10] E08 TSViT-DualSup epoch 11 step 150/625 global=6400 loss=5.2355 lr=3.791e-04 ce_clean=2.5324 ce_cloud=2.7031 kl=0.0000
+[21:10:58] E08 TSViT-DualSup epoch 11 step 250/625 global=6500 loss=5.2814 lr=3.742e-04 ce_clean=2.5566 ce_cloud=2.7248 kl=0.0000
+[21:12:46] E08 TSViT-DualSup epoch 11 step 350/625 global=6600 loss=5.2819 lr=3.692e-04 ce_clean=2.5580 ce_cloud=2.7240 kl=0.0000
+[21:14:34] E08 TSViT-DualSup epoch 11 step 450/625 global=6700 loss=5.3000 lr=3.642e-04 ce_clean=2.5659 ce_cloud=2.7341 kl=0.0000
+[21:16:22] E08 TSViT-DualSup epoch 11 step 550/625 global=6800 loss=5.2841 lr=3.592e-04 ce_clean=2.5591 ce_cloud=2.7250 kl=0.0000
+[21:17:44] E08 epoch 11 done loss=5.2905 wall=675.2s
+[21:18:11] E08 TSViT-DualSup epoch 12 step 25/625 global=6900 loss=5.3120 lr=3.540e-04 ce_clean=2.5694 ce_cloud=2.7426 kl=0.0000
+[21:19:58] E08 TSViT-DualSup epoch 12 step 125/625 global=7000 loss=5.2077 lr=3.488e-04 ce_clean=2.5225 ce_cloud=2.6853 kl=0.0000
+[21:21:46] E08 TSViT-DualSup epoch 12 step 225/625 global=7100 loss=5.1933 lr=3.436e-04 ce_clean=2.5139 ce_cloud=2.6794 kl=0.0000
+[21:23:34] E08 TSViT-DualSup epoch 12 step 325/625 global=7200 loss=5.2050 lr=3.383e-04 ce_clean=2.5202 ce_cloud=2.6848 kl=0.0000
+[21:25:22] E08 TSViT-DualSup epoch 12 step 425/625 global=7300 loss=5.2081 lr=3.330e-04 ce_clean=2.5220 ce_cloud=2.6862 kl=0.0000
+[21:27:09] E08 TSViT-DualSup epoch 12 step 525/625 global=7400 loss=5.2056 lr=3.276e-04 ce_clean=2.5213 ce_cloud=2.6844 kl=0.0000
+[21:28:57] E08 TSViT-DualSup epoch 12 step 625/625 global=7500 loss=5.2093 lr=3.222e-04 ce_clean=2.5232 ce_cloud=2.6861 kl=0.0000
+[21:28:57] E08 epoch 12 done loss=5.2093 wall=673.5s
+[21:30:46] E08 TSViT-DualSup epoch 13 step 100/625 global=7600 loss=5.0492 lr=3.168e-04 ce_clean=2.4444 ce_cloud=2.6048 kl=0.0000
+[21:32:34] E08 TSViT-DualSup epoch 13 step 200/625 global=7700 loss=5.0601 lr=3.113e-04 ce_clean=2.4479 ce_cloud=2.6122 kl=0.0000
+[21:34:22] E08 TSViT-DualSup epoch 13 step 300/625 global=7800 loss=5.0870 lr=3.058e-04 ce_clean=2.4608 ce_cloud=2.6261 kl=0.0000
+[21:36:11] E08 TSViT-DualSup epoch 13 step 400/625 global=7900 loss=5.0996 lr=3.003e-04 ce_clean=2.4680 ce_cloud=2.6316 kl=0.0000
+[21:37:59] E08 TSViT-DualSup epoch 13 step 500/625 global=8000 loss=5.1103 lr=2.947e-04 ce_clean=2.4738 ce_cloud=2.6364 kl=0.0000
+[21:39:47] E08 TSViT-DualSup epoch 13 step 600/625 global=8100 loss=5.1181 lr=2.891e-04 ce_clean=2.4790 ce_cloud=2.6391 kl=0.0000
+[21:40:15] E08 epoch 13 done loss=5.1192 wall=677.6s
+[21:41:37] E08 TSViT-DualSup epoch 14 step 75/625 global=8200 loss=4.8618 lr=2.835e-04 ce_clean=2.3441 ce_cloud=2.5177 kl=0.0000
+[21:43:26] E08 TSViT-DualSup epoch 14 step 175/625 global=8300 loss=4.9658 lr=2.779e-04 ce_clean=2.3983 ce_cloud=2.5675 kl=0.0000
+[21:45:14] E08 TSViT-DualSup epoch 14 step 275/625 global=8400 loss=5.0055 lr=2.723e-04 ce_clean=2.4170 ce_cloud=2.5886 kl=0.0000
+[21:47:03] E08 TSViT-DualSup epoch 14 step 375/625 global=8500 loss=5.0392 lr=2.666e-04 ce_clean=2.4345 ce_cloud=2.6047 kl=0.0000
+[21:48:52] E08 TSViT-DualSup epoch 14 step 475/625 global=8600 loss=5.0239 lr=2.610e-04 ce_clean=2.4275 ce_cloud=2.5964 kl=0.0000
+[21:50:40] E08 TSViT-DualSup epoch 14 step 575/625 global=8700 loss=5.0301 lr=2.553e-04 ce_clean=2.4305 ce_cloud=2.5997 kl=0.0000
+[21:51:35] E08 epoch 14 done loss=5.0302 wall=679.9s
+[21:52:29] E08 TSViT-DualSup epoch 15 step 50/625 global=8800 loss=4.8878 lr=2.497e-04 ce_clean=2.3678 ce_cloud=2.5199 kl=0.0000
+[21:54:17] E08 TSViT-DualSup epoch 15 step 150/625 global=8900 loss=4.9603 lr=2.440e-04 ce_clean=2.3936 ce_cloud=2.5667 kl=0.0000
+[21:56:05] E08 TSViT-DualSup epoch 15 step 250/625 global=9000 loss=4.9355 lr=2.384e-04 ce_clean=2.3780 ce_cloud=2.5575 kl=0.0000
+[21:57:54] E08 TSViT-DualSup epoch 15 step 350/625 global=9100 loss=4.9417 lr=2.327e-04 ce_clean=2.3828 ce_cloud=2.5589 kl=0.0000
+[21:59:42] E08 TSViT-DualSup epoch 15 step 450/625 global=9200 loss=4.9264 lr=2.271e-04 ce_clean=2.3754 ce_cloud=2.5510 kl=0.0000
+[22:01:30] E08 TSViT-DualSup epoch 15 step 550/625 global=9300 loss=4.9358 lr=2.215e-04 ce_clean=2.3792 ce_cloud=2.5565 kl=0.0000
+[22:02:52] E08 epoch 15 done loss=4.9470 wall=676.9s
+[22:03:19] E08 TSViT-DualSup epoch 16 step 25/625 global=9400 loss=4.9713 lr=2.159e-04 ce_clean=2.3856 ce_cloud=2.5857 kl=0.0000
+[22:05:07] E08 TSViT-DualSup epoch 16 step 125/625 global=9500 loss=4.8852 lr=2.103e-04 ce_clean=2.3574 ce_cloud=2.5278 kl=0.0000
+[22:06:55] E08 TSViT-DualSup epoch 16 step 225/625 global=9600 loss=4.8484 lr=2.047e-04 ce_clean=2.3413 ce_cloud=2.5071 kl=0.0000
+[22:08:43] E08 TSViT-DualSup epoch 16 step 325/625 global=9700 loss=4.8597 lr=1.992e-04 ce_clean=2.3470 ce_cloud=2.5126 kl=0.0000
+[22:10:32] E08 TSViT-DualSup epoch 16 step 425/625 global=9800 loss=4.8777 lr=1.937e-04 ce_clean=2.3543 ce_cloud=2.5234 kl=0.0000
+[22:12:20] E08 TSViT-DualSup epoch 16 step 525/625 global=9900 loss=4.8600 lr=1.882e-04 ce_clean=2.3454 ce_cloud=2.5146 kl=0.0000
+[22:14:08] E08 TSViT-DualSup epoch 16 step 625/625 global=10000 loss=4.8548 lr=1.828e-04 ce_clean=2.3427 ce_cloud=2.5122 kl=0.0000
+[22:14:08] E08 epoch 16 done loss=4.8548 wall=676.0s
+[22:15:56] E08 TSViT-DualSup epoch 17 step 100/625 global=10100 loss=4.6885 lr=1.774e-04 ce_clean=2.2634 ce_cloud=2.4252 kl=0.0000
+[22:17:45] E08 TSViT-DualSup epoch 17 step 200/625 global=10200 loss=4.7711 lr=1.720e-04 ce_clean=2.2940 ce_cloud=2.4771 kl=0.0000
+[22:19:34] E08 TSViT-DualSup epoch 17 step 300/625 global=10300 loss=4.7551 lr=1.667e-04 ce_clean=2.2889 ce_cloud=2.4662 kl=0.0000
+[22:21:24] E08 TSViT-DualSup epoch 17 step 400/625 global=10400 loss=4.7753 lr=1.614e-04 ce_clean=2.2994 ce_cloud=2.4759 kl=0.0000
+[22:23:13] E08 TSViT-DualSup epoch 17 step 500/625 global=10500 loss=4.7610 lr=1.562e-04 ce_clean=2.2920 ce_cloud=2.4691 kl=0.0000
+[22:25:02] E08 TSViT-DualSup epoch 17 step 600/625 global=10600 loss=4.7733 lr=1.510e-04 ce_clean=2.2989 ce_cloud=2.4743 kl=0.0000
+[22:25:29] E08 epoch 17 done loss=4.7700 wall=681.6s
+[22:26:51] E08 TSViT-DualSup epoch 18 step 75/625 global=10700 loss=4.7520 lr=1.458e-04 ce_clean=2.2807 ce_cloud=2.4713 kl=0.0000
+[22:28:39] E08 TSViT-DualSup epoch 18 step 175/625 global=10800 loss=4.7011 lr=1.408e-04 ce_clean=2.2568 ce_cloud=2.4443 kl=0.0000
+[22:30:27] E08 TSViT-DualSup epoch 18 step 275/625 global=10900 loss=4.6866 lr=1.358e-04 ce_clean=2.2513 ce_cloud=2.4353 kl=0.0000
+[22:32:16] E08 TSViT-DualSup epoch 18 step 375/625 global=11000 loss=4.6690 lr=1.308e-04 ce_clean=2.2440 ce_cloud=2.4250 kl=0.0000
+[22:34:03] E08 TSViT-DualSup epoch 18 step 475/625 global=11100 loss=4.7049 lr=1.259e-04 ce_clean=2.2633 ce_cloud=2.4416 kl=0.0000
+[22:35:51] E08 TSViT-DualSup epoch 18 step 575/625 global=11200 loss=4.6967 lr=1.211e-04 ce_clean=2.2603 ce_cloud=2.4363 kl=0.0000
+[22:36:45] E08 epoch 18 done loss=4.6907 wall=674.9s
+[22:37:39] E08 TSViT-DualSup epoch 19 step 50/625 global=11300 loss=4.5119 lr=1.163e-04 ce_clean=2.1737 ce_cloud=2.3381 kl=0.0000
+[22:39:26] E08 TSViT-DualSup epoch 19 step 150/625 global=11400 loss=4.6279 lr=1.116e-04 ce_clean=2.2235 ce_cloud=2.4044 kl=0.0000
+[22:41:15] E08 TSViT-DualSup epoch 19 step 250/625 global=11500 loss=4.6459 lr=1.070e-04 ce_clean=2.2331 ce_cloud=2.4128 kl=0.0000
+[22:43:03] E08 TSViT-DualSup epoch 19 step 350/625 global=11600 loss=4.6180 lr=1.025e-04 ce_clean=2.2177 ce_cloud=2.4003 kl=0.0000
+[22:44:52] E08 TSViT-DualSup epoch 19 step 450/625 global=11700 loss=4.6148 lr=9.803e-05 ce_clean=2.2164 ce_cloud=2.3984 kl=0.0000
+[22:46:40] E08 TSViT-DualSup epoch 19 step 550/625 global=11800 loss=4.6176 lr=9.365e-05 ce_clean=2.2177 ce_cloud=2.3998 kl=0.0000
+[22:48:02] E08 epoch 19 done loss=4.6077 wall=677.2s
+[22:48:29] E08 TSViT-DualSup epoch 20 step 25/625 global=11900 loss=4.5387 lr=8.936e-05 ce_clean=2.1695 ce_cloud=2.3692 kl=0.0000
+[22:50:17] E08 TSViT-DualSup epoch 20 step 125/625 global=12000 loss=4.4739 lr=8.515e-05 ce_clean=2.1416 ce_cloud=2.3323 kl=0.0000
+[22:52:05] E08 TSViT-DualSup epoch 20 step 225/625 global=12100 loss=4.5471 lr=8.102e-05 ce_clean=2.1755 ce_cloud=2.3716 kl=0.0000
+[22:53:53] E08 TSViT-DualSup epoch 20 step 325/625 global=12200 loss=4.5947 lr=7.699e-05 ce_clean=2.1979 ce_cloud=2.3968 kl=0.0000
+[22:55:40] E08 TSViT-DualSup epoch 20 step 425/625 global=12300 loss=4.5803 lr=7.305e-05 ce_clean=2.1919 ce_cloud=2.3884 kl=0.0000
+[22:57:28] E08 TSViT-DualSup epoch 20 step 525/625 global=12400 loss=4.5469 lr=6.920e-05 ce_clean=2.1748 ce_cloud=2.3721 kl=0.0000
+[22:59:15] E08 TSViT-DualSup epoch 20 step 625/625 global=12500 loss=4.5554 lr=6.545e-05 ce_clean=2.1803 ce_cloud=2.3752 kl=0.0000
+[22:59:15] E08 epoch 20 done loss=4.5554 wall=673.6s
+[23:01:03] E08 TSViT-DualSup epoch 21 step 100/625 global=12600 loss=4.4782 lr=6.180e-05 ce_clean=2.1457 ce_cloud=2.3325 kl=0.0000
+[23:02:52] E08 TSViT-DualSup epoch 21 step 200/625 global=12700 loss=4.4102 lr=5.824e-05 ce_clean=2.1114 ce_cloud=2.2988 kl=0.0000
+[23:04:41] E08 TSViT-DualSup epoch 21 step 300/625 global=12800 loss=4.4373 lr=5.479e-05 ce_clean=2.1236 ce_cloud=2.3137 kl=0.0000
+[23:06:29] E08 TSViT-DualSup epoch 21 step 400/625 global=12900 loss=4.4614 lr=5.144e-05 ce_clean=2.1372 ce_cloud=2.3242 kl=0.0000
+[23:08:18] E08 TSViT-DualSup epoch 21 step 500/625 global=13000 loss=4.4964 lr=4.820e-05 ce_clean=2.1546 ce_cloud=2.3418 kl=0.0000
+[23:10:06] E08 TSViT-DualSup epoch 21 step 600/625 global=13100 loss=4.4915 lr=4.506e-05 ce_clean=2.1521 ce_cloud=2.3394 kl=0.0000
+[23:10:33] E08 epoch 21 done loss=4.4972 wall=677.6s
+[23:11:54] E08 TSViT-DualSup epoch 22 step 75/625 global=13200 loss=4.4413 lr=4.203e-05 ce_clean=2.1259 ce_cloud=2.3153 kl=0.0000
+[23:13:42] E08 TSViT-DualSup epoch 22 step 175/625 global=13300 loss=4.4519 lr=3.911e-05 ce_clean=2.1337 ce_cloud=2.3182 kl=0.0000
+[23:15:30] E08 TSViT-DualSup epoch 22 step 275/625 global=13400 loss=4.4357 lr=3.630e-05 ce_clean=2.1251 ce_cloud=2.3106 kl=0.0000
+[23:17:18] E08 TSViT-DualSup epoch 22 step 375/625 global=13500 loss=4.4193 lr=3.360e-05 ce_clean=2.1177 ce_cloud=2.3016 kl=0.0000
+[23:19:06] E08 TSViT-DualSup epoch 22 step 475/625 global=13600 loss=4.4344 lr=3.102e-05 ce_clean=2.1246 ce_cloud=2.3098 kl=0.0000
+[23:20:54] E08 TSViT-DualSup epoch 22 step 575/625 global=13700 loss=4.4427 lr=2.856e-05 ce_clean=2.1281 ce_cloud=2.3147 kl=0.0000
+[23:21:48] E08 epoch 22 done loss=4.4467 wall=675.0s
+[23:22:43] E08 TSViT-DualSup epoch 23 step 50/625 global=13800 loss=4.4388 lr=2.621e-05 ce_clean=2.1163 ce_cloud=2.3226 kl=0.0000
+[23:24:29] E08 TSViT-DualSup epoch 23 step 150/625 global=13900 loss=4.3850 lr=2.398e-05 ce_clean=2.0899 ce_cloud=2.2951 kl=0.0000
+[23:26:17] E08 TSViT-DualSup epoch 23 step 250/625 global=14000 loss=4.3818 lr=2.186e-05 ce_clean=2.0865 ce_cloud=2.2953 kl=0.0000
+[23:28:05] E08 TSViT-DualSup epoch 23 step 350/625 global=14100 loss=4.3947 lr=1.987e-05 ce_clean=2.0967 ce_cloud=2.2980 kl=0.0000
+[23:29:53] E08 TSViT-DualSup epoch 23 step 450/625 global=14200 loss=4.3906 lr=1.800e-05 ce_clean=2.0965 ce_cloud=2.2942 kl=0.0000
+[23:31:40] E08 TSViT-DualSup epoch 23 step 550/625 global=14300 loss=4.4073 lr=1.626e-05 ce_clean=2.1049 ce_cloud=2.3025 kl=0.0000
+[23:40:28] E08 VAL epoch 23 S0=65.1402% planted=50.5851%
+[23:40:28] E08 epoch 23 done loss=4.4175 wall=1119.7s
+[23:40:55] E08 TSViT-DualSup epoch 24 step 25/625 global=14400 loss=4.4195 lr=1.463e-05 ce_clean=2.1247 ce_cloud=2.2948 kl=0.0000
+[23:42:42] E08 TSViT-DualSup epoch 24 step 125/625 global=14500 loss=4.5223 lr=1.313e-05 ce_clean=2.1628 ce_cloud=2.3594 kl=0.0000
+[23:44:29] E08 TSViT-DualSup epoch 24 step 225/625 global=14600 loss=4.4520 lr=1.176e-05 ce_clean=2.1282 ce_cloud=2.3238 kl=0.0000
+[23:46:16] E08 TSViT-DualSup epoch 24 step 325/625 global=14700 loss=4.4131 lr=1.051e-05 ce_clean=2.1075 ce_cloud=2.3056 kl=0.0000
+[23:48:03] E08 TSViT-DualSup epoch 24 step 425/625 global=14800 loss=4.4022 lr=9.384e-06 ce_clean=2.1038 ce_cloud=2.2984 kl=0.0000
+[23:49:49] E08 TSViT-DualSup epoch 24 step 525/625 global=14900 loss=4.3933 lr=8.388e-06 ce_clean=2.0985 ce_cloud=2.2949 kl=0.0000
+[23:51:36] E08 TSViT-DualSup epoch 24 step 625/625 global=15000 loss=4.3924 lr=7.519e-06 ce_clean=2.0983 ce_cloud=2.2941 kl=0.0000
+[23:59:07] E08 VAL epoch 24 S0=65.2291% planted=51.0505%
+[23:59:07] E08 epoch 24 done loss=4.3924 wall=1118.7s
+[00:00:54] E08 TSViT-DualSup epoch 25 step 100/625 global=15100 loss=4.3903 lr=6.778e-06 ce_clean=2.0961 ce_cloud=2.2942 kl=0.0000
+[00:02:42] E08 TSViT-DualSup epoch 25 step 200/625 global=15200 loss=4.3855 lr=6.166e-06 ce_clean=2.0957 ce_cloud=2.2897 kl=0.0000
+[00:04:30] E08 TSViT-DualSup epoch 25 step 300/625 global=15300 loss=4.3785 lr=5.682e-06 ce_clean=2.0906 ce_cloud=2.2879 kl=0.0000
+[00:06:17] E08 TSViT-DualSup epoch 25 step 400/625 global=15400 loss=4.4009 lr=5.327e-06 ce_clean=2.1023 ce_cloud=2.2986 kl=0.0000
+[00:08:05] E08 TSViT-DualSup epoch 25 step 500/625 global=15500 loss=4.3802 lr=5.101e-06 ce_clean=2.0930 ce_cloud=2.2872 kl=0.0000
+[00:09:52] E08 TSViT-DualSup epoch 25 step 600/625 global=15600 loss=4.3706 lr=5.004e-06 ce_clean=2.0870 ce_cloud=2.2836 kl=0.0000
+[00:17:53] E08 VAL epoch 25 S0=65.2194% planted=51.0786%
+[00:17:53] E08 epoch 25 done loss=4.3739 wall=1126.2s
+[00:17:54] TRAIN_DONE TSViT-DualSup seed=20261114 selected_epoch=24 S0=65.2291% best_sha=622096952b88640aa26c28a4cc593f285a1156ff0d572835bd63652e6e1ca00b elapsed=18266.4s

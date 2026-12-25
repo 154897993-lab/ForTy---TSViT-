@@ -1,0 +1,230 @@
+{
+  "status": "FIVE_GROUP_SEED_20261113_COMPLETE",
+  "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+  "seed": 20261113,
+  "epochs": 25,
+  "runtime": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "python": "3.12.3",
+    "torch": "2.13.0+cu126",
+    "cuda": "12.6",
+    "numpy": "2.5.4",
+    "gpu": "NVIDIA A10G",
+    "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+    "instance_id": "i-073151d1565d3964e",
+    "region": "us-east-1",
+    "instance_type": "g5.xlarge"
+  },
+  "official_test_accessed": false,
+  "step2b_started": false,
+  "metrics": {
+    "A": {
+      "S0": 0.6409017234672624,
+      "S1": 0.44047366966814744,
+      "S2": 0.24773415556100897,
+      "S3": 0.40001258708108955,
+      "F_cloud": 0.36274013743674866,
+      "SCG": 0.2571285775732937,
+      "selected_last3_epoch": 23,
+      "selected_checkpoint_group": "A",
+      "best_pt_sha256": "8fb2a79fdcdfab4904303b532a8eebd4edd37378bc969e9e1d25449dfe2441af",
+      "training_convergence": "passed_operational_guard"
+    },
+    "G": {
+      "S0": 0.6055252401097497,
+      "S1": 0.5112761032003159,
+      "S2": 0.3790357686288983,
+      "S3": 0.4388906082878932,
+      "F_cloud": 0.44306749337236917,
+      "SCG": 0.42461580390685333,
+      "selected_last3_epoch": 23,
+      "selected_checkpoint_group": "G",
+      "best_pt_sha256": "cf223d42b8ab794e327ca61bdeda28dec591a42e4c397a89bdedf7032565cd73",
+      "training_convergence": "passed_operational_guard"
+    },
+    "DualSup": {
+      "S0": 0.6146012097807064,
+      "S1": 0.6062977498041161,
+      "S2": 0.5910985371714933,
+      "S3": 0.5911254946202761,
+      "F_cloud": 0.5961739271986286,
+      "SCG": 0.5648296617647123,
+      "selected_last3_epoch": 23,
+      "selected_checkpoint_group": "DualSup",
+      "best_pt_sha256": "52a88bc57daf799a27223e6924d206ca2c704bc6922a9d240088a82ca75c50c4",
+      "training_convergence": "passed_operational_guard"
+    },
+    "CAC": {
+      "S0": 0.6149371893457766,
+      "S1": 0.6101301673342218,
+      "S2": 0.6028512898972429,
+      "S3": 0.6009032990023321,
+      "F_cloud": 0.6046282520779322,
+      "SCG": 0.5655701345407639,
+      "selected_last3_epoch": 23,
+      "selected_checkpoint_group": "CAC",
+      "best_pt_sha256": "8275ef5943e9bddd2e445ea174d9176115a7e46be330c847417bb450437a9471",
+      "training_convergence": "passed_operational_guard"
+    },
+    "A+R": {
+      "S0": 0.6409017234672624,
+      "S1": 0.5957551918765298,
+      "S2": 0.5418793460299397,
+      "S3": 0.5704408870869053,
+      "F_cloud": 0.5693584749977916,
+      "SCG": null,
+      "selected_last3_epoch": 23,
+      "selected_checkpoint_group": "A",
+      "best_pt_sha256": "8fb2a79fdcdfab4904303b532a8eebd4edd37378bc969e9e1d25449dfe2441af",
+      "training_convergence": "uses_A_checkpoint"
+    }
+  },
+  "paired_CAC_vs_DualSup": {
+    "contrast": "CAC-DualSup",
+    "split": "validation",
+    "blocks": 1663,
+    "unit": "1-degree block",
+    "resampling": "paired percentile bootstrap",
+    "repeats": 2000,
+    "seed": 20261113,
+    "train_seed": 20261113,
+    "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "results": {
+      "S0": {
+        "delta_pp": 0.03359795650701436,
+        "ci95_pp": [
+          -0.45163248442923687,
+          0.5404977705944103
+        ],
+        "valid_repeats": 2000
+      },
+      "S1": {
+        "delta_pp": 0.38324175301056584,
+        "ci95_pp": [
+          -0.11655529263690734,
+          0.9253101977745395
+        ],
+        "valid_repeats": 2000
+      },
+      "S2": {
+        "delta_pp": 1.1752752725749605,
+        "ci95_pp": [
+          0.6001978816988779,
+          1.802891643079478
+        ],
+        "valid_repeats": 2000
+      },
+      "S3": {
+        "delta_pp": 0.9777804382055999,
+        "ci95_pp": [
+          0.5097634396090023,
+          1.4706711013175273
+        ],
+        "valid_repeats": 2000
+      },
+      "F_cloud": {
+        "delta_pp": 0.8454324879303643,
+        "ci95_pp": [
+          0.33336888045045004,
+          1.4010138006574728
+        ],
+        "valid_repeats": 2000
+      }
+    }
+  },
+  "timing_by_phase": {
+    "PARITY": {
+      "start_utc": "2026-11-30T17:08:52+00:00",
+      "end_utc": "2026-11-30T17:09:08+00:00",
+      "wall_seconds": 16.00150014999963
+    },
+    "A_TRAIN": {
+      "start_utc": "2026-11-30T17:09:08+00:00",
+      "end_utc": "2026-11-30T19:53:09+00:00",
+      "wall_seconds": 9841.0,
+      "continuous_pid": 9588
+    },
+    "A_EVAL": {
+      "start_utc": "2026-11-30T19:53:09+00:00",
+      "end_utc": "2026-11-30T21:01:41+00:00",
+      "wall_seconds": 4112.0549018480015
+    },
+    "A_PLUS_R": {
+      "start_utc": "2026-11-30T21:01:41+00:00",
+      "end_utc": "2026-11-30T22:52:13+00:00",
+      "wall_seconds": 6632.086711901
+    },
+    "A_SCG": {
+      "start_utc": "2026-11-30T22:52:13+00:00",
+      "end_utc": "2026-11-30T23:06:05+00:00",
+      "wall_seconds": 832.0142206469973
+    },
+    "CAC_TRAIN": {
+      "start_utc": "2026-11-30T23:06:05+00:00",
+      "end_utc": "2026-12-01T02:49:12+00:00",
+      "wall_seconds": 13386.849892885999
+    },
+    "CAC_EVAL": {
+      "start_utc": "2026-12-01T02:49:12+00:00",
+      "end_utc": "2026-12-01T03:54:24+00:00",
+      "wall_seconds": 3912.0550250769957
+    },
+    "CAC_SCG": {
+      "start_utc": "2026-12-01T03:54:24+00:00",
+      "end_utc": "2026-12-01T04:08:01+00:00",
+      "wall_seconds": 816.0155114580048
+    },
+    "DualSup_TRAIN": {
+      "start_utc": "2026-12-01T04:08:01+00:00",
+      "end_utc": "2026-12-01T07:47:47+00:00",
+      "wall_seconds": 13186.714801312992
+    },
+    "DualSup_EVAL": {
+      "start_utc": "2026-12-01T07:47:47+00:00",
+      "end_utc": "2026-12-01T08:53:31+00:00",
+      "wall_seconds": 3944.0548093749967
+    },
+    "DualSup_SCG": {
+      "start_utc": "2026-12-01T08:53:31+00:00",
+      "end_utc": "2026-12-01T09:07:08+00:00",
+      "wall_seconds": 816.0136702419986
+    },
+    "G_TRAIN": {
+      "start_utc": "2026-12-01T09:07:08+00:00",
+      "end_utc": "2026-12-01T12:00:30+00:00",
+      "wall_seconds": 10402.620877383
+    },
+    "G_EVAL": {
+      "start_utc": "2026-12-01T12:00:30+00:00",
+      "end_utc": "2026-12-01T13:07:58+00:00",
+      "wall_seconds": 4048.058631672
+    },
+    "G_SCG": {
+      "start_utc": "2026-12-01T13:07:58+00:00",
+      "end_utc": "2026-12-01T13:21:42+00:00",
+      "wall_seconds": 824.0151301929873
+    },
+    "PAIRED_BOOTSTRAP": {
+      "start_utc": "2026-12-01T13:21:42+00:00",
+      "end_utc": "2026-12-01T13:21:50+00:00",
+      "wall_seconds": 8.000897981997696
+    },
+    "FIG3_EN": {
+      "start_utc": "2026-12-01T13:21:51+00:00",
+      "end_utc": "2026-12-01T14:29:35+00:00",
+      "wall_seconds": 4064.060560630998
+    },
+    "FIG3_ZH": {
+      "start_utc": "2026-12-01T14:29:35+00:00",
+      "end_utc": "2026-12-01T15:28:47+00:00",
+      "wall_seconds": 3552.0522485379915
+    }
+  },
+  "whole_workload_wall_seconds": 80680.699448,
+  "S3_application_response_bytes": 43099594854,
+  "instance_rate_reference_usd_h": 1.006,
+  "instance_window_estimated_usd": 22.545773234635554,
+  "S3_cross_region_rate_reference_usd_per_gb": 0.02,
+  "S3_transfer_estimated_usd": 0.8619918970800001,
+  "rate_note": "Window estimate only, excludes storage and other billing items. Use the AWS invoice for actual charges."
+}

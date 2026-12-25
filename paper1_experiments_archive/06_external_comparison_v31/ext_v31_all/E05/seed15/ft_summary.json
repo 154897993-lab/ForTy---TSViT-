@@ -1,0 +1,137 @@
+{
+  "protocol": "dualsup_matched_160k_v1",
+  "provenance": {
+    "git_commit": "55aa0d5",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "monitor_val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "group": "DualSup",
+    "seed": 20261115,
+    "epochs": 25,
+    "planned_epochs": 25,
+    "batch_size": 32,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lr_warmup_epochs": 1.0,
+    "kl_warmup_epochs": 2.0,
+    "kl_warmup_mode": "epoch",
+    "precision": "float32",
+    "clean_bn": false,
+    "cloud_ce_weight": 1.0,
+    "kl_weight": 1.0,
+    "initial_trunk_sha256": "d9bf2d0614313859dd417078f9a3f3beb7691bb6a210b4ec0e908b5e2de5eaa2",
+    "initial_head_sha256": "665688d2db2664eb1e5c13f72bfcc477d255eacf35b4c4dc679e09f0f8c86214",
+    "training_config": {
+      "batch_size": 32,
+      "base_channels": 16,
+      "precision": "float32",
+      "lr": 0.001,
+      "lr_min": 1e-05,
+      "lr_warmup_epochs": 1.0,
+      "weight_decay": 0.0,
+      "grad_clip_norm": 10.0,
+      "kl_warmup_epochs": 2.0,
+      "kl_warmup_mode": "epoch",
+      "clean_bn": false,
+      "cloud_ce_weight": 1.0,
+      "kl_weight": 1.0,
+      "scale_mode": "reflectance",
+      "deterministic": true,
+      "device": "cuda:0",
+      "workers": 4,
+      "eval_batch_size": 32,
+      "storage": "tar_npz",
+      "verify_sha256": false,
+      "max_steps": null,
+      "val_limit": null,
+      "val_max_batches": null,
+      "synthetic_train_size": null,
+      "synthetic_val_size": null
+    },
+    "selection_scope": "S0_last_three",
+    "purpose": "research",
+    "scene": "S0",
+    "metric": "forest_macro_f1",
+    "tie_break": "earlier_epoch",
+    "last3_select_s0_scores": [
+      {
+        "epoch": 23,
+        "s0_forest_macro_f1": 0.7033268744661697,
+        "candidate_sha256": "170b56e2e71ad196a3d5e69bd70e3ae6a7d30b73679e0c4640dd78085f067ad3"
+      },
+      {
+        "epoch": 24,
+        "s0_forest_macro_f1": 0.7054457394102617,
+        "candidate_sha256": "07e4f221917848e9aaf549381f6a79645ae59b1a892f1bf62bdd0724af4f5bf4"
+      },
+      {
+        "epoch": 25,
+        "s0_forest_macro_f1": 0.7024798374380871,
+        "candidate_sha256": "7c2c437afa0ab8dc5103fc3555e3b835622cc01b8dcd16a8a336d0537ffbe410"
+      }
+    ],
+    "selected_last3_epoch": 24,
+    "step3_160k_protocol": "dualsup_matched_160k_v1",
+    "init_ckpt": "/home/ubuntu/paper1-v72/ext_v31_all/weights/DualSup160k/DualSup15/best.pt",
+    "init_ckpt_sha256": "6718816da097b0ef3218b9824154cef691c078d5359e261c5151ebd9f7e5041b",
+    "ft_epochs": 5,
+    "ft_lr": 5e-05,
+    "ft_lr_min": 1e-05,
+    "loss": "CE_V(p_clean,y) + CE_V(p_cloud,y) (DualSup native, no KL/anchor, shared BN)",
+    "validation_batch_size": 8
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 5006,
+      "mean_loss": 1.134242859986416,
+      "monitor_val_2000_s0": 71.619,
+      "checkpoint": "/opt/dlami/nvme/ext_v31_all/E05/seed15/epoch_1.pt",
+      "sha256": "399b535d6bf7b0d9ea4de8f663a879e6f032f1473061b1ee4b2ecfd2319679ed",
+      "elapsed_s": 5032.7
+    },
+    {
+      "epoch": 2,
+      "global_step": 10012,
+      "mean_loss": 1.1323282898448725,
+      "monitor_val_2000_s0": 71.329,
+      "checkpoint": "/opt/dlami/nvme/ext_v31_all/E05/seed15/epoch_2.pt",
+      "sha256": "bff88fc622073ae3fe422ce04b32930014242da0178c668e577285d0e32809f4",
+      "elapsed_s": 10052.5
+    },
+    {
+      "epoch": 3,
+      "global_step": 15018,
+      "mean_loss": 1.130243491576378,
+      "monitor_val_2000_s0": 71.812,
+      "checkpoint": "/opt/dlami/nvme/ext_v31_all/E05/seed15/epoch_3.pt",
+      "sha256": "6836fc63a6d67d82d048742f384cf8290e4367682a03aed78709f4c019f8ee2d",
+      "elapsed_s": 15074.0
+    },
+    {
+      "epoch": 4,
+      "global_step": 20024,
+      "mean_loss": 1.1288915566096913,
+      "monitor_val_2000_s0": 70.655,
+      "checkpoint": "/opt/dlami/nvme/ext_v31_all/E05/seed15/epoch_4.pt",
+      "sha256": "45b58e085c97afbf6de10234d79ed38169df464f78463c5ae5322d6f130b294e",
+      "elapsed_s": 20100.9
+    },
+    {
+      "epoch": 5,
+      "global_step": 25030,
+      "mean_loss": 1.127125493583801,
+      "monitor_val_2000_s0": 71.397,
+      "checkpoint": "/opt/dlami/nvme/ext_v31_all/E05/seed15/epoch_5.pt",
+      "sha256": "0aa48f40d9f469a51bb4d30e6afda870db4aa28bdb67b7d4936f4fbee05250c6",
+      "elapsed_s": 25103.2
+    }
+  ],
+  "epoch_5_sha256": "0aa48f40d9f469a51bb4d30e6afda870db4aa28bdb67b7d4936f4fbee05250c6",
+  "elapsed_seconds": 25103.3,
+  "group": "DualSup",
+  "seed": 20261115
+}

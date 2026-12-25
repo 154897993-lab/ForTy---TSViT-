@@ -1,0 +1,284 @@
+{
+  "version": "P2_PRE3000_MAINB_RETRY_20261119_V1",
+  "frozen": true,
+  "freeze_status": "FINALIZED_AWAITING_JOINT_ACK_AND_G1_G8_PRECHECK",
+  "execution_allowed": true,
+  "official_test_allowed": false,
+  "purpose": "research",
+  "stage": "p2_pre3000_mainB_retry_20261119_v1",
+  "training_commit": "494ebd32aa07a2c527bfa1bb80ff0cb306b5c7f0",
+  "performance_parent_commit": "cde0183d745808085b0b395450409b21de770a01",
+  "performance_parent_train_py_sha256": "cb1f264fd37a64167b47ab72ebe103f68a710f3c9e9ca628cb7dcb830fc3781a",
+  "actual_train_py_sha256": "76cfc3246512182c471eaf37c609ccb12695cac47b81c325833e3bd3010b7e78",
+  "training_source_hashes": {
+    "train.py": "76cfc3246512182c471eaf37c609ccb12695cac47b81c325833e3bd3010b7e78",
+    "fit_train32.py": "9d3510c9dcf5ea0981d55bade4e65e9b16bab2cfe988a1c694b3af7cfc105ec8",
+    "evaluate.py": "9b8798f71bddc71bfb15f89c3261fccd8246ba9af9c8f1fea82b8f1d8c27e177",
+    "check_data.py": "b2faa3c868addb33e6eb02c4828d9cf4e5b0baa3a53eb410832d09d4dc45b2a4",
+    "run_experiments.py": "f66062de41093a39e71ecbb20b6c33ff6c2197461fe9f4cbe52ff3a412ce1b70",
+    "summarize_runs.py": "6f75914307a4cd39b80c5f5e5f18b5d449afb7191e58977f8a038619023692c3",
+    "pipeline.py": "1d2f8c5558adce12eb9a54a025726f377455f735b7dcc743ab33742a31fe56ea",
+    "data.py": "60e22753c3dcecd5e386d27d3996d869ce747927fc642f0e3be1d5ae36388a7d",
+    "record_io.py": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2",
+    "model.py": "07ed4e16b5c9dafdf6a2a8b825f0507f39d267c38a6bd97c75da46890d531cc8",
+    "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+    "forty_adapter.py": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+    "metrics_reference.py": "f3cca6c9b623c463d1b7a0c3bec2bd71926b9edc6a7338173f7b83e84ac0ce87",
+    "ruan_cloud_provider.py": "fd8f77b998cf037d0a9a2ca48bd34a1c2b5d197dbd10745f45ae46d8efb5c961",
+    "ruan_cloud_provider_v1_2.py": "b6295ee57d2c1f750d26721d13c25b30f4a8d311fa0114c8a0c451162d7302af",
+    "g_erase.py": "bd1a0ee79b8cc0a72c41ef789be8cae3a3fb213cbaff218dcdf3ce1f2f6bd110"
+  },
+  "model": {
+    "name": "ForestUNet",
+    "version": "unet_v0.1",
+    "base_channels": 16,
+    "groups_with_edge": [
+      "D",
+      "B_ind+D",
+      "B_ovl+D"
+    ]
+  },
+  "seasons": [
+    "DJF",
+    "MAM",
+    "JJA",
+    "SON"
+  ],
+  "bands": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "training_seeds": [
+    20261113,
+    20261114,
+    20261115
+  ],
+  "data": {
+    "root": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/prepared",
+    "manifest": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/inputs/atomic10_candidate_manifest_3500_FOR_REVIEW.csv",
+    "manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+    "test_manifest": null,
+    "test_manifest_sha256": null,
+    "format": "prepared",
+    "divisor": 1.0,
+    "index_sha256": "723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a",
+    "expected_counts": {
+      "train": 3000,
+      "validation": 500,
+      "test": null
+    },
+    "limits": {},
+    "cache_samples": true
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 32,
+    "eval_batch_size": 32,
+    "workers": 0,
+    "cpu_threads": 4,
+    "base_channels": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.9999
+    ],
+    "eps": 1e-08,
+    "grad_clip_norm": 10.0,
+    "precision": "float32",
+    "deterministic": true,
+    "measure_train": false,
+    "select_metric": "macro_f1"
+  },
+  "batch_status": "batch 32 carried over; retry finalized for joint signature and precheck",
+  "clouds": {
+    "provider": "ruan_cloud_provider_v1_2:augment",
+    "sha256": "b6295ee57d2c1f750d26721d13c25b30f4a8d311fa0114c8a0c451162d7302af",
+    "settings": {
+      "variant": "additive",
+      "probability": 0.3,
+      "cpu_workers": 4
+    }
+  },
+  "g": {
+    "fill_stats": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/audit/g_fill_stats_atomic10_train3000_valid_only.json",
+    "fill_stats_sha256": "e35806d7ea93f9b489e88d00630e780705d4386b9e23bc0961fbe1a4becd90de",
+    "probability": 0.5,
+    "seasons_min": 2,
+    "seasons_max": 4,
+    "coverage_min": 0.1,
+    "coverage_max": 0.7,
+    "aspect_ratio_min": 0.5,
+    "aspect_ratio_max": 2.0
+  },
+  "evaluation": {
+    "seed": 20261116,
+    "boundary_width": 2,
+    "manifest_sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340"
+  },
+  "d_minus_a_boundary": {
+    "status": "LEADER_APPROVED_PENDING_DUAL_ACK_ARCHIVE_ONLY",
+    "scene": "S0",
+    "seed_requirement": [
+      20261113,
+      20261114,
+      20261115
+    ],
+    "boundary_miou_min_mean_pp": 1,
+    "boundary_miou_all_strictly_positive": true,
+    "whole_miou_min_mean_pp": 0,
+    "whole_forest_macro_f1_min_mean_pp": -1,
+    "whole_metric_sign_gate": false,
+    "zero_difference": "neutral",
+    "missing_or_na": "NO_PASS",
+    "restores_D_or_B_plus_D": false
+  },
+  "delivery": {
+    "protocol": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry.json",
+    "scope": "P2_PRE3000_MAINB_RETRY_20261119_V1",
+    "eval_manifest": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/eval_manifest.csv",
+    "engine_source": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/ruan_vendor/vendor/cloud_haze.py",
+    "training_cloud_source": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/ruan_vendor/src/training_clouds.py"
+  },
+  "delivery_group_names": {
+    "A": "A",
+    "D": "D",
+    "B_ind": "B_ind",
+    "B_ind+D": "B_ind_D",
+    "B_ovl": "B_ovl",
+    "B_ovl+D": "B_ovl_D",
+    "G": "G",
+    "B_mul": "B_mul"
+  },
+  "official_test": "SEALED",
+  "test_allowed": false,
+  "authorization": {
+    "leader_written_approval_ref": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md",
+      "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+      "date": "2026-11-19",
+      "scope": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE"
+    },
+    "joint_confirmation_ref": null,
+    "signed": false,
+    "status": "FINALIZED_AWAITING_JOINT_ACK_AND_G1_G8_PRECHECK",
+    "joint_confirmation_path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/joint_ack_SIGNED.json",
+    "joint_confirmation_sha256": null,
+    "signature_status": "FINALIZED_AWAITING_JOINT_ACK",
+    "signature_binding_note": "The ack binds the exact SHA256 of this file. The ack hash is intentionally not embedded here to avoid a cyclic hash dependency; deployment requires joint_ack_SIGNED.json in the same directory."
+  },
+  "retry_plan": {
+    "allowed_group_seed_pairs": [
+      [
+        "B_ind",
+        20261113
+      ],
+      [
+        "B_ind",
+        20261114
+      ],
+      [
+        "B_ind",
+        20261115
+      ]
+    ],
+    "fresh_initialization": true,
+    "reuse_results_only": [
+      "A",
+      "G",
+      "D"
+    ],
+    "output_root": "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train",
+    "run_dirs": [
+      "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train/B_ind_seed20261113",
+      "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train/B_ind_seed20261114",
+      "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/train/B_ind_seed20261115"
+    ],
+    "no_third_run": true,
+    "retry_gate_43": {
+      "reference": 43,
+      "metric": "forest_macro_f1",
+      "region": "whole",
+      "comparison": "new_B_ind_minus_archived_A",
+      "seeds": [
+        20261113,
+        20261114,
+        20261115
+      ],
+      "units": "percentage_points",
+      "minimum_mean_pp": {
+        "S0": -1,
+        "S1": 2,
+        "S2": 2,
+        "S3": 2
+      },
+      "require_all_strictly_positive": {
+        "S0": false,
+        "S1": true,
+        "S2": true,
+        "S3": true
+      },
+      "missing_or_na": "NO_PASS",
+      "rounding_before_decision": false,
+      "on_retry_failure": "NO_THIRD_ROUND_SHRINK_CLAIMS_OR_STOP_EXPANSION"
+    },
+    "risk_43": {
+      "method": "first_order_linear_extrapolation_from_first_round_development_results",
+      "at_0.30_expected_pp": {
+        "S0": -0.96,
+        "S1": 2.24
+      },
+      "at_0.35_expected_pp": {
+        "S0": -1.12
+      },
+      "is_guarantee": false,
+      "strict_unrounded_decision": true,
+      "no_third_round": true
+    },
+    "gpu": "RTX 5090",
+    "budget_gpu_hours_max": 10,
+    "responsibilities": {
+      "training_and_run_records": "高辉",
+      "uniform_evaluation_and_reporting": "阮业诚"
+    },
+    "archival_eliminated_groups": [
+      "D",
+      "B_ind_D",
+      "B_ovl_D"
+    ]
+  },
+  "change_evidence": {
+    "required_39_original_sha256": "599c6c624cdf8c16285478b2feb307a67efc8f20be423b46f5f56a51a6f71516",
+    "independent_recalculation_sha256": "52bf370b3279cf6c3d8ed150dd13d9bb88cebb7c655b058d113cfd5a360cdb72",
+    "parameter_table_sha256": "244a847b4300a1a206f6d6d16aaf032dadcb651f3cfc7407a5854013c665a30e",
+    "sensitivity_table_sha256": "fa99d1664cf441a959ff7625d83e37997bd0288118a808dfc7c7452a482e53b5",
+    "leader_43_sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0"
+  },
+  "finalization": {
+    "prepared_by": "高辉侧",
+    "prepared_at": "2026-11-19T23:54:37+08:00",
+    "order_reference": "43_主B开发重试组长批复_20261119.md §三.1",
+    "source_review_protocol": "pre3000_protocol_mainB_retry_30pct_REVIEW.json",
+    "source_review_protocol_sha256": "5003737686f8c07bcdfba127ae8940dfd990c663a513206a4bb33256b786b3a5",
+    "source_review_wrapper": "P2_eval_wrapper_mainB_retry_REVIEW.json",
+    "source_review_wrapper_sha256": "14bef6c34aba1b445394dfbd46198d69f888fdc65809b7c4d88bca88baa31cf9",
+    "not_a_signature": true,
+    "next_step": "Fill joint_ack_TO_SIGN.json with both parties' real consent texts and timestamps; sign_ack.py writes joint_ack_SIGNED.json; then finalize_contracts.py.",
+    "do_not_deploy_until_signed": true
+  },
+  "finalization_notes": [
+    "39号§六.3的“三种子同向”按43号§二.2解释为仅适用于S1/S2/S3；S0只判三种子均值≥−1，不要求同向。",
+    "43号§三.2引用的06号哈希ee8bb3a5…对应修订前v1；43号§三.6要求修正06号措辞后，v2 06号为244a847b…；参数值与方案未变，参数表内容以v2 06号为准。",
+    "43号§三.6的措辞“300,000个样本-轮次（3,000×100）”已落入06号。",
+    "P/W不内嵌joint_ack哈希，以避免“ack绑定P/W、P/W又绑定ack”的循环哈希；joint_ack以P/W的精确字节哈希绑定二者，两份最终评估合同再绑定ack哈希。",
+    "P/W中的authorization.signed保持false是时间顺序事实：定稿时尚未签署；签署由joint_ack_SIGNED.json记录，合同签署状态为true。"
+  ]
+}

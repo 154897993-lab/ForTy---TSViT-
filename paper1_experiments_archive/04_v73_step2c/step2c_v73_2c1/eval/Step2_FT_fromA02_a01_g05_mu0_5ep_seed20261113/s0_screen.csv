@@ -1,0 +1,7 @@
+name,s0,s0_natural,s0_planted,s0_tree_crops,pass_s0,source
+epoch_1,62.945,75.389,43.768,69.678,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_1.pt
+epoch_2,61.722,74.654,41.322,69.19,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_2.pt
+epoch_3,62.65,74.92,44.014,69.016,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_3.pt
+epoch_4,62.715,75.286,43.393,69.468,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_4.pt
+epoch_5,63.353,75.67,44.192,70.197,True,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_5.pt
+epoch_last_recal,62.613,75.268,42.909,69.663,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_last_recal.pt

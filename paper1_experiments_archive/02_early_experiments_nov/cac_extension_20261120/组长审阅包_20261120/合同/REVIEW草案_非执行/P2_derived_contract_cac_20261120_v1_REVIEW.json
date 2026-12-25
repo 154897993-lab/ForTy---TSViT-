@@ -1,0 +1,251 @@
+{
+  "version": "ruan-fixed-eval-v2.2-cac-20261120",
+  "frozen": true,
+  "P2_allowed": true,
+  "official_test_allowed": false,
+  "split": "validation",
+  "stage": "p2_pre3000_atomic10_review_v1_20261118",
+  "scope": "P2_PRE3000_CAC_20261120_V1_VALIDATION_DERIVED",
+  "authorization": {
+    "status": "FINALIZED_JOINTLY_SIGNED_PRECHECK_PENDING",
+    "leader_written_approval_ref": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/43_主B开发重试组长批复_20261119.md",
+      "sha256": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+      "date": "2026-11-19",
+      "scope": "PLAN_RULES_AND_BUDGET_NOT_LAUNCH_RELEASE"
+    },
+    "joint_confirmation_ref": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/joint_ack_SIGNED.json",
+      "sha256": "efe8c449e5563ad40cff42ad749f512fca30511af1b81faaa2a629a0751dc00c",
+      "ruan_signed_at": "2026-11-20T01:45:32+08:00",
+      "gaohui_signed_at": "2026-11-20T01:32:11+08:00",
+      "signature_status": "SIGNED_BY_BOTH_PARTIES"
+    },
+    "signed": true,
+    "P2_allowed_compatibility_note": "最终文件 P2_allowed=true 仅为 read_contract 兼容标志，不表示首轮 P2 完整、正式有效或授权开跑。",
+    "signature_binding_note": "Contract binds the finalized wrapper and protocol byte hashes and the joint ack byte hash. P/W do not embed the ack hash to avoid a cyclic dependency."
+  },
+  "evaluator_sources": {
+    "common.py": "64e6c06fe2d07eb2dc6b22d7833d163079d0b3d73b2743b5da4d16732d1e6516",
+    "contracts_v2.py": "9b8abb9e510913daa47dd78da4ff1452e6c092916ba6440af42167199f8fc692",
+    "evaluate_v2.py": "c2d53928714f9289ddcea1cfe58ac5f41cf5bc5707c73f117b1556fbfbc0753a",
+    "metrics_v2.py": "9ee55a3441837f02c0d06e9d3925a321c7c8e586c3507ca2a1d4d2ac9d71ae1b",
+    "paired_v2.py": "63bc6eb94f45676cf64658b6910f6b304fbe3be5e226ba4992b695a1b71a33bf",
+    "scenes_v2.py": "4f7f3a64d31ad4027cebb873665ccc5095019922ba9e577b56738e4287896136",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+    "vendor/forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+    "evaluate_derived_shared_p2.py": "0ad48d68f0bf415b61b12bd43f5ab25ec3a567361bed147067b352646d981044"
+  },
+  "parent_evaluator_sources": {
+    "common.py": "64e6c06fe2d07eb2dc6b22d7833d163079d0b3d73b2743b5da4d16732d1e6516",
+    "contracts_v2.py": "1c251b62836427957b3e757018b22ceef53badce460cfa55fbc4e6b36385443a",
+    "evaluate_v2.py": "c2d53928714f9289ddcea1cfe58ac5f41cf5bc5707c73f117b1556fbfbc0753a",
+    "metrics_v2.py": "9ee55a3441837f02c0d06e9d3925a321c7c8e586c3507ca2a1d4d2ac9d71ae1b",
+    "paired_v2.py": "63bc6eb94f45676cf64658b6910f6b304fbe3be5e226ba4992b695a1b71a33bf",
+    "scenes_v2.py": "4f7f3a64d31ad4027cebb873665ccc5095019922ba9e577b56738e4287896136",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+    "vendor/forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e"
+  },
+  "training_source_root": "/root/autodl-tmp/paper1_forty_unet/cac_20261120/training_cac_v1",
+  "training_sources": {
+    "train.py": "d38ab0f7c02dbb09a508a39519def11ee73e3dcfc51a4b68e3a7f00cdbbf21cd",
+    "fit_train32.py": "9d3510c9dcf5ea0981d55bade4e65e9b16bab2cfe988a1c694b3af7cfc105ec8",
+    "evaluate.py": "9b8798f71bddc71bfb15f89c3261fccd8246ba9af9c8f1fea82b8f1d8c27e177",
+    "check_data.py": "b2faa3c868addb33e6eb02c4828d9cf4e5b0baa3a53eb410832d09d4dc45b2a4",
+    "run_experiments.py": "97a56ffecd774fc46613dddf9f9b9e2c9b288858ddc9fbfc6e06a963cf97193b",
+    "summarize_runs.py": "6f75914307a4cd39b80c5f5e5f18b5d449afb7191e58977f8a038619023692c3",
+    "pipeline.py": "7b280e8be654a54e564e2fa5a085173091437747a581e1f900224bde9ffef711",
+    "data.py": "60e22753c3dcecd5e386d27d3996d869ce747927fc642f0e3be1d5ae36388a7d",
+    "record_io.py": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2",
+    "model.py": "777acc01921191f1d331960eb48aaa15b7ec304ff0c33e39d579a578be221918",
+    "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+    "forty_adapter.py": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+    "metrics_reference.py": "f3cca6c9b623c463d1b7a0c3bec2bd71926b9edc6a7338173f7b83e84ac0ce87",
+    "ruan_cloud_provider.py": "fd8f77b998cf037d0a9a2ca48bd34a1c2b5d197dbd10745f45ae46d8efb5c961",
+    "ruan_cloud_provider_v1_2.py": "b6295ee57d2c1f750d26721d13c25b30f4a8d311fa0114c8a0c451162d7302af",
+    "g_erase.py": "bd1a0ee79b8cc0a72c41ef789be8cae3a3fb213cbaff218dcdf3ce1f2f6bd110",
+    "cac.py": "798df33ad323b3097a4fa143340680cea4a22f6d974db7e577727c3edc6a80cb",
+    "ruan_vendor/vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+    "ruan_vendor/src/training_clouds.py": "6214cb52a8d1be82e84d3a7f8221cc6a066d11f2039eb8c8c4647baa15d9763e"
+  },
+  "confirmed_training_settings": {
+    "epochs": 100,
+    "batch_size": 32,
+    "eval_batch_size": 32,
+    "workers": 0,
+    "cpu_threads": 4,
+    "base_channels": 16,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.9999
+    ],
+    "eps": 1e-08,
+    "grad_clip_norm": 10.0,
+    "precision": "float32",
+    "deterministic": true,
+    "measure_train": false,
+    "select_metric": "macro_f1"
+  },
+  "data": {
+    "manifest": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/inputs/atomic10_candidate_manifest_3500_FOR_REVIEW.csv",
+    "manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+    "index": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/prepared/index.csv",
+    "index_sha256": "723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a",
+    "counts": {
+      "train": 3000,
+      "validation": 500
+    },
+    "prepared_root": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/prepared"
+  },
+  "g_fill_stats": {
+    "path": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/audit/g_fill_stats_atomic10_train3000_valid_only.json",
+    "sha256": "e35806d7ea93f9b489e88d00630e780705d4386b9e23bc0961fbe1a4becd90de"
+  },
+  "runtime_configs": {
+    "A": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "D": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "B_ind": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "B_ind_D": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "B_ovl": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "B_ovl_D": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "G": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "B_mul": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "CAC": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json"
+  },
+  "training_seeds": [
+    20261113,
+    20261114,
+    20261115
+  ],
+  "allowed_group_seed_pairs": [
+    [
+      "CAC",
+      20261113
+    ],
+    [
+      "CAC",
+      20261114
+    ],
+    [
+      "CAC",
+      20261115
+    ]
+  ],
+  "training_delivery": {
+    "path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/P2_eval_wrapper_cac_20261120.json",
+    "sha256": null,
+    "runtime_path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/pre3000_protocol_cac_20261120.json",
+    "runtime_sha256": null,
+    "confirmation_path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/joint_ack_SIGNED.json",
+    "confirmation_sha256": null
+  },
+  "scenes": {
+    "manifest": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/eval_manifest.csv",
+    "manifest_sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+    "audit": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/independent_audit.json",
+    "audit_sha256": "57a8885eb8b80c0aa45498d8b198f91f6ced4a17895d65db30ac1b0a5c1a74ce",
+    "scene_names": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "derived_scenes": {
+    "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/derived_manifest.csv",
+    "sha256": "5247b58c4d1f7d4655daa87ff93e50eaf6de98b025c49ec34c2b01f8691994eb",
+    "rows": 7000
+  },
+  "rules": {
+    "strict_metric": "coverage 0.70 heavy; fixed scene list",
+    "intensity_grid": "three levels at fixed coverage 0.4",
+    "coverage_grid": "0.2/0.4/0.7 at fixed medium intensity",
+    "region_layers": [
+      "cloud_union",
+      "noncloud"
+    ],
+    "boundary": "4-neighbor valid GT transition; 3x3 square dilation twice; exclude unknown neighborhood",
+    "na_policy": "zero GT support -> per-class null; macro over support>0 with valid_classes; forest macro null if any of natural/planted/tree_crops missing; planted_f1 null if planted support 0",
+    "units": "0-1 ratio internally; percentage points for reporting/thresholds; paired differences computed in ratio then multiplied by 100",
+    "statistics": "per-seed values; paired differences; mean; sample standard deviation ddof=1; no deletion of adverse seeds",
+    "cac_gate": {
+      "comparison": "CAC_minus_archived_A",
+      "metric": "forest_macro_f1",
+      "region": "whole",
+      "seeds": [
+        20261113,
+        20261114,
+        20261115
+      ],
+      "units": "percentage_points",
+      "minimum_mean_pp": {
+        "S0": -1,
+        "S1": 2,
+        "S2": 2,
+        "S3": 2
+      },
+      "require_all_strictly_positive": {
+        "S0": false,
+        "S1": true,
+        "S2": true,
+        "S3": true
+      },
+      "missing_or_na": "NO_PASS",
+      "rounding_before_decision": false,
+      "on_failure": "TERMINATE_CAC_KEEP_THREE_SEEDS_AND_NEGATIVE_RESULT"
+    },
+    "comparators": {
+      "CAC_minus_B_ind_30pct": {
+        "role": "confirmatory_evolution",
+        "report": "per_seed_mean_ddof1"
+      },
+      "CAC_minus_B_ind_50pct": {
+        "role": "first_round_ablation",
+        "report": "per_seed_mean_ddof1"
+      },
+      "planted_f1": {
+        "report": "per_seed_raw_paired_difference_support"
+      }
+    }
+  },
+  "checkpoint_selection": "original clean validation eight-class macro_f1, maximum over 100 epochs, first exact tie; evaluate original best.pt only",
+  "stage_mapping": {
+    "training_checkpoint_stage": "p2_pre3000_cac_20261120_v1",
+    "scene_asset_stage": "p2_pre3000_atomic10_review_v1_20261118",
+    "explanation": "CAC权重使用CAC训练stage/scope；场景资产沿用已冻结的atomic10 validation stage；A/B_ind历史档案只读复用。"
+  },
+  "completion_rule": "阮在统一validation入口用同一评估器评估三个CAC best，并与归档A做CAC−A判定；再对B_ind 30%与B_ind 50%分别报告配对差。S0只判三种子均值≥−1；S1–S3要求各场景均值≥+2且三颗种子差值严格为正；不四舍五入，缺项/NA不通过。",
+  "derived_evaluation": {
+    "settings": 7,
+    "rows_per_model": 7000,
+    "scene_names": [
+      "S2",
+      "S3"
+    ],
+    "driver": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/code/evaluate_derived_shared_p2.py",
+    "metrics_and_engine_unchanged": true,
+    "inference_batch": 1,
+    "shared_degradation_across_models": true
+  },
+  "execution_allowed": true,
+  "contract_revision": "v1-cac-20261120-REVIEW",
+  "retry_output_root": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/derived",
+  "finalization": {
+    "prepared_by": "高辉侧",
+    "prepared_at": null,
+    "status": "REVIEW_DRAFT",
+    "not_a_signature": true
+  },
+  "finalization_notes": [
+    "CAC是46号整合修订版下的单独预登记扩展，只新增3次训练（种子20261113/14/15）。",
+    "A、B_ind 30%、B_ind 50%均复用历史档案，不重新训练；三者分开标记。",
+    "clean与cloud两路前向共享模型与BatchNorm running buffers，顺序固定为clean→cloud；禁止拼成双倍batch。",
+    "KL使用cloud log_softmax与detach后的clean softmax，沿8类求和后按有效标签掩码求均值；全忽略批次只留配对审计，不反传、不更新优化器/BN。",
+    "validation与S0–S3评估均为单视图clean路径；训练cloud provider不接入validation。",
+    "官方test继续物理封存；本协议不授权test。"
+  ]
+}

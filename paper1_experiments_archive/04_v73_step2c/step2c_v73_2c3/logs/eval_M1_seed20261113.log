@@ -1,0 +1,66 @@
+[eval-2c3] 1600/19661 (143.1s, 11.2 tiles/s, ETA 26.9 min)
+[eval-2c3] 3200/19661 (282.8s, 11.3 tiles/s, ETA 24.2 min)
+[eval-2c3] 4800/19661 (423.5s, 11.3 tiles/s, ETA 21.9 min)
+[eval-2c3] 6400/19661 (564.5s, 11.3 tiles/s, ETA 19.5 min)
+[eval-2c3] 8000/19661 (705.3s, 11.3 tiles/s, ETA 17.1 min)
+[eval-2c3] 9600/19661 (846.6s, 11.3 tiles/s, ETA 14.8 min)
+[eval-2c3] 11200/19661 (987.3s, 11.3 tiles/s, ETA 12.4 min)
+[eval-2c3] 12800/19661 (1128.3s, 11.3 tiles/s, ETA 10.1 min)
+[eval-2c3] 14400/19661 (1269.7s, 11.3 tiles/s, ETA 7.7 min)
+[eval-2c3] 16000/19661 (1410.7s, 11.3 tiles/s, ETA 5.4 min)
+[eval-2c3] 17600/19661 (1551.4s, 11.3 tiles/s, ETA 3.0 min)
+[eval-2c3] 19200/19661 (1691.8s, 11.3 tiles/s, ETA 0.7 min)
+[eval-2c3] 19661/19661 (1731.5s, 11.4 tiles/s, ETA 0.0 min)
+{
+  "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c3/train/M1_bottleneck_seed20261113/epoch_12.pt",
+  "samples": 19661,
+  "elapsed_seconds": 1731.5,
+  "metrics": {
+    "S0": 0.6410022488243855,
+    "S1": 0.5324449100314208,
+    "S2": 0.4462750690147297,
+    "S3": 0.5319007909174379,
+    "F_cloud": 0.5035402566545294
+  },
+  "gate_stats": {
+    "split": "validation",
+    "official_test_accessed": false,
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "gate_threshold": 0.0,
+    "adapter_config": {
+      "mode": "bottleneck",
+      "head_residual": true,
+      "gate_hidden": 64,
+      "model_config": {
+        "in_channels": 40,
+        "num_classes": 8,
+        "base_channels": 16,
+        "use_edge": false
+      }
+    },
+    "g_clean": {
+      "mean": 0.0057923453859984875,
+      "p95": 0.0020942010451108217,
+      "max": 0.999998927116394,
+      "n": 19661
+    },
+    "g_cloud": {
+      "mean": 0.9996128678321838,
+      "p05": 0.9999250173568726,
+      "min": 3.291932443971746e-05,
+      "n": 176949
+    },
+    "per_scene_mean_g": {
+      "S0": 0.005792345162845929,
+      "S1:20261201": 0.9991746493027597,
+      "S1:20261202": 0.9990948391169269,
+      "S1:20261203": 0.9992073380288039,
+      "S2:20261201": 0.9998501367095067,
+      "S2:20261202": 0.99984997064959,
+      "S2:20261203": 0.9998500908471871,
+      "S3:20261201": 0.9998424638536975,
+      "S3:20261202": 0.9998429188146989,
+      "S3:20261203": 0.9998031324884559
+    }
+  }
+}

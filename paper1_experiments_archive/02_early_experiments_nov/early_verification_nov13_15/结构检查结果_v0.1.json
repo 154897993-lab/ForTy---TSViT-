@@ -1,0 +1,105 @@
+{
+  "model_version": "unet_v0.1",
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.13.0+cpu",
+    "device": "cpu",
+    "threads": 4
+  },
+  "input_kind": "synthetic only; no TFRecord or official test used",
+  "checks": {
+    "channel_order_and_one_time_scaling": "pass (all 40 channels, all pixels)",
+    "label_mapping_roundtrip": "pass",
+    "invalid_label_rejection": "pass",
+    "unknown_prediction_counts_as_fn": {
+      "iou": 0.5,
+      "f1": 0.6666666666666666,
+      "ignored_target_excluded": true
+    },
+    "confusion_accumulation": "pass",
+    "same_seed_shared_trunk_initialization": "bitwise equal",
+    "invalid_model_input_rejection": "pass",
+    "refinement_reads_required_scales": {
+      "quarter": [
+        1,
+        64,
+        32,
+        32
+      ],
+      "half": [
+        1,
+        32,
+        64,
+        64
+      ]
+    },
+    "zero_residual_reproduces_shared_baseline": "bitwise equal (verification-only model; not saved as initialization)"
+  },
+  "models": {
+    "base": {
+      "config": {
+        "in_channels": 40,
+        "num_classes": 8,
+        "base_channels": 16,
+        "use_edge": false
+      },
+      "parameters": {
+        "trunk": 1969544,
+        "refinement": 0,
+        "total": 1969544,
+        "refinement_over_trunk": 0.0
+      },
+      "output_shape": [
+        2,
+        8,
+        128,
+        128
+      ],
+      "synthetic_ce_loss": 2.185595750808716,
+      "forward_backward_optimizer_seconds": 3.1514004999771714,
+      "all_parameter_gradients_finite": true,
+      "refinement_gradients_nonzero": null,
+      "checkpoint_reload_outputs": "bitwise equal",
+      "ignored_pixel_gradient": "zero"
+    },
+    "edge": {
+      "config": {
+        "in_channels": 40,
+        "num_classes": 8,
+        "base_channels": 16,
+        "use_edge": true
+      },
+      "parameters": {
+        "trunk": 1969544,
+        "refinement": 8680,
+        "total": 1978224,
+        "refinement_over_trunk": 0.004407111493828013
+      },
+      "output_shape": [
+        2,
+        8,
+        128,
+        128
+      ],
+      "synthetic_ce_loss": 2.1890649795532227,
+      "forward_backward_optimizer_seconds": 0.1887651000288315,
+      "all_parameter_gradients_finite": true,
+      "refinement_gradients_nonzero": true,
+      "checkpoint_reload_outputs": "bitwise equal",
+      "ignored_pixel_gradient": "zero"
+    }
+  },
+  "source_sha256": {
+    "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+    "forty_adapter.py": "0c705c4c04e0a8e147c0cf43f6bc90834fa91c0fa003a40856366487a699932f",
+    "metrics_reference.py": "d1f826895d73b4bb4fe48e8b0faa993bd4c555be7d87c2482456febfbce0a109"
+  },
+  "not_verified": [
+    "real TFRecord decoding and joint input agreement",
+    "GPU / batch 32 throughput or memory",
+    "32 real samples x 2 epochs train-save-reload-evaluate",
+    "50 epochs clean real data training mIoU >=95",
+    "small-sample robustness or boundary-band gain",
+    "formal multi-seed / official test results"
+  ]
+}

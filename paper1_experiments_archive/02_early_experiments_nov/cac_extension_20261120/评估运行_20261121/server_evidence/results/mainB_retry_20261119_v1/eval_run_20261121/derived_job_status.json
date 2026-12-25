@@ -1,0 +1,10 @@
+{
+  "status": "RUNNING",
+  "scene_rows_done": 7000,
+  "scene_rows_total": 7000,
+  "models": 3,
+  "prediction_rows_done": 21000,
+  "actual_inferences": 18000,
+  "degradations": 6000,
+  "seconds": 295.4812494260259
+}

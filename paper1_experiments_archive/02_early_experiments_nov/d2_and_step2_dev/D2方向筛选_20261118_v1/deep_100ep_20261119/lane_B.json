@@ -1,0 +1,110 @@
+[
+  {
+    "case": {
+      "id": "A_w1",
+      "architecture": "A",
+      "boundary_weight": 1
+    },
+    "seed": 20261114,
+    "completed_epochs": 100,
+    "best_epoch": 68,
+    "macro_f1": 0.7192247481436875,
+    "forest_macro_f1": 0.5796433834910789,
+    "miou": 0.5840933107163807,
+    "boundary_miou": 0.3500702932099504,
+    "best_sha256": "2b19019e4dedde2b303aed40e60a83da7ed77dbf7f34e73b54020f1ed0031852",
+    "last_sha256": "af975395f3842a16fdae5626e35336eac5cbc6428b7906315f8ddd0300905626",
+    "initial_trunk_sha256": "bd29a59afd4b8b71e757fd9b14244b48e6bbee9cf51185fa05ae2c6e31bac4e8",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w1_seed20261114"
+  },
+  {
+    "case": {
+      "id": "depthwise_zero_w3",
+      "architecture": "depthwise_zero",
+      "boundary_weight": 3
+    },
+    "seed": 20261114,
+    "completed_epochs": 100,
+    "best_epoch": 87,
+    "macro_f1": 0.7291089402296409,
+    "forest_macro_f1": 0.6028405521254743,
+    "miou": 0.5954839435742747,
+    "boundary_miou": 0.3502997541763708,
+    "best_sha256": "96b8cb9c1e523a62f4887c195afe16cde38c557cf95bf21791a80cc58476b574",
+    "last_sha256": "018b595463eba7e86fd31eb6fa22db22ee868e5773cdcb332b3e9bd66ce5e2e8",
+    "initial_trunk_sha256": "bd29a59afd4b8b71e757fd9b14244b48e6bbee9cf51185fa05ae2c6e31bac4e8",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/depthwise_zero_w3_seed20261114"
+  },
+  {
+    "case": {
+      "id": "A_w1",
+      "architecture": "A",
+      "boundary_weight": 1
+    },
+    "seed": 20261115,
+    "completed_epochs": 100,
+    "best_epoch": 59,
+    "macro_f1": 0.7098937859679051,
+    "forest_macro_f1": 0.5601135278486346,
+    "miou": 0.5762304726325023,
+    "boundary_miou": 0.3384199088954489,
+    "best_sha256": "35953dcfdd30c0384f9d46169db9fced552dbd03c0c13bf5671076ade596a808",
+    "last_sha256": "6df3fe2bcd6b9e4c18321320d977fa15625a6b0130320221db641b960ad66262",
+    "initial_trunk_sha256": "c39ae28929e1efa6df3c69d73bfa76a214d9c94b8b1f894e2b8b71626dd70f13",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w1_seed20261115"
+  },
+  {
+    "case": {
+      "id": "depthwise_zero_w3",
+      "architecture": "depthwise_zero",
+      "boundary_weight": 3
+    },
+    "seed": 20261115,
+    "completed_epochs": 100,
+    "best_epoch": 77,
+    "macro_f1": 0.710222419148366,
+    "forest_macro_f1": 0.5662820953881947,
+    "miou": 0.5761998530194985,
+    "boundary_miou": 0.35742366725259445,
+    "best_sha256": "ca9057fe951a5cba8a4164bfefcecdfc5620069f133a69ff832bd103fb5ded9f",
+    "last_sha256": "a8ac9551c8051acf5e2687d832a4dad31743964d3872f0f0dc17b41f3c3f87ca",
+    "initial_trunk_sha256": "c39ae28929e1efa6df3c69d73bfa76a214d9c94b8b1f894e2b8b71626dd70f13",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/depthwise_zero_w3_seed20261115"
+  },
+  {
+    "case": {
+      "id": "A_w1",
+      "architecture": "A",
+      "boundary_weight": 1
+    },
+    "seed": 20261113,
+    "completed_epochs": 100,
+    "best_epoch": 37,
+    "macro_f1": 0.7173737358537099,
+    "forest_macro_f1": 0.5786837888613232,
+    "miou": 0.584571733912695,
+    "boundary_miou": 0.33695171949812314,
+    "best_sha256": "5c6443c829741418ed891b9024b78b3f2e01405463e20dd8aecd23cfcdb69cdc",
+    "last_sha256": "79413335c4aca092ab2e3de74e8aa88b1f172f3f772cff0b639cc5845b626b9b",
+    "initial_trunk_sha256": "8186238027c9f0e73e79c6ed9f5934fce4e1caeb2504f1380feb6b2f013831d3",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w1_seed20261113"
+  },
+  {
+    "case": {
+      "id": "depthwise_zero_w3",
+      "architecture": "depthwise_zero",
+      "boundary_weight": 3
+    },
+    "seed": 20261113,
+    "completed_epochs": 100,
+    "best_epoch": 58,
+    "macro_f1": 0.717701918762045,
+    "forest_macro_f1": 0.5761201155369983,
+    "miou": 0.5837400054636586,
+    "boundary_miou": 0.35817301783012667,
+    "best_sha256": "792ca667cfe71db24a34b73ec09c1205317a356f9a4ccd669000f52961f7b7dc",
+    "last_sha256": "b5bd0b08c0d9db44cfb44af4713dffef34033cc6f03205914f7ca302cc5017fe",
+    "initial_trunk_sha256": "8186238027c9f0e73e79c6ed9f5934fce4e1caeb2504f1380feb6b2f013831d3",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/depthwise_zero_w3_seed20261113"
+  }
+]

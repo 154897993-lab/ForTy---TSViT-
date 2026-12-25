@@ -1,0 +1,167 @@
+{
+  "protocol": "step2c0_verdict_v1",
+  "generated_utc": "2026-12-04T08:37:52+00:00",
+  "units": "percentage points",
+  "split": "validation",
+  "official_test_accessed": false,
+  "four_release_lines": {
+    "line1_clean_s0": {
+      "criterion": "S0(U-CAC_recal) - S0(A) >= 0.00 pp (3-seed means)",
+      "vs_original_A": {
+        "delta_pp": -1.9486328118726561,
+        "u_cac_s0": 61.382077647929144,
+        "baseline_s0": 63.3307104598018,
+        "pass": false
+      },
+      "vs_recal_A": {
+        "delta_pp": -2.254632116692804,
+        "u_cac_s0": 61.382077647929144,
+        "baseline_s0": 63.63670976462195,
+        "pass": false
+      },
+      "relaxed_minus_0_30_requires_written_approval": true,
+      "pass": false
+    },
+    "line2_cloud_retention": {
+      "criterion": "F_cloud(U-CAC_recal) - F_cloud(A) >= +18.0 pp and - F_cloud(A+R) >= +1.5 pp",
+      "vs_original_A": {
+        "delta_pp": 20.085899024785995,
+        "u_cac_f_cloud": 59.68812904852195,
+        "baseline_f_cloud": 39.602230023735956,
+        "threshold_pp": 18.0,
+        "pass": true
+      },
+      "vs_A_plus_R": {
+        "delta_pp": 2.7568361637038166,
+        "u_cac_f_cloud": 59.68812904852195,
+        "baseline_f_cloud": 56.931292884818134,
+        "threshold_pp": 1.5,
+        "pass": true
+      },
+      "pass": true
+    },
+    "line3_stability_cross_engine": {
+      "criterion": "F_cloud cross-seed SD <= 0.50 pp and SCG 3-seed mean >= 52.0",
+      "f_cloud_sd_pp": 0.4188420018134921,
+      "f_cloud_sd_threshold_pp": 0.5,
+      "f_cloud_sd_pass": true,
+      "scg_mean": 56.60725310512357,
+      "scg_threshold": 52.0,
+      "scg_pass": true,
+      "pass": true
+    },
+    "line4_mechanism_attribution": {
+      "criterion": "KL attribution vs no-KL DualSup control: pooled S3 delta > 0 with 95% CI excluding 0 and positive per-seed S3 deltas, for both original and recalibrated controls",
+      "original_DualSup": {
+        "contrast": "U-CAC_recal_vs_original_DualSup",
+        "S0": {
+          "delta_pp": -0.19758057473957535,
+          "ci95_pp": [
+            -0.722508382393133,
+            0.29740716073087575
+          ],
+          "valid_repeats": 2000
+        },
+        "S3": {
+          "delta_pp": 0.07575435585989165,
+          "ci95_pp": [
+            -0.4752967159720803,
+            0.5796668172481729
+          ],
+          "valid_repeats": 2000
+        },
+        "F_cloud": {
+          "delta_pp": -0.10640297087779471,
+          "ci95_pp": [
+            -0.687906464146333,
+            0.4254628523397028
+          ],
+          "valid_repeats": 2000
+        },
+        "S3_per_seed_delta_pp": {
+          "20261113": 0.3461751357338838,
+          "20261114": -0.41954808038235925,
+          "20261115": 0.34275345850980354
+        },
+        "S3_per_seed_ci95_pp": {
+          "20261113": [
+            -0.2022351870011413,
+            0.9318395978634949
+          ],
+          "20261114": [
+            -1.2123299833778123,
+            0.2920132540651624
+          ],
+          "20261115": [
+            -0.3227544214692474,
+            1.0350982952018353
+          ]
+        },
+        "s3_all_seeds_positive": false,
+        "s3_pooled_ci_lower_gt_0": false,
+        "fcloud_pooled_ci_lower_gt_0": false,
+        "pass": false
+      },
+      "recal_DualSup": {
+        "contrast": "U-CAC_recal_vs_recal_DualSup",
+        "S0": {
+          "delta_pp": -0.20997030392566618,
+          "ci95_pp": [
+            -0.5435957167786859,
+            0.13015690458081483
+          ],
+          "valid_repeats": 2000
+        },
+        "S3": {
+          "delta_pp": 1.057611592365948,
+          "ci95_pp": [
+            0.7898317049327267,
+            1.3382142361907716
+          ],
+          "valid_repeats": 2000
+        },
+        "F_cloud": {
+          "delta_pp": 1.0197937496769116,
+          "ci95_pp": [
+            0.7383598384526785,
+            1.3193868299072287
+          ],
+          "valid_repeats": 2000
+        },
+        "S3_per_seed_delta_pp": {
+          "20261113": 1.3661683967526872,
+          "20261114": 1.2582304864851457,
+          "20261115": 0.574538049041684
+        },
+        "S3_per_seed_ci95_pp": {
+          "20261113": [
+            0.8621412209015622,
+            1.944692005759891
+          ],
+          "20261114": [
+            0.840421059857977,
+            1.6792335114068995
+          ],
+          "20261115": [
+            0.1614059463891393,
+            0.9730627835370681
+          ]
+        },
+        "s3_all_seeds_positive": true,
+        "s3_pooled_ci_lower_gt_0": true,
+        "fcloud_pooled_ci_lower_gt_0": true,
+        "pass": true
+      },
+      "pass": false
+    }
+  },
+  "release_160k_eligible": false,
+  "pending": [
+    "line1_clean_s0",
+    "line4_mechanism_attribution"
+  ],
+  "notes": [
+    "line ① relaxation to -0.30 pp requires written approval from the advisor",
+    "line ④ is operationalized as the S3 KL attribution required by the v7.3 direct-release path"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "gate": "TSVIT_GATE_RELEASED",
+  "released": true,
+  "released_utc": "2026-12-18T06:53:06Z",
+  "released_by": "user approval in session",
+  "approval_text": "允许放行TSViT",
+  "scope": [
+    "E08",
+    "E09"
+  ],
+  "e07_gate": "GREEN",
+  "e07_selected_epoch": 23,
+  "e07_s0_pct": 65.0926,
+  "e07_slope_pp_per_epoch": 0.0791,
+  "e07_report_sha256": "9b0b578e83e18a2c9f89fa5822c1c048c78f7bf88e889e1d86522535deb13947",
+  "note": "Written approval received; E08/E09 may start per frozen protocol."
+}

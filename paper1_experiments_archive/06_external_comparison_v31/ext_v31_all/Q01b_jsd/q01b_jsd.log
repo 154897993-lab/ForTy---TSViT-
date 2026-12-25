@@ -1,0 +1,10 @@
+[13:05:01] JSD_FORMULA_TESTS {'same_dist_jsd': 3.435620676839335e-09, 'same_dist_ok_abs_lt_1e-6': True, 'onehot_jsd': 0.6931471824645996, 'ln2': 0.6931471805599453, 'onehot_ok_abs_lt_1e-4': True, 'grad_clean_norm': 0.16554731130599976, 'grad_cloud_norm': 0.1784278154373169, 'grads_nonzero_finite': True, 'invalid_isolation_diff': 0.0, 'invalid_isolated': True, 'all_passed': True}
+[13:05:09] Q01b-JSD step 1/50 ce_c=2.1624 ce_h=2.1762 jsd=0.0155 total=4.3464
+[13:05:09] Q01b-JSD step 2/50 ce_c=2.1483 ce_h=2.1641 jsd=0.0159 total=4.3203
+[13:05:10] Q01b-JSD step 3/50 ce_c=2.1688 ce_h=2.2245 jsd=0.0171 total=4.4019
+[13:05:19] Q01b-JSD step 10/50 ce_c=2.1940 ce_h=2.2315 jsd=0.0165 total=4.4337
+[13:05:31] Q01b-JSD step 20/50 ce_c=2.0926 ce_h=2.1105 jsd=0.0115 total=4.2089
+[13:05:42] Q01b-JSD step 30/50 ce_c=2.0002 ce_h=2.0621 jsd=0.0117 total=4.0682
+[13:05:53] Q01b-JSD step 40/50 ce_c=1.9411 ce_h=1.9676 jsd=0.0094 total=3.9134
+[13:06:05] Q01b-JSD step 50/50 ce_c=1.8859 ce_h=1.9330 jsd=0.0093 total=3.8236
+[13:06:05] Q01B_JSD_DONE gate=PASS elapsed=60.4s est_h=5.24 peak=1873/2634MB

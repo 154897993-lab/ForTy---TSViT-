@@ -1,0 +1,39 @@
+{
+  "protocol": "step3_160k_v81_rcac13_smoke_gate",
+  "split": "train",
+  "official_test_accessed": false,
+  "stage1": {
+    "rc": 0,
+    "steps": 200,
+    "loss_min": 2.490852,
+    "loss_max": 2.820589,
+    "n_loss_records": 10,
+    "best_pt_sha256": "f7b90fd729b6281b95f4db37cb569d9c0c2412da50aa011be9837217b428d426"
+  },
+  "stage2": {
+    "rc": 0,
+    "steps": 10,
+    "loss_min": 2.94594,
+    "loss_max": 3.4017,
+    "n_loss_records": 10,
+    "anchor_ckpt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/A13/best.pt",
+    "anchor_ckpt_sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+    "init_ckpt_sha256": "f7b90fd729b6281b95f4db37cb569d9c0c2412da50aa011be9837217b428d426",
+    "peak_vram_allocated_mb": 274.74
+  },
+  "checks": {
+    "stage1_rc_0": true,
+    "stage2_rc_0": true,
+    "stage1_steps_ge_200": true,
+    "stage2_steps_eq_10": true,
+    "stage1_losses_finite": true,
+    "stage2_losses_finite": true,
+    "no_nan_inf_in_logs": true,
+    "stage2_anchor_is_A13_best": true,
+    "stage2_init_is_stage1_best": true,
+    "peak_vram_recorded": true,
+    "peak_vram_lt_4096_mb": true
+  },
+  "passed": true,
+  "timestamp_utc": "2026-12-11T15:07:06+00:00"
+}

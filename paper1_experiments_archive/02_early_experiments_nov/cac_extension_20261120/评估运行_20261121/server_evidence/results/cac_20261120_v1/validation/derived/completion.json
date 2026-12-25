@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "contract_sha256": "bf1b45858539111a1c1cef6c6f40b252de959e1224dd1774dd9ea9b2da4d73b7",
+  "runs": [
+    {
+      "group": "CAC",
+      "seed": 20261113,
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/derived/CAC_seed20261113",
+      "predictions": 7000
+    },
+    {
+      "group": "CAC",
+      "seed": 20261114,
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/derived/CAC_seed20261114",
+      "predictions": 7000
+    },
+    {
+      "group": "CAC",
+      "seed": 20261115,
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/derived/CAC_seed20261115",
+      "predictions": 7000
+    }
+  ],
+  "settings": [
+    "coverage_0.2",
+    "coverage_0.4",
+    "coverage_0.7",
+    "intensity_heavy",
+    "intensity_light",
+    "intensity_medium",
+    "strict"
+  ],
+  "scene_rows": 7000,
+  "actual_inferences": 18000,
+  "degradations": 6000,
+  "seconds": 295.9909236812964,
+  "official_test_accessed": false
+}

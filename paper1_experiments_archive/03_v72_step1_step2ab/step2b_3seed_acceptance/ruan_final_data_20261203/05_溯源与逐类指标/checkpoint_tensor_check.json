@@ -1,0 +1,82 @@
+{
+  "A": {
+    "checkpoint_names": [
+      "best.pt",
+      "epoch_23.pt"
+    ],
+    "file_sha256": {
+      "best.pt": "8fb2a79fdcdfab4904303b532a8eebd4edd37378bc969e9e1d25449dfe2441af",
+      "epoch_23.pt": "77cadb026368885a96ef80dfa9830a4041b268bdf2c21a1163ea4a91a47f9a83"
+    },
+    "equal_state_dict_tensors": 110,
+    "equal_bn_buffers": 54,
+    "equal_state_dict": true,
+    "different_provenance_fields": [
+      "last3_select_s0_scores",
+      "metric",
+      "scene",
+      "selected_last3_epoch",
+      "tie_break"
+    ]
+  },
+  "G": {
+    "checkpoint_names": [
+      "best.pt",
+      "epoch_23.pt"
+    ],
+    "file_sha256": {
+      "best.pt": "cf223d42b8ab794e327ca61bdeda28dec591a42e4c397a89bdedf7032565cd73",
+      "epoch_23.pt": "e67a17f5037c71e5f6432d676c6ae5d98cc50332caa526dca1723c6a57372bd8"
+    },
+    "equal_state_dict_tensors": 110,
+    "equal_bn_buffers": 54,
+    "equal_state_dict": true,
+    "different_provenance_fields": [
+      "last3_select_s0_scores",
+      "metric",
+      "scene",
+      "selected_last3_epoch",
+      "tie_break"
+    ]
+  },
+  "DualSup": {
+    "checkpoint_names": [
+      "best.pt",
+      "epoch_23.pt"
+    ],
+    "file_sha256": {
+      "best.pt": "52a88bc57daf799a27223e6924d206ca2c704bc6922a9d240088a82ca75c50c4",
+      "epoch_23.pt": "b50ed1d47c1b30232d73ba6caa40fdf9653cfe0e822d1fc27a7e50521abf4d4f"
+    },
+    "equal_state_dict_tensors": 110,
+    "equal_bn_buffers": 54,
+    "equal_state_dict": true,
+    "different_provenance_fields": [
+      "last3_select_s0_scores",
+      "metric",
+      "scene",
+      "selected_last3_epoch",
+      "tie_break"
+    ]
+  },
+  "CAC": {
+    "checkpoint_names": [
+      "best.pt",
+      "epoch_23.pt"
+    ],
+    "file_sha256": {
+      "best.pt": "8275ef5943e9bddd2e445ea174d9176115a7e46be330c847417bb450437a9471",
+      "epoch_23.pt": "a2d0d64e66a479030379f5810445e4e487c3f23108fcdb96242545443d239575"
+    },
+    "equal_state_dict_tensors": 110,
+    "equal_bn_buffers": 54,
+    "equal_state_dict": true,
+    "different_provenance_fields": [
+      "last3_select_s0_scores",
+      "metric",
+      "scene",
+      "selected_last3_epoch",
+      "tie_break"
+    ]
+  }
+}

@@ -16,6 +16,7 @@ Strictly implements P1 v7.2 §1.2, §2.1, §3.1, §4.3:
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import math
@@ -61,6 +62,32 @@ from v72_losses import (
     summarize_per_class_weight_stats,
     verify_invalid_pixel_isolation,
 )
+
+
+
+@contextmanager
+def clean_bn_cloud_forward(net: torch.nn.Module):
+    """Freeze BN running stats during x_cloud forward via momentum=0.0.
+
+    Strictly keeps every BatchNorm2d in train() mode (using current-batch stats
+    to normalize x_cloud) and NEVER calls bn.eval(). Restores original momentum
+    and num_batches_tracked on exit so running_mean/var/count are strictly
+    unaffected by x_cloud.
+    """
+    bns = [m for m in net.modules() if isinstance(m, torch.nn.BatchNorm2d)]
+    saved = []
+    for m in bns:
+        if not m.training:
+            raise RuntimeError("clean_bn_cloud_forward requires BatchNorm2d in train() mode, never eval()")
+        saved.append((m, m.momentum, m.num_batches_tracked.clone() if m.num_batches_tracked is not None else None))
+        m.momentum = 0.0
+    try:
+        yield
+    finally:
+        for m, mom, nbt in saved:
+            m.momentum = mom
+            if nbt is not None and m.num_batches_tracked is not None:
+                m.num_batches_tracked.copy_(nbt)
 
 
 def git_head_commit(*, full=False) -> str:
@@ -550,6 +577,10 @@ def run_train(args: argparse.Namespace) -> None:
             storage=args.storage, scale_mode=args.scale_mode, mode=ds_mode,
             train_seed=args.seed, epoch=1, augment_geom=True,
             allow_test=False, verify_sha256=not args.skip_sha256_check,
+            rand_cloud_v81=args.rand_cloud_v81,
+            cov_min=args.cov_min, cov_max=args.cov_max,
+            alpha_min=args.alpha_min, alpha_max=args.alpha_max,
+            rand_cloud_mode=args.rand_cloud_mode,
         )
         val_ds = ForTyV72Dataset(
             monitor_manifest, "validation", norm_stats,
@@ -583,12 +614,29 @@ def run_train(args: argparse.Namespace) -> None:
         "group": args.group, "seed": args.seed, "epochs": args.epochs, "planned_epochs": args.epochs,
         "batch_size": args.batch_size, "lr": args.lr, "lr_min": args.lr_min,
         "lr_warmup_epochs": args.lr_warmup_epochs, "kl_warmup_epochs": args.kl_warmup_epochs,
-        "kl_warmup_mode": args.kl_warmup_mode, "precision": args.precision, **initial,
+        "kl_warmup_mode": args.kl_warmup_mode, "precision": args.precision,
+        "clean_bn": bool(args.clean_bn), "cloud_ce_weight": float(args.cloud_ce_weight),
+        "kl_weight": float(args.kl_weight),
+        "rand_cloud_v81": bool(args.rand_cloud_v81),
+        "rand_cloud_mode": args.rand_cloud_mode,
+        "rand_cov_range": [args.cov_min, args.cov_max],
+        "rand_alpha_range": [args.alpha_min, args.alpha_max],
+        "rand_cloud_seed_formula": (
+            "alpha_i=U(alpha_min,alpha_max) via derived_seed('rand_alpha_v81',seed,epoch,sample_id); "
+            "coverage=U(cov_min,cov_max) via derived_seed('train_cloud_params',seed,epoch,sample_id)"
+        ) if args.rand_cloud_v81 else None,
+        **initial,
         "training_config": {
             "batch_size": args.batch_size, "base_channels": args.base_channels, "precision": args.precision,
             "lr": args.lr, "lr_min": args.lr_min, "lr_warmup_epochs": args.lr_warmup_epochs,
             "weight_decay": args.weight_decay, "grad_clip_norm": args.grad_clip_norm,
             "kl_warmup_epochs": args.kl_warmup_epochs, "kl_warmup_mode": args.kl_warmup_mode,
+            "clean_bn": bool(args.clean_bn), "cloud_ce_weight": float(args.cloud_ce_weight),
+            "kl_weight": float(args.kl_weight),
+            "rand_cloud_v81": bool(args.rand_cloud_v81),
+            "rand_cloud_mode": args.rand_cloud_mode,
+            "rand_cov_range": [args.cov_min, args.cov_max],
+            "rand_alpha_range": [args.alpha_min, args.alpha_max],
             "scale_mode": args.scale_mode, "deterministic": not args.non_deterministic,
             "device": str(device), "workers": args.workers, "eval_batch_size": args.eval_batch_size,
             "storage": args.storage, "verify_sha256": not args.skip_sha256_check,
@@ -702,7 +750,11 @@ def run_train(args: argparse.Namespace) -> None:
                 soft_mask = None
                 if is_dual:
                     x_cloud = flatten_s2(batch["s2_cloud"].to(device, non_blocking=True))
-                    logits_cloud = net(x_cloud).float()
+                    if args.clean_bn:
+                        with clean_bn_cloud_forward(net):
+                            logits_cloud = net(x_cloud).float()
+                    else:
+                        logits_cloud = net(x_cloud).float()
                     soft_mask = batch["soft_mask"].to(device, non_blocking=True)
 
                 e_prog = (
@@ -719,6 +771,8 @@ def run_train(args: argparse.Namespace) -> None:
                     soft_cloud_mask=soft_mask,
                     epoch_progress=e_prog,
                     warmup_epochs=args.kl_warmup_epochs,
+                    cloud_ce_weight=args.cloud_ce_weight,
+                    kl_weight=args.kl_weight,
                 )
 
             merge_per_class_weight_stats(weight_stats, bd)
@@ -908,6 +962,21 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--grad-clip-norm", type=float, default=10.0)
     p.add_argument("--kl-warmup-epochs", type=float, default=2.0)
     p.add_argument("--kl-warmup-mode", choices=("epoch", "step"), default="epoch")
+    p.add_argument("--clean-bn", action="store_true",
+                   help="Step 2C-1 Clean-BN: set BN momentum=0.0 during x_cloud forward while keeping bn.train()")
+    p.add_argument("--cloud-ce-weight", type=float, default=1.0,
+                   help="Step 2C-1 cloud-view CE weight alpha (default 1.0)")
+    p.add_argument("--kl-weight", type=float, default=1.0,
+                   help="Step 2C-1 KL consistency weight lambda (default 1.0)")
+    # v8.1 continuous random cloud concentration (default OFF; cloud_haze_v2.py unchanged)
+    p.add_argument("--rand-cloud-v81", action="store_true",
+                   help="Enable v8.1 per-sample uniform coverage/alpha cloud sampling")
+    p.add_argument("--rand-cloud-mode", choices=("sample",), default="sample",
+                   help="v8.1 sampling granularity (currently per-sample)")
+    p.add_argument("--cov-min", type=float, default=0.10)
+    p.add_argument("--cov-max", type=float, default=0.70)
+    p.add_argument("--alpha-min", type=float, default=0.35)
+    p.add_argument("--alpha-max", type=float, default=0.85)
     p.add_argument("--non-deterministic", action="store_true")
     p.add_argument("--resume", action="store_true", help="Resume from the output directory's last.pt")
     p.add_argument("--resume-smoke", action="store_true", help="Two real-data epochs, at most 32 samples per split, without selection")

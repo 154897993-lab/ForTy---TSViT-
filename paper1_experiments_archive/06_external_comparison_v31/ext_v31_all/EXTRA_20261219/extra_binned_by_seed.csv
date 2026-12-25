@@ -1,0 +1,145 @@
+block,method,method_id,budget,seed,bin,metric,value_pct,n_pixels
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,M <= 0.1,forest_macro_f1,64.65849177347941,930515088
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,M <= 0.1,miou,61.42346471328801,930515088
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,M <= 0.1,planted_f1,46.57883739101536,930515088
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,M <= 0.1,planted_iou,30.360112385361116,930515088
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,0.1 < M <= 0.5,forest_macro_f1,53.69856290598083,322683241
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,0.1 < M <= 0.5,miou,52.57062865678838,322683241
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,0.1 < M <= 0.5,planted_f1,33.0807582983286,322683241
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,0.1 < M <= 0.5,planted_iou,19.81842114850522,322683241
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,0.5 < M <= 0.9,forest_macro_f1,32.334450434812126,335799325
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,0.5 < M <= 0.9,miou,38.37143962102926,335799325
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,0.5 < M <= 0.9,planted_f1,15.724585545625128,335799325
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,0.5 < M <= 0.9,planted_iou,8.53319776389292,335799325
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,M > 0.9,forest_macro_f1,16.246311202375157,906364639
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,M > 0.9,miou,29.48443257321364,906364639
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,M > 0.9,planted_f1,4.045567081156978,906364639
+A1,"A (pure, legacy)",Legacy_A13,160k,20261113,M > 0.9,planted_iou,2.0645448132487516,906364639
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,M <= 0.1,forest_macro_f1,63.367888635135316,930515088
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,M <= 0.1,miou,60.83867632400726,930515088
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,M <= 0.1,planted_f1,42.17573657536818,930515088
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,M <= 0.1,planted_iou,26.7232272530193,930515088
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,0.1 < M <= 0.5,forest_macro_f1,54.140903214124,322683241
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,0.1 < M <= 0.5,miou,52.45684578582529,322683241
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,0.1 < M <= 0.5,planted_f1,30.598755646921717,322683241
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,0.1 < M <= 0.5,planted_iou,18.062887178765692,322683241
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,0.5 < M <= 0.9,forest_macro_f1,40.846373753169104,335799325
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,0.5 < M <= 0.9,miou,40.57124153419232,335799325
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,0.5 < M <= 0.9,planted_f1,21.63466468009277,335799325
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,0.5 < M <= 0.9,planted_iou,12.129411043513533,335799325
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,M > 0.9,forest_macro_f1,30.521683815570427,906364639
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,M > 0.9,miou,33.19638112701988,906364639
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,M > 0.9,planted_f1,13.897338460648681,906364639
+A1,"A (pure, legacy)",Legacy_A14,160k,20261114,M > 0.9,planted_iou,7.467565668162191,906364639
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,M <= 0.1,forest_macro_f1,63.63592991167759,930515088
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,M <= 0.1,miou,60.71206190251127,930515088
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,M <= 0.1,planted_f1,42.45909549239369,930515088
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,M <= 0.1,planted_iou,26.951156352122958,930515088
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,0.1 < M <= 0.5,forest_macro_f1,50.635974727415544,322683241
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,0.1 < M <= 0.5,miou,50.07279055984664,322683241
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,0.1 < M <= 0.5,planted_f1,28.93031067028422,322683241
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,0.1 < M <= 0.5,planted_iou,16.91141825512093,322683241
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,0.5 < M <= 0.9,forest_macro_f1,24.86038439429021,335799325
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,0.5 < M <= 0.9,miou,33.64719995271469,335799325
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,0.5 < M <= 0.9,planted_f1,12.998891648200667,335799325
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,0.5 < M <= 0.9,planted_iou,6.951237756166802,335799325
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,M > 0.9,forest_macro_f1,10.00652143975062,906364639
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,M > 0.9,miou,24.840851007910764,906364639
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,M > 0.9,planted_f1,4.194913500846444,906364639
+A1,"A (pure, legacy)",Legacy_A15,160k,20261115,M > 0.9,planted_iou,2.142392506675039,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,M <= 0.1,forest_macro_f1,69.94508921245993,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,M <= 0.1,miou,63.96109270690975,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,M <= 0.1,planted_f1,55.5738148884186,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,M <= 0.1,planted_iou,38.4790437035245,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,0.1 < M <= 0.5,forest_macro_f1,69.59111108326735,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,0.1 < M <= 0.5,miou,63.574676208846014,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,0.1 < M <= 0.5,planted_f1,55.138666930433786,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,0.1 < M <= 0.5,planted_iou,38.06306746048979,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,0.5 < M <= 0.9,forest_macro_f1,69.18147484913045,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,0.5 < M <= 0.9,miou,62.96087866867312,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,0.5 < M <= 0.9,planted_f1,54.83978396898873,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,0.5 < M <= 0.9,planted_iou,37.778797433914704,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,M > 0.9,forest_macro_f1,68.47200603890732,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,M > 0.9,miou,62.09757824453249,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,M > 0.9,planted_f1,53.78942834995837,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar13,160k,20261113,M > 0.9,planted_iou,36.789014462445714,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,M <= 0.1,forest_macro_f1,69.63954642025153,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,M <= 0.1,miou,63.6816577364058,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,M <= 0.1,planted_f1,54.63539336324676,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,M <= 0.1,planted_iou,37.58507289176197,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,0.1 < M <= 0.5,forest_macro_f1,69.36022203049737,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,0.1 < M <= 0.5,miou,63.403902274269754,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,0.1 < M <= 0.5,planted_f1,54.2828897776479,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,0.1 < M <= 0.5,planted_iou,37.252241479958506,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,0.5 < M <= 0.9,forest_macro_f1,69.07626858233066,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,0.5 < M <= 0.9,miou,63.02493221887223,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,0.5 < M <= 0.9,planted_f1,53.872989616327146,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,0.5 < M <= 0.9,planted_iou,36.867235889434525,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,M > 0.9,forest_macro_f1,68.55136793097147,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,M > 0.9,miou,62.474737353815804,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,M > 0.9,planted_f1,52.923484926384624,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar14,160k,20261114,M > 0.9,planted_iou,35.9836408279698,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,M <= 0.1,forest_macro_f1,69.73338449528293,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,M <= 0.1,miou,63.664887423354664,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,M <= 0.1,planted_f1,54.23049329898624,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,M <= 0.1,planted_iou,37.20290651063107,930515088
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,0.1 < M <= 0.5,forest_macro_f1,69.40443801495351,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,0.1 < M <= 0.5,miou,63.387527568558234,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,0.1 < M <= 0.5,planted_f1,53.895972883959466,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,0.1 < M <= 0.5,planted_iou,36.88876614000074,322683241
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,0.5 < M <= 0.9,forest_macro_f1,68.97571460410565,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,0.5 < M <= 0.9,miou,62.729788053825864,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,0.5 < M <= 0.9,planted_f1,53.58689754958351,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,0.5 < M <= 0.9,planted_iou,36.59979650231849,335799325
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,M > 0.9,forest_macro_f1,68.25249288955577,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,M > 0.9,miou,61.865742414948386,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,M > 0.9,planted_f1,52.66662091916587,906364639
+A1,"CAC* (pure, legacy)",Legacy_CACstar15,160k,20261115,M > 0.9,planted_iou,35.746564185072046,906364639
+A1,G (legacy),Legacy_G13,160k,20261113,M <= 0.1,forest_macro_f1,63.75086460052398,930515088
+A1,G (legacy),Legacy_G13,160k,20261113,M <= 0.1,miou,60.70951333984213,930515088
+A1,G (legacy),Legacy_G13,160k,20261113,M <= 0.1,planted_f1,43.51216635892944,930515088
+A1,G (legacy),Legacy_G13,160k,20261113,M <= 0.1,planted_iou,27.80546279318521,930515088
+A1,G (legacy),Legacy_G13,160k,20261113,0.1 < M <= 0.5,forest_macro_f1,56.36038373492907,322683241
+A1,G (legacy),Legacy_G13,160k,20261113,0.1 < M <= 0.5,miou,51.670095789061655,322683241
+A1,G (legacy),Legacy_G13,160k,20261113,0.1 < M <= 0.5,planted_f1,34.92000969081373,322683241
+A1,G (legacy),Legacy_G13,160k,20261113,0.1 < M <= 0.5,planted_iou,21.153387291464192,322683241
+A1,G (legacy),Legacy_G13,160k,20261113,0.5 < M <= 0.9,forest_macro_f1,41.22570680747852,335799325
+A1,G (legacy),Legacy_G13,160k,20261113,0.5 < M <= 0.9,miou,37.28141113156932,335799325
+A1,G (legacy),Legacy_G13,160k,20261113,0.5 < M <= 0.9,planted_f1,23.69348444679208,335799325
+A1,G (legacy),Legacy_G13,160k,20261113,0.5 < M <= 0.9,planted_iou,13.438802515294206,335799325
+A1,G (legacy),Legacy_G13,160k,20261113,M > 0.9,forest_macro_f1,26.11496829446796,906364639
+A1,G (legacy),Legacy_G13,160k,20261113,M > 0.9,miou,28.07710932589685,906364639
+A1,G (legacy),Legacy_G13,160k,20261113,M > 0.9,planted_f1,10.748064237332969,906364639
+A1,G (legacy),Legacy_G13,160k,20261113,M > 0.9,planted_iou,5.679236090251498,906364639
+A1,G (legacy),Legacy_G14,160k,20261114,M <= 0.1,forest_macro_f1,66.72852852656783,930515088
+A1,G (legacy),Legacy_G14,160k,20261114,M <= 0.1,miou,62.14983294562696,930515088
+A1,G (legacy),Legacy_G14,160k,20261114,M <= 0.1,planted_f1,50.215718554119896,930515088
+A1,G (legacy),Legacy_G14,160k,20261114,M <= 0.1,planted_iou,33.52535931633373,930515088
+A1,G (legacy),Legacy_G14,160k,20261114,0.1 < M <= 0.5,forest_macro_f1,60.89702221142812,322683241
+A1,G (legacy),Legacy_G14,160k,20261114,0.1 < M <= 0.5,miou,55.45991742796973,322683241
+A1,G (legacy),Legacy_G14,160k,20261114,0.1 < M <= 0.5,planted_f1,42.92706489634413,322683241
+A1,G (legacy),Legacy_G14,160k,20261114,0.1 < M <= 0.5,planted_iou,27.32938355549007,322683241
+A1,G (legacy),Legacy_G14,160k,20261114,0.5 < M <= 0.9,forest_macro_f1,49.06046721243123,335799325
+A1,G (legacy),Legacy_G14,160k,20261114,0.5 < M <= 0.9,miou,42.056119905953096,335799325
+A1,G (legacy),Legacy_G14,160k,20261114,0.5 < M <= 0.9,planted_f1,33.80706318699972,335799325
+A1,G (legacy),Legacy_G14,160k,20261114,0.5 < M <= 0.9,planted_iou,20.342057752453893,335799325
+A1,G (legacy),Legacy_G14,160k,20261114,M > 0.9,forest_macro_f1,34.55304397894359,906364639
+A1,G (legacy),Legacy_G14,160k,20261114,M > 0.9,miou,31.27318570341871,906364639
+A1,G (legacy),Legacy_G14,160k,20261114,M > 0.9,planted_f1,19.826381218013058,906364639
+A1,G (legacy),Legacy_G14,160k,20261114,M > 0.9,planted_iou,11.004042296560247,906364639
+A1,G (legacy),Legacy_G15,160k,20261115,M <= 0.1,forest_macro_f1,64.72974695370873,930515088
+A1,G (legacy),Legacy_G15,160k,20261115,M <= 0.1,miou,61.337178014552116,930515088
+A1,G (legacy),Legacy_G15,160k,20261115,M <= 0.1,planted_f1,45.482947735858204,930515088
+A1,G (legacy),Legacy_G15,160k,20261115,M <= 0.1,planted_iou,29.435552302736532,930515088
+A1,G (legacy),Legacy_G15,160k,20261115,0.1 < M <= 0.5,forest_macro_f1,58.77486175751241,322683241
+A1,G (legacy),Legacy_G15,160k,20261115,0.1 < M <= 0.5,miou,54.164875917632294,322683241
+A1,G (legacy),Legacy_G15,160k,20261115,0.1 < M <= 0.5,planted_f1,37.67527071060384,322683241
+A1,G (legacy),Legacy_G15,160k,20261115,0.1 < M <= 0.5,planted_iou,23.209815827528978,322683241
+A1,G (legacy),Legacy_G15,160k,20261115,0.5 < M <= 0.9,forest_macro_f1,49.24437001863629,335799325
+A1,G (legacy),Legacy_G15,160k,20261115,0.5 < M <= 0.9,miou,43.201307530463794,335799325
+A1,G (legacy),Legacy_G15,160k,20261115,0.5 < M <= 0.9,planted_f1,30.86595341791955,335799325
+A1,G (legacy),Legacy_G15,160k,20261115,0.5 < M <= 0.9,planted_iou,18.24940279125904,335799325
+A1,G (legacy),Legacy_G15,160k,20261115,M > 0.9,forest_macro_f1,37.003183879618184,906364639
+A1,G (legacy),Legacy_G15,160k,20261115,M > 0.9,miou,35.061121657474594,906364639
+A1,G (legacy),Legacy_G15,160k,20261115,M > 0.9,planted_f1,20.976957461899843,906364639
+A1,G (legacy),Legacy_G15,160k,20261115,M > 0.9,planted_iou,11.717462268822446,906364639

@@ -1,0 +1,25 @@
+{
+  "status": "official_optical_archive_verified",
+  "patches": 2433,
+  "folds": {
+    "1": 487,
+    "2": 494,
+    "4": 482,
+    "5": 496,
+    "3": 474
+  },
+  "sample": {
+    "member": "PASTIS/DATA_S2/S2_30000.npy",
+    "shape": [
+      46,
+      10,
+      128,
+      128
+    ],
+    "dtype": "int16"
+  },
+  "maja_masks_matched": false,
+  "source": "https://zenodo.org/records/5012942",
+  "source_bytes": 28760245504,
+  "source_md5": "cfc441bf18137ff0bbf4fad58828fb98"
+}

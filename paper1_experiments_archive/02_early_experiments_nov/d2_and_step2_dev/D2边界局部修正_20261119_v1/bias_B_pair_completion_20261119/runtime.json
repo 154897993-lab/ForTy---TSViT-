@@ -1,0 +1,9 @@
+{
+  "hostname": "autodl-container-32d84aa1df-1468ccf9",
+  "gpu": "NVIDIA GeForce RTX 5090, 32607 MiB",
+  "python": "/root/miniconda3/bin/python",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "recorded_utc": "2026-11-19T07:54:52.022787+00:00",
+  "note": "post-run environment record; same container and GPU used for the run"
+}

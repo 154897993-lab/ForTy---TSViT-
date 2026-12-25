@@ -1,0 +1,5 @@
+[main] worker 0 exit 0
+[main] worker 1 exit 0
+[main] worker 2 exit 0
+[main] worker 3 exit 0
+STD_EVAL_DONE {"name": "G14", "headline": {"S0": 69.993, "S1": 60.79, "S2": 48.489, "S3": 52.468, "F_cloud": 53.916, "SCG": 50.738}, "elapsed": 1905.690203666687}

@@ -1,0 +1,32 @@
+[
+  {
+    "case": "A_w0",
+    "seed": 20261114,
+    "train_order_match": true,
+    "validation_confusion_exact": true,
+    "boundary_confusion_exact": true,
+    "macro_f1_difference_pp": 0.0,
+    "boundary_miou_difference_pp": 0.0,
+    "loss_difference": 0.0
+  },
+  {
+    "case": "A_w1",
+    "seed": 20261114,
+    "train_order_match": true,
+    "validation_confusion_exact": true,
+    "boundary_confusion_exact": true,
+    "macro_f1_difference_pp": 0.0,
+    "boundary_miou_difference_pp": 0.0,
+    "loss_difference": 0.0
+  },
+  {
+    "case": "A_w3",
+    "seed": 20261114,
+    "train_order_match": true,
+    "validation_confusion_exact": true,
+    "boundary_confusion_exact": true,
+    "macro_f1_difference_pp": 0.0,
+    "boundary_miou_difference_pp": 0.0,
+    "loss_difference": 0.0
+  }
+]

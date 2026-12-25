@@ -1,0 +1,160 @@
+{
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "source_data_split": "validation",
+  "official_test_accessed": false,
+  "status": "VISUAL_CONFIRMATION_PENDING",
+  "display": {
+    "reflectance_range": [
+      0,
+      0.85
+    ],
+    "gamma": 0.7,
+    "dpi": 300,
+    "lossless": "PNG",
+    "RGB": [
+      "B4",
+      "B3",
+      "B2"
+    ],
+    "false_color": [
+      "B8",
+      "B4",
+      "B3"
+    ]
+  },
+  "figures": [
+    {
+      "png": "图A_98046_RGB与近红外假彩_300dpi.png",
+      "width_px": 5100,
+      "height_px": 2310,
+      "dpi": 300,
+      "sha256": "7d97bdaed1b91d476d0ea742cfd2c94482e9aa2d8724381fb9c42582552184b6",
+      "sample_id": 98046,
+      "source_npz_sha256": "4c9f2ff7d8e8edcda874447570336d1228188edccafffa5a3ad8debd8b6b8897",
+      "season": "MAM",
+      "cloud_seed": 20261201,
+      "strengths": [
+        0.35,
+        0.6,
+        0.85
+      ],
+      "core_coverage_pct": 40.00244140625,
+      "mask_identical_for_three_strengths": true,
+      "display_RGB_stats": [
+        {
+          "RGB_mean_within_cloud_core": 0.0746176540851593,
+          "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.32829830050468445,
+          "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.5094987750053406,
+          "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.6906992197036743,
+          "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+        }
+      ],
+      "valid_core_mean_abs_spectral_perturbation": [
+        0.0,
+        0.20933286845684052,
+        0.3588563799858093,
+        0.5083798766136169
+      ],
+      "gt_forest_support": {
+        "1": 16182,
+        "2": 0,
+        "3": 0
+      },
+      "supplement": false
+    },
+    {
+      "png": "图B_119361_MAM与SON_S2S3_300dpi.png",
+      "width_px": 5100,
+      "height_px": 2310,
+      "dpi": 300,
+      "sha256": "f4422779506e4963f028d8cd0a2cbe8901d7f71dc16b2df78b20feac3afe9fb7",
+      "sample_id": 119361,
+      "source_npz_sha256": "866218156eec805e09e6e0e857d0970c6225ba16ebbf771b02d0daac2e85e8e1",
+      "seasons": [
+        "MAM",
+        "SON"
+      ],
+      "reference_seed": 20261201,
+      "reference_scene_seasons": [
+        "DJF",
+        "SON"
+      ],
+      "display_only_season_placement": true,
+      "alpha": 0.6,
+      "S2_IoU": 0.16329428470003549,
+      "S3_IoU": 0.8556058890147226,
+      "core_coverage_pct": {
+        "S2": {
+          "MAM": 40.00244140625,
+          "SON": 40.00244140625
+        },
+        "S3": {
+          "MAM": 40.00244140625,
+          "SON": 40.00244140625
+        }
+      },
+      "gt_forest_support": {
+        "1": 0,
+        "2": 16079,
+        "3": 0
+      }
+    },
+    {
+      "png": "附图_30314_树作物验收样例_300dpi.png",
+      "width_px": 5100,
+      "height_px": 2310,
+      "dpi": 300,
+      "sha256": "9337303bec94d7d7a2d8b51aff9a336dbca68c2ec2f416c032d4e75e8f15b770",
+      "sample_id": 30314,
+      "source_npz_sha256": "21c8444e06baf59bb92c2113be85908a4c987c5b1701bb1af1f8aa3e20443e36",
+      "season": "DJF",
+      "cloud_seed": 20261201,
+      "strengths": [
+        0.35,
+        0.6,
+        0.85
+      ],
+      "core_coverage_pct": 40.00244140625,
+      "mask_identical_for_three_strengths": true,
+      "display_RGB_stats": [
+        {
+          "RGB_mean_within_cloud_core": 0.0367065854370594,
+          "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.2882632613182068,
+          "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.4679466784000397,
+          "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+        },
+        {
+          "RGB_mean_within_cloud_core": 0.647629976272583,
+          "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+        }
+      ],
+      "valid_core_mean_abs_spectral_perturbation": [
+        0.0,
+        0.1879780888557434,
+        0.3222481608390808,
+        0.4565182626247406
+      ],
+      "gt_forest_support": {
+        "1": 0,
+        "2": 0,
+        "3": 16355
+      },
+      "supplement": true
+    }
+  ]
+}

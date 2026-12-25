@@ -1,0 +1,10 @@
+[32/32 tars] extracted=32 skipped=0 elapsed=48.8s
+{
+  "manifest": "/opt/dlami/nvme/paper1-v72-preflight-20261201/inputs/train_20k.csv",
+  "out_dir": "/opt/dlami/nvme/paper1-v72-preflight-20261201/data",
+  "total_rows": 32,
+  "total_tars": 32,
+  "extracted": 32,
+  "already_verified": 0,
+  "elapsed_s": 48.81
+}

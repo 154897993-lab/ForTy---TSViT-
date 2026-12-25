@@ -1,0 +1,21 @@
+[1000/20000] ranges=861 reused=139 fallback=0 wall=8.4s
+[2000/20000] ranges=1730 reused=270 fallback=0 wall=15.6s
+[3000/20000] ranges=2564 reused=436 fallback=0 wall=22.7s
+[4000/20000] ranges=3403 reused=597 fallback=0 wall=30.2s
+[5000/20000] ranges=4265 reused=735 fallback=0 wall=39.9s
+[6000/20000] ranges=5114 reused=886 fallback=0 wall=51.7s
+[7000/20000] ranges=5976 reused=1024 fallback=0 wall=63.7s
+[8000/20000] ranges=6834 reused=1166 fallback=0 wall=75.9s
+[9000/20000] ranges=7678 reused=1322 fallback=0 wall=86.9s
+[10000/20000] ranges=8533 reused=1467 fallback=0 wall=97.2s
+[11000/20000] ranges=9367 reused=1633 fallback=0 wall=107.5s
+[12000/20000] ranges=10203 reused=1797 fallback=0 wall=117.9s
+[13000/20000] ranges=11061 reused=1939 fallback=0 wall=128.5s
+[14000/20000] ranges=11921 reused=2079 fallback=0 wall=138.8s
+[15000/20000] ranges=12781 reused=2219 fallback=0 wall=148.8s
+[16000/20000] ranges=13631 reused=2369 fallback=0 wall=159.1s
+[17000/20000] ranges=14464 reused=2536 fallback=0 wall=169.1s
+[18000/20000] ranges=15296 reused=2704 fallback=0 wall=179.1s
+[19000/20000] ranges=16153 reused=2847 fallback=0 wall=189.5s
+[20000/20000] ranges=17000 reused=3000 fallback=0 wall=199.7s
+{"npz_sha256_calls": 20000, "npz_sha256_worker_seconds": 24.089620373262733, "s3_response_body_bytes": 20044900454, "s3_range_worker_seconds": 3787.83934006693, "range_downloaded": 17000, "cache_reused": 3000, "full_tar_fallback": 0, "stage_wall_seconds": 199.92441679799958, "expected_rows": 20000, "verified_files": 20000, "method": "validated S3 TAR member byte ranges; training subset only", "transfer_note": "S3 response bytes exclude full TAR fallback if needed; hash time sums parallel workers"}

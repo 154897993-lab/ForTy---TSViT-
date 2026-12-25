@@ -1,0 +1,19 @@
+{
+  "model": "DualSup14",
+  "samples": 19661,
+  "split": "validation",
+  "S0": 0.7003034558508708,
+  "S1": 0.6957299059166524,
+  "S2": 0.6911589064564926,
+  "S3": 0.69035743221218,
+  "F_cloud": 0.6924154148617749,
+  "SCG": 0.6597381114940654,
+  "backups": {
+    "best.pt": "5ce24cfed2bb145b41be72d58cc6c3b70cf8cb63d1046f731682f7718816d3b0",
+    "epoch_25.pt": "f783360c41ec07cc0d2f596b7ca16174358da36995aa1b59b0d4911e7904772a"
+  },
+  "selected_epoch": 23,
+  "final_epoch": 25,
+  "official_test_accessed": false,
+  "completed_at": "2026-12-12T14:58:54.246968+00:00"
+}

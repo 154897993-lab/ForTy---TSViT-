@@ -1,0 +1,22 @@
+{
+  "status": "catalog_only_blocked_at_download",
+  "scene_counts": {
+    "no_catalog_match": 17,
+    "single_catalog_match": 145
+  },
+  "frames_with_unique_catalog_candidate": 88889,
+  "frames_total": 99311,
+  "actual_mask_pairs_verified": 0,
+  "sample": {
+    "pastis_patch": 10000,
+    "tile": "T30UXV",
+    "date": "2018-09-29"
+  },
+  "live_retry": {
+    "http": "000",
+    "downloaded_bytes": 0,
+    "curl_exit": 56,
+    "error": "Connection reset by peer"
+  },
+  "scope": "PASTIS Step 4 real-cloud validation only"
+}

@@ -1,0 +1,93 @@
+{
+  "engine_version": "2.0.0-v7.2",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "check_1_no_seam": {
+    "passed": true,
+    "n_samples": 200,
+    "mask_agg_row_max_over_median": 1.1699166754280281,
+    "mask_agg_col_max_over_median": 1.1395241359650323,
+    "reflectance_agg_row_max_over_median": 1.1094987119422264,
+    "reflectance_agg_col_max_over_median": 1.0768464921300798,
+    "per_sample_local_5line_median_ratio": 1.8375765488244706,
+    "per_sample_local_5line_p95_ratio": 2.48784172641776,
+    "threshold": 2.5
+  },
+  "check_2_feathering": {
+    "passed": true,
+    "n_samples": 200,
+    "mean_transition_fraction": 0.2914154052734375,
+    "min_transition_fraction": 0.16571044921875,
+    "threshold": 0.15
+  },
+  "check_3_coverage_overlap": {
+    "passed": true,
+    "n_samples": 200,
+    "max_coverage_abs_error": 2.4414062499977796e-05,
+    "s2_iou_mean": 0.22020423530796357,
+    "s2_iou_max": 0.34994850669412975,
+    "s3_iou_mean": 0.848303058633399,
+    "s3_iou_min": 0.7500667556742323,
+    "thresholds": {
+      "max_cov_err": 0.03,
+      "s2_iou_max": 0.35,
+      "s3_iou_min": 0.75
+    }
+  },
+  "check_4_spectral_monotonicity": {
+    "passed": true,
+    "n_samples": 32,
+    "finite_and_in_01": true,
+    "max_formula_abs_error": 0.0,
+    "monotonic_toward_albedo": true
+  },
+  "check_5_repro_and_zero_leakage": {
+    "passed": true,
+    "regen_max_abs_delta": 0.0,
+    "inference_input_channels": 40,
+    "rejects_mask_channel_leakage": true
+  },
+  "check_6_visual_previews": {
+    "fig_a": "/home/ubuntu/gaohui_v72/runs/v2_previews/figA_sample_98046_zh.png",
+    "fig_b": "/home/ubuntu/gaohui_v72/runs/v2_previews/figB_sample_119361_zh.png",
+    "lang": "zh",
+    "dpi": 300,
+    "sample_a": {
+      "sample_id": 98046,
+      "source": "98046.npz",
+      "forest_pixels": {
+        "natural_1": 16182,
+        "planted_2": 0,
+        "tree_crops_3": 0
+      },
+      "stretch_hi": 0.25
+    },
+    "sample_a2": {
+      "sample_id": 30314,
+      "source": "30314.npz",
+      "forest_pixels": {
+        "natural_1": 0,
+        "planted_2": 0,
+        "tree_crops_3": 16355
+      }
+    },
+    "sample_b": {
+      "sample_id": 119361,
+      "source": "119361.npz",
+      "forest_pixels": {
+        "natural_1": 0,
+        "planted_2": 16079,
+        "tree_crops_3": 0
+      },
+      "stretch_hi": 0.25,
+      "s2_iou": 0.1633,
+      "s3_iou": 0.8556
+    },
+    "forest_classes_covered": {
+      "natural_1": true,
+      "planted_2": true,
+      "tree_crops_3": true
+    },
+    "all_three_forest_classes_covered": true
+  },
+  "all_automated_checks_passed": true
+}

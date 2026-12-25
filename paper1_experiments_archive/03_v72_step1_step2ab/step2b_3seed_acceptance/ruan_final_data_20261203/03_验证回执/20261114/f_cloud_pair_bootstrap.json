@@ -1,0 +1,53 @@
+{
+  "contrast": "CAC-DualSup",
+  "split": "validation",
+  "blocks": 1663,
+  "unit": "1-degree block",
+  "resampling": "paired percentile bootstrap",
+  "repeats": 2000,
+  "seed": 20261113,
+  "train_seed": 20261114,
+  "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "results": {
+    "S0": {
+      "delta_pp": 0.19278403799239952,
+      "ci95_pp": [
+        -0.45655037864591685,
+        0.8888630199904023
+      ],
+      "valid_repeats": 2000
+    },
+    "S1": {
+      "delta_pp": 0.3697725128701479,
+      "ci95_pp": [
+        -0.2578784272163792,
+        1.0329301912524862
+      ],
+      "valid_repeats": 2000
+    },
+    "S2": {
+      "delta_pp": 0.7156616539707783,
+      "ci95_pp": [
+        0.07513170304934841,
+        1.3816580894084884
+      ],
+      "valid_repeats": 2000
+    },
+    "S3": {
+      "delta_pp": 0.9389730075417435,
+      "ci95_pp": [
+        0.2725749693266258,
+        1.625223965802428
+      ],
+      "valid_repeats": 2000
+    },
+    "F_cloud": {
+      "delta_pp": 0.6748023914608825,
+      "ci95_pp": [
+        0.03830475570119203,
+        1.3302700460701729
+      ],
+      "valid_repeats": 2000
+    }
+  }
+}

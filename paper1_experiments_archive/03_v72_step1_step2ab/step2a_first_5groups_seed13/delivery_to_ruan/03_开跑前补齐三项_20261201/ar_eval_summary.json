@@ -1,0 +1,2757 @@
+{
+  "generator": "cloud_haze_v2_A+R",
+  "split": "validation",
+  "official_test_accessed": false,
+  "val_manifest_sha256": "1b6b8fbdfd7feab749912ca70b935cca167cf6b700c39e265b407a8393f88987",
+  "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "checkpoint_sha256": "88db1b2f71e79eca12a8f2935e5f1e8f5fe7befd1d4ba6f1c625fba588b3877f",
+  "group": "A+R",
+  "train_seed": 20261113,
+  "training_provenance": {
+    "purpose": "untrained_interface_fixture",
+    "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+    "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+  },
+  "source_checkpoint_group": "A",
+  "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+  "device": "cuda:0",
+  "s0_source": "inference",
+  "s0_cache_predictions_verified": false,
+  "samples": 3,
+  "eval_cloud_seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "alpha_op": 0.6,
+  "target_coverage": 0.4,
+  "metric_definitions": {
+    "confusion": "raw class IDs 0..8; rows are truth and columns prediction; V==1 only",
+    "bf1": {
+      "radius_px": 2,
+      "match_distance": "Euclidean",
+      "boundary": "4-neighbor class changes with both endpoints valid",
+      "mean": "macro over classes with ground-truth boundaries; pooled counts"
+    },
+    "ece": {
+      "bins": 15,
+      "confidence": "top-1 softmax",
+      "binning": "equal width; last bin includes 1"
+    }
+  },
+  "scenarios": {
+    "S0": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.15009233347573978,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16355,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7344.318061634898,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S1:20261201": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.15012177256785827,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16355,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7345.7585752904415,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S1:20261202": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.150098887904303,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16355,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7344.638782933354,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S1:20261203": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.1500986321367671,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16355,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7344.626267716289,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S2:20261201": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.15012375667945815,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16355,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7345.855661839247,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S2:20261202": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.15007340048946763,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16355,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7343.39163275063,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S2:20261203": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": 0.0,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.1501131277489665,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16353,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7345.335567012429,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S3:20261201": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.1501066296078252,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16355,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7345.017599970102,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S3:20261202": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.1500853975887784,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16355,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7343.978674814105,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S3:20261203": {
+      "forest_macro_f1": 0.0,
+      "miou": 0.0,
+      "valid_classes": 4,
+      "valid_pixels": 48932,
+      "classes": {
+        "natural": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": 0.0,
+          "support": 16182,
+          "bf1": null
+        },
+        "planted": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16079,
+          "bf1": 0.0
+        },
+        "tree_crops": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 16355,
+          "bf1": 0.0
+        },
+        "other_veg": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "built": {
+          "f1": 0.0,
+          "iou": 0.0,
+          "pa": 0.0,
+          "ua": null,
+          "support": 316,
+          "bf1": 0.0
+        },
+        "water": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        },
+        "ice": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": 0.0,
+          "support": 0,
+          "bf1": null
+        },
+        "bare": {
+          "f1": null,
+          "iou": null,
+          "pa": null,
+          "ua": null,
+          "support": 0,
+          "bf1": null
+        }
+      },
+      "bf1": 0.0,
+      "ece": 0.15008560105303143,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16182,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16079,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          16350,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "bf1_counts": {
+        "predicted": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0
+        ],
+        "target": [
+          0,
+          209,
+          16,
+          0,
+          192,
+          0,
+          0,
+          0
+        ],
+        "matched_prediction": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "matched_target": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "ece_counts": {
+        "count": [
+          0,
+          0,
+          48932,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "confidence_sum": [
+          0.0,
+          0.0,
+          7343.9886307269335,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "forest_macro_f1_by_scene": {
+    "S0": 0.0,
+    "S1": 0.0,
+    "S2": 0.0,
+    "S3": 0.0
+  },
+  "F_cloud": 0.0,
+  "block_confusion_table": "block_confusions.csv",
+  "elapsed_seconds": 2.9037244449973514
+}

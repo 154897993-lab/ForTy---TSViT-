@@ -1,0 +1,40 @@
+[00:37:34] FREE BEFORE: nvme=188.28 GB root=37.75 GB
+[00:37:34] deleted PASTIS cache 7.06 GB
+[00:37:52] copied val tar 200/1024
+[00:38:26] copied val tar 400/1024
+[00:39:00] copied val tar 600/1024
+[00:39:35] copied val tar 800/1024
+[00:40:10] copied val tar 1000/1024
+[00:40:14] copied val tar 1024/1024
+[00:41:07] verified val tar sha 200/1024
+[00:41:32] verified val tar sha 400/1024
+[00:42:06] verified val tar sha 600/1024
+[00:42:41] verified val tar sha 800/1024
+[00:43:17] verified val tar sha 1000/1024
+[00:43:20] verified val tar sha 1024/1024
+[00:43:21] moved validation tars to /home/ubuntu/paper1-v72/ext_v31_all/data/validation; symlink /opt/dlami/nvme/ext_v31_all/data_root/validation -> /home/ubuntu/paper1-v72/ext_v31_all/data/validation
+[00:43:21] NVMe free after PASTIS delete + val move: 216.46 GB
+[00:44:22] train_tars: 50/1024 files 9.28/189.15 GB 155.5 MB/s
+[00:45:21] train_tars: 100/1024 files 18.44/189.15 GB 156.2 MB/s
+[00:46:16] train_tars: 150/1024 files 27.73/189.15 GB 159.6 MB/s
+[00:47:12] train_tars: 200/1024 files 37.09/189.15 GB 161.7 MB/s
+[00:48:10] train_tars: 250/1024 files 46.44/189.15 GB 161.8 MB/s
+[00:49:08] train_tars: 300/1024 files 55.73/189.15 GB 161.2 MB/s
+[00:50:06] train_tars: 350/1024 files 64.99/189.15 GB 161.2 MB/s
+[00:51:01] train_tars: 400/1024 files 74.33/189.15 GB 162.1 MB/s
+[00:52:01] train_tars: 450/1024 files 83.52/189.15 GB 161.0 MB/s
+[00:52:53] train_tars: 500/1024 files 92.62/189.15 GB 162.3 MB/s
+[00:53:53] train_tars: 550/1024 files 101.79/189.15 GB 161.6 MB/s
+[00:54:49] train_tars: 600/1024 files 111.06/189.15 GB 161.8 MB/s
+[00:55:44] train_tars: 650/1024 files 120.32/189.15 GB 162.2 MB/s
+[00:56:40] train_tars: 700/1024 files 129.36/189.15 GB 162.3 MB/s
+[00:57:37] train_tars: 750/1024 files 138.55/189.15 GB 162.1 MB/s
+[00:58:33] train_tars: 800/1024 files 147.67/189.15 GB 162.3 MB/s
+[00:59:29] train_tars: 850/1024 files 156.97/189.15 GB 162.5 MB/s
+[01:00:26] train_tars: 900/1024 files 166.32/189.15 GB 162.6 MB/s
+[01:01:27] train_tars: 950/1024 files 175.66/189.15 GB 161.9 MB/s
+[01:02:22] train_tars: 1000/1024 files 184.79/189.15 GB 162.2 MB/s
+[01:02:42] train_tars: 1024/1024 files 189.15/189.15 GB 163.1 MB/s
+[01:02:44] manifest keys: forty_v1/v72-staging-20261130/manifests/train_manifest.csv -> train_parent.csv ; forty_v1/v72-step2-data-20261130/manifests/val_2000.csv -> val_2000.csv
+[01:02:47] manifests: 2/2 files 0.05/0.05 GB 15.2 MB/s
+[01:02:47] STAGE_WAVE2_DONE {"nvme_free_gb": 40.3, "root_free_gb": 16.1, "elapsed_s": 1513.2}

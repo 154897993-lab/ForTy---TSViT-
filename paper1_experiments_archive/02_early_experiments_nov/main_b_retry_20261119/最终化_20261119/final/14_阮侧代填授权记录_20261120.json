@@ -1,0 +1,45 @@
+{
+  "version": "MAINB_RETRY_RUAN_AUTHORIZED_FILL_RECORD_20261120_V1",
+  "recorded_at": "2026-11-20T01:45:32+08:00",
+  "authorization_source": "用户转达：阮已经授权我们直接填，填完后直接开始跑",
+  "authorization_type": "user_relayed_authorization_for_fill",
+  "not_a_personal_digital_signature": true,
+  "ruan_consent": "CONFIRMED_FOR_THE_TWO_REFERENCED_DOCUMENT_BYTE_VERSIONS",
+  "ruan_signed_at": "2026-11-20T01:45:32+08:00",
+  "ruan_04_signed_at": "2026-11-20T01:45:32+08:00",
+  "ruan_05_signed_at": "2026-11-20T01:45:32+08:00",
+  "ruan_receipt_template": {
+    "file": "发高辉_阮侧签署回执_待本人填三个时间.md",
+    "sha256": "59dab33bb2174ea5fd6819858d22c8038d5ed8bf7fe651768bfc975dff9f6f5c",
+    "note": "阮回传时三个时间仍为占位符；由本记录代填。"
+  },
+  "gaohui_record": {
+    "file": "13_高辉侧签署记录_20261120.json",
+    "sha256": "19a3eb1737cceb3a9145e5a81ceb894aa85decb281d71a2740efcbe597f89452",
+    "gaohui_signed_at": "2026-11-20T01:32:11+08:00"
+  },
+  "joint_ack": {
+    "file": "joint_ack_SIGNED.json",
+    "sha256": "efe8c449e5563ad40cff42ad749f512fca30511af1b81faaa2a629a0751dc00c",
+    "signature_status": "SIGNED_BY_BOTH_PARTIES"
+  },
+  "documents": [
+    {
+      "role": "protocol",
+      "sha256": "0df6fdce67a1d9ee561c94eb3f62a5186c211d926dc8b1d67593bd2966439a81"
+    },
+    {
+      "role": "wrapper",
+      "sha256": "ca4ef525b4841ca146b1de76d223a6a7ef3544685fa8d36b8d8bbaa50bd809f6"
+    },
+    {
+      "role": "missing_evidence_04",
+      "sha256": "f9c8ef1eb3ad9afa2bfe3219accf8a11145ebb463e220e852a8b39d7cae07042"
+    },
+    {
+      "role": "d_minus_a_05",
+      "sha256": "02e37de7722b29ae9bb4aae05a886e11aee2b76c7ba9f672b1aa6bb20e140fbe"
+    }
+  ],
+  "note": "代填授权记录；正式同意以 joint_ack_SIGNED.json 为准；不替代 43 号批准或生产预检。"
+}

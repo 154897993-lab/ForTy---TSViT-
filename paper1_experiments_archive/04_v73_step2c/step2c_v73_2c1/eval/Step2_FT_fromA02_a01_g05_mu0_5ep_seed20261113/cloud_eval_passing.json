@@ -1,0 +1,24 @@
+{
+  "split": "validation",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "samples": 19661,
+  "elapsed_seconds": 1468.1,
+  "any_pass": true,
+  "rows": [
+    {
+      "name": "epoch_5",
+      "s0": 63.353,
+      "s1": 62.123,
+      "s2": 60.659,
+      "s3": 60.946,
+      "f_cloud": 61.243,
+      "s0_natural": 75.67,
+      "s0_planted": 44.19,
+      "s0_tree_crops": 70.197,
+      "fcloud_planted": 41.74,
+      "pass_both": true,
+      "source": "/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step2_FT_fromA02_a01_g05_mu0_5ep_seed20261113/epoch_5.pt"
+    }
+  ]
+}

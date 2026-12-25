@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "checked_values": 6628,
+  "max_abs_difference": 5.044853423896711e-13,
+  "tolerance": 1e-09,
+  "gate_independent": {
+    "scenes": {
+      "S0": {
+        "mean_pp": -1.46494899519605,
+        "all_positive": false,
+        "pass": false
+      },
+      "S1": {
+        "mean_pp": 5.057809545283547,
+        "all_positive": true,
+        "pass": true
+      },
+      "S2": {
+        "mean_pp": 14.562744937928523,
+        "all_positive": true,
+        "pass": true
+      },
+      "S3": {
+        "mean_pp": 12.685036997163236,
+        "all_positive": true,
+        "pass": true
+      }
+    },
+    "overall_pass": false
+  },
+  "gate_reported": {
+    "overall_pass": false,
+    "scenes": {
+      "S0": false,
+      "S1": true,
+      "S2": true,
+      "S3": true
+    }
+  },
+  "errors": [],
+  "error_count": 0,
+  "method": "exact Fraction arithmetic for ratios/differences/means; math.sqrt on exact variance for sd"
+}

@@ -1,0 +1,40 @@
+{
+  "record_type": "LEADER_ORAL_RELAY_EVALUATION_DELEGATION",
+  "recorded_at": "2026-11-21T12:25:20+08:00",
+  "recorded_by": "GAOHUI_SIDE（用户转达）",
+  "source_message": "组长说把后续阮的评价也做完，直接做到最后结果",
+  "scope": [
+    "CAC 三 seed（20261113/14/15）validation 主场景 S0–S3",
+    "CAC 三 seed validation 派生场景",
+    "B_ind 30% 三 seed validation 派生场景（主场景已有完整结果）",
+    "复用 A 与 B_ind 50% 已归档主场景和派生结果",
+    "CAC−A 门槛判定、CAC−B_ind 30%/50% 配对表、人工林 F1 表"
+  ],
+  "operator": "GAOHUI_SIDE",
+  "ruan_personal_execution": false,
+  "original_role_boundary": "原计划由阮执行统一评估；本轮依据组长转达，由高辉侧代办，结果中如实标注。",
+  "leader_written_signature": false,
+  "approval_mode": "ORAL_RELAY_VIA_USER",
+  "official_test": "SEALED_NOT_AUTHORIZED",
+  "training_changed": false,
+  "contracts": {
+    "cac_main": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/P2_eval_contract_cac_20261120_v1.json",
+      "sha256": "7b770ac9ecbb22337b42b1bfe120f8ca5157147b188f81dbcb41d87742d49b0e"
+    },
+    "cac_derived": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/P2_derived_contract_cac_20261120_v1.json",
+      "sha256": "bf1b45858539111a1c1cef6c6f40b252de959e1224dd1774dd9ea9b2da4d73b7"
+    },
+    "mainB_30pct_derived": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_derived_contract_mainB_retry_v3.json",
+      "sha256": "6add2f55e600b5044df05606948b622f027eeed18d2d04892edd288321107f08"
+    }
+  },
+  "boundaries": [
+    "不访问官方 test；合同 official_test_allowed=false。",
+    "不重新训练，不修改任何 checkpoint。",
+    "不覆盖 A/B_ind 历史结果；只新增 CAC 与 B_ind 30% 派生结果。",
+    "派生驱动只把 6 处硬编码路径改为环境变量，指标/引擎/批大小/共享退化逻辑不变。"
+  ]
+}

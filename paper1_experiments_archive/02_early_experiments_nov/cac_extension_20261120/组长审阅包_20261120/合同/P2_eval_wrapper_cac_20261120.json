@@ -1,0 +1,146 @@
+{
+  "version": "P2_PROVISIONAL_EVAL_WRAPPER_20261118",
+  "status": "FINALIZED_AWAITING_JOINT_ACK_AND_G1_G10_PRECHECK",
+  "frozen": true,
+  "P2_allowed": false,
+  "official_test_allowed": false,
+  "scope": "P2_PRE3000_CAC_20261120_V1",
+  "stage": "p2_pre3000_cac_20261120_v1",
+  "evaluator_version": "ruan-fixed-eval-v2.2-p2-lineage-20261118",
+  "evaluator_source_root": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/code",
+  "evaluator_sources": {
+    "common.py": "64e6c06fe2d07eb2dc6b22d7833d163079d0b3d73b2743b5da4d16732d1e6516",
+    "contracts_v2.py": "1c251b62836427957b3e757018b22ceef53badce460cfa55fbc4e6b36385443a",
+    "evaluate_v2.py": "c2d53928714f9289ddcea1cfe58ac5f41cf5bc5707c73f117b1556fbfbc0753a",
+    "metrics_v2.py": "9ee55a3441837f02c0d06e9d3925a321c7c8e586c3507ca2a1d4d2ac9d71ae1b",
+    "paired_v2.py": "63bc6eb94f45676cf64658b6910f6b304fbe3be5e226ba4992b695a1b71a33bf",
+    "scenes_v2.py": "4f7f3a64d31ad4027cebb873665ccc5095019922ba9e577b56738e4287896136",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+    "vendor/forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e"
+  },
+  "data": {
+    "manifest": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/inputs/atomic10_candidate_manifest_3500_FOR_REVIEW.csv",
+    "manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+    "counts": {
+      "train": 3000,
+      "validation": 500,
+      "test": null
+    }
+  },
+  "eval_manifest": {
+    "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/eval_manifest.csv",
+    "sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+    "rows": 2000,
+    "unique_validation_ids": 500
+  },
+  "derived_manifest": {
+    "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/derived_manifest.csv",
+    "sha256": "5247b58c4d1f7d4655daa87ff93e50eaf6de98b025c49ec34c2b01f8691994eb",
+    "rows": 7000
+  },
+  "scene_manifests": {
+    "manifest_S0.csv": {
+      "sha256": "9907f20caf03f32741bcd16a86b883d5c32bf111a917d1fad35a7c56b2923a4a",
+      "rows": 500
+    },
+    "manifest_S1.csv": {
+      "sha256": "6d90c1cdee09ea3ac6f8fa04f7b436386489add8949d151cfe15dc156c819b50",
+      "rows": 500
+    },
+    "paired_manifest_S2.csv": {
+      "sha256": "06c5fa0abbd8eb40e453593c899a30d4c9ffc3873029cae1da1290a79c8a0576",
+      "rows": 500
+    },
+    "paired_manifest_S3.csv": {
+      "sha256": "026544e4fee5ee41c7d5c5b5cfaed2814b7c6fd0199cb7cdc00328e59561ea25",
+      "rows": 500
+    }
+  },
+  "independent_audit_sha256": "57a8885eb8b80c0aa45498d8b198f91f6ced4a17895d65db30ac1b0a5c1a74ce",
+  "region_manifest_sha256": "8ed1b09379d9145cc7ef4eef436b5cb8f92910fecf94aa2df65163ea35fef757",
+  "rules": {
+    "strict_metric": "coverage 0.70 heavy; fixed scene list",
+    "intensity_grid": "three levels at fixed coverage 0.4",
+    "coverage_grid": "0.2/0.4/0.7 at fixed medium intensity",
+    "region_layers": [
+      "cloud_union",
+      "noncloud"
+    ],
+    "boundary": "4-neighbor valid GT transition; 3x3 square dilation twice; exclude unknown neighborhood",
+    "na_policy": "zero GT support -> per-class null; macro over support>0 with valid_classes; forest macro null if any of natural/planted/tree_crops missing; planted_f1 null if planted support 0",
+    "units": "0-1 ratio internally; percentage points for reporting/thresholds; paired differences computed in ratio then multiplied by 100",
+    "statistics": "per-seed values; paired differences; mean; sample standard deviation ddof=1; no deletion of adverse seeds",
+    "cac_gate": {
+      "comparison": "CAC_minus_archived_A",
+      "metric": "forest_macro_f1",
+      "region": "whole",
+      "seeds": [
+        20261113,
+        20261114,
+        20261115
+      ],
+      "units": "percentage_points",
+      "minimum_mean_pp": {
+        "S0": -1,
+        "S1": 2,
+        "S2": 2,
+        "S3": 2
+      },
+      "require_all_strictly_positive": {
+        "S0": false,
+        "S1": true,
+        "S2": true,
+        "S3": true
+      },
+      "missing_or_na": "NO_PASS",
+      "rounding_before_decision": false,
+      "on_failure": "TERMINATE_CAC_KEEP_THREE_SEEDS_AND_NEGATIVE_RESULT"
+    },
+    "comparators": {
+      "CAC_minus_B_ind_30pct": {
+        "role": "confirmatory_evolution",
+        "report": "per_seed_mean_ddof1"
+      },
+      "CAC_minus_B_ind_50pct": {
+        "role": "first_round_ablation",
+        "report": "per_seed_mean_ddof1"
+      },
+      "planted_f1": {
+        "report": "per_seed_raw_paired_difference_support"
+      }
+    }
+  },
+  "note": "CAC训练血缘包装器审阅稿；只登记CAC×3，A/B_ind历史档案只读复用。",
+  "authorization": {
+    "joint_confirmation_ref": null,
+    "joint_confirmation_path": "/root/autodl-tmp/paper1_forty_unet/contracts/cac_20261120_v1/joint_ack_SIGNED.json",
+    "joint_confirmation_sha256": null,
+    "signed": false,
+    "status": "FINALIZED_AWAITING_JOINT_ACK_AND_G1_G10_PRECHECK",
+    "signature_status": "FINALIZED_AWAITING_JOINT_ACK",
+    "signature_binding_note": "The ack binds the exact SHA256 of this file; the ack hash is not embedded here to avoid a cyclic dependency."
+  },
+  "revision": "P2_PRE3000_CAC_20261120_V1",
+  "execution_allowed": true,
+  "finalization": {
+    "prepared_by": "高辉侧",
+    "prepared_at": "2026-11-20T16:18:06+08:00",
+    "order_reference": "00_CAC方法扩展执行计划与交接清单_20261120.md §2–§3",
+    "source_review_protocol": "pre3000_protocol_cac_20261120_REVIEW.json",
+    "source_review_protocol_sha256": "57cf8ec32721aaaae7a93eeb5b1f2f13ff90c306607430eece5e5ee2d00c32d9",
+    "source_review_wrapper": "P2_eval_wrapper_cac_20261120_REVIEW.json",
+    "source_review_wrapper_sha256": "94056f7ce0be3ebc413d67f6c1422c5a8d8dd89d2e9b227d871a79a17b8eb008",
+    "not_a_signature": true,
+    "next_step": "joint_ack binds these exact bytes; then finalize contracts and deploy",
+    "do_not_deploy_until_signed": true
+  },
+  "finalization_notes": [
+    "CAC是46号整合修订版下的单独预登记扩展，只新增3次训练（种子20261113/14/15）。",
+    "A、B_ind 30%、B_ind 50%均复用历史档案，不重新训练；三者分开标记。",
+    "clean与cloud两路前向共享模型与BatchNorm running buffers，顺序固定为clean→cloud；禁止拼成双倍batch。",
+    "KL使用cloud log_softmax与detach后的clean softmax，沿8类求和后按有效标签掩码求均值；全忽略批次只留配对审计，不反传、不更新优化器/BN。",
+    "validation与S0–S3评估均为单视图clean路径；训练cloud provider不接入validation。",
+    "官方test继续物理封存；本协议不授权test。"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "model_id": "G14",
+  "owner": "高辉 (GPU-A, 184.73.81.241)",
+  "timestamp_utc": "2026-12-14T01:18:09Z",
+  "seed": 20261114,
+  "group": "G",
+  "recipe": "G group rectangular-erasing baseline (budget-matched, v7.2 §4.1); no cloud overlay",
+  "weight": {
+    "best_pt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/G14/best.pt",
+    "best_pt_sha256": "1a50c5aea857c5a762ea0322a79211bf431c243f378c8f096d1b0d92392a92ee",
+    "epoch_25_pt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/G14/epoch_25.pt",
+    "epoch_25_pt_sha256": "350fae3ed7a492773058958bb493a6c2e666ce75538fc7002a94a9575339171b",
+    "selected_epoch": 24,
+    "last3_select_s0_scores": [
+      {
+        "epoch": 23,
+        "s0_forest_macro_f1": 0.6996182968172732
+      },
+      {
+        "epoch": 24,
+        "s0_forest_macro_f1": 0.6999317890180081
+      },
+      {
+        "epoch": 25,
+        "s0_forest_macro_f1": 0.6997956087148012
+      }
+    ],
+    "global_step": 125150,
+    "wall_seconds": 69064.61733671502,
+    "peak_vram_allocated_mb": 1060.94,
+    "peak_vram_reserved_mb": 1760.0,
+    "training_completed": true
+  },
+  "evaluation": {
+    "split": "validation",
+    "official_test_accessed": false,
+    "samples": 19661,
+    "S0": 0.6999383233051631,
+    "S1": 0.6079147960429435,
+    "S2": 0.48491440012471587,
+    "S3": 0.5247024730419934,
+    "F_cloud": 0.5391772230698842,
+    "alpha_op": 0.6,
+    "target_coverage": 0.4,
+    "eval_cloud_seeds": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "scg_mean_f1": 0.5074046729956773,
+    "scg_blocks": 4989,
+    "scg_passed": true
+  },
+  "provenance": {
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "monitor_val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0"
+  },
+  "split": "validation",
+  "official_test_accessed": false
+}

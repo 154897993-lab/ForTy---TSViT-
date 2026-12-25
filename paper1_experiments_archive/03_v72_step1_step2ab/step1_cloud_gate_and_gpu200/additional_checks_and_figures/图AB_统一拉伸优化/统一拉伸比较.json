@@ -1,0 +1,467 @@
+{
+  "0.30 · γ 1.00": {
+    "mapping": "power",
+    "upper_reflectance": 0.3,
+    "parameter": 1.0,
+    "strength_samples": {
+      "98046": {
+        "rgb": {
+          "core_display_mean": [
+            0.24872562289237976,
+            0.9643262028694153,
+            0.9999839067459106,
+            1.0
+          ],
+          "minimum_gap_among_light_medium_heavy": 1.609325408935547e-05,
+          "clean_valid_display_p10_p50_p90": [
+            0.19611112773418427,
+            0.24566666781902313,
+            0.29444441199302673
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            31.095377604166668,
+            40.64127604166667,
+            45.21687825520833
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.43002572655677795,
+            0.9785526990890503,
+            0.9999927878379822,
+            1.0
+          ],
+          "minimum_gap_among_light_medium_heavy": 7.212162017822266e-06,
+          "clean_valid_display_p10_p50_p90": [
+            0.3696277618408203,
+            0.4221111238002777,
+            0.47452220916748056
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.059000651041666664,
+            35.70963541666667,
+            43.54248046875,
+            47.32666015625
+          ]
+        }
+      },
+      "30314": {
+        "rgb": {
+          "core_display_mean": [
+            0.12235528975725174,
+            0.9147356152534485,
+            0.9992348551750183,
+            1.0
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.0007651448249816895,
+          "clean_valid_display_p10_p50_p90": [
+            0.09344444423913956,
+            0.11800000071525574,
+            0.17414999902248388
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            21.83837890625,
+            39.09912109375,
+            44.66349283854167
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.42575201392173767,
+            0.9455074667930603,
+            0.9995277523994446,
+            1.0
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.0004722476005554199,
+          "clean_valid_display_p10_p50_p90": [
+            0.40288886427879333,
+            0.4228888750076294,
+            0.46472224593162537
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            31.284586588541668,
+            46.759033203125,
+            58.199055989583336,
+            61.895751953125
+          ]
+        }
+      }
+    },
+    "figure_b_rgb_ceiling_fraction": 0.2684258355034722,
+    "figure_b_rgb_max": 0.6272000074386597
+  },
+  "0.85 · γ 0.70": {
+    "mapping": "power",
+    "upper_reflectance": 0.85,
+    "parameter": 0.7,
+    "strength_samples": {
+      "98046": {
+        "rgb": {
+          "core_display_mean": [
+            0.18103504180908203,
+            0.5126965641975403,
+            0.69722980260849,
+            0.8626108169555664
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.16538101434707642,
+          "clean_valid_display_p10_p50_p90": [
+            0.1538024663925171,
+            0.17997758090496063,
+            0.20417308658361435
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.2600848972797394,
+            0.5454990863800049,
+            0.7106255888938904,
+            0.8602087497711182
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.14958316087722778,
+          "clean_valid_display_p10_p50_p90": [
+            0.23342385292053222,
+            0.25717468559741974,
+            0.2800248980522156
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "30314": {
+        "rgb": {
+          "core_display_mean": [
+            0.1090238094329834,
+            0.46766477823257446,
+            0.6563284993171692,
+            0.8238598108291626
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.1675313115119934,
+          "clean_valid_display_p10_p50_p90": [
+            0.09069188460707664,
+            0.10671382397413254,
+            0.14064935594797134
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.26571208238601685,
+            0.5449376702308655,
+            0.6993215084075928,
+            0.838498055934906
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.13917654752731323,
+          "clean_valid_display_p10_p50_p90": [
+            0.24385856986045837,
+            0.2634003311395645,
+            0.2908020973205567
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "figure_b_rgb_ceiling_fraction": 0.0,
+    "figure_b_rgb_max": 0.6272000074386597
+  },
+  "0.85 · γ 0.60": {
+    "mapping": "power",
+    "upper_reflectance": 0.85,
+    "parameter": 0.6,
+    "strength_samples": {
+      "98046": {
+        "rgb": {
+          "core_display_mean": [
+            0.23069420456886292,
+            0.5636811256408691,
+            0.7335776090621948,
+            0.8803589344024658
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.146781325340271,
+          "clean_valid_display_p10_p50_p90": [
+            0.20081854462623597,
+            0.2297157421708107,
+            0.25592252016067507
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.31283578276634216,
+            0.5943652391433716,
+            0.7457231879234314,
+            0.878370463848114
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.13264727592468262,
+          "clean_valid_display_p10_p50_p90": [
+            0.2847285091876984,
+            0.3099935054779053,
+            0.33382395207881926
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "30314": {
+        "rgb": {
+          "core_display_mean": [
+            0.14892569184303284,
+            0.5208325982093811,
+            0.6963520050048828,
+            0.8461318612098694
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.14977985620498657,
+          "clean_valid_display_p10_p50_p90": [
+            0.12731813490390778,
+            0.146371990442276,
+            0.18568798005580905
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.3096049726009369,
+            0.5926494002342224,
+            0.7351560592651367,
+            0.8591972589492798
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.12404119968414307,
+          "clean_valid_display_p10_p50_p90": [
+            0.28677343726158144,
+            0.30737651884555817,
+            0.3367287009954453
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "figure_b_rgb_ceiling_fraction": 0.0,
+    "figure_b_rgb_max": 0.6272000074386597
+  },
+  "0.85 · γ 0.50": {
+    "mapping": "power",
+    "upper_reflectance": 0.85,
+    "parameter": 0.5,
+    "strength_samples": {
+      "98046": {
+        "rgb": {
+          "core_display_mean": [
+            0.2941448390483856,
+            0.6198595762252808,
+            0.7719916701316833,
+            0.8986825346946716
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.12669086456298828,
+          "clean_valid_display_p10_p50_p90": [
+            0.2622687131166458,
+            0.29329490661621094,
+            0.3208947032690048
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.37726178765296936,
+            0.6477729678153992,
+            0.782701313495636,
+            0.8970901966094971
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.11438888311386108,
+          "clean_valid_display_p10_p50_p90": [
+            0.34839604794979095,
+            0.37462349236011505,
+            0.3989175260066986
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "30314": {
+        "rgb": {
+          "core_display_mean": [
+            0.20375557243824005,
+            0.580214262008667,
+            0.7390457987785339,
+            0.8692882061004639
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.13024240732192993,
+          "clean_valid_display_p10_p50_p90": [
+            0.17899478673934938,
+            0.20103349536657333,
+            0.24536586701869967
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.3648018538951874,
+            0.6451337933540344,
+            0.7731059789657593,
+            0.880622923374176
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.10751694440841675,
+          "clean_valid_display_p10_p50_p90": [
+            0.34110966622829436,
+            0.36273063719272614,
+            0.39421014189720155
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "figure_b_rgb_ceiling_fraction": 0.0,
+    "figure_b_rgb_max": 0.6272000074386597
+  },
+  "0.85 · asinh 0.12": {
+    "mapping": "asinh",
+    "upper_reflectance": 0.85,
+    "parameter": 0.12,
+    "strength_samples": {
+      "98046": {
+        "rgb": {
+          "core_display_mean": [
+            0.2196181360009131,
+            0.6486642724633722,
+            0.8064387974257712,
+            0.918236612933937
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.11179781550816581,
+          "clean_valid_display_p10_p50_p90": [
+            0.17753056203614287,
+            0.21795599124888398,
+            0.25542772915623035
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.33300192151953956,
+            0.6795059835622238,
+            0.8168403405550437,
+            0.9173225732665775
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.10048223271153378,
+          "clean_valid_display_p10_p50_p90": [
+            0.29429418318525435,
+            0.3292435602391086,
+            0.36238954269185136
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "30314": {
+        "rgb": {
+          "core_display_mean": [
+            0.11259696774055976,
+            0.6019790464285069,
+            0.7739374191942662,
+            0.8928990339875934
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.11896161479332723,
+          "clean_valid_display_p10_p50_p90": [
+            0.08691696755443185,
+            0.10896457758777706,
+            0.1581390735410899
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "nir": {
+          "core_display_mean": [
+            0.3160680374719458,
+            0.671962488345545,
+            0.8063500539011323,
+            0.903134425082397
+          ],
+          "minimum_gap_among_light_medium_heavy": 0.0967843711812647,
+          "clean_valid_display_p10_p50_p90": [
+            0.29015878393420774,
+            0.3133368410669384,
+            0.3496724368071666
+          ],
+          "percent_channels_at_or_above_display_ceiling_by_tier": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "figure_b_rgb_ceiling_fraction": 0.0,
+    "figure_b_rgb_max": 0.6272000074386597
+  }
+}

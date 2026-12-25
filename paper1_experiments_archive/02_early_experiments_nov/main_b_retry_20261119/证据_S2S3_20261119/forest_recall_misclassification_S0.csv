@@ -1,0 +1,13 @@
+﻿train_seed,class,A_precision_pct,B_ind_precision_pct,delta_precision_pp,A_recall_pct,B_ind_recall_pct,delta_recall_pp,B_ind_FN_pixels,top_FN_destinations
+20261113,natural,68.4032,67.4613,-0.9419,75.445,71.3299,-4.1151,432868,tree_crops:157500; planted:139133; other_vegetation:119380
+20261113,planted,49.8074,46.2874,-3.52,27.8983,28.3193,0.421,368818,natural:197296; other_vegetation:103978; tree_crops:53886
+20261113,tree_crops,64.1692,70.2801,6.1109,71.1556,60.5857,-10.5699,436283,natural:226491; other_vegetation:137235; built:52742
+20261114,natural,67.7836,74.4127,6.629,76.7491,68.5689,-8.1802,474554,other_vegetation:187786; tree_crops:168998; planted:97682
+20261114,planted,48.9419,52.1163,3.1744,27.5363,24.5265,-3.0097,388333,natural:177069; other_vegetation:132240; tree_crops:63704
+20261114,tree_crops,70.2096,70.5197,0.3101,71.1526,66.4826,-4.6699,371009,other_vegetation:169336; natural:136841; built:50984
+20261115,natural,74.2058,74.7139,0.5081,68.1521,63.4972,-4.6549,551128,tree_crops:268725; planted:172637; other_vegetation:92544
+20261115,planted,39.6144,46.4005,6.7861,33.8247,32.7739,-1.0509,345898,natural:134834; tree_crops:99424; other_vegetation:92776
+20261115,tree_crops,65.8808,61.9328,-3.9481,79.3751,75.8881,-3.487,266898,other_vegetation:107744; natural:98044; built:49280
+mean,natural,,,2.0651,,,-5.6501,,mean of three seeds
+mean,planted,,,2.1468,,,-1.2132,,mean of three seeds
+mean,tree_crops,,,0.8243,,,-6.2423,,mean of three seeds

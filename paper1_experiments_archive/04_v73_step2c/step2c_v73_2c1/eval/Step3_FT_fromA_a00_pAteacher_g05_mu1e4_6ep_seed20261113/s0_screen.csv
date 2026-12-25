@@ -1,0 +1,12 @@
+name,s0,s0_natural,s0_planted,s0_tree_crops,pass_s0,source
+epoch_1,62.615,74.863,43.702,69.279,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_1.pt
+epoch_2,61.655,74.542,41.157,69.267,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_2.pt
+epoch_3,62.654,75.353,43.466,69.144,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_3.pt
+epoch_4,62.992,75.085,44.538,69.353,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_4.pt
+epoch_5,63.268,75.101,44.947,69.755,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_5.pt
+epoch_6,63.275,74.759,45.151,69.915,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_6.pt
+epoch_last_recal,63.042,75.158,44.269,69.699,False,/home/ubuntu/paper1-v72/step2c_v73_2c1/train/Step3_FT_fromA_a00_pAteacher_g05_mu1e4_6ep_seed20261113/epoch_last_recal.pt
+wiseft_t0.30,63.941,75.668,45.53,70.625,True,"wiseft(best.pt,epoch_last_recal.pt,t=0.3)"
+wiseft_t0.50,63.757,75.556,45.252,70.463,True,"wiseft(best.pt,epoch_last_recal.pt,t=0.5)"
+wiseft_t0.70,63.514,75.412,44.909,70.219,True,"wiseft(best.pt,epoch_last_recal.pt,t=0.7)"
+wiseft_t0.85,63.295,75.291,44.611,69.984,False,"wiseft(best.pt,epoch_last_recal.pt,t=0.85)"

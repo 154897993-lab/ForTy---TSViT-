@@ -1,0 +1,17 @@
+{
+  "model_id": "CACstar14",
+  "owner": "高辉 (GPU-A, 184.73.81.241)",
+  "timestamp_utc": "2026-12-10T18:11:36+00:00",
+  "checkpoint_sha256": "a9d51b2538601b5b73b4153eebf1d9a39ec491d5f783d1dab3d7e5db4fda4678",
+  "final_epoch": 5,
+  "global_step": 25030,
+  "seed": 20261114,
+  "group": "CAC",
+  "checkpoint_path": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar14_ft/epoch_5.pt",
+  "bytes": 23734675,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+  "split": "validation",
+  "official_test_accessed": false,
+  "notes": "160k CAC* locked 2C-2 recipe fixed epoch 5 (seed 20261114); v1.5: all evaluations by 阮业诚 GPU-B"
+}

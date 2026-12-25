@@ -1,0 +1,49 @@
+{
+  "generated_utc": "2026-12-04T05:04:42+00:00",
+  "workdir": "/home/ubuntu/paper1-v72/step2c_v73_2c0",
+  "repo_commit": "55aa0d506c5998301b301d57e55cf22d6e38e6c5",
+  "inputs": {
+    "train_20k.csv": {
+      "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/train_20k.csv",
+      "sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+      "bytes": 5585596
+    },
+    "validation_manifest.csv": {
+      "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/validation_manifest.csv",
+      "sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+      "bytes": 5747541
+    },
+    "norm_stats.json": {
+      "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/norm_stats.json",
+      "sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+      "bytes": 3383
+    },
+    "val_2000.csv": {
+      "path": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/val_2000.csv",
+      "sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+      "bytes": 584777
+    }
+  },
+  "train_rows": 20000,
+  "checkpoint_count": 36,
+  "groups": [
+    "A",
+    "G",
+    "DualSup",
+    "CAC"
+  ],
+  "seeds": [
+    20261113,
+    20261114,
+    20261115
+  ],
+  "epochs": [
+    23,
+    24,
+    25
+  ],
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "all_cloud_hashes_locked": true,
+  "weights_manifest": "/home/ubuntu/paper1-v72/step2c_v73_2c0/00_stage/weights_manifest_2c0.csv",
+  "weights_manifest_sha256": "04796e51479ec68b383e9e3ee2c92ecc03e29b476ed4420f32d8b4c159cd3271"
+}

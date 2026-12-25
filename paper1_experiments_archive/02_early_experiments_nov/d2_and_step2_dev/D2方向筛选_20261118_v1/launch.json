@@ -1,0 +1,9 @@
+{
+  "pid": 21719,
+  "started_unix": 1795013319.8237803,
+  "scope": "authorized D2 broad development, no full/test",
+  "command": [
+    "/root/miniconda3/bin/python",
+    "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/d2_develop.py"
+  ]
+}

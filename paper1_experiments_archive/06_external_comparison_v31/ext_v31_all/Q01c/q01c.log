@@ -1,0 +1,12 @@
+[04:50:56] UNIT_TESTS {'same_prob_lcm': 0.0, 'same_prob_is_zero': True, 'onehot_lcm': 2.0, 'onehot_is_two': True, 'valid_lcm_base': 0.0716642290353775, 'valid_lcm_doubled': 0.0716642290353775, 'double_valid_invariant': True, 'invalid_perturb_lcm': 0.0716642290353775, 'invalid_ignored': True, 'base_reference_lcm': 0.0716642290353775, 'grad_finite': True, 'grad_nonzero': True, 'all_passed': True}
+[04:51:08] Q01c step 1/50 L_ce=4.33394 L_cm=0.02165 r_L=0.004995 r_G=0.038646 lr=3.200e-06
+[04:51:08] Q01c step 2/50 L_ce=4.32015 L_cm=0.02219 r_L=0.0051362 r_G=0.044684 lr=4.800e-06
+[04:51:09] Q01c step 3/50 L_ce=4.36733 L_cm=0.02379 r_L=0.0054481 r_G=0.046258 lr=6.400e-06
+[04:51:11] Q01c step 4/50 L_ce=4.39067 L_cm=0.02150 r_L=0.0048962 r_G=0.038382 lr=8.000e-06
+[04:51:11] Q01c step 5/50 L_ce=4.29937 L_cm=0.02229 r_L=0.0051838 r_G=0.039977 lr=9.600e-06
+[04:51:18] Q01c step 10/50 L_ce=4.41021 L_cm=0.02094 r_L=0.004749 r_G=0.037706 lr=1.760e-05
+[04:51:30] Q01c step 20/50 L_ce=4.20137 L_cm=0.01570 r_L=0.0037375 r_G=0.032428 lr=3.360e-05
+[04:51:41] Q01c step 30/50 L_ce=4.08167 L_cm=0.01464 r_L=0.0035862 r_G=0.030164 lr=4.960e-05
+[04:51:52] Q01c step 40/50 L_ce=3.93560 L_cm=0.01365 r_L=0.0034678 r_G=0.024944 lr=6.560e-05
+[04:52:03] Q01c step 50/50 L_ce=3.84584 L_cm=0.01422 r_L=0.0036965 r_G=0.029435 lr=8.160e-05
+[04:52:03] Q01C_DONE gate=PASS est_h=5.55 rL=[0.003096,0.005448] rG=[0.02099,0.04788]

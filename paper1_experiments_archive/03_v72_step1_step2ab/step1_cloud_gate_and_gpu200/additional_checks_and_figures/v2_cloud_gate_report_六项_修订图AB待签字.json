@@ -1,0 +1,260 @@
+{
+  "engine_version": "2.0.0-v7.2",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "check_1_no_seam": {
+    "passed": true,
+    "n_samples": 200,
+    "mask_agg_row_max_over_median": 1.1699166754280281,
+    "mask_agg_col_max_over_median": 1.1395241359650323,
+    "reflectance_agg_row_max_over_median": 1.1094987119422264,
+    "reflectance_agg_col_max_over_median": 1.0768464921300798,
+    "per_sample_local_5line_median_ratio": 1.8375765488244706,
+    "per_sample_local_5line_p95_ratio": 2.48784172641776,
+    "threshold": 2.5
+  },
+  "check_2_feathering": {
+    "passed": true,
+    "n_samples": 200,
+    "mean_transition_fraction": 0.2914154052734375,
+    "min_transition_fraction": 0.16571044921875,
+    "threshold": 0.15
+  },
+  "check_3_coverage_overlap": {
+    "passed": true,
+    "n_samples": 200,
+    "max_coverage_abs_error": 2.4414062499977796e-05,
+    "s2_iou_mean": 0.22020423530796357,
+    "s2_iou_max": 0.34994850669412975,
+    "s3_iou_mean": 0.848303058633399,
+    "s3_iou_min": 0.7500667556742323,
+    "thresholds": {
+      "max_cov_err": 0.03,
+      "s2_iou_max": 0.35,
+      "s3_iou_min": 0.75
+    }
+  },
+  "check_4_spectral_monotonicity": {
+    "passed": true,
+    "n_samples": 32,
+    "finite_and_in_01": true,
+    "max_formula_abs_error": 0.0,
+    "monotonic_toward_albedo": true
+  },
+  "check_5_repro_and_zero_leakage": {
+    "passed": true,
+    "regen_max_abs_delta": 0.0,
+    "inference_input_channels": 40,
+    "rejects_mask_channel_leakage": true
+  },
+  "check_6_visual_previews": {
+    "status": "AWAITING_LEAD_VISUAL_SIGNOFF",
+    "source_data_split": "validation",
+    "official_test_accessed": false,
+    "forest_classes_covered": {
+      "natural": true,
+      "planted": true,
+      "tree_crops": true
+    },
+    "all_three_forest_classes_covered": true,
+    "display": {
+      "reflectance_range": [
+        0,
+        0.85
+      ],
+      "gamma": 0.7,
+      "dpi": 300,
+      "lossless": "PNG",
+      "RGB": [
+        "B4",
+        "B3",
+        "B2"
+      ],
+      "false_color": [
+        "B8",
+        "B4",
+        "B3"
+      ]
+    },
+    "figures": {
+      "figure_a": {
+        "png": "v2_previews_修订/图A_98046_RGB与近红外假彩_300dpi.png",
+        "width_px": 5100,
+        "height_px": 2310,
+        "dpi": 300,
+        "sha256": "7d97bdaed1b91d476d0ea742cfd2c94482e9aa2d8724381fb9c42582552184b6",
+        "sample_id": 98046,
+        "source_npz_sha256": "4c9f2ff7d8e8edcda874447570336d1228188edccafffa5a3ad8debd8b6b8897",
+        "season": "MAM",
+        "cloud_seed": 20261201,
+        "strengths": [
+          0.35,
+          0.6,
+          0.85
+        ],
+        "core_coverage_pct": 40.00244140625,
+        "mask_identical_for_three_strengths": true,
+        "display_RGB_stats": [
+          {
+            "RGB_mean_within_cloud_core": 0.0746176540851593,
+            "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+          },
+          {
+            "RGB_mean_within_cloud_core": 0.32829830050468445,
+            "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+          },
+          {
+            "RGB_mean_within_cloud_core": 0.5094987750053406,
+            "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+          },
+          {
+            "RGB_mean_within_cloud_core": 0.6906992197036743,
+            "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+          }
+        ],
+        "valid_core_mean_abs_spectral_perturbation": [
+          0.0,
+          0.20933286845684052,
+          0.3588563799858093,
+          0.5083798766136169
+        ],
+        "gt_forest_support": {
+          "1": 16182,
+          "2": 0,
+          "3": 0
+        },
+        "supplement": false,
+        "dominant_forest_class": "natural",
+        "forest_pixels": {
+          "natural": 16182,
+          "planted": 0,
+          "tree_crops": 0
+        },
+        "label_pixels_by_id": {
+          "0": 202,
+          "1": 16182
+        },
+        "tile_pixels": 16384,
+        "image_split": "validation"
+      },
+      "figure_b": {
+        "png": "v2_previews_修订/图B_119361_MAM与SON_S2S3_300dpi.png",
+        "width_px": 5100,
+        "height_px": 2310,
+        "dpi": 300,
+        "sha256": "f4422779506e4963f028d8cd0a2cbe8901d7f71dc16b2df78b20feac3afe9fb7",
+        "sample_id": 119361,
+        "source_npz_sha256": "866218156eec805e09e6e0e857d0970c6225ba16ebbf771b02d0daac2e85e8e1",
+        "seasons": [
+          "MAM",
+          "SON"
+        ],
+        "reference_seed": 20261201,
+        "reference_scene_seasons": [
+          "DJF",
+          "SON"
+        ],
+        "display_only_season_placement": true,
+        "alpha": 0.6,
+        "S2_IoU": 0.16329428470003549,
+        "S3_IoU": 0.8556058890147226,
+        "core_coverage_pct": {
+          "S2": {
+            "MAM": 40.00244140625,
+            "SON": 40.00244140625
+          },
+          "S3": {
+            "MAM": 40.00244140625,
+            "SON": 40.00244140625
+          }
+        },
+        "gt_forest_support": {
+          "1": 0,
+          "2": 16079,
+          "3": 0
+        },
+        "dominant_forest_class": "planted",
+        "forest_pixels": {
+          "natural": 0,
+          "planted": 16079,
+          "tree_crops": 0
+        },
+        "label_pixels_by_id": {
+          "2": 16079,
+          "5": 305
+        },
+        "tile_pixels": 16384,
+        "image_split": "validation"
+      },
+      "tree_crops_supplement": {
+        "png": "v2_previews_修订/附图_30314_树作物验收样例_300dpi.png",
+        "width_px": 5100,
+        "height_px": 2310,
+        "dpi": 300,
+        "sha256": "9337303bec94d7d7a2d8b51aff9a336dbca68c2ec2f416c032d4e75e8f15b770",
+        "sample_id": 30314,
+        "source_npz_sha256": "21c8444e06baf59bb92c2113be85908a4c987c5b1701bb1af1f8aa3e20443e36",
+        "season": "DJF",
+        "cloud_seed": 20261201,
+        "strengths": [
+          0.35,
+          0.6,
+          0.85
+        ],
+        "core_coverage_pct": 40.00244140625,
+        "mask_identical_for_three_strengths": true,
+        "display_RGB_stats": [
+          {
+            "RGB_mean_within_cloud_core": 0.0367065854370594,
+            "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+          },
+          {
+            "RGB_mean_within_cloud_core": 0.2882632613182068,
+            "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+          },
+          {
+            "RGB_mean_within_cloud_core": 0.4679466784000397,
+            "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+          },
+          {
+            "RGB_mean_within_cloud_core": 0.647629976272583,
+            "RGB_visible_samples_clipped_at_0_85_pct": 0.0
+          }
+        ],
+        "valid_core_mean_abs_spectral_perturbation": [
+          0.0,
+          0.1879780888557434,
+          0.3222481608390808,
+          0.4565182626247406
+        ],
+        "gt_forest_support": {
+          "1": 0,
+          "2": 0,
+          "3": 16355
+        },
+        "supplement": true,
+        "dominant_forest_class": "tree_crops",
+        "forest_pixels": {
+          "natural": 0,
+          "planted": 0,
+          "tree_crops": 16355
+        },
+        "label_pixels_by_id": {
+          "0": 18,
+          "3": 16355,
+          "5": 11
+        },
+        "tile_pixels": 16384,
+        "image_split": "validation"
+      }
+    },
+    "redraw_qa": "v2_previews_修订/图AB_重绘与质检.json",
+    "render_script": "v2_previews_修订/render_step1_figures_v72.py"
+  },
+  "all_automated_checks_passed": true,
+  "provenance": {
+    "checks_1_to_5": "Preserved from the original verify_cloud_v2_gate.py output.",
+    "original_report": "v2_cloud_gate_report_zh_脚本原始六项.json",
+    "original_report_sha256": "78b716a78961877452b6ae27470a1cb75219f2eace98edc67f0c973d784475c2",
+    "check_6": "Updated to reference the revised Fig. A, Fig. B and tree-crops supplement. Lead sign-off is pending."
+  }
+}

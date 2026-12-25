@@ -1,0 +1,66 @@
+{
+  "generated_utc": "2026-12-16T13:56:49Z",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "pastis_test_accessed": false,
+  "bucket": "paper1-forty-20261125-7a4c",
+  "out_root": "/home/ubuntu/paper1-v72/ext_v31_all",
+  "nvme_root": "/opt/dlami/nvme/ext_v31_all",
+  "validation": {
+    "prefix": "forty_v1/v72-staging-20261130/validation/",
+    "dir": "/opt/dlami/nvme/ext_v31_all/data_root/validation",
+    "files": 1024,
+    "bytes": 23188992000
+  },
+  "pastis_metadata": {
+    "files": 16,
+    "bytes": 300204,
+    "dir": "/opt/dlami/nvme/ext_v31_all/pastis_stage0/metadata"
+  },
+  "pastis_cache": {
+    "prefix": "pastis/v72-stage0-proxy-20261213/cache/",
+    "dir": "/opt/dlami/nvme/ext_v31_all/pastis_stage0/cache",
+    "files": 2433,
+    "bytes": 7062429678,
+    "sha256_verified_all": true,
+    "sha_source": "/opt/dlami/nvme/ext_v31_all/pastis_stage0/metadata/cache_sha256.csv"
+  },
+  "pastis_A_fold_weights": {
+    "fold1": {
+      "key": "pastis/fold1-supplement-20261215/A/best.pt",
+      "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold1/best.pt",
+      "bytes": 13225565,
+      "sha256": "c7983707c1395d8f937a293af0d27b9f3cd13e954925bb9218ac4cfdbb318b8b"
+    },
+    "fold2": {
+      "key": "pastis/fold1-supplement-20261215/fold2/A/best.pt",
+      "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold2/best.pt",
+      "bytes": 13225309,
+      "sha256": "0ce356ef58566aea769cb4aba535b5a95bc210d96729bc677bc8958a0dd2d402"
+    },
+    "fold3": {
+      "key": "pastis/fold1-supplement-20261215/fold3/A/best.pt",
+      "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold3/best.pt",
+      "bytes": 13224221,
+      "sha256": "77bc0a12687768d66c5db0ef1fa9184950156206f8f1b1ac6474daf6363bfa94"
+    },
+    "fold4": {
+      "key": "pastis/fold1-supplement-20261215/fold4/A/best.pt",
+      "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold4/best.pt",
+      "bytes": 13228445,
+      "sha256": "d9eb0535903b6f95ec3c79c5b5b14ea8335f147ddb6254d66786cf4774b3492a"
+    },
+    "fold5": {
+      "key": "pastis/fold1-supplement-20261215/fold5/A/best.pt",
+      "path": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A/fold5/best.pt",
+      "bytes": 13227613,
+      "sha256": "c0a0dc779ac3c6d28d1dcc5053a89fb463b1735e842b22b2d1ad6b8ce4dc5b68"
+    }
+  },
+  "weights_dir": "/home/ubuntu/paper1-v72/ext_v31_all/weights/PASTIS_A",
+  "free_space_gb_after": {
+    "nvme": 188.28,
+    "root": 37.92
+  }
+}

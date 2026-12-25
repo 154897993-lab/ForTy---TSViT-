@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-15",
+  "original_delivery_unchanged": true,
+  "checksums": {
+    "files": 287,
+    "mismatches": 0
+  },
+  "formal_manifest": {
+    "train": 3000,
+    "validation": 500,
+    "eval_rows": 2000,
+    "eval_unique_cells": 2000
+  },
+  "demo": {
+    "train": 32,
+    "validation": 4,
+    "overlap_with_formal_ids": 0,
+    "prepared_records_validated": 36,
+    "predictions_recomputed": 96,
+    "group_scene_metrics_verified": 24
+  },
+  "paired_training_clouds": {
+    "draws": 32,
+    "season_counts_seen": [
+      2,
+      3,
+      4
+    ],
+    "per_season_area_mismatches": 0,
+    "minimum_overlap_pair_iou": 0.6026339691189827
+  },
+  "reproduced_issues": {
+    "eval_manifest_not_bound": {
+      "modified_S1_coverage_and_mask_hash_accepted": true
+    },
+    "nonfinite_weights_not_rejected": {
+      "NaN_head_weights_strictly_loaded": true,
+      "nonfinite_logits": 131072
+    },
+    "aggregate_row_identity_not_checked": {
+      "test_scope": "synthetic negative fixture only",
+      "registry_and_report_seeds": [
+        20261113,
+        20261114,
+        20261115
+      ],
+      "actual_metric_row_seeds": [
+        99001,
+        99002,
+        99003
+      ],
+      "formal_aggregation_accepted": true
+    }
+  },
+  "integration_differences": [
+    "NumPy single-sample vs Tensor batch cloud API",
+    "training 2..4 seasons vs current two-season validator",
+    "ignore=-1 vs our -100 (equivalent only when used consistently)",
+    "checkpoint/provenance schema and group/scene naming",
+    "prepared normalized NPZ fields vs raw-DN record path",
+    "boundary excludes nodata neighborhood vs our current band",
+    "Adam beta2=.9999 / gradient clip10 / select eight-class macroF1 vs our draft defaults"
+  ],
+  "scope_limits": [
+    "No formal 3500 raw records available in package",
+    "No real scientific training or 50-epoch acceptance performed",
+    "Candidate is not jointly frozen",
+    "Software counterexamples do not imply existing delivered demo scores are wrong"
+  ]
+}

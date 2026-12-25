@@ -1,0 +1,12 @@
+pipeline,status,params_m,flops_g,forward_calls_per_tile,latency_batch1_p50_ms,latency_batch1_p95_ms,batch32_step_p50_ms,throughput_batch32_tiles_per_s,peak_vram_allocated_mb,peak_vram_reserved_mb,precision,source
+forestunet (A/DualSup/DualSup-Matched/Cloud-JSD/MT-sup ref),measured,1.969544,1.92937984,1,1.8542309990152717,1.904212035879027,,2566.1152371888793,401.64453125,464.0,float32,Q01e measured on A10G
+"ForestUNetDualBN (Cloud Dual-BN E01/E02, clean_bn main)",measured,1.972488,1.92937984,1,1.8956620042445138,1.9528875578544103,,2566.1862330589997,434.53564453125,532.0,float32,Q01e measured on A10G
+"TSViTSeasonDense (TSViT-A/DualSup/CAC-LN, patch=8 BF16)",measured,1.182144,6.719275008,1,5.901910990360193,5.976390576688573,,814.6998347782645,876.63720703125,1320.0,bfloat16 autocast,Q01e measured on A10G
+pure_A (E10/E11 benchmark),measured,1.969544,1.92937984,1,1.8783849973260658,1.9221955506509403,,2567.6678779460017,474.763671875,542.0,,E10/E11 latency_benchmark.json (reused)
+pure_CACstar (E10/E11 benchmark),measured,1.969544,1.92937984,1,1.8732750013441546,1.917809001133719,,2568.327359727814,474.763671875,542.0,,E10/E11 latency_benchmark.json (reused)
+oracle_R_A (E10/E11 benchmark),measured,1.969544,1.92937984,1,19.795562002400402,20.177930050340365,,50.44713438417968,553.888671875,638.0,,E10/E11 latency_benchmark.json (reused)
+ocm_R_A (E10),measured,16.370688,,5,48.17300600188901,48.664193001059175,,36.92294246960448,553.888671875,662.0,,E10/E11 latency_benchmark.json (reused)
+oracle_R_CACstar (E10/E11 benchmark),measured,1.969544,1.92937984,1,19.53615250022267,19.76956454818719,,52.13520466291976,554.763671875,636.0,,E10/E11 latency_benchmark.json (reused)
+ocm_R_CACstar (E11),measured,16.370688,,5,48.06892950000474,48.57489550176979,,36.88030287403701,553.888671875,662.0,,E10/E11 latency_benchmark.json (reused)
+"TENT-Episodic-PostUpdate (E13, bs=32)",measured,1.969544,3.85875968,2,,,49.681996499998604,644.3151168654178,948.00830078125,1356.0,,"Q01b q01b_report.json (same A10G, reused)"
+U-TILISE-10B + A (E12),BLOCKED_MISSING_ASSETS,,,,,,,,,,,Q01e measured on A10G

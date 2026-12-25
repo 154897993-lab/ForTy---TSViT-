@@ -1,0 +1,68 @@
+{
+ "purpose": "Step 2B per-class evidence; extracted from native eval artifacts, no inference",
+ "class_order": [
+  "unknown",
+  "natural",
+  "planted",
+  "tree_crops",
+  "other_veg",
+  "built",
+  "water",
+  "ice",
+  "bare"
+ ],
+ "forest_classes": [
+  "natural",
+  "planted",
+  "tree_crops"
+ ],
+ "rows": 416,
+ "scenarios": 40,
+ "scg_cloud_seeds": 12,
+ "groups": [
+  "A",
+  "CAC"
+ ],
+ "train_seeds": [
+  20261114,
+  20261115
+ ],
+ "inputs": [
+  {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/eval/A/eval_summary.json",
+   "sha256": "9b6ff609167ed86a89a876d480efcf3538087028cf4816705934573fe72d429a"
+  },
+  {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/eval/CAC/eval_summary.json",
+   "sha256": "622afc4243906b0c4b8f723854d5c96ab3bf0243444cecf6920faddb7e7c0c74"
+  },
+  {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/eval/SCG/A/scg_interface_check.json",
+   "sha256": "417c68fcf99613f2866ddbba709a2499a02fadc2537d302629cad580b4d43bb2"
+  },
+  {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261114/eval/SCG/CAC/scg_interface_check.json",
+   "sha256": "6220d7cd04caad2261503e150510e59f9707c566242fb8bd752bd17024002ff8"
+  },
+  {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/eval/A/eval_summary.json",
+   "sha256": "120e2102b2e3693fbcb575bf9c6ea34930ace3b0b089fc68b63415f01f6cf0da"
+  },
+  {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/eval/CAC/eval_summary.json",
+   "sha256": "fe3e0c6499e0e3ba1b23732dde94ba4bb3722e74b335077d76848e140782333c"
+  },
+  {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/eval/SCG/A/scg_interface_check.json",
+   "sha256": "d9178928adf5b35e083516e96eff4622116b99f9b24f0b7778da9ecb83d8b227"
+  },
+  {
+   "path": "/home/ubuntu/paper1-v72/step2b_seed20261115/eval/SCG/CAC/scg_interface_check.json",
+   "sha256": "bcc4462aa876dc46615e7cdf3f46bfa9849eb71aa6ccbe86a548316765e6cce1"
+  }
+ ],
+ "outputs": {
+  "per_class_metrics.csv": "b5b1186d7057a00915aed247aeb8da0acc827793db47224fb82b1f1a56e89411",
+  "per_class_confusions.json": "647f2ce516260979b693534325fe6f534da28c6a20e4af4f0da95eb52119bc43"
+ }
+}

@@ -1,0 +1,78 @@
+{
+  "figure": "图B_119361_S2S3跨季重叠增强_300dpi.png",
+  "figure_sha256": "d441a7fd97b201e43711b91c75eb8496254013a794bf18a93139e066c3dd2b5b",
+  "source_split": "validation",
+  "test_accessed": false,
+  "sample_id": 119361,
+  "source_npz_sha256": "866218156eec805e09e6e0e857d0970c6225ba16ebbf771b02d0daac2e85e8e1",
+  "forest_class_pixels": {
+    "1": 0,
+    "2": 16079,
+    "3": 0
+  },
+  "engine_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "cloud_seed": 20261201,
+  "alpha": 0.6,
+  "display_seasons": [
+    "MAM",
+    "SON"
+  ],
+  "source_scene_seasons": [
+    "DJF",
+    "SON"
+  ],
+  "same_mam_mask_for_both": true,
+  "cloud_definition": "M >= 0.5",
+  "display": {
+    "rgb_reflectance_range": [
+      0,
+      0.85
+    ],
+    "gamma": 0.65,
+    "dpi": 300
+  },
+  "overlap_color_map": {
+    "neither": "#ECEFF3",
+    "mam_only": "#E7A23F",
+    "son_only": "#4E9BC5",
+    "both": "#263B53"
+  },
+  "coverage_pct_by_season_and_scene": {
+    "S2": {
+      "MAM": 40.00244140625,
+      "SON": 40.00244140625
+    },
+    "S3": {
+      "MAM": 40.00244140625,
+      "SON": 40.00244140625
+    }
+  },
+  "S2": {
+    "pixels_by_class": {
+      "neither": 5116,
+      "mam_only": 4714,
+      "son_only": 4714,
+      "both": 1840
+    },
+    "tile_pixels": 16384,
+    "intersection_px": 1840,
+    "union_px": 11268,
+    "intersection_fraction_of_tile": 0.1123046875,
+    "one_season_fraction_of_tile": 0.575439453125,
+    "iou": 0.16329428470003549
+  },
+  "S3": {
+    "pixels_by_class": {
+      "neither": 9320,
+      "mam_only": 510,
+      "son_only": 510,
+      "both": 6044
+    },
+    "tile_pixels": 16384,
+    "intersection_px": 6044,
+    "union_px": 7064,
+    "intersection_fraction_of_tile": 0.368896484375,
+    "one_season_fraction_of_tile": 0.062255859375,
+    "iou": 0.8556058890147226
+  }
+}

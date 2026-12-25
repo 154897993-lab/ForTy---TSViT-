@@ -1,0 +1,110 @@
+[
+  {
+    "case": {
+      "id": "A_w3",
+      "architecture": "A",
+      "boundary_weight": 3
+    },
+    "seed": 20261114,
+    "completed_epochs": 100,
+    "best_epoch": 76,
+    "macro_f1": 0.729147793336698,
+    "forest_macro_f1": 0.5993808657856786,
+    "miou": 0.596298000855346,
+    "boundary_miou": 0.36100100632170207,
+    "best_sha256": "03e870fa6c614a360efc037fc9cc8fd6829945ca5f39c7c589b241c7c511c586",
+    "last_sha256": "0bebbe5a57ae74844967557a4cecde67f622a31798bc279b173a83949ca6a542",
+    "initial_trunk_sha256": "bd29a59afd4b8b71e757fd9b14244b48e6bbee9cf51185fa05ae2c6e31bac4e8",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w3_seed20261114"
+  },
+  {
+    "case": {
+      "id": "spatial_zero_w1",
+      "architecture": "spatial_zero",
+      "boundary_weight": 1
+    },
+    "seed": 20261114,
+    "completed_epochs": 100,
+    "best_epoch": 60,
+    "macro_f1": 0.7179020163724653,
+    "forest_macro_f1": 0.5748400500414292,
+    "miou": 0.5844702690362351,
+    "boundary_miou": 0.3406341142351815,
+    "best_sha256": "3ba22b86d8553ac8b8ee4ae646b88017e716e3cb8977ab1289537dcb70c744f6",
+    "last_sha256": "d1f6a2eed675454b730bb8b9a94dfc2b9154bb60f7b75ff9f6d96d9aac5a8146",
+    "initial_trunk_sha256": "bd29a59afd4b8b71e757fd9b14244b48e6bbee9cf51185fa05ae2c6e31bac4e8",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/spatial_zero_w1_seed20261114"
+  },
+  {
+    "case": {
+      "id": "A_w3",
+      "architecture": "A",
+      "boundary_weight": 3
+    },
+    "seed": 20261115,
+    "completed_epochs": 100,
+    "best_epoch": 75,
+    "macro_f1": 0.7131194059556635,
+    "forest_macro_f1": 0.5653432579105561,
+    "miou": 0.577515994920999,
+    "boundary_miou": 0.336141003212013,
+    "best_sha256": "54f4f50ad645fe015e87824a4ace17806a47354f0e949e3f464b2b645dff5f88",
+    "last_sha256": "0efb2149022797d482dbc4bb96f5393ba82aacaa4e1a095cbf02baa5882816d5",
+    "initial_trunk_sha256": "c39ae28929e1efa6df3c69d73bfa76a214d9c94b8b1f894e2b8b71626dd70f13",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w3_seed20261115"
+  },
+  {
+    "case": {
+      "id": "spatial_zero_w1",
+      "architecture": "spatial_zero",
+      "boundary_weight": 1
+    },
+    "seed": 20261115,
+    "completed_epochs": 100,
+    "best_epoch": 43,
+    "macro_f1": 0.7225198509238967,
+    "forest_macro_f1": 0.5917907485244311,
+    "miou": 0.5883335644246022,
+    "boundary_miou": 0.3619999836716153,
+    "best_sha256": "6371c834959ae0d13302fc737dbdb0482f6d00143db43510a682bfb03b8eed89",
+    "last_sha256": "02ae0e0bccf08cf9dad7a73edef04cf20190a02cf94c63f6549a9ae1a053d412",
+    "initial_trunk_sha256": "c39ae28929e1efa6df3c69d73bfa76a214d9c94b8b1f894e2b8b71626dd70f13",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/spatial_zero_w1_seed20261115"
+  },
+  {
+    "case": {
+      "id": "A_w3",
+      "architecture": "A",
+      "boundary_weight": 3
+    },
+    "seed": 20261113,
+    "completed_epochs": 100,
+    "best_epoch": 79,
+    "macro_f1": 0.7211331232535301,
+    "forest_macro_f1": 0.5921694969090864,
+    "miou": 0.5885898506342079,
+    "boundary_miou": 0.35215696286867915,
+    "best_sha256": "16dc1d7329d97da1531ea91134a85e9e85753ae9aef5a7eacf3b3a1fe2150eee",
+    "last_sha256": "ecce413d45d26778b871c4b2c83cf83b1c33b117f19bf7d285b92d8d2aeb1521",
+    "initial_trunk_sha256": "8186238027c9f0e73e79c6ed9f5934fce4e1caeb2504f1380feb6b2f013831d3",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/A_w3_seed20261113"
+  },
+  {
+    "case": {
+      "id": "spatial_zero_w1",
+      "architecture": "spatial_zero",
+      "boundary_weight": 1
+    },
+    "seed": 20261113,
+    "completed_epochs": 100,
+    "best_epoch": 47,
+    "macro_f1": 0.7131280608961313,
+    "forest_macro_f1": 0.5734130045698645,
+    "miou": 0.5799710624244255,
+    "boundary_miou": 0.35668071228282155,
+    "best_sha256": "acfd7a94a9b67bcae7c5852d8e96c0bb241ac9640876f24c956b92b576dee5bc",
+    "last_sha256": "f9e79c9dc79bd562540689cffd099b31b4e466393b3e79c80f3df8016ab300ca",
+    "initial_trunk_sha256": "8186238027c9f0e73e79c6ed9f5934fce4e1caeb2504f1380feb6b2f013831d3",
+    "path": "/root/autodl-tmp/paper1_forty_unet/development/D2_direction_screen_20261118_v1/runs/spatial_zero_w1_seed20261113"
+  }
+]

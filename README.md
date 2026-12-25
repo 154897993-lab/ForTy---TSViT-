@@ -1,34 +1,49 @@
-# ForTy 森林分割实验
+# ForTy 森林分割实验（Paper 1: Cloud-Robust Forest Segmentation）
 
-独立实现的训练、保存重载、本地诊断评估与六组调度链路，使用本项目的 40 通道、8 类 U-Net 和内置解码特征细化支路；正式四场景评估交给阮的固定入口。
+本仓库维护 AI Earth-X 森林第一篇论文（ForTy 多季节光学森林分割与云雾鲁棒学习）的核心训练/评测代码、冻结云退化引擎、配置模板、技术说明，以及全阶段实验方案与实验数据归档。
 
-实验设计包含六组 A / D / B_ind / B_ind+D / B_ovl / B_ovl+D，使用 budget-matched 云雾主口径，并可另行冻结固定强度的稳健性评估。主干为 unet_v0.1；实际训练种子、批次与数据规模以每次共同冻结的协议为准。第一指标为森林三类宏 F1，mIoU 与八类宏 F1 分别报告。
+> **合规红线说明**：本仓库与归档目录中所有公开实验结果均严格限定在验证集（ForTy `val_19661` / `PASTIS 5-fold val`），官方测试集（ForTy `test_20148`、PASTIS test）全程封存未触碰（`official_test_accessed=false`）。大体积模型权重（`*.pt`/`*.pth`）与原始影像数据（`*.npz`/`*.tfrecord`）不纳入 Git 版本库。
 
-## 入口
+---
 
-- `train.py`：单组训练、每轮干净训练集/验证集指标、best/last checkpoint 与断点恢复。
-- `evaluate.py`：本地诊断评估，导出逐类/边界指标、混淆矩阵、场景审计与原始预测数组；不生成官方四场景指标。
-- `run_experiments.py`：六组及种子矩阵顺序训练，遇错停止；训练完成后写 checkpoint 交接清单，正式评估由阮的固定入口执行。
-- `summarize_runs.py`：均值、样本标准差和配对差值/交互量；不混合不同协议或数据划分。
-- `data.py`、`record_io.py`：按固定清单和 byte_offset 读取 TFRecord，核对 ID 和 CRC；不依赖 TensorFlow。NPZ 用于软件闭环核验或已明确的缓存数据。
-- `check_data.py`：训练前逐条预检清单、分片、标签和类别支持，不使用 GPU、不接触 test。
-- `pipeline.py`：冻结协议、云生成器接口、数据加载、指标、边界带与结果记录。
-- `model.py`、`forest_unet.py`、`forty_adapter.py`：六组模型设置、正式 U-Net、输入和标签转换。
-- `ruan_cloud_provider.py`：训练侧云适配器；逐字封装 `ruan_vendor/` 中冻结的阮云引擎和训练包装器，导入时校验源码哈希。正式评估仍由阮的固定入口执行。
-- `fit_train32.py`：训练集拟合与冻结配置验收；诊断运行不会自动成为正式验收。
-- `benchmark_training.py`：按实际确定性训练步骤测量 GPU 性能，并核验串行/并行云适配器的一致性。
-- `benchmark_epoch.py`：测量完整训练轮次，包含验证、审计和 checkpoint 写入；比较串行/并行训练状态。
+## 一、核心代码入口
 
-## 开始使用
+### 1. v7.2 / v7.3 / Step 3（160k）主实验链路（当前主线）
+- `cloud_haze_v2.py`：冻结的连续云雾物理退化引擎（SHA-256 锁定 `19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da`，全程零修改）。
+- `train_v72.py`：主训练入口（支持 `A` / `G` / `DualSup` / `U-CAC` / `M-CAC` / `Mask-CE` / `CAC*` 阶段一等；在 `55aa0d5` 基础上增量支持 `--clean-bn`、`--cloud-ce-weight`、`--kl-weight`、`--rand-cloud-v81`，默认关闭以与 `55aa0d5` 完全向后兼容），内置严格 epoch 边界 `--resume` 与末三轮全量选模。
+- `v72_data.py`：staging tar/npz 数据加载器、确定性逐样本加云与观测掩膜校验（增量支持可选 `rand_cloud_v81` 采样，默认关闭）。
+- `v72_losses.py` / `v72_losses_ref.py` / `v72_losses_2c_tests.py`：DualSup / U-CAC / M-CAC / Mask-CE 损失实现、逐类有效权重直方图统计与 Step 2C 损失单元测试门禁。
+- `eval_v72.py`：正式四场景评测（`S0` 晴空 + `S1`/`S2`/`S3` 3 云种子固定 `(0.40, 0.60)`，`F_cloud` 为 S1–S3 等权均值）及配对空间块 Bootstrap 95% CI。
+- `eval_scg_v72.py`：独立第二云生成器（SatelliteCloudGenerator, SCG）4,989 空间块评测与导出。
+- `eval_ar_v72.py`：理想真值掩膜跨季中值恢复基线 `A+R (Oracle-R)` 评测与隔离性自检。
+- `eval_perm4_v72.py`：跨季互补云配对（Perm4 / Fig. 3）评测与绘图。
+- `verify_cloud_v2_gate.py`、`render_v72_acceptance_figures.py`、`render_v72_overlap.py`、`check_step2a_parity.py`、`export_weight_hist.py`、`stage_v72_subset_s3.py`：云六项门禁、验收图件渲染、跨操作员一致性核对与数据同步脚本。
 
-先阅读 [全链路使用说明](docs/pipeline.md)，按阮确认的协议填写 `configs/protocol.template.json`。模板是未冻结草案，不能直接训练。缺少云生成器或参数时，受扰训练/评估会报错，不自动套用默认云。
+### 2. 基础模型与早期 pilot500 独立链路（保留）
+- `forest_unet.py`、`forty_adapter.py`、`model.py`：ForTy 40 通道（4 季 × 10 波段）、8 类 `ForestUNet`（`1,969,544` 参数）及输入/标签转换。
+- `train.py`、`evaluate.py`、`run_experiments.py`、`summarize_runs.py`、`pipeline.py`、`data.py`、`record_io.py`、`check_data.py`、`g_erase.py`、`make_g_fill_stats.py`、`fit_train32.py`、`benchmark_training.py`、`benchmark_epoch.py`、`ruan_cloud_provider.py`、`ruan_cloud_provider_v1_2.py`：早期 500 样本 pilot 与 S1 接口链路。
 
-模型结构和标签说明见 [U-Net 说明](docs/unet.md)。通用依赖见 `requirements.txt`；`environment.yml` 提供可选的环境定义。具体运行的 Python、PyTorch 和设备信息写入运行记录。
+---
 
-## 科学验收状态
+## 二、技术说明与实验归档导航
 
-软件闭环检查不等同于模型有效性证据。`fit_train32.py` 支持已核验 prepared 数据的训练集拟合；实际验收结论以独立运行记录为准，未达到门槛前不进入后续阶段。完整 ForTy、阮的云协议和正式六组仍需相应数据与协议验收。官方 test 默认封存，只有冻结 checkpoint 矩阵及独立批准文件后才能统一评一次。
+- **技术接口文档**：
+  - [全链路使用说明](docs/pipeline.md)
+  - [U-Net 模型与输入约定](docs/unet.md)
+  - [P1 v7.2 Step 2A 训练与评测接口说明](docs/step2a_validation_interfaces.md)
+- **早期 500 样本 Pilot 证据**：[`results/pilot500_20261116/`](results/pilot500_20261116/)
+- **全阶段实验方法方案与实验数据总归档**：[**`paper1_experiments_archive/`**](paper1_experiments_archive/README.md)
+  - `01_plans_and_methods/`：v7.2/v7.3 总方案与队友执行手册、Step 2C / Step 3 160k / 外部对比 v3.0 & v3.1 全部实验方案与执行指令书、11 月早期规划文档、组长审查清单。
+  - `02_early_experiments_nov/`：11 月 D2 方向筛选/深挖/边界修正实验、主 B 30% 敏感性诊断与 CAC 早期扩展记录。
+  - `03_v72_step1_step2ab/`：v7.2 Step 1 六项云门禁与 GPU 200 步联调、Step 2A 首轮五组验收与互核、Step 2B 三种子验收与 160k 放行判定（含 Fig. 3 与阮侧复算）。
+  - `04_v73_step2c/`：Step 2C（2c0–2c3）全量评测、Stage-2 锚定微调验收、额外执行脚本与环境锁定记录。
+  - `05_step3_160k_gaohui/`：Step 3 160k 主实验完整评测（`A`、`G`、`CAC*`、`Adapter13`、`A+R_160k`）、SCG、训练摘要、40k/80k 快检、全套交接单、专用训练/监控脚本，以及阮侧 ForTy 全量验证汇总与 PASTIS 接力资料。
+  - `06_external_comparison_v31/`：外部对比实验 v3.1 全量成果（`E01–E14`、`Q01a–Q01e`、`OCM-R`、`EXTRA_20261219` 补测、全部专用训练/评测脚本、全量验收总报告、交互式汇报展示页与投稿第 6 节实验配置核对单）。
 
-必要的公共实验结果与配置放在 [`results/pilot500_20261116/`](results/pilot500_20261116/)，包含指标表、混淆矩阵、逐类 support、训练曲线、源码/权重哈希、拟合验收和性能记录，可用随附脚本独立复算。单种子 pilot 只作方向参考。
+> 注：为兼顾仓库体积与 100% 原始 Bootstrap 复算能力，归档中超过 1 MB 的逐块明细 CSV（如 `block_confusions.csv`、`scg_block_summary.csv`、`perm4_tiles.csv` 等）已无损压缩为 `.csv.gz`（可直接用 `gzip.open` / `pandas.read_csv(..., compression='gzip')` 读取）。
 
-仓库维护公共代码、模板、技术说明和支撑文档数字的必要结果。个人任务计划、交接文档、执行过程记录、完整逐像素预测、数据与大权重保存在仓库外的项目工作区，通过完整交付包提供。
+---
+
+## 三、环境依赖
+
+通用依赖见 `requirements.txt`、`requirements-project.lock.txt` 与 `environment.yml`。具体运行的 Python、PyTorch、CUDA 及硬件信息均记录在各阶段 `run_summary.json`、`latency_benchmark.json` 与 [`P1_09_第6节_实验配置核对单_高辉补证回执.md`](paper1_experiments_archive/06_external_comparison_v31/ext_v31_all/P1_09_第6节_实验配置核对单_高辉补证回执.md) 中。

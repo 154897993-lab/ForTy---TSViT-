@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-11-19T23:54:37+08:00",
+  "generated_by": "高辉侧 finalize_pw.py",
+  "remote_root": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1",
+  "source": {
+    "protocol_review": {
+      "file": "pre3000_protocol_mainB_retry_30pct_REVIEW.json",
+      "sha256": "5003737686f8c07bcdfba127ae8940dfd990c663a513206a4bb33256b786b3a5"
+    },
+    "wrapper_review": {
+      "file": "P2_eval_wrapper_mainB_retry_REVIEW.json",
+      "sha256": "14bef6c34aba1b445394dfbd46198d69f888fdc65809b7c4d88bca88baa31cf9"
+    },
+    "evidence": {
+      "paths": {
+        "leader_43": "D:\\zzzzz\\Chong\\第二周\\阮\\第三批交付\\给高辉_主B重试43号确认包_20261119_v2\\合同\\43_主B开发重试组长批复_20261119.md",
+        "diagnosis_39": "D:\\zzzzz\\Chong\\第二周\\阮\\第三批交付\\给高辉_主B重试43号确认包_20261119_v2\\39_主B干净场景退化诊断与重试建议_20261119.md",
+        "parameter_table_06": "D:\\zzzzz\\Chong\\第二周\\阮\\第三批交付\\给高辉_主B重试43号确认包_20261119_v2\\06_30pct参数方案与训练协议说明.md",
+        "sensitivity_03": "D:\\zzzzz\\Chong\\第二周\\阮\\第三批交付\\给高辉_主B重试43号确认包_20261119_v2\\03_旧结果与30pct敏感性估算.csv",
+        "independent_recalc_00": "D:\\zzzzz\\Chong\\第二周\\阮\\第三批交付\\给高辉_主B重试43号确认包_20261119_v2\\00_诊断复算_非39号原件.md"
+      },
+      "hashes": {
+        "leader_43": "4a4f0c068b97c484ee319a5b27e1a61999cd36737100d3ae469f27b4e6256ea0",
+        "diagnosis_39": "599c6c624cdf8c16285478b2feb307a67efc8f20be423b46f5f56a51a6f71516",
+        "parameter_table_06": "244a847b4300a1a206f6d6d16aaf032dadcb651f3cfc7407a5854013c665a30e",
+        "sensitivity_03": "fa99d1664cf441a959ff7625d83e37997bd0288118a808dfc7c7452a482e53b5",
+        "independent_recalc_00": "52bf370b3279cf6c3d8ed150dd13d9bb88cebb7c655b058d113cfd5a360cdb72"
+      }
+    }
+  },
+  "final": {
+    "protocol": {
+      "file": "pre3000_protocol_mainB_retry_30pct.json",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct.json",
+      "sha256": "0df6fdce67a1d9ee561c94eb3f62a5186c211d926dc8b1d67593bd2966439a81"
+    },
+    "wrapper": {
+      "file": "P2_eval_wrapper_mainB_retry.json",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry.json",
+      "sha256": "ca4ef525b4841ca146b1de76d223a6a7ef3544685fa8d36b8d8bbaa50bd809f6"
+    },
+    "ack": {
+      "file": "joint_ack_SIGNED.json",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/joint_ack_SIGNED.json",
+      "sha256": null
+    },
+    "main_contract": {
+      "file": "P2_eval_contract_mainB_retry_v3.json",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_contract_mainB_retry_v3.json",
+      "sha256": null
+    },
+    "derived_contract": {
+      "file": "P2_derived_contract_mainB_retry_v3.json",
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_derived_contract_mainB_retry_v3.json",
+      "sha256": null
+    }
+  },
+  "checks": {
+    "protocol_frozen": true,
+    "protocol_execution_allowed": true,
+    "wrapper_frozen": true,
+    "wrapper_P2_allowed": true,
+    "wrapper_version_compatible": "P2_PROVISIONAL_EVAL_WRAPPER_20261118",
+    "probability": 0.3,
+    "training_seeds": [
+      20261113,
+      20261114,
+      20261115
+    ],
+    "allowed_group_seed_pairs": [
+      [
+        "B_ind",
+        20261113
+      ],
+      [
+        "B_ind",
+        20261114
+      ],
+      [
+        "B_ind",
+        20261115
+      ]
+    ],
+    "official_test_sealed": true,
+    "evidence_hashes_match": true
+  },
+  "ready_for_joint_ack": true,
+  "signature_fields_pending": [
+    "ruan_consent",
+    "gaohui_consent",
+    "ruan_signed_at",
+    "gaohui_signed_at",
+    "leader_written_approval.time (optional)"
+  ],
+  "do_not_deploy_until_signed": true,
+  "next_step": "make_ack_template.py"
+}

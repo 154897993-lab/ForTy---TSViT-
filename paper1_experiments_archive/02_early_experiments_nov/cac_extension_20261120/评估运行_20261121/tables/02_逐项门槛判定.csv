@@ -1,0 +1,8 @@
+﻿gate,comparison,scene,region,metric,operator,threshold_pp,seed13_pp,seed14_pp,seed15_pp,mean_pp,std_ddof1_pp,same_nonzero_direction,passed
+CAC有效性,CAC-A,S0,whole,forest_macro_f1,>=,-1,-0.471744749081,-1.985264694914,-1.937837541593,-1.464948995196,0.860466931145,True,False
+CAC有效性,CAC-A,S1,whole,forest_macro_f1,>=,2,5.321967150239,4.828033530096,5.023427955515,5.057809545284,0.248755252333,True,True
+CAC种子稳定性,CAC-A,S1,whole,forest_macro_f1,same strict nonzero sign in all 3 seeds,,5.321967150239,4.828033530096,5.023427955515,5.057809545284,0.248755252333,True,True
+CAC有效性,CAC-A,S2,whole,forest_macro_f1,>=,2,14.886403969529,12.861112652091,15.940718192166,14.562744937929,1.565106688749,True,True
+CAC种子稳定性,CAC-A,S2,whole,forest_macro_f1,same strict nonzero sign in all 3 seeds,,14.886403969529,12.861112652091,15.940718192166,14.562744937929,1.565106688749,True,True
+CAC有效性,CAC-A,S3,whole,forest_macro_f1,>=,2,12.221313742287,10.984229025675,14.849568223527,12.685036997163,1.973953196367,True,True
+CAC种子稳定性,CAC-A,S3,whole,forest_macro_f1,same strict nonzero sign in all 3 seeds,,12.221313742287,10.984229025675,14.849568223527,12.685036997163,1.973953196367,True,True

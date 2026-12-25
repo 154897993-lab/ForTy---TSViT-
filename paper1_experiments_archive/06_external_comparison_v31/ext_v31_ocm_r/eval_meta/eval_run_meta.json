@@ -1,0 +1,20 @@
+{
+  "generated_utc": "2026-12-16T10:30:09Z",
+  "elapsed_s": 9539.508100509644,
+  "workers": 4,
+  "samples": 19661,
+  "cache_complete_sha256": "dfd9885e3da860f762c25c4e8b42ad2edff4bbaeb1690fac7f5b45ab701af8c4",
+  "worker_elapsed_s": {
+    "0": 9355.179347276688,
+    "1": 9496.939420223236,
+    "2": 9513.769253015518,
+    "3": 9339.936178207397
+  },
+  "mask_variants": [
+    "main (class in {1,2})",
+    "thick_only (class == 1)"
+  ],
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false
+}

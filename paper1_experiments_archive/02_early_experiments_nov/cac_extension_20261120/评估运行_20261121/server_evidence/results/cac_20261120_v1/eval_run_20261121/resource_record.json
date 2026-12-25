@@ -1,0 +1,31 @@
+{
+  "training_gpu_hours": 11.11,
+  "evaluation_runs": {
+    "cac_main": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/main/completion.json",
+      "seconds": 158.03057460393757,
+      "gpu_hours": 0.0438973818344271,
+      "status": "PASS",
+      "predictions": 6000
+    },
+    "cac_derived": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/cac_20261120_v1/validation/derived/completion.json",
+      "seconds": 295.9909236812964,
+      "gpu_hours": 0.08221970102258233,
+      "status": "PASS",
+      "predictions": 21000
+    },
+    "b30_derived": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/mainB_retry_20261119_v1/validation/derived/completion.json",
+      "seconds": 295.64251006999984,
+      "gpu_hours": 0.08212291946388885,
+      "status": "PASS",
+      "predictions": 21000
+    }
+  },
+  "evaluation_gpu_hours": 0.2082,
+  "cumulative_gpu_hours": 11.3182,
+  "budget_cap_hours": 15.0,
+  "remaining_hours": 3.6818,
+  "note": "Evaluation seconds from completion.json; training 11.11 GPU-h from 09 record. No training in this run."
+}

@@ -1,0 +1,121 @@
+{
+  "task": "E13",
+  "model": "A15",
+  "seed": 20261115,
+  "generated_utc": "2026-12-16T18:00:04Z",
+  "hostname": "ip-172-31-29-120",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "pastis_test_accessed": false,
+  "protocol": {
+    "name": "TENT-Episodic-PostUpdate",
+    "batch_size": 32,
+    "steps": 1,
+    "episodic": true,
+    "optimizer": "Adam(lr=1e-4, betas=(0.9,0.999)) fresh per batch",
+    "reset": "weights reset to source checkpoint every batch; source BN running stats untouched",
+    "trainable": "18 BatchNorm2d weight+bias = 2,944 scalars; all other params frozen/eval",
+    "bn_mode": "BatchNorm2d module.train() + track_running_stats=False (batch stats)",
+    "pass1": "logits_pre -> BN-only 0-step baseline (stored under bn_only/)",
+    "entropy": "Shannon entropy mean over obs.any(axis=(0,3)) pixels; NO labels/oracle masks",
+    "pass2": "logits_post under torch.no_grad same BN rule scored as TENT main",
+    "scenario_order": "fixed validation manifest sample order; S0/S1/S2/S3/SCG scenarios episodic independent",
+    "mask_bins": "S1-S3 x3 seeds pooled; M_pix=max over 4 seasons of cloud_haze soft_mask; V==1 pixels"
+  },
+  "debug_batches": 0,
+  "samples": 19680,
+  "weight_sha256": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d",
+  "weight_path": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/weights/A15/best.pt",
+  "best_epoch": 23,
+  "checkpoint_group": "A",
+  "checkpoint_seed": 20261115,
+  "strict_fp32_tf32_disabled": true,
+  "elapsed_seconds": 4531.497384309769,
+  "peak_vram_allocated_mb": 900.00830078125,
+  "peak_vram_reserved_mb": 1328.0,
+  "steps_total": 7995,
+  "entropy_loss_mean": 0.7008965757431427,
+  "grad_norm_mean": 0.3060569696673881,
+  "pred_changed_frac_mean": 0.0004700177743644503,
+  "source_running_stats_unchanged_all_steps": true,
+  "main_tent_post": {
+    "headline": {
+      "S0": 0.6783800440612833,
+      "S1": 0.5286220978728894,
+      "S2": 0.43012767352692644,
+      "S3": 0.4484652341513939,
+      "F_cloud": 0.46907166851706983,
+      "SCG": 0.4363259532295955
+    },
+    "planted_f1": {
+      "S0": 0.5174679097005572,
+      "S1": 0.3724656937427961,
+      "S2": 0.2943587958118203,
+      "S3": 0.31316443192735177,
+      "F_cloud": 0.3266629738273228,
+      "SCG": 0.2936907993054221
+    }
+  },
+  "bn_only_0step": {
+    "headline": {
+      "S0": 0.6783618269894959,
+      "S1": 0.5286116893982672,
+      "S2": 0.43009341500076204,
+      "S3": 0.4484620254053154,
+      "F_cloud": 0.46905570993478146,
+      "SCG": 0.43631214179397015
+    },
+    "planted_f1": {
+      "S0": 0.5174974540178616,
+      "S1": 0.3725404370578123,
+      "S2": 0.2944127025550848,
+      "S3": 0.31322383111331703,
+      "F_cloud": 0.32672565690873806,
+      "SCG": 0.29371158973532924
+    }
+  },
+  "delta_post_minus_bn_only_pp": {
+    "S0": 0.00182170717873964,
+    "S1": 0.0010408474622192188,
+    "S2": 0.003425852616439906,
+    "S3": 0.00032087460785090727,
+    "F_cloud": 0.0015958582288366774,
+    "SCG": 0.0013811435625343815
+  },
+  "scenario_time_s": {
+    "S0": 103.04186403301901,
+    "S1:20261201": 109.06034611498217,
+    "S1:20261202": 109.00269673201365,
+    "S1:20261203": 109.03809278098743,
+    "S2:20261201": 109.40735193995897,
+    "S2:20261202": 109.35815804698905,
+    "S2:20261203": 109.4022590070108,
+    "S3:20261201": 108.80404190796799,
+    "S3:20261202": 108.81621185898439,
+    "S3:20261203": 108.79508411601819,
+    "SCG:20261201": 101.67077087901089,
+    "SCG:20261202": 101.71109650900871,
+    "SCG:20261203": 101.66392246698342
+  },
+  "scenario_steps": {
+    "S0": 615,
+    "S1:20261201": 615,
+    "S1:20261202": 615,
+    "S1:20261203": 615,
+    "S2:20261201": 615,
+    "S2:20261202": 615,
+    "S2:20261203": 615,
+    "S3:20261201": 615,
+    "S3:20261202": 615,
+    "S3:20261203": 615,
+    "SCG:20261201": 615,
+    "SCG:20261202": 615,
+    "SCG:20261203": 615
+  },
+  "artifacts": {
+    "main_dir": "/home/ubuntu/paper1-v72/ext_v31_all/eval/E13_A15",
+    "bn_only_dir": "/home/ubuntu/paper1-v72/ext_v31_all/eval/E13_A15/bn_only",
+    "main_files": 6
+  }
+}

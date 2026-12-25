@@ -1,0 +1,546 @@
+<title>外部对比实验 v3.1 进展报告</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<meta name="claude:search" content="外部对比实验 v3.1 阶段进展报告：三台 A10G 服务器并行执行 Q01 门禁、E14、E13、E07、E05、E03、E04、E01、E02 的当前状态、核心指标、合规口径与待决事项。报告含各方法全量 val_19661 森林 macro F1、planted F1、配对差值及任务排期。">
+<style>
+/* Design plan: research-operations brief; cool slate paper, deep ink surface, teal instrument accent; IBM Plex Sans + Noto Sans SC + IBM Plex Mono for data. */
+:root {
+  --bg: #EDF2F3;
+  --surface: #FBFDFD;
+  --surface-2: #E5EDEF;
+  --surface-3: #F4F8F8;
+  --fg: #12232A;
+  --muted: #526872;
+  --border: #CCDADD;
+  --border-strong: #AFC3C8;
+  --accent: #0B6862;
+  --accent-soft: #D5ECE8;
+  --ok: #17694A;
+  --ok-soft: #DCF2E7;
+  --run: #865A00;
+  --run-soft: #F8ECC8;
+  --wait: #315C99;
+  --wait-soft: #DFE9F7;
+  --block: #9E2F3B;
+  --block-soft: #F7DFE2;
+  --display: "IBM Plex Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --body: "Noto Sans SC", "IBM Plex Sans", "Microsoft YaHei", sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  --maxw: 1160px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1216;
+    --surface: #101B21;
+    --surface-2: #17262E;
+    --surface-3: #132128;
+    --fg: #E5EEF0;
+    --muted: #9BB0B8;
+    --border: #263942;
+    --border-strong: #35505B;
+    --accent: #56D3C6;
+    --accent-soft: #123C39;
+    --ok: #75DFB2;
+    --ok-soft: #12382D;
+    --run: #F3CE6B;
+    --run-soft: #3C3218;
+    --wait: #9EC5FF;
+    --wait-soft: #1B2E4B;
+    --block: #FF9DA8;
+    --block-soft: #40212A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1216;
+  --surface: #101B21;
+  --surface-2: #17262E;
+  --surface-3: #132128;
+  --fg: #E5EEF0;
+  --muted: #9BB0B8;
+  --border: #263942;
+  --border-strong: #35505B;
+  --accent: #56D3C6;
+  --accent-soft: #123C39;
+  --ok: #75DFB2;
+  --ok-soft: #12382D;
+  --run: #F3CE6B;
+  --run-soft: #3C3218;
+  --wait: #9EC5FF;
+  --wait-soft: #1B2E4B;
+  --block: #FF9DA8;
+  --block-soft: #40212A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.72;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: 48px;
+}
+.sheet {
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.top {
+  padding-block: 34px 22px;
+  display: grid;
+  gap: 16px;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: clamp(30px, 4.8vw, 48px); letter-spacing: -0.02em; }
+.subtitle { color: var(--muted); max-width: 760px; margin: 0; font-size: 16px; }
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.meta-row span { white-space: nowrap; }
+.meta-sep { color: var(--border-strong); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-family: var(--mono);
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+}
+.chip b { color: var(--fg); font-weight: 600; }
+.chip.ok { border-color: color-mix(in srgb, var(--ok) 38%, var(--border)); background: var(--ok-soft); color: var(--ok); }
+.chip.run { border-color: color-mix(in srgb, var(--run) 38%, var(--border)); background: var(--run-soft); color: var(--run); }
+.chip.wait { border-color: color-mix(in srgb, var(--wait) 38%, var(--border)); background: var(--wait-soft); color: var(--wait); }
+.chip.block { border-color: color-mix(in srgb, var(--block) 38%, var(--border)); background: var(--block-soft); color: var(--block); }
+section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 14px; margin-bottom: 14px; }
+.sec-no { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; }
+h2 { font-size: clamp(21px, 2.8vw, 28px); letter-spacing: -0.012em; }
+h3 { font-size: 17px; margin-top: 20px; margin-bottom: 8px; }
+p { margin: 0 0 12px; }
+.lead {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: grid;
+  gap: 10px;
+}
+.lead p { margin: 0; }
+.lead strong { color: var(--accent); font-weight: 650; }
+.bullets { margin: 0; padding-left: 18px; display: grid; gap: 7px; }
+.bullets li::marker { color: var(--accent); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.note {
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.note strong { color: var(--fg); }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+.panel h3 { margin-top: 0; }
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 8px 0 14px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+  font-size: 13.5px;
+}
+table.compact { min-width: 520px; }
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: 0; }
+td.num, th.num, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+td.id, .id { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+tr.mean td { background: var(--surface-3); font-weight: 600; }
+.status {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  display: inline-block;
+}
+.status.ok { color: var(--ok); background: var(--ok-soft); }
+.status.run { color: var(--run); background: var(--run-soft); }
+.status.wait { color: var(--wait); background: var(--wait-soft); }
+.status.block { color: var(--block); background: var(--block-soft); }
+code, .mono { font-family: var(--mono); font-size: 12.5px; }
+code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+.sha { word-break: break-all; color: var(--muted); font-size: 12px; }
+.kv { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 14px; font-size: 13.5px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+ol.steps { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+ol.steps li::marker { color: var(--accent); font-family: var(--mono); }
+.footer {
+  margin-top: 34px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .kv { grid-template-columns: 1fr; gap: 2px; }
+  .kv dt { margin-top: 8px; }
+  body { font-size: 14.5px; }
+  .lead { padding: 14px 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+<main class="sheet">
+  <header class="top">
+    <div class="eyebrow">项目进展简报 · 单卡串行三机并行</div>
+    <h1>外部对比实验 v3.1 进展报告</h1>
+    <p class="subtitle">面向组长的阶段汇报：Q01 门禁、PASTIS/ForTy TENT、TSViT-A、DualSup-Matched、Cloud-JSD、MT-sup、Cloud Dual-BN 的已完成结果、在跑状态与下一步排期。</p>
+    <div class="meta-row">
+      <span>数据截至 2026-12-18 06:33 UTC</span><span class="meta-sep">/</span>
+      <span>北京时间 14:33 CST</span><span class="meta-sep">/</span>
+      <span>输出口径 split=validation · official_test_accessed=false</span>
+    </div>
+    <div class="chips">
+      <span class="chip ok"><b>已完成</b> Q01a · Q01b · Q01b-JSD · Q01c · E14 · E13 · E07 · E05</span>
+      <span class="chip run"><b>在跑</b> E03 s15 评测 · E04 s15 评测 · E01 160k s13 训练</span>
+      <span class="chip wait"><b>自动排队</b> E02 s13 / s14（由远端 watcher 接续）</span>
+      <span class="chip block"><b>待放行</b> E08/E09（TSVIT_GATE_RELEASED）· E06/E12（缺 20k 权重）</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="lead">
+      <p><strong>核心结论：</strong>首发门禁与 7 项已完成主实验均按冻结协议落盘并回传本地验收；E07 TSViT-A 25 轮门禁为 <strong>GREEN</strong>（选模 epoch 23，S0 65.0926%，斜率 +0.0791 pp/轮）；E05 三种子全量 F 评测已完成（Headline F_cloud 69.4210 ± 0.6440%）。</p>
+      <p><strong>当前资源：</strong>3 台 A10G（100.54.110.180 / 54.188.62.104 / 35.92.51.118）严格单机单卡串行，全部锁死 <code>pin_memory=False</code>、起步 <code>num_workers=2, prefetch_factor=1, persistent_workers=False</code>、常规评测 <code>eval_batch_size=8</code>；关机窗口期间三台均持续有任务，无空闲。</p>
+      <p><strong>需要组长确认：</strong>① 书面签发 <code>TSVIT_GATE_RELEASED</code> 以放行 E08/E09；② 补齐 20k 权重（DualSup-20k、A_20k seed13）以启动 E06/E12。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>任务状态总览</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>任务</th><th>状态</th><th>机器</th><th>核心结果 / 当前进度</th></tr></thead>
+        <tbody>
+          <tr><td class="id">Q01a</td><td><span class="status ok">完成</span></td><td class="mono">100.54.110.180</td><td>TSViT patch4 15.339 &lt; 15.5 → 统一锁 <b>patch=8</b>（29.942 samples/s）；Cloud Dual-BN 200-step smoke 通过（32.9 samples/s，18/18 BN 对已分化）</td></tr>
+          <tr><td class="id">Q01b</td><td><span class="status ok">完成</span></td><td class="mono">100.54.110.180</td><td>TENT bs=32 步时 P50 49.68 ms、644.3 samples/s、峰值 948/1356 MB；U-TAE 审计发现 13 GroupNorm + 14 BN2d + 1 BN1d（GN 占 59.0% 仿射参数）→ 经批准采用 TENT-Norm adaptation（3,686 标量）</td></tr>
+          <tr><td class="id">Q01b-JSD</td><td><span class="status ok">完成</span></td><td class="mono">54.188.62.104</td><td>标准对称 JSD 公式断言通过（same 3.44e-9；one-hot 0.6931472 = ln2）；50 步 60.4 s / 26.49 samples/s，估算单种子训练 5.24 h；PASS</td></tr>
+          <tr><td class="id">Q01c</td><td><span class="status ok">完成</span></td><td class="mono">35.92.51.118</td><td>MT-sup 单元测试全过；50 步 63.9 s，估算单种子训练 5.55 h；r_L 0.00310–0.00545、r_G 0.0210–0.0479，硬异常未触发；PASS</td></tr>
+          <tr><td class="id">E14</td><td><span class="status ok">完成</span></td><td class="mono">100.54.110.180</td><td>PASTIS 5 折 val TENT-Norm adaptation：clean mIoU 49.512±1.078（Δ +0.001 pp）；cloud mIoU 7.450±0.582（Δ +0.002 pp）</td></tr>
+          <tr><td class="id">E13</td><td><span class="status ok">完成</span></td><td class="mono">100.54.110.180</td><td>A13/A14/A15 全量 val_19661：Headline F_cloud 47.3118±1.7916%，S0 68.0373±0.2456%；BN-only 对照与分箱/block 产出齐全</td></tr>
+          <tr><td class="id">E07</td><td><span class="status ok">完成</span></td><td class="mono">100.54.110.180</td><td>TSViT-A 25 轮 / 15,625 步（patch=8，BF16）：选模 ep23 S0 <b>65.0926%</b>，斜率 +0.0791 pp/轮，门禁 <b>GREEN</b></td></tr>
+          <tr><td class="id">E05</td><td><span class="status ok">完成</span></td><td class="mono">三机并行</td><td>DualSup-Matched 160k×3（固定 epoch_5.pt）：Headline F_cloud <b>69.4210±0.6440%</b>，SCG 65.1292±1.5291%，S0 70.1602±0.5553%</td></tr>
+          <tr><td class="id">E03</td><td><span class="status run">部分完成</span></td><td class="mono">54.188.62.104</td><td>seed13/14 已完成并本地验收（S0 61.1423% / 61.2666%）；seed15 训练完成（选模 ep23 S0 62.0787%），全量 F 评测运行中（06:33 UTC：1,696/2,458 batch）</td></tr>
+          <tr><td class="id">E04</td><td><span class="status run">部分完成</span></td><td class="mono">35.92.51.118</td><td>seed13/14 已完成并本地验收（S0 59.5604% / 62.1155%）；seed15 训练完成（选模 ep24 S0 61.6999%），全量 F 评测运行中（06:33 UTC：1,568/2,458 batch）</td></tr>
+          <tr><td class="id">E01</td><td><span class="status run">运行中</span></td><td class="mono">100.54.110.180</td><td>Cloud Dual-BN 160k s13：epoch 13，global step 60,800/125,150（48.6%），loss 1.1308，ce_clean 0.5938 / ce_cloud 0.6273，lr 5.603e-4；预计 12-19 00:40–01:00 UTC 训练完成，随后自动双分支全量 F 评测（~02:15–02:45 UTC）</td></tr>
+          <tr><td class="id">E02</td><td><span class="status wait">自动排队</span></td><td class="mono">B / C 机</td><td>Cloud Dual-BN 20k×3：E03 s15 评测结束后 B 机自动启动 s13；E04 s15 评测结束后 C 机自动启动 s14；s15 待空卡插入</td></tr>
+          <tr><td class="id">E08/E09</td><td><span class="status block">待放行</span></td><td class="mono">—</td><td>E07 已绿；按红线须等书面 <code>TSVIT_GATE_RELEASED</code> 才可启动，当前未启动</td></tr>
+          <tr><td class="id">E06/E12</td><td><span class="status block">缺资产</span></td><td class="mono">—</td><td>S3 与新机均未找到 20k 权重（DualSup-20k、A_20k seed13），继续挂起等待补齐</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>门禁与预检详情</h2></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Q01a · TSViT 吞吐门禁（50 步预热 + 200 步计时，含真实 DataLoader）</h3>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>patch</th><th class="num">samples/s</th><th class="num">sec/step</th><th class="num">峰值显存 alloc/reserved (MB)</th><th>结论</th></tr></thead>
+            <tbody>
+              <tr><td class="id">4</td><td class="num">15.339</td><td class="num">2.086</td><td class="num">20,376.1 / 21,754.0</td><td>低于 15.5 → 回退</td></tr>
+              <tr><td class="id">8</td><td class="num">29.942</td><td class="num">1.069</td><td class="num">2,397.7 / 2,624.0</td><td><b>LOCK_PATCH8</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><strong>Cloud Dual-BN smoke：</strong>200 步 194.4 s，32.9 samples/s；loss 4.3386→3.3573（末20均 3.2480）；峰值显存 1,764.1/2,176.0 MB，host RAM 峰值 2.411 GB；18 对 DualBN clean/cloud running_mean 最大差 0.8543。</p>
+      </div>
+      <div class="panel">
+        <h3>Q01b / Q01b-JSD / Q01c 关键数值</h3>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>门禁</th><th>核心读数</th><th>判定</th></tr></thead>
+            <tbody>
+              <tr><td class="id">Q01b TENT</td><td>bs=32 步时 P50 49.68 ms / P95 49.79 ms；644.3 samples/s；峰值 948/1356 MB；18×BN2d，2,944 标量；纯 GPU 单种子约 397.1 s</td><td><span class="status ok">通过</span></td></tr>
+              <tr><td class="id">Q01b U-TAE</td><td>总参数 1,087,545；13 GroupNorm（2,176 仿射，59.0%）+ 14 BN2d（1,254，34.0%）+ 1 BN1d（256，6.9%）；五折一致</td><td><span class="status ok">已批准改称 TENT-Norm</span></td></tr>
+              <tr><td class="id">Q01b-JSD</td><td>same 3.44e-9；one-hot 0.6931472 vs ln2 0.6931472；50 步 60.4 s（26.49 samples/s）；估算 5.24 h；峰值 1872.6/2634.0 MB</td><td><span class="status ok">PASS</span></td></tr>
+              <tr><td class="id">Q01c MT-sup</td><td>same=0.0，one-hot=2.0，有效翻倍不变、无效隔离、梯度有限非零；50 步 63.9 s，估算 5.55 h；r_L 0.00310–0.00545，r_G 0.0210–0.0479</td><td><span class="status ok">PASS</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Q01c 的 r_L 略低于参考区下界 0.01（硬异常阈值 [1e-4, 10] 未触发），按 v3.1 仅记录、不据此调参；JSD 已按组长确认改为标准对称形式（显式 log_softmax 实现，V==1 像素取均值，双分支保留梯度）。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>已完成主实验结果</h2></div>
+
+    <h3>E14 · PASTIS 5 折 val（TENT-Norm adaptation：13 GN + 14 BN2d + 1 BN1d，3,686 标量）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>视图</th><th>方法</th><th class="num">mIoU (%)</th><th class="num">Macro F1 (%)</th></tr></thead>
+        <tbody>
+          <tr><td>clean</td><td>源 checkpoint eval（参考校验）</td><td class="num">49.940 ± 0.846</td><td class="num">62.603 ± 0.851</td></tr>
+          <tr><td>clean</td><td>BN-only 0-step（logits_pre）</td><td class="num">49.511 ± 1.079</td><td class="num">62.239 ± 1.160</td></tr>
+          <tr><td>clean</td><td><b>TENT-Norm post-update</b></td><td class="num"><b>49.512 ± 1.078</b></td><td class="num"><b>62.240 ± 1.159</b></td></tr>
+          <tr class="mean"><td>clean</td><td>Δ post − BN-only</td><td class="num">+0.001 ± 0.003</td><td class="num">+0.001 ± 0.003</td></tr>
+          <tr><td>cloud</td><td>源 checkpoint eval（参考校验）</td><td class="num">6.450 ± 0.925</td><td class="num">11.254 ± 1.402</td></tr>
+          <tr><td>cloud</td><td>BN-only 0-step（logits_pre）</td><td class="num">7.448 ± 0.582</td><td class="num">12.900 ± 0.812</td></tr>
+          <tr><td>cloud</td><td><b>TENT-Norm post-update</b></td><td class="num"><b>7.450 ± 0.582</b></td><td class="num"><b>12.902 ± 0.811</b></td></tr>
+          <tr class="mean"><td>cloud</td><td>Δ post − BN-only</td><td class="num">+0.002 ± 0.001</td><td class="num">+0.002 ± 0.002</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">耗时 134.6 s；峰值显存 8,147.8 / 9,570.0 MB；源 checkpoint eval 与 receipt 最大差 1.8843e-5；单批更新自检通过；五折 val CSV 与权重 SHA 已核验；未访问 PASTIS test。</p>
+
+    <h3>E13 · ForTy 160k TENT-Episodic-PostUpdate（A13 / A14 / A15，val_19661）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>种子</th><th class="num">S0</th><th class="num">S1</th><th class="num">S2</th><th class="num">S3</th><th class="num">F_cloud</th><th class="num">SCG</th><th class="num">耗时 (s)</th><th class="num">选模 epoch</th></tr></thead>
+        <tbody>
+          <tr><td class="id">A13</td><td class="num">68.3117</td><td class="num">52.5099</td><td class="num">40.9269</td><td class="num">43.8343</td><td class="num">45.7570</td><td class="num">43.7327</td><td class="num">4,453.6</td><td class="num">24</td></tr>
+          <tr><td class="id">A14</td><td class="num">67.9623</td><td class="num">55.8158</td><td class="num">45.9883</td><td class="num">46.0091</td><td class="num">49.2711</td><td class="num">48.8890</td><td class="num">4,544.2</td><td class="num">25</td></tr>
+          <tr><td class="id">A15</td><td class="num">67.8380</td><td class="num">52.8622</td><td class="num">43.0128</td><td class="num">44.8465</td><td class="num">46.9072</td><td class="num">43.6326</td><td class="num">4,531.5</td><td class="num">23</td></tr>
+          <tr class="mean"><td>均值±SD</td><td class="num">68.0373±0.2456</td><td class="num">53.7293±1.8155</td><td class="num">43.3093±2.5437</td><td class="num">44.8966±1.0883</td><td class="num">47.3118±1.7916</td><td class="num">45.4181±3.0063</td><td class="num">—</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>汇总（%）</th><th class="num">S0</th><th class="num">S1</th><th class="num">S2</th><th class="num">S3</th><th class="num">F_cloud</th><th class="num">SCG</th></tr></thead>
+        <tbody>
+          <tr><td>Planted F1 (mean±SD)</td><td class="num">52.1692±0.5573</td><td class="num">37.3799±1.6733</td><td class="num">28.1016±2.5524</td><td class="num">29.9582±1.8172</td><td class="num">31.8132±1.9243</td><td class="num">29.6459±3.4371</td></tr>
+          <tr class="mean"><td>Δ TENT − BN-only (pp)</td><td class="num">+0.0024±0.0006</td><td class="num">+0.0004±0.0011</td><td class="num">+0.0032±0.0027</td><td class="num">+0.0001±0.0005</td><td class="num">+0.0012±0.0014</td><td class="num">+0.0030±0.0015</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">每颗种子均含主 TENT-post 与 bn_only 两套完整 6 文件；行数校验 block_confusions 21,619 / scg_block_summary 4,989 / metrics 104 / scene_summary 6；samples=19,661。</p>
+
+    <h3>E07 · TSViT-A 前置收敛门禁（20k seed13，patch=8，25 轮 / 15,625 步，BF16）</h3>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th class="num">epoch</th><th class="num">S0 forest macro F1 (%)</th><th class="num">planted F1 (%)</th><th class="num">mIoU (%)</th><th class="num">macro F1 (%)</th></tr></thead>
+        <tbody>
+          <tr><td class="num">21</td><td class="num">64.3757</td><td class="num">51.1147</td><td class="num">58.4587</td><td class="num">72.6957</td></tr>
+          <tr><td class="num">22</td><td class="num">65.3434</td><td class="num">52.0111</td><td class="num">58.8443</td><td class="num">73.0619</td></tr>
+          <tr class="mean"><td class="num">23（选中）</td><td class="num">65.0926</td><td class="num">51.6873</td><td class="num">58.6995</td><td class="num">72.9285</td></tr>
+          <tr><td class="num">24</td><td class="num">64.7995</td><td class="num">50.7927</td><td class="num">58.7544</td><td class="num">72.9395</td></tr>
+          <tr><td class="num">25</td><td class="num">65.0433</td><td class="num">51.3021</td><td class="num">58.8460</td><td class="num">73.0327</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">ep21–25 线性斜率 <b>s = +0.0791 pp/轮</b>；选模 <b>epoch 23</b>，S0 <b>65.0926%</b>；门禁 <b>GREEN</b>。耗时 14,972.5 s（4.16 h）；峰值显存 1,269.7/1,420.0 MB；params 1,182,144；官方 DeepSatModels commit <code>53e655936be088522ec419b3ead38684c20ae1ec</code>，仅将日期编码替换为固定四季 <code>nn.Embedding(4,128)</code>。</p>
+
+    <h3>E05 · DualSup-Matched 160k（DualSup13/14/15 best.pt → 5 轮，固定 epoch_5.pt）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>种子</th><th class="num">S0</th><th class="num">S1</th><th class="num">S2</th><th class="num">S3</th><th class="num">F_cloud</th><th class="num">SCG</th><th class="num">S0 vs 基线 (pp)</th></tr></thead>
+        <tbody>
+          <tr><td class="id">seed13</td><td class="num">70.5549</td><td class="num">70.1453</td><td class="num">69.6942</td><td class="num">69.6845</td><td class="num">69.8414</td><td class="num">65.8724</td><td class="num">+0.2388</td></tr>
+          <tr><td class="id">seed14</td><td class="num">69.5252</td><td class="num">69.0605</td><td class="num">68.5303</td><td class="num">68.4480</td><td class="num">68.6796</td><td class="num">63.3705</td><td class="num">−0.5047</td></tr>
+          <tr><td class="id">seed15</td><td class="num">70.4005</td><td class="num">70.0440</td><td class="num">69.6315</td><td class="num">69.5509</td><td class="num">69.7421</td><td class="num">66.1446</td><td class="num">−0.1441</td></tr>
+          <tr class="mean"><td>均值±SD</td><td class="num">70.1602±0.5553</td><td class="num">69.7500±0.5992</td><td class="num">69.2853±0.6546</td><td class="num">69.2278±0.6786</td><td class="num">69.4210±0.6440</td><td class="num">65.1292±1.5291</td><td class="num">−0.1367</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>Planted F1 (%)</th><th class="num">S0</th><th class="num">S1</th><th class="num">S2</th><th class="num">S3</th><th class="num">F_cloud</th><th class="num">SCG</th></tr></thead>
+        <tbody><tr class="mean"><td>均值±SD</td><td class="num">55.5984±1.3883</td><td class="num">54.9454±1.4148</td><td class="num">54.2530±1.4506</td><td class="num">54.1551±1.5058</td><td class="num">54.4512±1.4565</td><td class="num">49.0754±3.0057</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">基线为各自 DualSup best.pt 的全量 val_19661 S0 选模分数（DualSup13 70.3161%、14 70.0299%、15 70.5446%）。训练耗时 25,110.2 / 25,358.9 / 25,103.3 s；全量 F 评测 4,253.8 / 4,169.8 / 4,190.8 s；三颗种子 epoch_5.pt SHA 与评测 JSON 一致，本地 11 文件 SHA256 全部校验通过。</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>新方法当前进展（E03 / E04 / E01 / E02）</h2></div>
+    <h3>E03 · Cloud-JSD 20k（已完成 seed13/14；seed15 评测中）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>种子 / 指标</th><th class="num">S0</th><th class="num">S1</th><th class="num">S2</th><th class="num">S3</th><th class="num">F_cloud</th><th class="num">SCG</th><th>选模</th></tr></thead>
+        <tbody>
+          <tr><td class="id">s13 Headline (%)</td><td class="num">61.1423</td><td class="num">60.4923</td><td class="num">59.7146</td><td class="num">59.7100</td><td class="num">59.9723</td><td class="num">57.0217</td><td>ep23 · SHA 392a7d86</td></tr>
+          <tr><td class="id">s13 Planted (%)</td><td class="num">38.8807</td><td class="num">38.3779</td><td class="num">37.4202</td><td class="num">37.3054</td><td class="num">37.7011</td><td class="num">36.0317</td><td>—</td></tr>
+          <tr><td class="id">s14 Headline (%)</td><td class="num">61.2666</td><td class="num">60.7536</td><td class="num">60.1795</td><td class="num">60.0639</td><td class="num">60.3323</td><td class="num">57.2291</td><td>ep24 · SHA 28681dda</td></tr>
+          <tr><td class="id">s14 Planted (%)</td><td class="num">39.3619</td><td class="num">38.7529</td><td class="num">37.9491</td><td class="num">37.5847</td><td class="num">38.0956</td><td class="num">35.7627</td><td>—</td></tr>
+          <tr><td class="id">s15 训练 / 评测</td><td class="num">62.0787</td><td colspan="5">训练完成（选模 ep23）；全量 F 评测进行中（06:33 UTC 1,696/2,458 batches，约 69%）</td><td>ep23 · SHA 996ab65e</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>E04 · MT-sup 20k（已完成 seed13/14；seed15 评测中）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>种子 / 指标</th><th class="num">S0</th><th class="num">S1</th><th class="num">S2</th><th class="num">S3</th><th class="num">F_cloud</th><th class="num">SCG</th><th>选模</th></tr></thead>
+        <tbody>
+          <tr><td class="id">s13 Headline (%)</td><td class="num">59.5604</td><td class="num">58.6804</td><td class="num">57.6026</td><td class="num">57.9597</td><td class="num">58.0809</td><td class="num">54.3410</td><td>ep24 · SHA 67e60c58</td></tr>
+          <tr><td class="id">s13 Planted (%)</td><td class="num">38.9033</td><td class="num">36.8292</td><td class="num">34.2683</td><td class="num">35.8537</td><td class="num">35.6504</td><td class="num">30.6146</td><td>—</td></tr>
+          <tr><td class="id">s14 Headline (%)</td><td class="num">62.1155</td><td class="num">60.9011</td><td class="num">59.4131</td><td class="num">59.7208</td><td class="num">60.0117</td><td class="num">52.8886</td><td>ep23 · SHA df7c1103</td></tr>
+          <tr><td class="id">s14 Planted (%)</td><td class="num">45.3109</td><td class="num">43.3617</td><td class="num">40.8966</td><td class="num">41.2315</td><td class="num">41.8300</td><td class="num">34.6489</td><td>—</td></tr>
+          <tr><td class="id">s15 训练 / 评测</td><td class="num">61.6999</td><td colspan="5">训练完成（选模 ep24）；全量 F 评测进行中（06:33 UTC 1,568/2,458 batches，约 64%）</td><td>ep24 · SHA 0062e304</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">E03/E04 每颗已完成种子均产出完整 F 评测 6 文件 + run_summary/training_summary/log，行数校验与合规字段通过；seed15 由远端 watcher 自动评测，完成后自动启动 E02 s13（B 机）/ E02 s14（C 机）。</p>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>E01 · Cloud Dual-BN 160k seed13（最长关键路径）</h3>
+        <dl class="kv">
+          <dt>当前进度</dt><dd>epoch 13，global step 60,800 / 125,150（48.6%）</dd>
+          <dt>最新 loss</dt><dd>1.1308；ce_clean 0.5938；ce_cloud 0.6273；lr 5.603e-4</dd>
+          <dt>显存</dt><dd>约 2,947 MiB used（约 2.95 GB）</dd>
+          <dt>预计节点</dt><dd>训练完成 12-19 00:40–01:00 UTC；随后自动运行 eval_forty_dualbns（主 clean_bn + 附表 cloud_bn），预计 02:15–02:45 UTC 全部产出</dd>
+          <dt>选模/推理</dt><dd>末三轮 val_19661 晴空 S0 走 clean_bn 选最高；全场景主结果固定 clean_bn，附表固定 cloud_bn，不按真值场景切换</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>E02 · Cloud Dual-BN 20k×3（自动排队中）</h3>
+        <dl class="kv">
+          <dt>排队策略</dt><dd>B 机在 E03 seed15 评测结束后自动启动 E02 seed13；C 机在 E04 seed15 评测结束后自动启动 E02 seed14</dd>
+          <dt>seed15</dt><dd>待 B/C 任一机空出后手动插入（预计 12-18 21:20 UTC 左右）</dd>
+          <dt>协议</dt><dd>ForestUNetDualBN（36 BN 模块 / 18 对）；25 轮，bs=32，Adam(1e-3→1e-5, warmup 1ep+cosine, wd=0)，clip=10，严格 float32；损失 CE_V(clean)+CE_V(cloud)；末三轮全量 val_19661 S0（clean_bn）选模</dd>
+          <dt>评测</dt><dd>单次遍历输出两套完整 F：clean_bn（主）与 cloud_bn（附表）</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">05</span><h2>排期与待决事项</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>时间（UTC / CST）</th><th>节点</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">12-18 ~07:00 / ~15:00</td><td>E03 seed15、E04 seed15 全量 F 评测完成</td><td>验收、同步本地并汇报；各自自动接续 E02 seed13 / seed14</td></tr>
+          <tr><td class="mono">12-18 ~13:20 / ~21:20</td><td>E02 seed13、seed14 训练+评测完成</td><td>任一机空出后插入 E02 seed15（约 6.2 h，预计 12-19 03:40 CST 左右）</td></tr>
+          <tr><td class="mono">12-19 00:40–02:45 / 08:40–10:45</td><td>E01 160k seed13 训练完成 + 双分支评测</td><td>为本阶段最长关键路径；完成后汇总 Block A1 全量结果与配对差值</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>请求组长确认</h3>
+        <ol class="steps">
+          <li><strong>TSViT 放行：</strong>E07 已满足 GREEN（S0 65.0926% ≥ 60%，|s| 0.0791 ≤ 0.20）；按红线仍需您书面签发 <code>TSVIT_GATE_RELEASED</code>，收到后方可启动 E08/E09（6 组 20k 训练，每组约 10 h 估算）。</li>
+          <li><strong>20k 权重补齐：</strong>E06 需要 DualSup 20k best.pt，E12 需要 A_20k seed13 best.pt；目前 S3 的 77 个 checkpoint <code>.pt</code> 及两台新机历史目录均未找到，继续挂起。</li>
+          <li><strong>Q01e：</strong>待全部 P0 完成后按指令书补齐 Block C 效率/分箱/CI 汇总。</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>下一阶段目标</h3>
+        <ul class="bullets">
+          <li>完成 E03/E04 三颗种子、E02 三颗种子与 E01 seed13 的全量 F 评测并将全部轻量结果同步本地（含 SHA256 清单）。</li>
+          <li>输出 E01–E05 / E07 与已有 A、DualSup、CAC* 的统一汇总表（S0/S1–S3/F_cloud/SCG/planted F1 + 配对差值）。</li>
+          <li>在获得 <code>TSVIT_GATE_RELEASED</code> 与 20k 权重后启动 E08/E09、E06、E12；持续保持三机严格单卡串行与冻结源码不变。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">06</span><h2>合规、冻结口径与关键资产</h2></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>冻结 SHA-256 核验</h3>
+        <dl class="kv">
+          <dt>cloud_haze_v2.py</dt><dd class="sha">19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da</dd>
+          <dt>validation_manifest.csv</dt><dd class="sha">9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3</dd>
+          <dt>norm_stats.json</dt><dd class="sha">bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0</dd>
+          <dt>train_parent.csv (160k)</dt><dd class="sha">aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e</dd>
+          <dt>train_20k.csv</dt><dd class="sha">f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229</dd>
+          <dt>val_2000.csv</dt><dd class="sha">17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8</dd>
+          <dt>DualSup13/14/15 best.pt</dt><dd class="sha">5c8159d9… / 5ce24cfe… / 6718816d…（元数据 group=DualSup、25 轮、norm/cloud SHA 全匹配）</dd>
+          <dt>A13/A14/A15 best.pt</dt><dd class="sha">85b61bb9… / ab4985d9… / aa2c6d74…</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>执行合规与资源</h3>
+        <ul class="bullets">
+          <li><strong>测试集隔离：</strong>全部新增实验仅使用 <code>validation_manifest.csv</code>（val_19661）或 PASTIS 各折 val；<code>test_20148</code> 与 PASTIS test 从未访问；所有输出 JSON 写入 <code>split=validation, official_test_accessed=false, test_20148_accessed=false, pastis_test_accessed=false</code>。</li>
+          <li><strong>三台服务器：</strong>100.54.110.180（原机，根盘 16 G / NVMe 41 G 可用）、54.188.62.104 与 35.92.51.118（新增机，NVMe 各 18.7 G 可用，根盘 6.3–6.6 G，仅写轻量脚本/日志，数据与 checkpoint 全部落 NVMe）。</li>
+          <li><strong>数据校验：</strong>三机 val 1,024 tar + train 1,024 tar 均通过大小校验；两台新机逐文件 MD5 与 S3 ETag 全部一致（0 失配），5 个 manifest SHA 全匹配；NVMe 余量 ≥15 GB。</li>
+          <li><strong>训练与评测口径：</strong>严格单机单卡串行；全项目 <code>pin_memory=False</code>；训练/评测 strict float32（TSViT 按规范 BF16），评测 TF32 关闭；no epoch/超参 based on val_19661 云下分数调整。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>外部对比实验 v3.1 · 阶段进展报告 · 数据截至 2026-12-18 06:33 UTC</span>
+    <span>所有指标均为 val_19661 / PASTIS val 口径，不含 official test。</span>
+  </div>
+</main>

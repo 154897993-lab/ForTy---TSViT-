@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "frozen_baseline_all_36_confusions_exact": true,
+  "valid_support_identical": true,
+  "pixel_change_counts_reconcile": true,
+  "validated_checkpoints": [
+    {
+      "mode": "global",
+      "seed": 20261113,
+      "sha256": "feb7cc2011c8861a68865034eced331643895b0d209fab45e33e6cfc41a27cea",
+      "first_loss": 0.7095744122002641,
+      "last_loss": 0.6707853107049193
+    },
+    {
+      "mode": "global",
+      "seed": 20261114,
+      "sha256": "f70c8bde95f285536a33205fd38a9afae0dabd28f106a2ac3f11674a8e225c11",
+      "first_loss": 0.7278258596022151,
+      "last_loss": 0.7062063144843953
+    },
+    {
+      "mode": "global",
+      "seed": 20261115,
+      "sha256": "f8fa455274f92b71aee5e9bc48c2a66eb37ed13757c52f3f06a2f3da4622f495",
+      "first_loss": 0.7020907013861383,
+      "last_loss": 0.6793740870202013
+    },
+    {
+      "mode": "local",
+      "seed": 20261113,
+      "sha256": "8f5adbd107ea9b62eb817bd93d67d691df01bc97d1a9e5a647655092a904e42f",
+      "first_loss": 0.723602358558268,
+      "last_loss": 0.7082255476785418
+    },
+    {
+      "mode": "local",
+      "seed": 20261114,
+      "sha256": "0d2131eb3cd21ec6b05773567c822f85de9ad848cc8a612b71403c5001883a9e",
+      "first_loss": 0.7305956040992807,
+      "last_loss": 0.7202502996508091
+    },
+    {
+      "mode": "local",
+      "seed": 20261115,
+      "sha256": "5169368b3dfad3934b64756bc1392669a13d94dbf32b4cc67e6bbda445cbf495",
+      "first_loss": 0.7145497187771357,
+      "last_loss": 0.7060071531469716
+    }
+  ],
+  "seconds": 219.1842190483585
+}

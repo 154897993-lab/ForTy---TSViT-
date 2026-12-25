@@ -1,0 +1,34 @@
+--- contracts/cac_20261120_v1/code/evaluate_derived_shared_p2.py
++++ evaluate_derived_param.py
+@@ -4,5 +4,5 @@
+ import numpy as np
+ import torch
+-T=Path('/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2')
++T=Path(os.environ['DERIVED_CONTRACT_DIR'])
+ sys.path.insert(0,str(T/'code'))
+ from common import sha,read_csv,write_csv,save_json,checked_file
+@@ -14,8 +14,8 @@
+ def main():
+  begin=time.perf_counter();os.nice(10);configure_runtime('cuda',1)
+- assert json.loads((T/'evaluation_job_status.json').read_text())['status']=='COMPLETED','Main evaluation must finish first'
+- cp=T/'P2_derived_contract_FROZEN_20261118_v1.json';c,ch,manifest=read_contract(cp)
+- plan=json.loads((T/'evaluation_plan.json').read_text())
+- out=Path('/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes')
++ assert json.loads(Path(os.environ['DERIVED_MAIN_COMPLETION']).read_text())['status'] in ('PASS','COMPLETED'),'Main evaluation must finish first'
++ cp=Path(os.environ['DERIVED_CONTRACT']);c,ch,manifest=read_contract(cp)
++ plan=json.loads(Path(os.environ['DERIVED_PLAN']).read_text())
++ out=Path(os.environ['DERIVED_OUT'])
+  assert not out.exists(),'Never overwrite derived predictions'
+  source=checked_file(c['derived_scenes']['path'],c['derived_scenes']['sha256']);rows=read_csv(source);assert len(rows)==7000
+@@ -63,5 +63,5 @@
+     predictions[key].append({'setting':setting,'sample_id':sid,'scene':scene,'prediction':path.relative_to(run).as_posix(),'sha256':sha(path)})
+    if n%200==0:
+-    save_json(T/'derived_job_status.json',{'status':'RUNNING','scene_rows_done':n,'scene_rows_total':len(rows),'models':len(models),'prediction_rows_done':n*len(models),'actual_inferences':actual_inferences,'degradations':degradations,'seconds':time.perf_counter()-begin})
++    save_json(Path(os.environ['DERIVED_STATUS']),{'status':'RUNNING','scene_rows_done':n,'scene_rows_total':len(rows),'models':len(models),'prediction_rows_done':n*len(models),'actual_inferences':actual_inferences,'degradations':degradations,'seconds':time.perf_counter()-begin})
+  runs=[]
+  for key,item in items.items():
+@@ -84,3 +84,3 @@
+  try:main()
+  except BaseException:
+-  save_json(T/'derived_job_status.json',{'status':'FAILED','traceback':traceback.format_exc()});raise
++  save_json(Path(os.environ['DERIVED_STATUS']),{'status':'FAILED','traceback':traceback.format_exc()});raise

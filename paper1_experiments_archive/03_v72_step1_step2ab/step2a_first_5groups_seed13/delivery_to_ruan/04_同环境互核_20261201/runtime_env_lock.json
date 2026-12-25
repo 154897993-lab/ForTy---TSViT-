@@ -1,0 +1,18 @@
+{
+  "instance_id": "i-073151d1565d3964e",
+  "instance_type": "g5.xlarge",
+  "region": "us-east-1",
+  "gpu": "NVIDIA A10G",
+  "gpu_driver": "595.112.07",
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "7.0.0-1018-aws",
+  "python": "3.12.3",
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "numpy": "2.5.4",
+  "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+  "git_branch": "v7.2-step1-integration",
+  "parity_device": "cpu",
+  "training_started": false,
+  "official_test_accessed": false
+}

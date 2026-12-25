@@ -1,0 +1,514 @@
+{
+  "n_requested": 100,
+  "n_checked": 100,
+  "passed": true,
+  "differing_frames": [],
+  "selection_seed": 20261216,
+  "total_reused_slots": 590092,
+  "selection": "uniform random over all reused (sample,tag,season) slots; each re-run through OCM from regenerated physical input and hard-asserted np.array_equal against the reused S0 cache",
+  "checked": [
+    {
+      "sample_id": 179255,
+      "tag": "S3_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 1724,
+      "tag": "S1_20261203",
+      "season": 2
+    },
+    {
+      "sample_id": 170281,
+      "tag": "S1_20261201",
+      "season": 3
+    },
+    {
+      "sample_id": 122733,
+      "tag": "S1_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 160020,
+      "tag": "S2_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 108059,
+      "tag": "S1_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 126245,
+      "tag": "SCG_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 31903,
+      "tag": "S1_20261202",
+      "season": 1
+    },
+    {
+      "sample_id": 53796,
+      "tag": "S1_20261202",
+      "season": 1
+    },
+    {
+      "sample_id": 114757,
+      "tag": "S1_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 175890,
+      "tag": "S1_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 143403,
+      "tag": "S2_20261201",
+      "season": 0
+    },
+    {
+      "sample_id": 45274,
+      "tag": "SCG_20261203",
+      "season": 2
+    },
+    {
+      "sample_id": 96285,
+      "tag": "SCG_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 95287,
+      "tag": "S2_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 137637,
+      "tag": "S1_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 109745,
+      "tag": "S1_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 73740,
+      "tag": "SCG_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 86144,
+      "tag": "SCG_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 121594,
+      "tag": "SCG_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 67386,
+      "tag": "S2_20261203",
+      "season": 2
+    },
+    {
+      "sample_id": 121923,
+      "tag": "S3_20261201",
+      "season": 1
+    },
+    {
+      "sample_id": 171926,
+      "tag": "S2_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 181908,
+      "tag": "SCG_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 50704,
+      "tag": "S3_20261202",
+      "season": 3
+    },
+    {
+      "sample_id": 108939,
+      "tag": "SCG_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 28075,
+      "tag": "S1_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 194580,
+      "tag": "S3_20261202",
+      "season": 3
+    },
+    {
+      "sample_id": 37006,
+      "tag": "S2_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 86752,
+      "tag": "SCG_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 5792,
+      "tag": "S1_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 115442,
+      "tag": "S2_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 149743,
+      "tag": "S3_20261201",
+      "season": 1
+    },
+    {
+      "sample_id": 193393,
+      "tag": "S1_20261202",
+      "season": 1
+    },
+    {
+      "sample_id": 9723,
+      "tag": "S1_20261202",
+      "season": 1
+    },
+    {
+      "sample_id": 42921,
+      "tag": "S1_20261202",
+      "season": 3
+    },
+    {
+      "sample_id": 89581,
+      "tag": "S2_20261201",
+      "season": 1
+    },
+    {
+      "sample_id": 153440,
+      "tag": "S1_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 8872,
+      "tag": "S2_20261201",
+      "season": 3
+    },
+    {
+      "sample_id": 41342,
+      "tag": "SCG_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 11481,
+      "tag": "SCG_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 129917,
+      "tag": "S2_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 186017,
+      "tag": "SCG_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 15758,
+      "tag": "SCG_20261201",
+      "season": 3
+    },
+    {
+      "sample_id": 174729,
+      "tag": "S3_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 150296,
+      "tag": "S1_20261201",
+      "season": 0
+    },
+    {
+      "sample_id": 3383,
+      "tag": "SCG_20261202",
+      "season": 1
+    },
+    {
+      "sample_id": 122503,
+      "tag": "S2_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 65610,
+      "tag": "SCG_20261202",
+      "season": 1
+    },
+    {
+      "sample_id": 117836,
+      "tag": "S2_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 129493,
+      "tag": "S1_20261201",
+      "season": 3
+    },
+    {
+      "sample_id": 155555,
+      "tag": "SCG_20261201",
+      "season": 0
+    },
+    {
+      "sample_id": 28110,
+      "tag": "S2_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 60505,
+      "tag": "S1_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 133280,
+      "tag": "S1_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 122566,
+      "tag": "S1_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 78176,
+      "tag": "S1_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 158506,
+      "tag": "S1_20261201",
+      "season": 1
+    },
+    {
+      "sample_id": 2446,
+      "tag": "S2_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 149560,
+      "tag": "S3_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 168619,
+      "tag": "S1_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 149966,
+      "tag": "S3_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 135526,
+      "tag": "S1_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 112996,
+      "tag": "SCG_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 53898,
+      "tag": "S3_20261201",
+      "season": 1
+    },
+    {
+      "sample_id": 165296,
+      "tag": "S1_20261201",
+      "season": 3
+    },
+    {
+      "sample_id": 110138,
+      "tag": "S2_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 35139,
+      "tag": "S3_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 174757,
+      "tag": "S2_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 7806,
+      "tag": "S1_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 55577,
+      "tag": "SCG_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 117824,
+      "tag": "S3_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 115180,
+      "tag": "SCG_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 190466,
+      "tag": "S3_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 187300,
+      "tag": "S3_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 193387,
+      "tag": "S2_20261202",
+      "season": 3
+    },
+    {
+      "sample_id": 147737,
+      "tag": "S2_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 64795,
+      "tag": "S3_20261201",
+      "season": 3
+    },
+    {
+      "sample_id": 188805,
+      "tag": "SCG_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 126339,
+      "tag": "SCG_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 156466,
+      "tag": "SCG_20261201",
+      "season": 0
+    },
+    {
+      "sample_id": 157195,
+      "tag": "SCG_20261201",
+      "season": 0
+    },
+    {
+      "sample_id": 56089,
+      "tag": "S3_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 108334,
+      "tag": "S1_20261203",
+      "season": 3
+    },
+    {
+      "sample_id": 118774,
+      "tag": "S2_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 98249,
+      "tag": "S3_20261203",
+      "season": 1
+    },
+    {
+      "sample_id": 175806,
+      "tag": "S1_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 129809,
+      "tag": "SCG_20261202",
+      "season": 0
+    },
+    {
+      "sample_id": 172171,
+      "tag": "SCG_20261201",
+      "season": 1
+    },
+    {
+      "sample_id": 16998,
+      "tag": "SCG_20261202",
+      "season": 1
+    },
+    {
+      "sample_id": 120942,
+      "tag": "S1_20261201",
+      "season": 0
+    },
+    {
+      "sample_id": 25854,
+      "tag": "S2_20261203",
+      "season": 0
+    },
+    {
+      "sample_id": 118262,
+      "tag": "S2_20261201",
+      "season": 1
+    },
+    {
+      "sample_id": 124905,
+      "tag": "SCG_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 153915,
+      "tag": "SCG_20261202",
+      "season": 2
+    },
+    {
+      "sample_id": 66877,
+      "tag": "S1_20261202",
+      "season": 3
+    },
+    {
+      "sample_id": 146229,
+      "tag": "SCG_20261201",
+      "season": 2
+    },
+    {
+      "sample_id": 76381,
+      "tag": "S1_20261203",
+      "season": 2
+    },
+    {
+      "sample_id": 162871,
+      "tag": "S1_20261201",
+      "season": 0
+    },
+    {
+      "sample_id": 159828,
+      "tag": "S1_20261203",
+      "season": 0
+    }
+  ],
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false
+}

@@ -1,0 +1,106 @@
+{
+  "protocol": "step2c2_cacstar_3seed_v1",
+  "recipe": "Stage1: Clean-BN + alpha=0.2, lambda=1.0 (25ep) -> Stage2: Clean-Anchored FT (g=0.5, a=0.1, l=1.0, mu=0.0, lr=5e-5->1e-5, Clean-BN, fixed epoch 5, no BN recal)",
+  "split": "validation",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "per_seed": [
+    {
+      "seed": 20261113,
+      "epoch": 5,
+      "S0": 63.353,
+      "S1": 62.123,
+      "S2": 60.659,
+      "S3": 60.946,
+      "F_cloud": 61.243,
+      "SCG": 55.919,
+      "S0_natural": 75.67,
+      "S0_planted": 44.191,
+      "S0_tree_crops": 70.196,
+      "Fcloud_planted": 41.741,
+      "checkpoint_sha256": "f6eb1d24fb10eebefd25c8d2eb8b7185f3427cbfe171c7dfb8c9ca107b02520f",
+      "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da"
+    },
+    {
+      "seed": 20261114,
+      "epoch": 5,
+      "S0": 62.293,
+      "S1": 60.428,
+      "S2": 58.1,
+      "S3": 58.683,
+      "F_cloud": 59.07,
+      "SCG": 55.62,
+      "S0_natural": 75.076,
+      "S0_planted": 41.768,
+      "S0_tree_crops": 70.035,
+      "Fcloud_planted": 35.922,
+      "checkpoint_sha256": "e8637b2f956654f9d98542c3692c92bf94f8e3e39b19cc8c211722e56effa436",
+      "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da"
+    },
+    {
+      "seed": 20261115,
+      "epoch": 5,
+      "S0": 62.351,
+      "S1": 61.378,
+      "S2": 60.061,
+      "S3": 60.006,
+      "F_cloud": 60.482,
+      "SCG": 55.211,
+      "S0_natural": 75.92,
+      "S0_planted": 40.736,
+      "S0_tree_crops": 70.396,
+      "Fcloud_planted": 37.559,
+      "checkpoint_sha256": "15c518d6b122e017cdd9886a083a80c1de01aa1a7b3b5d955d2ca7aa220eec9d",
+      "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da"
+    }
+  ],
+  "aggregate_mean_sd": {
+    "S0": {
+      "mean": 62.666,
+      "sd": 0.596
+    },
+    "S1": {
+      "mean": 61.31,
+      "sd": 0.85
+    },
+    "S2": {
+      "mean": 59.607,
+      "sd": 1.339
+    },
+    "S3": {
+      "mean": 59.878,
+      "sd": 1.137
+    },
+    "F_cloud": {
+      "mean": 60.265,
+      "sd": 1.103
+    },
+    "SCG": {
+      "mean": 55.583,
+      "sd": 0.355
+    },
+    "S0_natural": {
+      "mean": 75.555,
+      "sd": 0.434
+    },
+    "S0_planted": {
+      "mean": 42.232,
+      "sd": 1.774
+    },
+    "S0_tree_crops": {
+      "mean": 70.209,
+      "sd": 0.181
+    },
+    "Fcloud_planted": {
+      "mean": 38.407,
+      "sd": 3.001
+    }
+  },
+  "gates": {
+    "S0_mean_ge_63_33": false,
+    "F_cloud_mean_ge_58_5": true,
+    "F_cloud_sd_le_0_50": false,
+    "SCG_mean_ge_52_0": true
+  },
+  "all_four_gates_pass": false
+}

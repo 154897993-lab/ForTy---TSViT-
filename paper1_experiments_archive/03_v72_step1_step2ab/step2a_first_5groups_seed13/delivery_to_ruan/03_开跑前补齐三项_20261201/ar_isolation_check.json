@@ -1,0 +1,57 @@
+{
+  "generator": "cloud_haze_v2_A+R",
+  "split": "validation",
+  "official_test_accessed": false,
+  "val_manifest_sha256": "1b6b8fbdfd7feab749912ca70b935cca167cf6b700c39e265b407a8393f88987",
+  "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "checkpoint_sha256": "88db1b2f71e79eca12a8f2935e5f1e8f5fe7befd1d4ba6f1c625fba588b3877f",
+  "group": "A+R",
+  "train_seed": 20261113,
+  "training_provenance": {
+    "purpose": "untrained_interface_fixture",
+    "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+    "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+  },
+  "source_checkpoint_group": "A",
+  "git_commit": "c508076f0e53a92509f61d97f389fc967883895a",
+  "device": "cuda:0",
+  "s0_source": "inference",
+  "s0_cache_predictions_verified": false,
+  "passed": true,
+  "recovery_parameters": [
+    "x_cloudy_ref",
+    "cloud_binary_mask",
+    "obs_mask"
+  ],
+  "label_and_clean_reference_excluded": true,
+  "finite_output": true,
+  "coverage": {
+    "restored_observed_bands": 2949300,
+    "observed_bands_without_donor": 0,
+    "missing_observation_bands": 270,
+    "controlled_no_donor_cases": 1,
+    "invalid_logits_changed": 17600
+  },
+  "donor_median_max_abs_delta": 0.0,
+  "O0_perturbation_valid_max_abs_delta": 0.0,
+  "O0_after_standardization_max_abs": 0.0,
+  "no_donor_max_abs_delta": 0.0,
+  "V0_logits_metric_max_abs_delta": {
+    "forest_macro_f1": 0.0,
+    "miou": 0.0,
+    "F_cloud": 0.0,
+    "BF1": 0.0,
+    "ECE": 0.0,
+    "PA_UA": 0.0
+  },
+  "all_scenario_metrics_and_confusions_equal": true,
+  "sample_ids": [
+    30314,
+    98046,
+    119361
+  ]
+}

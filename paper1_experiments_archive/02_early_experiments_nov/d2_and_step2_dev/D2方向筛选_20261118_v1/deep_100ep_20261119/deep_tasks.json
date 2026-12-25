@@ -1,0 +1,245 @@
+{
+  "order": [
+    {
+      "case_id": "A_w0",
+      "seed": 20261113,
+      "target": 100,
+      "weight": 70
+    },
+    {
+      "case_id": "A_w1",
+      "seed": 20261113,
+      "target": 100,
+      "weight": 70
+    },
+    {
+      "case_id": "A_w3",
+      "seed": 20261113,
+      "target": 100,
+      "weight": 70
+    },
+    {
+      "case_id": "D_original_w0",
+      "seed": 20261113,
+      "target": 100,
+      "weight": 70
+    },
+    {
+      "case_id": "depthwise_zero_w3",
+      "seed": 20261113,
+      "target": 100,
+      "weight": 70
+    },
+    {
+      "case_id": "spatial_zero_w1",
+      "seed": 20261113,
+      "target": 100,
+      "weight": 70
+    },
+    {
+      "case_id": "A_w0",
+      "seed": 20261114,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "A_w1",
+      "seed": 20261114,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "A_w3",
+      "seed": 20261114,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "D_original_w0",
+      "seed": 20261114,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "depthwise_zero_w3",
+      "seed": 20261114,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "spatial_zero_w1",
+      "seed": 20261114,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "A_w0",
+      "seed": 20261115,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "A_w1",
+      "seed": 20261115,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "A_w3",
+      "seed": 20261115,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "D_original_w0",
+      "seed": 20261115,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "depthwise_zero_w3",
+      "seed": 20261115,
+      "target": 100,
+      "weight": 100
+    },
+    {
+      "case_id": "spatial_zero_w1",
+      "seed": 20261115,
+      "target": 100,
+      "weight": 100
+    }
+  ],
+  "lanes": {
+    "A": [
+      {
+        "case_id": "A_w0",
+        "seed": 20261114,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "D_original_w0",
+        "seed": 20261114,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "A_w0",
+        "seed": 20261115,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "D_original_w0",
+        "seed": 20261115,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "A_w0",
+        "seed": 20261113,
+        "target": 100,
+        "weight": 70
+      },
+      {
+        "case_id": "D_original_w0",
+        "seed": 20261113,
+        "target": 100,
+        "weight": 70
+      }
+    ],
+    "B": [
+      {
+        "case_id": "A_w1",
+        "seed": 20261114,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "depthwise_zero_w3",
+        "seed": 20261114,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "A_w1",
+        "seed": 20261115,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "depthwise_zero_w3",
+        "seed": 20261115,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "A_w1",
+        "seed": 20261113,
+        "target": 100,
+        "weight": 70
+      },
+      {
+        "case_id": "depthwise_zero_w3",
+        "seed": 20261113,
+        "target": 100,
+        "weight": 70
+      }
+    ],
+    "C": [
+      {
+        "case_id": "A_w3",
+        "seed": 20261114,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "spatial_zero_w1",
+        "seed": 20261114,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "A_w3",
+        "seed": 20261115,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "spatial_zero_w1",
+        "seed": 20261115,
+        "target": 100,
+        "weight": 100
+      },
+      {
+        "case_id": "A_w3",
+        "seed": 20261113,
+        "target": 100,
+        "weight": 70
+      },
+      {
+        "case_id": "spatial_zero_w1",
+        "seed": 20261113,
+        "target": 100,
+        "weight": 70
+      }
+    ]
+  },
+  "load": {
+    "A": 540,
+    "B": 540,
+    "C": 540
+  },
+  "deep_case_ids": [
+    "A_w0",
+    "A_w1",
+    "A_w3",
+    "D_original_w0",
+    "depthwise_zero_w3",
+    "spatial_zero_w1"
+  ],
+  "promoted_case_ids": [
+    "spatial_zero_w1",
+    "depthwise_zero_w3"
+  ]
+}

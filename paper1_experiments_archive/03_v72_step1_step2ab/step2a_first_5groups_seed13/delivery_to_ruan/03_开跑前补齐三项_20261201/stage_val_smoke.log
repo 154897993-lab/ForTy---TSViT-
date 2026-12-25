@@ -1,0 +1,10 @@
+[3/3 tars] extracted=3 skipped=0 elapsed=1.5s
+{
+  "manifest": "/opt/dlami/nvme/paper1-v72-preflight-20261201/inputs/validation_manifest.csv",
+  "out_dir": "/opt/dlami/nvme/paper1-v72-preflight-20261201/data",
+  "total_rows": 3,
+  "total_tars": 3,
+  "extracted": 3,
+  "already_verified": 0,
+  "elapsed_s": 1.46
+}

@@ -1,0 +1,200 @@
+{
+  "protocol": "step2c0_last3_reselection_v1",
+  "criterion": "highest S0 clean three-class forest macro F1 on full val_19661; ties -> earlier epoch",
+  "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "samples": 19661,
+  "selections": [
+    {
+      "run_id": "A_seed20261113",
+      "group": "A",
+      "seed": 20261113,
+      "selected_epoch": 24,
+      "s0_forest_macro_f1": 0.642098471160852,
+      "original_2b_selected_epoch": 23,
+      "changed_vs_2b": true,
+      "scores": {
+        "23": 0.6407597849033585,
+        "24": 0.642098471160852,
+        "25": 0.641954192657891
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/A_seed20261113/epoch_24.pt",
+      "checkpoint_sha256": "dbbe9534392e2b18da4c125ab646b0196b7f95737ff93bdcf6d4cf0efb13c3f2"
+    },
+    {
+      "run_id": "A_seed20261114",
+      "group": "A",
+      "seed": 20261114,
+      "selected_epoch": 25,
+      "s0_forest_macro_f1": 0.6375381887827679,
+      "original_2b_selected_epoch": 25,
+      "changed_vs_2b": false,
+      "scores": {
+        "23": 0.6352506970402622,
+        "24": 0.636297518630938,
+        "25": 0.6375381887827679
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/A_seed20261114/epoch_25.pt",
+      "checkpoint_sha256": "f18df1b2b9d24bf69dfd868f78c07b98073e9ab0062afa9fd83621b3f3bc7dad"
+    },
+    {
+      "run_id": "A_seed20261115",
+      "group": "A",
+      "seed": 20261115,
+      "selected_epoch": 24,
+      "s0_forest_macro_f1": 0.6294616480364006,
+      "original_2b_selected_epoch": 23,
+      "changed_vs_2b": true,
+      "scores": {
+        "23": 0.6267301371811776,
+        "24": 0.6294616480364006,
+        "25": 0.6291924999482158
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/A_seed20261115/epoch_24.pt",
+      "checkpoint_sha256": "007841096341193672d6a86bd8d8176714b62a34b8433cd5c3c90fb7d7ea7149"
+    },
+    {
+      "run_id": "G_seed20261113",
+      "group": "G",
+      "seed": 20261113,
+      "selected_epoch": 24,
+      "s0_forest_macro_f1": 0.6024119906173747,
+      "original_2b_selected_epoch": 23,
+      "changed_vs_2b": true,
+      "scores": {
+        "23": 0.6018605281672417,
+        "24": 0.6024119906173747,
+        "25": 0.6016021050621044
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/G_seed20261113/epoch_24.pt",
+      "checkpoint_sha256": "959eda039eb5d57041e92ca8d55d4c6860358a716cf01dd46ef114eb84debe01"
+    },
+    {
+      "run_id": "G_seed20261114",
+      "group": "G",
+      "seed": 20261114,
+      "selected_epoch": 23,
+      "s0_forest_macro_f1": 0.6134899606541805,
+      "original_2b_selected_epoch": 23,
+      "changed_vs_2b": false,
+      "scores": {
+        "23": 0.6134899606541805,
+        "24": 0.6128091990246415,
+        "25": 0.6131156469984265
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/G_seed20261114/epoch_23.pt",
+      "checkpoint_sha256": "a07c16daf261718e22f52d54de4d72590fafda25746e5f49ee1c6c15b63320e5"
+    },
+    {
+      "run_id": "G_seed20261115",
+      "group": "G",
+      "seed": 20261115,
+      "selected_epoch": 24,
+      "s0_forest_macro_f1": 0.6094103542684448,
+      "original_2b_selected_epoch": 23,
+      "changed_vs_2b": true,
+      "scores": {
+        "23": 0.6081696747415021,
+        "24": 0.6094103542684448,
+        "25": 0.6071791595092497
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/G_seed20261115/epoch_24.pt",
+      "checkpoint_sha256": "3b15c634beadfe73ef5fdd74168252461ac4721140eda662fc274759c657fd3e"
+    },
+    {
+      "run_id": "DualSup_seed20261113",
+      "group": "DualSup",
+      "seed": 20261113,
+      "selected_epoch": 24,
+      "s0_forest_macro_f1": 0.6164514932928621,
+      "original_2b_selected_epoch": 23,
+      "changed_vs_2b": true,
+      "scores": {
+        "23": 0.6142199623703146,
+        "24": 0.6164514932928621,
+        "25": 0.6154410233066813
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/DualSup_seed20261113/epoch_24.pt",
+      "checkpoint_sha256": "9824c80eed2716316bdc1b6f712ba365c55b7851b681456a5ea4c218f7d86234"
+    },
+    {
+      "run_id": "DualSup_seed20261114",
+      "group": "DualSup",
+      "seed": 20261114,
+      "selected_epoch": 25,
+      "s0_forest_macro_f1": 0.6122911127810403,
+      "original_2b_selected_epoch": 24,
+      "changed_vs_2b": true,
+      "scores": {
+        "23": 0.6091338096002338,
+        "24": 0.6100984535249356,
+        "25": 0.6122911127810403
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/DualSup_seed20261114/epoch_25.pt",
+      "checkpoint_sha256": "c49919ef4e57694094e14b2ce0409f72cc0ae446c4191782542cf40ea1d422ad"
+    },
+    {
+      "run_id": "DualSup_seed20261115",
+      "group": "DualSup",
+      "seed": 20261115,
+      "selected_epoch": 24,
+      "s0_forest_macro_f1": 0.619090377916897,
+      "original_2b_selected_epoch": 24,
+      "changed_vs_2b": false,
+      "scores": {
+        "23": 0.6184561827090173,
+        "24": 0.619090377916897,
+        "25": 0.6185078245972205
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/DualSup_seed20261115/epoch_24.pt",
+      "checkpoint_sha256": "5e40c7c5578d1e416c7e468d8f6ec872e2a039d2247a21e6978ba7eb40b2c914"
+    },
+    {
+      "run_id": "CAC_seed20261113",
+      "group": "CAC",
+      "seed": 20261113,
+      "selected_epoch": 25,
+      "s0_forest_macro_f1": 0.6171410400383955,
+      "original_2b_selected_epoch": 23,
+      "changed_vs_2b": true,
+      "scores": {
+        "23": 0.6161134160807024,
+        "24": 0.6168917767997416,
+        "25": 0.6171410400383955
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/CAC_seed20261113/epoch_25.pt",
+      "checkpoint_sha256": "931a3fc451ba15da1ab3a45445586299f5214076cf770bd13e75ce4fae6ad6a8"
+    },
+    {
+      "run_id": "CAC_seed20261114",
+      "group": "CAC",
+      "seed": 20261114,
+      "selected_epoch": 25,
+      "s0_forest_macro_f1": 0.610603177144714,
+      "original_2b_selected_epoch": 25,
+      "changed_vs_2b": false,
+      "scores": {
+        "23": 0.6064025353103238,
+        "24": 0.6070024576392347,
+        "25": 0.610603177144714
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/CAC_seed20261114/epoch_25.pt",
+      "checkpoint_sha256": "949dceab77c5c30fa32daa00516394fe44f474007c543e83154a3670d5bf10a1"
+    },
+    {
+      "run_id": "CAC_seed20261115",
+      "group": "CAC",
+      "seed": 20261115,
+      "selected_epoch": 24,
+      "s0_forest_macro_f1": 0.6137315806821475,
+      "original_2b_selected_epoch": 24,
+      "changed_vs_2b": false,
+      "scores": {
+        "23": 0.6119607168232237,
+        "24": 0.6137315806821475,
+        "25": 0.6133238203430674
+      },
+      "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c0/01_recal/CAC_seed20261115/epoch_24.pt",
+      "checkpoint_sha256": "6ac660e295fde6a4ca63bc0dfcbb19d87c0246c448c4a48d3e830024a2e0c298"
+    }
+  ]
+}

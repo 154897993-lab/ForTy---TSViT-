@@ -1,0 +1,28 @@
+[50/893 tars] extracted=0 skipped=98 elapsed=0.1s
+[100/893 tars] extracted=0 skipped=202 elapsed=0.1s
+[150/893 tars] extracted=0 skipped=315 elapsed=0.2s
+[200/893 tars] extracted=0 skipped=421 elapsed=0.2s
+[250/893 tars] extracted=0 skipped=526 elapsed=0.3s
+[300/893 tars] extracted=0 skipped=648 elapsed=0.4s
+[350/893 tars] extracted=0 skipped=739 elapsed=0.4s
+[400/893 tars] extracted=0 skipped=843 elapsed=0.4s
+[450/893 tars] extracted=0 skipped=948 elapsed=0.5s
+[500/893 tars] extracted=0 skipped=1068 elapsed=0.5s
+[550/893 tars] extracted=0 skipped=1173 elapsed=0.6s
+[600/893 tars] extracted=0 skipped=1295 elapsed=0.7s
+[650/893 tars] extracted=0 skipped=1412 elapsed=0.7s
+[700/893 tars] extracted=0 skipped=1538 elapsed=0.8s
+[750/893 tars] extracted=0 skipped=1660 elapsed=0.8s
+[800/893 tars] extracted=0 skipped=1770 elapsed=0.9s
+[850/893 tars] extracted=0 skipped=1889 elapsed=0.9s
+[893/893 tars] extracted=0 skipped=2000 elapsed=1.0s
+{
+  "manifest": "/home/ubuntu/paper1-v72-handoff/data/val_2000_DRAFT.csv",
+  "out_dir": "/opt/dlami/nvme/paper1-v72-step1/data_npz",
+  "total_rows": 2000,
+  "total_tars": 893,
+  "extracted": 0,
+  "already_verified": 2000,
+  "elapsed_s": 0.98
+}
+{"sha256_calls": 2000, "sha256_bytes": 2359423094, "sha256_worker_seconds": 4.044015625040629, "s3_response_body_bytes": 0, "s3_get_headers_worker_seconds": 0.0, "s3_read_worker_seconds": 0.0, "stage_wall_seconds": 1.0002015299996856, "succeeded": true, "workers": 16, "repository_entry_point": "stage_v72_subset_s3.py", "timing_note": "Stage wall time includes transfer, tar extraction, SHA256 and writes. Worker seconds sum parallel operations."}

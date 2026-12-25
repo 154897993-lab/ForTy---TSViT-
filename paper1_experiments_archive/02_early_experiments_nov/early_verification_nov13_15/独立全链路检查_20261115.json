@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-15",
+  "purpose": "synthetic validation only",
+  "checks": {
+    "independently_serialized_tfrecord_schema_and_crc": "pass",
+    "tfrecord_npz_equivalence_and_cache_isolation": "pass",
+    "corrupt_record_duplicate_ids_and_sealed_manifest_rejected": "pass",
+    "full_cli_six_groups_four_scenes_prediction_export_summary": {
+      "scores": 24,
+      "prediction_files": 48,
+      "paired_contrasts": 36,
+      "seconds": 39.90287229999376
+    },
+    "all_ignore_batch_skipped_and_true_train_metrics": "pass",
+    "epoch_boundary_resume_matches_continuous": "bitwise equal model weights",
+    "test_rejected_before_test_access": "pass",
+    "unfrozen_or_missing_cloud_protocol_fails_closed": "pass",
+    "npz_cli_with_spawn_worker": "pass"
+  },
+  "environment": {
+    "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:36:12) [MSC v.1944 64 bit (AMD64)]",
+    "torch": "2.13.0+cpu"
+  },
+  "not_verified": [
+    "real ForTy shards",
+    "Ruan cloud generator and frozen scientific parameters",
+    "CUDA/bfloat16 performance",
+    "real 32-sample smoke and 50-epoch train mIoU>=95",
+    "formal multi-seed scientific conclusions"
+  ],
+  "initial_full_chain_source_sha256": {
+    "data.py": "d583b9f3a801b20179ea6feb8aac384b4d5c968366f960b37da2eb06092b2746",
+    "evaluate.py": "e3e2fab365ed3dc392115b8c856599e396843ff3238f44ca8d945d33be6be327",
+    "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+    "forty_adapter.py": "e3ff01b68341d7f682e12243e082d17392bb15cade7288a161282a962c6a46db",
+    "metrics_reference.py": "d1f826895d73b4bb4fe48e8b0faa993bd4c555be7d87c2482456febfbce0a109",
+    "model.py": "a4347521b011b395021bdedba7f72e0b4714369a3f45e513864ba38d481e5159",
+    "pipeline.py": "4b4c0db732bb1373a2f84c949d61cd3773d5afa5e7d275fecdd4462f6847b583",
+    "record_io.py": "9123f95d3a72192a117233f43b45eb462ad4df8bbead6b8e528cef87c777e110",
+    "run_experiments.py": "e80d951fbcb784e0ec7707822b1ab4577262b4aea224a654d70eb82a11d8d210",
+    "summarize_runs.py": "f442752be0d306957341016fc9f39ba4e6a22ea24a4475ffab9fc965df46555a",
+    "train.py": "0cdfc496b6ce708b35fbe8c65a04d534bb5f7e82da5a1b9a8ec94e6637a8ac52"
+  },
+  "post_guard_checks": {
+    "data_preflight_cli": "pass",
+    "final_source_clean_train_and_eval": "pass",
+    "synthetic_only_approved_test_workflow_and_one_shot_receipt": "pass (not official data)",
+    "matrix_invalid_seed_rejected_before_any_run": "pass",
+    "nonfinite_divisor_rejected": "pass",
+    "test_id_overlap_rejected": "pass"
+  },
+  "source_sha256": {
+    "check_data.py": "cb29d6273708884247f8b6dff4df461224d57f16c8d180e928457b37c77d1c2d",
+    "data.py": "d583b9f3a801b20179ea6feb8aac384b4d5c968366f960b37da2eb06092b2746",
+    "evaluate.py": "e3e2fab365ed3dc392115b8c856599e396843ff3238f44ca8d945d33be6be327",
+    "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+    "forty_adapter.py": "e3ff01b68341d7f682e12243e082d17392bb15cade7288a161282a962c6a46db",
+    "metrics_reference.py": "d1f826895d73b4bb4fe48e8b0faa993bd4c555be7d87c2482456febfbce0a109",
+    "model.py": "a4347521b011b395021bdedba7f72e0b4714369a3f45e513864ba38d481e5159",
+    "pipeline.py": "7700e4e83fb5b9ea2aad2b101431b80e713eebe260e9b670bd92ac8591be2237",
+    "record_io.py": "9123f95d3a72192a117233f43b45eb462ad4df8bbead6b8e528cef87c777e110",
+    "run_experiments.py": "d1e6b66988a063d5a80c1df461115b4d2dbb934aff14bbbf1be2ee819141449a",
+    "summarize_runs.py": "f442752be0d306957341016fc9f39ba4e6a22ea24a4475ffab9fc965df46555a",
+    "train.py": "0cdfc496b6ce708b35fbe8c65a04d534bb5f7e82da5a1b9a8ec94e6637a8ac52"
+  }
+}

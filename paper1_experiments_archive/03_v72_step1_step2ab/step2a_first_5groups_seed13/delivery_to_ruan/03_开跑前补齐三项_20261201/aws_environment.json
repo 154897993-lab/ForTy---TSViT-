@@ -1,0 +1,11 @@
+{
+  "instance_id": "i-073151d1565d3964e",
+  "instance_type": "g5.xlarge",
+  "region": "us-east-1",
+  "gpu": "NVIDIA A10G",
+  "torch": "2.13.0+cu126",
+  "cuda": "12.6",
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "boto3": "1.44.7"
+}

@@ -1,0 +1,115 @@
+[track2-routed] 1600/19661 (123.3s, 13.0 tiles/s, ETA 23.2 min)
+[track2-routed] 3200/19661 (245.7s, 13.0 tiles/s, ETA 21.1 min)
+[track2-routed] 4800/19661 (367.9s, 13.0 tiles/s, ETA 19.0 min)
+[track2-routed] 6400/19661 (489.3s, 13.1 tiles/s, ETA 16.9 min)
+[track2-routed] 8000/19661 (611.9s, 13.1 tiles/s, ETA 14.9 min)
+[track2-routed] 9600/19661 (733.4s, 13.1 tiles/s, ETA 12.8 min)
+[track2-routed] 11200/19661 (855.9s, 13.1 tiles/s, ETA 10.8 min)
+[track2-routed] 12800/19661 (978.6s, 13.1 tiles/s, ETA 8.7 min)
+[track2-routed] 14400/19661 (1101.2s, 13.1 tiles/s, ETA 6.7 min)
+[track2-routed] 16000/19661 (1223.3s, 13.1 tiles/s, ETA 4.7 min)
+[track2-routed] 17600/19661 (1345.4s, 13.1 tiles/s, ETA 2.6 min)
+[track2-routed] 19200/19661 (1467.4s, 13.1 tiles/s, ETA 0.6 min)
+[track2-routed] 19661/19661 (1502.1s, 13.1 tiles/s, ETA 0.0 min)
+{
+  "checkpoint": "/home/ubuntu/paper1-v72/step2c_v73_2c3/train/M2_multiscale_seed20261113/epoch_12.pt",
+  "samples": 19661,
+  "elapsed_seconds": 1502.2,
+  "metrics": {
+    "S0": 0.641047600258117,
+    "S1": 0.621221161418559,
+    "S2": 0.6065914673068978,
+    "S3": 0.6094575848321008,
+    "F_cloud": 0.6124234045191859
+  },
+  "clean_misrouted_count": 82,
+  "clean_misrouted_rate_pct": 0.41706932505976296,
+  "cloud_misrouted_count": 71,
+  "cloud_misrouted_rate_pct": 0.040124555662931126,
+  "tau_table": {
+    "0.3": {
+      "tau": 0.3,
+      "clean_misrouted_count": 113,
+      "clean_misrouted_rate_pct": 0.5747418747774783,
+      "cloud_misrouted_count": 66,
+      "cloud_misrouted_rate_pct": 0.037298882728921894,
+      "per_scene": {
+        "S1": {
+          "misrouted_count": 48,
+          "misrouted_rate_pct": 0.08137938049946594
+        },
+        "S2": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        },
+        "S3": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        }
+      }
+    },
+    "0.5": {
+      "tau": 0.5,
+      "clean_misrouted_count": 82,
+      "clean_misrouted_rate_pct": 0.41706932505976296,
+      "cloud_misrouted_count": 71,
+      "cloud_misrouted_rate_pct": 0.040124555662931126,
+      "per_scene": {
+        "S1": {
+          "misrouted_count": 53,
+          "misrouted_rate_pct": 0.08985639930149365
+        },
+        "S2": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        },
+        "S3": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        }
+      }
+    },
+    "0.7": {
+      "tau": 0.7,
+      "clean_misrouted_count": 66,
+      "clean_misrouted_rate_pct": 0.33568994456029705,
+      "cloud_misrouted_count": 73,
+      "cloud_misrouted_rate_pct": 0.04125482483653482,
+      "per_scene": {
+        "S1": {
+          "misrouted_count": 55,
+          "misrouted_rate_pct": 0.09324720682230474
+        },
+        "S2": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        },
+        "S3": {
+          "misrouted_count": 9,
+          "misrouted_rate_pct": 0.015258633843649866
+        }
+      }
+    },
+    "0.9": {
+      "tau": 0.9,
+      "clean_misrouted_count": 55,
+      "clean_misrouted_rate_pct": 0.2797416204669142,
+      "cloud_misrouted_count": 83,
+      "cloud_misrouted_rate_pct": 0.04690617070455329,
+      "per_scene": {
+        "S1": {
+          "misrouted_count": 63,
+          "misrouted_rate_pct": 0.10681043690554906
+        },
+        "S2": {
+          "misrouted_count": 10,
+          "misrouted_rate_pct": 0.016954037604055405
+        },
+        "S3": {
+          "misrouted_count": 10,
+          "misrouted_rate_pct": 0.016954037604055405
+        }
+      }
+    }
+  }
+}

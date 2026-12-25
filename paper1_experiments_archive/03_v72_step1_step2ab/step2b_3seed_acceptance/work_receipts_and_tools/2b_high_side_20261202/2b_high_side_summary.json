@@ -1,0 +1,62 @@
+[
+ {
+  "seed": 20261114,
+  "group": "A",
+  "S0": 0.6349676113043662,
+  "S1": 0.5109525840646115,
+  "S2": 0.3733095803217761,
+  "S3": 0.4548689811748215,
+  "F_cloud": 0.44637704852040305,
+  "SCG": 0.39753985511764145,
+  "selected_last3_epoch": 25,
+  "best_pt_sha256": "2571072a5e2655c66b36bae2fe9f4bc64f5dc533bdec21d12b36b0a5eb378772",
+  "best_pt_path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/A/best.pt",
+  "train_wall_seconds": 10452.937375845999,
+  "peak_vram_reserved_mb": 1760.0
+ },
+ {
+  "seed": 20261114,
+  "group": "CAC",
+  "S0": 0.6160868895704142,
+  "S1": 0.6096701386177319,
+  "S2": 0.6022182913815489,
+  "S3": 0.6024437338854529,
+  "F_cloud": 0.604777387961578,
+  "SCG": 0.5710277720865748,
+  "selected_last3_epoch": 25,
+  "best_pt_sha256": "00a44641af42e119c0f0cbf33ceef96fbe756c58b0232a4d1f3bca09dbec704e",
+  "best_pt_path": "/home/ubuntu/paper1-v72/step2b_seed20261114/train/CAC/best.pt",
+  "train_wall_seconds": 14088.562579649006,
+  "peak_vram_reserved_mb": 2322.0
+ },
+ {
+  "seed": 20261115,
+  "group": "A",
+  "S0": 0.6240519790224254,
+  "S1": 0.4486289126391232,
+  "S2": 0.2840721426412151,
+  "S3": 0.4041480889844429,
+  "F_cloud": 0.378949714754927,
+  "SCG": 0.27768960272309395,
+  "selected_last3_epoch": 23,
+  "best_pt_sha256": "38fccd6462d6fd8cb45b348a004bc0c3377e1605e5114f38e55e32b1aa1f8dc8",
+  "best_pt_path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/A/best.pt",
+  "train_wall_seconds": 10611.472575991007,
+  "peak_vram_reserved_mb": 1760.0
+ },
+ {
+  "seed": 20261115,
+  "group": "CAC",
+  "S0": 0.615359951166243,
+  "S1": 0.6077619459191301,
+  "S2": 0.5992897968130246,
+  "S3": 0.5995434168159393,
+  "F_cloud": 0.6021983865160313,
+  "SCG": 0.5826625729823759,
+  "selected_last3_epoch": 24,
+  "best_pt_sha256": "4f761a444a188970d55b1ad3a8f248981558d5588ee6b13e8bd7fd292fef3ff2",
+  "best_pt_path": "/home/ubuntu/paper1-v72/step2b_seed20261115/train/CAC/best.pt",
+  "train_wall_seconds": 13875.617514159007,
+  "peak_vram_reserved_mb": 2322.0
+ }
+]

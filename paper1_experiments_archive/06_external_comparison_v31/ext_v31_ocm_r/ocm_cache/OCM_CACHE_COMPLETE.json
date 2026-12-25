@@ -1,0 +1,68 @@
+{
+  "generated_utc": "2026-12-16T07:45:15Z",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "status": "OCM_CACHE_COMPLETE",
+  "omnicloudmask_version": "1.8.1",
+  "omnicloudmask_model_version": 4.0,
+  "omnicloudmask_model_files": [
+    {
+      "filename": "PM_model_OCM_7.97_R_G_NIR_3_smp_regnety_004.pycls_in1k_PT_state.safetensors"
+    },
+    {
+      "filename": "PM_model_OCM_7.97_R_G_NIR_3_smp_edgenext_small.usi_in1k_PT_state.safetensors"
+    }
+  ],
+  "preprocessing": "locked Phase-1: bands [2,1,6] (B4,B3,B8), raw physical reflectance [0,1] (no Z-score), obs_mask==False -> -1.0 per band, predict_from_batch(batch_size=16, no_data_value=-1.0, apply_no_data_mask=True, inference_dtype=float32), strict fp32 (cudnn/matmul allow_tf32=False)",
+  "dedup_rule": "content hash = sha256(3-band physical OCM input float32 bytes || obs_mask bool bytes) per season; season identical to same sample/season S0 input reuses the S0 OCM class map; all other seasons are unique frames; modified frames that coincide across scenes are not cross-deduplicated (per protocol)",
+  "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "samples": 19661,
+  "s0_frames": 78644,
+  "modified_unique_frames": 353636,
+  "unique_frames_total": 432280,
+  "logical_frame_slots": 1022372,
+  "reused_frames": 590092,
+  "dedup_saved_fraction": 0.5771793437222459,
+  "expected_unique_frames": 432542,
+  "unique_frames_match_expected": false,
+  "expected_reused_slots": 589830,
+  "reused_frames_match_expected": false,
+  "shards": 1024,
+  "cache_files": 1024,
+  "cache_bytes": 237802944,
+  "cache_gb": 0.22147125005722046,
+  "cache_shards_sha256_file": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/ocm_cache/meta/shards.sha256",
+  "recheck_100_reused_frames": {
+    "passed": true,
+    "n_checked": 100,
+    "differing_frames": 0,
+    "file": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/ocm_cache/recheck_100_reused_frames.json"
+  },
+  "detection_quality_file": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/ocm_cache/ocm_detection_quality.json",
+  "detection_quality_md": "/home/ubuntu/paper1-v72/ext_v31_ocm_r/ocm_cache/ocm_detection_quality.md",
+  "workers": 4,
+  "worker_elapsed_s": {
+    "0": 2054.368245601654,
+    "1": 2080.016333580017,
+    "2": 2091.7795462608337,
+    "3": 2050.759386777878
+  },
+  "wall_elapsed_s": 2151.5894553661346,
+  "gpu_name": "NVIDIA A10G",
+  "torch_version": "2.13.0+cu126",
+  "unique_frames_deviation_from_nominal": {
+    "nominal_expected": 432542,
+    "actual": 432280,
+    "difference": -262,
+    "affected_samples": 49,
+    "affected_tag_instances": 244,
+    "cause": "content-hash dedup also caught modified seasons whose OCM input is bit-identical to S0 same-season: the affected season has zero observed pixels (obs_mask all False -> both inputs are all -1.0 sentinel), so the modified frame is legitimately reused from the S0 cache (and has no O==1 pixels for detection stats).",
+    "per_tag_shortfall": {
+      "S1": 43,
+      "S2": 77,
+      "S3": 77,
+      "SCG": 47
+    }
+  }
+}

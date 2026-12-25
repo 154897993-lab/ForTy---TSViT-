@@ -1,0 +1,24 @@
+{
+  "content_frozen": false,
+  "ruan_consent": "PENDING",
+  "gaohui_consent": "PENDING",
+  "leader_written_approval": {
+    "path": null,
+    "sha256": null,
+    "time": null
+  },
+  "ruan_signed_at": null,
+  "gaohui_signed_at": null,
+  "intended_scope": "P2_PRE3000_MAINB_RETRY_20261119_V1",
+  "documents": [
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/P2_eval_wrapper_mainB_retry_REVIEW.json",
+      "sha256": null
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/contracts/mainB_retry_20261119_v1/pre3000_protocol_mainB_retry_30pct_REVIEW.json",
+      "sha256": null
+    }
+  ],
+  "note": "最终训练协议和包装器定稿后才填最终哈希；使用签名回执哈希更新评估合同。双方最终确认记录另绑正式主场景及派生评估合同哈希，避免循环。"
+}

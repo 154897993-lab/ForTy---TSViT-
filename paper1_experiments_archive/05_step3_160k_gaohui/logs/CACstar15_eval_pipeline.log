@@ -1,0 +1,43 @@
+=== EVAL S0-S3 START 2026-12-13T00:37:30Z ===
+[eval-2c1] 1600/19661 (140.2s, 11.4 tiles/s, ETA 26.4 min)
+[eval-2c1] 3200/19661 (279.8s, 11.4 tiles/s, ETA 24.0 min)
+[eval-2c1] 4800/19661 (419.0s, 11.5 tiles/s, ETA 21.6 min)
+[eval-2c1] 6400/19661 (558.9s, 11.5 tiles/s, ETA 19.3 min)
+[eval-2c1] 8000/19661 (698.5s, 11.5 tiles/s, ETA 17.0 min)
+[eval-2c1] 9600/19661 (838.4s, 11.4 tiles/s, ETA 14.6 min)
+[eval-2c1] 11200/19661 (977.6s, 11.5 tiles/s, ETA 12.3 min)
+[eval-2c1] 12800/19661 (1117.2s, 11.5 tiles/s, ETA 10.0 min)
+[eval-2c1] 14400/19661 (1256.5s, 11.5 tiles/s, ETA 7.7 min)
+[eval-2c1] 16000/19661 (1396.3s, 11.5 tiles/s, ETA 5.3 min)
+[eval-2c1] 17600/19661 (1535.5s, 11.5 tiles/s, ETA 3.0 min)
+[eval-2c1] 19200/19661 (1675.0s, 11.5 tiles/s, ETA 0.7 min)
+[eval-2c1] 19661/19661 (1714.5s, 11.5 tiles/s, ETA 0.0 min)
+{
+  "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar15_v53_ft/epoch_5.pt",
+  "samples": 19661,
+  "elapsed_seconds": 1714.6,
+  "metrics": {
+    "S0": 0.7008099595229001,
+    "S1": 0.6959366119480462,
+    "S2": 0.6885983076019037,
+    "S3": 0.6871926800895505,
+    "F_cloud": 0.6905758665465002
+  }
+}
+EVAL_RC=0
+=== SCG START 2026-12-13T01:06:08Z ===
+[scg-2c2] 3200/19661 (84.7s, 37.8 tiles/s)
+[scg-2c2] 6400/19661 (168.4s, 38.0 tiles/s)
+[scg-2c2] 9600/19661 (252.1s, 38.1 tiles/s)
+[scg-2c2] 12800/19661 (334.7s, 38.2 tiles/s)
+[scg-2c2] 16000/19661 (418.4s, 38.2 tiles/s)
+[scg-2c2] 19200/19661 (502.0s, 38.2 tiles/s)
+[scg-2c2] 19661/19661 (513.7s, 38.3 tiles/s)
+{
+  "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar15_v53_ft/epoch_5.pt",
+  "samples": 19661,
+  "blocks": 4989,
+  "scg_mean_f1": 64.187
+}
+SCG_RC=0
+=== DONE 2026-12-13T01:14:47Z ===

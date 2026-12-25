@@ -1,0 +1,52 @@
+{
+  "split": "validation",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "samples": 19661,
+  "elapsed_seconds": 1730.6,
+  "any_pass": false,
+  "rows": [
+    {
+      "name": "wiseft_t0.30",
+      "s0": 63.941,
+      "s1": 47.658,
+      "s2": 29.717,
+      "s3": 42.468,
+      "f_cloud": 39.948,
+      "s0_natural": 75.668,
+      "s0_planted": 45.53,
+      "s0_tree_crops": 70.625,
+      "fcloud_planted": 25.4,
+      "pass_both": false,
+      "source": "wiseft(best.pt,epoch_last_recal.pt,t=0.3)"
+    },
+    {
+      "name": "wiseft_t0.50",
+      "s0": 63.757,
+      "s1": 51.082,
+      "s2": 36.521,
+      "s3": 45.31,
+      "f_cloud": 44.304,
+      "s0_natural": 75.556,
+      "s0_planted": 45.252,
+      "s0_tree_crops": 70.463,
+      "fcloud_planted": 26.943,
+      "pass_both": false,
+      "source": "wiseft(best.pt,epoch_last_recal.pt,t=0.5)"
+    },
+    {
+      "name": "wiseft_t0.70",
+      "s0": 63.513,
+      "s1": 54.441,
+      "s2": 44.463,
+      "s3": 49.745,
+      "f_cloud": 49.55,
+      "s0_natural": 75.412,
+      "s0_planted": 44.908,
+      "s0_tree_crops": 70.219,
+      "fcloud_planted": 29.007,
+      "pass_both": false,
+      "source": "wiseft(best.pt,epoch_last_recal.pt,t=0.7)"
+    }
+  ]
+}
