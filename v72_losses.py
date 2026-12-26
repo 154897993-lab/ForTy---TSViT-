@@ -228,6 +228,8 @@ def compute_v72_loss(
     warmup_epochs: float = 2.0,
     w0: float = KL_WEIGHT_BASE_W0,
     eps: float = DEFAULT_EPS,
+    cloud_ce_weight: float = 1.0,
+    kl_weight: float = 1.0,
 ) -> LossBreakdown:
     """Compute exact P1 v7.2 §1.2 training loss for any supported group.
 
@@ -265,7 +267,7 @@ def compute_v72_loss(
     ce_cloud, _ = masked_ce_loss(logits_cloud, target_encoded, v)
 
     if group == "DualSup" or n_valid == 0:
-        total = ce_clean + ce_cloud
+        total = ce_clean + float(cloud_ce_weight) * ce_cloud
         return LossBreakdown(
             total=total,
             ce_clean=float(ce_clean.detach().item()),
@@ -307,7 +309,7 @@ def compute_v72_loss(
         per_pix = (p_clean * (log_p_clean - log_p_cloud)).sum(dim=-1)
 
     aux = (w * per_pix).sum() / denom
-    total = ce_clean + ce_cloud + float(eta) * aux
+    total = ce_clean + float(cloud_ce_weight) * ce_cloud + float(eta) * float(kl_weight) * aux
 
     per_class_w: Dict[int, Optional[float]] = {}
     per_class_sum: Dict[int, float] = {}
