@@ -1,0 +1,164 @@
+[
+  {
+    "split": "train",
+    "shard_index": 95,
+    "round": 1,
+    "error": "ValueError('Short response')"
+  },
+  {
+    "split": "train",
+    "shard_index": 79,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00079-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 72,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00072-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 71,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00071-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 23,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00023-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 83,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00083-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 28,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00028-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 76,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00076-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 77,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00077-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 40,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00040-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 4,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00004-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 22,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00022-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 27,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00027-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 29,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00029-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 15,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00015-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 25,
+    "round": 1,
+    "error": "SSLError(MaxRetryError(\"HTTPSConnectionPool(host='storage.googleapis.com', port=443): Max retries exceeded with url: /forest_typology/forty_v1/1.0.0/forty_v1-train.tfrecord-00025-of-01024 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))\"))"
+  },
+  {
+    "split": "train",
+    "shard_index": 134,
+    "round": 1,
+    "error": "ValueError('Short response')"
+  },
+  {
+    "split": "train",
+    "shard_index": 131,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 150,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 157,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 152,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 145,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 156,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 178,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 168,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 199,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  },
+  {
+    "split": "train",
+    "shard_index": 243,
+    "round": 1,
+    "error": "PermissionError(13, '拒绝访问。')"
+  }
+]

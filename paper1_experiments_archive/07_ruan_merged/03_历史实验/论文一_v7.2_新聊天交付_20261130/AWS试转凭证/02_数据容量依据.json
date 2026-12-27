@@ -1,0 +1,23 @@
+{
+  "dataset": "forty_v1",
+  "metadata_sha256": "1445a04db7dea19a6577fa67946b36f609f4b15c45feca18a2241662225e3e85",
+  "metadata_path": "D:\\codex工作区\\森林\\ruan_work_20261117\\local_freeze_staging_20261117\\dataset_info.json",
+  "splits": {
+    "train": {
+      "shards": 1024,
+      "records": 160191,
+      "raw_bytes": 874064877546
+    },
+    "validation": {
+      "shards": 1024,
+      "records": 19661,
+      "raw_bytes": 107278121550
+    }
+  },
+  "pilot_index_records": {
+    "train": 317,
+    "validation": 37
+  },
+  "pilot_report_sha256": "2377a12387302de0b22bc41601d3efc5636ca408557e6247e1db35aaa2d882f7",
+  "pilot_index_sha256": "0a915694f80d6eb47ddf3da6909905ce1a160f7d01de9166a3bac06d1ec03a1f"
+}

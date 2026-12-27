@@ -1,0 +1,47 @@
+{
+  "snapshot_beijing": "2026-12-04T21:52:13+08:00",
+  "phase": "Step 2C-1",
+  "dataset": "val_19661",
+  "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "official_test_accessed": false,
+  "s0_threshold": 0.6333,
+  "f_cloud_threshold": 0.585,
+  "rows": [
+    {
+      "alpha": "0.0",
+      "seed": 20261113,
+      "selected_epoch": 23,
+      "epochs": 25,
+      "completed_at_beijing": "2026-12-04T21:20:14+08:00",
+      "scores": {
+        "S0": 0.6214060839762121,
+        "S1": 0.610752192110513,
+        "S2": 0.5963109345902242,
+        "S3": 0.5968675142291899,
+        "F_cloud": 0.601310213643309
+      },
+      "s0_passed": false,
+      "f_cloud_passed": true,
+      "best_checkpoint_sha256": "5267b50dd5d79e9aa3257fb6e71028c3593f793a8d4d3959089368c72b6cd8f9"
+    },
+    {
+      "alpha": "0.2",
+      "seed": 20261113,
+      "selected_epoch": 25,
+      "epochs": 25,
+      "completed_at_beijing": "2026-12-04T21:00:08+08:00",
+      "scores": {
+        "S0": 0.6241827399346246,
+        "S1": 0.6083345783519539,
+        "S2": 0.5902684185873498,
+        "S3": 0.5948160743026416,
+        "F_cloud": 0.5978063570806484
+      },
+      "s0_passed": false,
+      "f_cloud_passed": true,
+      "best_checkpoint_sha256": "3b5f98714c8177b1212cf5d8293a5b3d5e5421333a8c3b16a738488231911e27"
+    }
+  ],
+  "either_group_passes": false,
+  "fallback_receipt_found_on_ondemand": false
+}

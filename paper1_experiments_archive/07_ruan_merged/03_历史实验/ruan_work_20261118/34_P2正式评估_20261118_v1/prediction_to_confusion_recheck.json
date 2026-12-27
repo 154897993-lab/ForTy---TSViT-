@@ -1,0 +1,572 @@
+{
+  "status": "PASS",
+  "scope": "Ruan-side separate prediction-to-confusion recomputation, not an external human signoff",
+  "predictions_read_and_hashed": 10000,
+  "matrices_recomputed": 80,
+  "boundary_implementation": "integral-image square expansion, radius 2",
+  "accumulation": "numpy indexed addition; no metrics_v2 import",
+  "details": [
+    {
+      "run": "A_seed20261113",
+      "scene": "S0",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S0",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S0",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S0",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S1",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S1",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S1",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S1",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S2",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S2",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S2",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S2",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S3",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S3",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S3",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "A_seed20261113",
+      "scene": "S3",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S0",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S0",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S0",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S0",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S1",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S1",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S1",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S1",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S2",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S2",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S2",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S2",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S3",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S3",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S3",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_D_seed20261113",
+      "scene": "S3",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S0",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S0",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S0",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S0",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S1",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S1",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S1",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S1",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S2",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S2",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S2",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S2",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S3",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S3",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S3",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ind_seed20261113",
+      "scene": "S3",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S0",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S0",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S0",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S0",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S1",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S1",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S1",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S1",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S2",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S2",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S2",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S2",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S3",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S3",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S3",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "B_ovl_seed20261113",
+      "scene": "S3",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S0",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S0",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S0",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S0",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S1",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S1",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S1",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S1",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S2",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S2",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S2",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S2",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S3",
+      "region": "whole",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S3",
+      "region": "boundary",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S3",
+      "region": "cloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    },
+    {
+      "run": "D_seed20261113",
+      "scene": "S3",
+      "region": "noncloud",
+      "confusion_exact": true,
+      "forest_f1_exact": true
+    }
+  ],
+  "official_test_accessed": false,
+  "seconds": 13.441117344424129
+}

@@ -1,0 +1,20 @@
+--- original/train_fold1_smoke.py
++++ Fold1_A/train_fold1_smoke.py
+@@ -51,7 +51,7 @@
+         while len(self.indices) < args.steps * args.batch_size:
+             self.indices.extend(torch.randperm(len(self.rows), generator=order).tolist())
+ 
+-    def read(self, index):
++    def read(self, index, clean_only=False):
+         row = self.rows[index]
+         path = self.cache / f"{int(row['patch_id'])}.npz"
+         if row["cache_path"] != f"cache/{path.name}":
+@@ -64,7 +64,7 @@
+             if target.shape != (128, 128) or target.min() < 0 or target.max() > 18:
+                 raise ValueError(f"Invalid labels in {path}")
+             views = []
+-            for name in ("clean", "cloud"):
++            for name in (("clean",) if clean_only else ("clean", "cloud")):
+                 image = data[name].astype(np.float32).reshape(4, 11, 128, 128)
+                 image = (image - self.mean) / self.std
+                 image[~present] = 0

@@ -1,0 +1,11 @@
+{
+  "stage": "full_scan",
+  "round": 1,
+  "shards_completed": 199,
+  "shards_expected": 2048,
+  "failed_shards": 27,
+  "rows_completed": 31228,
+  "bytes_downloaded": 723498452,
+  "elapsed_seconds": 1409.2326881885529,
+  "official_test_accessed": false
+}

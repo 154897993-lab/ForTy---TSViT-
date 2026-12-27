@@ -1,0 +1,75 @@
+[
+  {
+    "date": 20180924,
+    "context": {
+      "returned": 400,
+      "limit": 500,
+      "matched": 400
+    },
+    "matches": []
+  },
+  {
+    "date": 20180929,
+    "context": {
+      "returned": 500,
+      "limit": 500,
+      "matched": 675
+    },
+    "matches": [
+      {
+        "name": "SENTINEL2B_20180929-111726-135_L2A_T30UXV_C_V4-0.zip",
+        "href": "https://geodes-portal.cnes.fr/api/download/URN:FEATURE:DATA:gdh:3061b99c-36bf-368d-89ab-f45741dd3eff:V1/files/40d53bc91c2ac1e975682c09ff69a331",
+        "date": "2018-09-29T11:17:26.135Z",
+        "id": "URN:FEATURE:DATA:gdh:3061b99c-36bf-368d-89ab-f45741dd3eff:V1"
+      }
+    ]
+  },
+  {
+    "date": 20181004,
+    "context": {
+      "returned": 500,
+      "limit": 500,
+      "matched": 699
+    },
+    "matches": [
+      {
+        "name": "SENTINEL2A_20181004-111728-158_L2A_T30UXV_C_V4-0.zip",
+        "href": "https://geodes-portal.cnes.fr/api/download/URN:FEATURE:DATA:gdh:de248ec9-d1ee-3cdc-b118-252743b5a1ef:V1/files/6d7a1f45e4ec00bdf93e9dd0aa41f9f8",
+        "date": "2018-10-04T11:17:28.158Z",
+        "id": "URN:FEATURE:DATA:gdh:de248ec9-d1ee-3cdc-b118-252743b5a1ef:V1"
+      }
+    ]
+  },
+  {
+    "date": 20181009,
+    "context": {
+      "returned": 500,
+      "limit": 500,
+      "matched": 581
+    },
+    "matches": [
+      {
+        "name": "SENTINEL2B_20181009-111727-729_L2A_T30UXV_C_V4-0.zip",
+        "href": "https://geodes-portal.cnes.fr/api/download/URN:FEATURE:DATA:gdh:26e4d7c5-d2a8-351e-8bd8-ea55c1353a7f:V1/files/17eda700ed55dd7a471c695f847aa294",
+        "date": "2018-10-09T11:17:27.729Z",
+        "id": "URN:FEATURE:DATA:gdh:26e4d7c5-d2a8-351e-8bd8-ea55c1353a7f:V1"
+      }
+    ]
+  },
+  {
+    "date": 20181019,
+    "context": {
+      "returned": 500,
+      "limit": 500,
+      "matched": 746
+    },
+    "matches": [
+      {
+        "name": "SENTINEL2B_20181019-111728-747_L2A_T30UXV_C_V4-0.zip",
+        "href": "https://geodes-portal.cnes.fr/api/download/URN:FEATURE:DATA:gdh:0965382b-65d5-3403-b562-f5bb97e55887:V1/files/19d4dbc1f4e917903b8b3f56be187e5f",
+        "date": "2018-10-19T11:17:28.747Z",
+        "id": "URN:FEATURE:DATA:gdh:0965382b-65d5-3403-b562-f5bb97e55887:V1"
+      }
+    ]
+  }
+]

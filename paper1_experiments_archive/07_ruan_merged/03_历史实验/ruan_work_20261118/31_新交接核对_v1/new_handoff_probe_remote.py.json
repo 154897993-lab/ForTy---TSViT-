@@ -1,0 +1,335 @@
+{
+  "source_identity": {
+    "historical": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/code/gaohui_unet_pilot/train.py",
+      "sha256": "79e805498b36621114a41c13b6ce5b1cbf99b4d0285c7adaeb53b912339de599",
+      "git_blob_sha1_raw": "4e859ee544c8bfc79f32720a79931c20903e1223",
+      "git_blob_sha1_LF": "61acd7d5b1553c11cfab2cc33b7de8f8bf99ca9d",
+      "GErase_in_train_source": false
+    },
+    "S1": {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/train.py",
+      "sha256": "76cfc3246512182c471eaf37c609ccb12695cac47b81c325833e3bd3010b7e78",
+      "git_blob_sha1_raw": "d20c158b1f8ebbefbbf7a9d4a0ea881c62f212c4",
+      "git_blob_sha1_LF": "c8aaa77cf5315e6f3bc2af601c4ef3ff93aaf3c6",
+      "GErase_in_train_source": true
+    }
+  },
+  "D_case_exists": true,
+  "D_files": [
+    "original_D_b8_runtime.json",
+    "launch_inputs.json",
+    "execution_driver.py",
+    "protocol.D_b8_t4.json",
+    "configuration_difference.json",
+    "environment.json",
+    "data_preflight.log",
+    "launch_receipt.json",
+    "train.log",
+    "execution_result.json",
+    "thread_equivalence.json",
+    "environment_supplement.json",
+    "handoff_checkpoints.json",
+    "files_sha256.json"
+  ],
+  "handoff_checkpoints.json": {
+    "scope": "PILOT500_THREAD_CONTROL_NOT_P2",
+    "root": "/root/autodl-tmp/paper1_forty_unet/review/D_b8_t4_control_20261117_v1",
+    "evaluation_owner": "Ruan",
+    "native_group": "D",
+    "delivery_group": "D",
+    "train_seed": 20261113,
+    "batch": 8,
+    "cpu_threads": 4,
+    "epochs": 100,
+    "train_samples": 500,
+    "validation_samples": 500,
+    "model_version": "unet_v0.1",
+    "runtime_protocol": "/root/autodl-tmp/paper1_forty_unet/review/D_b8_t4_control_20261117_v1/protocol.D_b8_t4.json",
+    "runtime_protocol_sha256": "550ae437c7542cbcee5db4820dda402810868c8a25959fc7757836638601758d",
+    "training_source_directory": "/root/autodl-tmp/paper1_forty_unet/review/D_b8_t4_control_20261117_v1/historical_code",
+    "training_source_sha256": {
+      "train.py": "79e805498b36621114a41c13b6ce5b1cbf99b4d0285c7adaeb53b912339de599",
+      "fit_train32.py": "2ec452de1efa64b7624022e000391ed2656002d47de7413e6cb97cf89478f82d",
+      "evaluate.py": "cb384dc95f216b5f9a43aa238834a5a040188d29496e3d92df685ffca10b4ea7",
+      "check_data.py": "b2faa3c868addb33e6eb02c4828d9cf4e5b0baa3a53eb410832d09d4dc45b2a4",
+      "run_experiments.py": "50c7029b02a27da2168736cc2a602d78e88f4d72046056675c3aa12a2fe7ce6b",
+      "summarize_runs.py": "14106b600df8e938901d7a6365126250f58af4f793f44372aeb18729c6225fb5",
+      "pipeline.py": "951c5d0665951583e0cb7a375a4be6486e31a58fc81ddc180c666c4ed859fd2b",
+      "data.py": "60e22753c3dcecd5e386d27d3996d869ce747927fc642f0e3be1d5ae36388a7d",
+      "record_io.py": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2",
+      "model.py": "3bc132d27a7227c618080d38508a1ccc4e1c3253f0835e59454ee16c5352d908",
+      "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+      "forty_adapter.py": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+      "metrics_reference.py": "d1f826895d73b4bb4fe48e8b0faa993bd4c555be7d87c2482456febfbce0a109",
+      "ruan_cloud_provider.py": "6aef2ad4d472cbaf7cc8998529adc07a9e5e2cc68e5168b82e2b885547330e56"
+    },
+    "train_manifest": "/root/autodl-tmp/paper1_forty_unet/data/forty_train500_val500_v1_0_20261115/02_固定清单/manifest_train500_validation500_v0.2.csv",
+    "train_manifest_sha256": "55df0db7b40a30d662dbae8f2d0f84e1f72e2f2b806ec6d79d64b8772e1b0447",
+    "index_sha256": "c3fd8761e8aa2b5ecc5889fd3c7cc6e8db5557fb706827a8e58e5692ff9cce78",
+    "original_pilot_eval_manifest": "/root/autodl-tmp/paper1_forty_unet/data/forty_train500_val500_v1_0_20261115/02_固定清单/eval_manifest_v1.0.csv",
+    "original_pilot_eval_manifest_sha256": "94b3a47bd209c843aa15876ac9fac4e5076d46083b0fbe6180baf0e7ce296fee",
+    "original_pilot_delivery_protocol": "/root/autodl-tmp/paper1_forty_unet/data/forty_train500_val500_v1_0_20261115/00_协议与规划/protocol_candidate_pilot500_v0.2.json",
+    "original_pilot_delivery_protocol_sha256": "09dda6cc9791fe61c2ec55418ae141c5241e58505ad9e84ef9e47e9a9d0b4d9a",
+    "checkpoints": [
+      {
+        "group": "D",
+        "seed": 20261113,
+        "selection": "best",
+        "path": "D_b8_t4_e100_seed20261113/best.pt",
+        "sha256": "6389c8a145ec4afc9469fed6003153fe581199052bc71ec8571edc13f8a3c6e8"
+      },
+      {
+        "group": "D",
+        "seed": 20261113,
+        "selection": "last",
+        "path": "D_b8_t4_e100_seed20261113/last.pt",
+        "sha256": "98848cf413cb04e86e1f9c4ba8dd921e05747bf4290205de23c3a1a41caff881"
+      }
+    ],
+    "required_review": "Use original pilot evaluator/scope. Compare to D_b32_e100 separately; do not pass both D same-seed checkpoints as a duplicate group/seed matrix. Joint batch decision still pending.",
+    "counts_toward_P2": false,
+    "P2_allowed": false,
+    "official_test_accessed": false
+  },
+  "files_sha256.json": {
+    "type": "dict",
+    "sample": [
+      [
+        "files",
+        {
+          "original_D_b8_runtime.json": "0ae407e7aebd2cf65825e7f692f4f96a64f034157ab99d0a7652cff33cfce8cb",
+          "launch_inputs.json": "96d5945dc1b5bca90023f9f6d62ff3caf24b531394b9c5658adfd36f42f04f3c",
+          "execution_driver.py": "512c83b07cb170d1964cda99729d9cf1fc5c0d9d07e7345d99eb1c90d9d78fa1",
+          "protocol.D_b8_t4.json": "550ae437c7542cbcee5db4820dda402810868c8a25959fc7757836638601758d",
+          "configuration_difference.json": "1867e25a621ea837bdbdca64470f630ab43a5306cf90eca4fdfd4bd4cbc45bc5",
+          "environment.json": "020c497c01a5e143d21f5e7260974352d0ec6a5de087e1ca072b0b4c85aa396d",
+          "data_preflight.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "launch_receipt.json": "4e73767bf4e2571183d539e77a4d2be295a93081b56ed04098a5ce03d3757863",
+          "train.log": "6fd74e73072bcd1228d2e1dadac1970e1aaa1e0138c0026119982b54954e0da4",
+          "execution_result.json": "70fbe874b3032445e3f2cf5a04be451d5c2089be86533c43d2b454b008f807f0",
+          "thread_equivalence.json": "7fc9920869c248512df199bd28f01450694c70f4ca22eeabd2a7457a1919676d",
+          "environment_supplement.json": "6695d67f9a58e7c36fd9807f10b86b930c008ea9973318ed94ee6f1331dc702e",
+          "handoff_checkpoints.json": "cd797f9e0abae938f9f22f27ba13a65762bb83b3a99b76d196f8d7dc6ad65fa2",
+          "historical_code/train.py": "79e805498b36621114a41c13b6ce5b1cbf99b4d0285c7adaeb53b912339de599",
+          "historical_code/fit_train32.py": "2ec452de1efa64b7624022e000391ed2656002d47de7413e6cb97cf89478f82d",
+          "historical_code/evaluate.py": "cb384dc95f216b5f9a43aa238834a5a040188d29496e3d92df685ffca10b4ea7",
+          "historical_code/check_data.py": "b2faa3c868addb33e6eb02c4828d9cf4e5b0baa3a53eb410832d09d4dc45b2a4",
+          "historical_code/run_experiments.py": "50c7029b02a27da2168736cc2a602d78e88f4d72046056675c3aa12a2fe7ce6b",
+          "historical_code/summarize_runs.py": "14106b600df8e938901d7a6365126250f58af4f793f44372aeb18729c6225fb5",
+          "historical_code/pipeline.py": "951c5d0665951583e0cb7a375a4be6486e31a58fc81ddc180c666c4ed859fd2b",
+          "historical_code/data.py": "60e22753c3dcecd5e386d27d3996d869ce747927fc642f0e3be1d5ae36388a7d",
+          "historical_code/record_io.py": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2",
+          "historical_code/model.py": "3bc132d27a7227c618080d38508a1ccc4e1c3253f0835e59454ee16c5352d908",
+          "historical_code/forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+          "historical_code/forty_adapter.py": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+          "historical_code/metrics_reference.py": "d1f826895d73b4bb4fe48e8b0faa993bd4c555be7d87c2482456febfbce0a109",
+          "historical_code/ruan_cloud_provider.py": "6aef2ad4d472cbaf7cc8998529adc07a9e5e2cc68e5168b82e2b885547330e56",
+          "data_preflight/data_check.json": "30da3303ab6c6791255e36b614f0b41e587f16e839e3b13002e5e904992cca11",
+          "D_b8_t4_e100_seed20261113/protocol.json": "df3343419767bd92ec66ab910e2ee798a36ccb21cc264d1611aa2c45f0631cd4",
+          "D_b8_t4_e100_seed20261113/run.json": "eff5e8eba9b986e77e4009f4d8ce54cea5bbb005980cfc5b22d28138f902d36c",
+          "D_b8_t4_e100_seed20261113/cloud_audit.jsonl": "f73e85d2ab8f887141537430752648cee8f23a705594135e3abc6dd2792b3e23",
+          "D_b8_t4_e100_seed20261113/best.pt": "6389c8a145ec4afc9469fed6003153fe581199052bc71ec8571edc13f8a3c6e8",
+          "D_b8_t4_e100_seed20261113/last.pt": "98848cf413cb04e86e1f9c4ba8dd921e05747bf4290205de23c3a1a41caff881",
+          "D_b8_t4_e100_seed20261113/history.json": "26e67faebb3af24df14eba9f88a5157ae360a4c7f459ed25b864eef78d43364b",
+          "historical_code/ruan_vendor/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical_code/ruan_vendor/src/protocol.py": "ec81bc76211ae611eef5950dc278374817757f343626e590244194e2a3f797ff",
+          "historical_code/ruan_vendor/src/training_clouds.py": "6214cb52a8d1be82e84d3a7f8221cc6a066d11f2039eb8c8c4647baa15d9763e",
+          "historical_code/ruan_vendor/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical_code/ruan_vendor/vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210"
+        }
+      ],
+      [
+        "count",
+        39
+      ],
+      [
+        "exclusions",
+        [
+          "__pycache__",
+          "*.pyc",
+          "this checksum file"
+        ]
+      ]
+    ],
+    "len": 4
+  },
+  "thread_equivalence.json": {
+    "scope": "one historical D batch8 seed20261113 500+500 100epoch control; not P2 scientific gate",
+    "original_threads": 8,
+    "control_threads": 4,
+    "pairs": {
+      "best": {
+        "original_checkpoint_sha256": "23509ccfda2a5ffe0cc101f10513810e4cd41a3b8ed7418a63094f045c68b4f3",
+        "control_checkpoint_sha256": "6389c8a145ec4afc9469fed6003153fe581199052bc71ec8571edc13f8a3c6e8",
+        "model_state_bitwise_equal": true,
+        "optimizer_state_bitwise_equal": true,
+        "state_tensor_count": 128,
+        "epoch_equal": true
+      },
+      "last": {
+        "original_checkpoint_sha256": "b29b95d3ec5904a966ce33c562b3f4da799470d6b1c41415619035f1ec697d1b",
+        "control_checkpoint_sha256": "98848cf413cb04e86e1f9c4ba8dd921e05747bf4290205de23c3a1a41caff881",
+        "model_state_bitwise_equal": true,
+        "optimizer_state_bitwise_equal": true,
+        "state_tensor_count": 128,
+        "epoch_equal": true
+      }
+    },
+    "history_epochs": 100,
+    "history_except_seconds_equal": true,
+    "loss_max_absolute_difference": 0.0,
+    "selection_score_max_absolute_difference": 0.0,
+    "interpretation": "Raw checkpoint file hashes differ because configuration/provenance differ; compare model and optimizer tensor states. No general equivalence across all devices or protocols is claimed.",
+    "test_accessed": false
+  },
+  "configuration_difference.json": [
+    {
+      "field": "training.cpu_threads",
+      "original": 8,
+      "control": 4
+    },
+    {
+      "field": "version",
+      "original": "PILOT500_SWEEP_20261115_D_b8_e100",
+      "control": "PILOT500_D_B8_T4_ENGINEERING_CONTROL_20261117_v1"
+    }
+  ],
+  "environment.json": {
+    "hostname": "autodl-container-dz7mq4tp8t-47aad7e4",
+    "platform": "Linux-5.15.0-119-generic-x86_64-with-glibc2.35",
+    "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+    "python_executable": "/root/miniconda3/bin/python",
+    "torch": "2.8.0+cu128",
+    "numpy": "2.3.2",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "gpu": "NVIDIA GeForce RTX 4090, GPU-17a5cc95-995e-892e-2ad2-6b3f0c27c228, 595.80, 49140 MiB",
+    "cpu_threads": 4,
+    "historical_environment_reference": {
+      "scope": "task123 environment record; not proof of exact original D physical GPU",
+      "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+      "platform": "Linux-5.15.0-153-generic-x86_64-with-glibc2.35",
+      "torch": "2.8.0+cu128",
+      "numpy": "2.3.2",
+      "cuda": "12.8",
+      "cudnn": 91002,
+      "gpu": "NVIDIA vGPU-48GB"
+    },
+    "environment_note": "Record actual machine; historical vGPU label is not proof of identical physical hardware.",
+    "test_accessed": false,
+    "source_sha256": {
+      "train.py": "79e805498b36621114a41c13b6ce5b1cbf99b4d0285c7adaeb53b912339de599",
+      "fit_train32.py": "2ec452de1efa64b7624022e000391ed2656002d47de7413e6cb97cf89478f82d",
+      "evaluate.py": "cb384dc95f216b5f9a43aa238834a5a040188d29496e3d92df685ffca10b4ea7",
+      "check_data.py": "b2faa3c868addb33e6eb02c4828d9cf4e5b0baa3a53eb410832d09d4dc45b2a4",
+      "run_experiments.py": "50c7029b02a27da2168736cc2a602d78e88f4d72046056675c3aa12a2fe7ce6b",
+      "summarize_runs.py": "14106b600df8e938901d7a6365126250f58af4f793f44372aeb18729c6225fb5",
+      "pipeline.py": "951c5d0665951583e0cb7a375a4be6486e31a58fc81ddc180c666c4ed859fd2b",
+      "data.py": "60e22753c3dcecd5e386d27d3996d869ce747927fc642f0e3be1d5ae36388a7d",
+      "record_io.py": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2",
+      "model.py": "3bc132d27a7227c618080d38508a1ccc4e1c3253f0835e59454ee16c5352d908",
+      "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+      "forty_adapter.py": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+      "metrics_reference.py": "d1f826895d73b4bb4fe48e8b0faa993bd4c555be7d87c2482456febfbce0a109",
+      "ruan_cloud_provider.py": "6aef2ad4d472cbaf7cc8998529adc07a9e5e2cc68e5168b82e2b885547330e56"
+    },
+    "vendor_source_sha256": {
+      "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/protocol.py": "ec81bc76211ae611eef5950dc278374817757f343626e590244194e2a3f797ff",
+      "src/training_clouds.py": "6214cb52a8d1be82e84d3a7f8221cc6a066d11f2039eb8c8c4647baa15d9763e",
+      "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210"
+    },
+    "initial_trunk_sha256": "8186238027c9f0e73e79c6ed9f5934fce4e1caeb2504f1380feb6b2f013831d3"
+  },
+  "execution_result.json": {
+    "returncode": 0,
+    "seconds": 293.07496940903366,
+    "case_root": "/root/autodl-tmp/paper1_forty_unet/review/D_b8_t4_control_20261117_v1",
+    "counts_toward_P2": false,
+    "test_accessed": false,
+    "last_epoch": 100,
+    "best_epoch": 94,
+    "best_clean_macro_f1": 0.6678295780063137,
+    "best_checkpoint_sha256": "6389c8a145ec4afc9469fed6003153fe581199052bc71ec8571edc13f8a3c6e8",
+    "last_checkpoint_sha256": "98848cf413cb04e86e1f9c4ba8dd921e05747bf4290205de23c3a1a41caff881",
+    "source_files_unchanged": true,
+    "initial_trunk_matches_original": true
+  },
+  "new10_label_feature_sha256": {
+    "status": "ALL10_EXACT_FEATURE_BYTES_HASH_MATCH",
+    "records": [
+      {
+        "sample_id": "85455",
+        "source_shard": "forty_v1-train.tfrecord-00449-of-01024",
+        "label_feature_sha256": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "expected": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "41459",
+        "source_shard": "forty_v1-train.tfrecord-00549-of-01024",
+        "label_feature_sha256": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "expected": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "135696",
+        "source_shard": "forty_v1-train.tfrecord-00679-of-01024",
+        "label_feature_sha256": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "expected": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "59146",
+        "source_shard": "forty_v1-train.tfrecord-00280-of-01024",
+        "label_feature_sha256": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "expected": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "136349",
+        "source_shard": "forty_v1-train.tfrecord-00096-of-01024",
+        "label_feature_sha256": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "expected": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "20829",
+        "source_shard": "forty_v1-train.tfrecord-00864-of-01024",
+        "label_feature_sha256": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "expected": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "180824",
+        "source_shard": "forty_v1-train.tfrecord-00583-of-01024",
+        "label_feature_sha256": "1b44d2d00e1224adeb46f274a3c1466f919195ef88d90d74e3ebc3a2ddc0cd0d",
+        "expected": "1b44d2d00e1224adeb46f274a3c1466f919195ef88d90d74e3ebc3a2ddc0cd0d",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "133512",
+        "source_shard": "forty_v1-train.tfrecord-01004-of-01024",
+        "label_feature_sha256": "01b570af3af658eb9eb7f7a1a61b1054b8328c6783d034ff125b0d7f14bd3129",
+        "expected": "01b570af3af658eb9eb7f7a1a61b1054b8328c6783d034ff125b0d7f14bd3129",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "57024",
+        "source_shard": "forty_v1-train.tfrecord-01007-of-01024",
+        "label_feature_sha256": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "expected": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "pass_exact": true
+      },
+      {
+        "sample_id": "182578",
+        "source_shard": "forty_v1-train.tfrecord-00050-of-01024",
+        "label_feature_sha256": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "expected": "4944b8407857dffa75005f115376e8152884ebffe67182b6ad58975b5942c307",
+        "pass_exact": true
+      }
+    ]
+  }
+}

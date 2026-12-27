@@ -1,0 +1,21 @@
+{
+  "access": {
+    "run_id": "g4-official-20261215",
+    "frozen_weights_sha256": "aa3f761889f6a7ae5125de1891a60c78ea104bbf712500a38ad81daf284d77c0",
+    "manifest_lock_sha256": "a0a899b9beb4f83841ed80e54ca4f896080bb088d9320f75272331db0c085b0d",
+    "selection_from_test": false,
+    "forty_test_20148_accessed": false,
+    "opened_at_utc": "2026-12-15T06:25:05.911078+00:00"
+  },
+  "results": {
+    "Fold1_DualSup": "e68fc36684c7409ae8a4ba51531b6767c97aee87764622c5ebf98b2da3a3fc6d",
+    "Fold1_CACstar": "a228b1362caf20d7a9bfe80f2343ef441d3749f6c39ecb3869ce6fd597890854",
+    "Fold2_DualSup": "203d161c9981a13b132ffe435d496b2c7ee8881f405a3138697bd1281b2744cf",
+    "Fold2_CACstar": "34e13cedaead9f5bd9899e9a848fbbd15af05a998c1591dab0edc53e0d1e7941",
+    "Fold3_DualSup": "3829edf3c994729c161acf6a44dc6f16cba65766089d10a80b0c82456cbde74e",
+    "Fold3_CACstar": "de9776d6c451d743113f423ff4ba063b4a77d553f0590217bc0226cbc37838eb",
+    "Fold4_DualSup": "2231b97d47f59911158bb0ef175f1efbe08ccec9c1d2aec0f6e28ba7591000b9",
+    "Fold4_CACstar": "376f99825845e39ccd4eb7d62190ed8df078e1702da2f9bde890fbc7d2e54dfb",
+    "Fold5_DualSup": "b313ef84a7c69c40e3dbefb2c652120e0a2eba3620e988cb4f0830bf242dceb6"
+  }
+}

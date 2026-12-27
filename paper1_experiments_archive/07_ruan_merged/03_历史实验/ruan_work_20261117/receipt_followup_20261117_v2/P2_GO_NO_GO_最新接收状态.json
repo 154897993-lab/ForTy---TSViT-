@@ -1,0 +1,44 @@
+{
+  "version": "receipt_followup_20261117_v2",
+  "evidence": {
+    "01_核验报告.md": "f81b780149f8a95223c69583b0336b9037258c7c54fd9c8f8ab2bd7bc3462e60",
+    "04_给阮的接收回执.md": "48f03dee8577b8bc0513fad2bed8d780a4a2ad9ea5e27855dc6440877fa89611"
+  },
+  "accepted_by_gaohui": [
+    "package1756/1756 hashes",
+    "evaluator8groups NA regions provenance",
+    "software tests28/28",
+    "G_Bmul500+500100epochs",
+    "4000 predictions32 regional CM and server replay",
+    "candidate3000+500 data and loader",
+    "candidate500 paired audit"
+  ],
+  "engineering100": "PASS",
+  "evaluator_end_to_end": "PASS",
+  "candidate_data": "PASS_AS_CANDIDATE_ONLY",
+  "candidate_scenes": "PASS_AS_CANDIDATE_ONLY",
+  "final_data_freeze": false,
+  "final_paired_freeze": false,
+  "batch_freeze": "PENDING_CONFOUND_REVIEW",
+  "pre3000_frozen": false,
+  "P2_release": "NO_GO",
+  "official_test": "PHYSICALLY_SEALED_NO_CURRENT_SAMPLE_ACCESS",
+  "superseded_statements": [
+    {
+      "old": "G/B_mul100epoch not executed",
+      "current": "completed and independently accepted by both sides"
+    },
+    {
+      "old": "fixed evaluator not end-to-end accepted",
+      "current": "end-to-end server replay accepted; output files byte-identical per receiver"
+    }
+  ],
+  "sealed_old_zip_unchanged": true,
+  "population_scan": {
+    "stage": "FULL_SCAN_RUNNING",
+    "local_staging": "D:\\codex工作区\\森林\\ruan_work_20261117\\local_freeze_staging_20261117",
+    "G_currently_visible": false,
+    "not_complete": true
+  },
+  "scope_note": "S5/S6/S7 are later full-data/final-test work, not tasks completed by this receipt. Current test mask/sample preparation stays postponed under newest rule."
+}

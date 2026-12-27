@@ -1,0 +1,29 @@
+part,coverage,alpha_op,cloud_seed,S1,S2,S3,F_cloud,S3_geometry
+appendix_grid,0.20,0.25,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.20,0.35,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.20,0.50,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.20,0.60,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.20,0.75,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.20,0.85,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.20,0.90,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.40,0.25,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.40,0.35,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.40,0.50,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+reuse_frozen_anchor,0.40,0.60,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.40,0.75,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.40,0.85,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.40,0.90,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.60,0.25,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.60,0.35,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.60,0.50,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.60,0.60,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.60,0.75,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.60,0.85,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.60,0.90,20261201,evaluate,evaluate,evaluate,"mean(S1,S2,S3)",frozen paired engine
+appendix_grid,0.80,0.25,20261201,evaluate,N/A,evaluate,N/A,frozen S3 geometry isolated from the S2 feasibility check
+appendix_grid,0.80,0.35,20261201,evaluate,N/A,evaluate,N/A,frozen S3 geometry isolated from the S2 feasibility check
+appendix_grid,0.80,0.50,20261201,evaluate,N/A,evaluate,N/A,frozen S3 geometry isolated from the S2 feasibility check
+appendix_grid,0.80,0.60,20261201,evaluate,N/A,evaluate,N/A,frozen S3 geometry isolated from the S2 feasibility check
+appendix_grid,0.80,0.75,20261201,evaluate,N/A,evaluate,N/A,frozen S3 geometry isolated from the S2 feasibility check
+appendix_grid,0.80,0.85,20261201,evaluate,N/A,evaluate,N/A,frozen S3 geometry isolated from the S2 feasibility check
+appendix_grid,0.80,0.90,20261201,evaluate,N/A,evaluate,N/A,frozen S3 geometry isolated from the S2 feasibility check

@@ -1,0 +1,5 @@
+﻿S3,bytes,sha256,etag,put_request,get_request
+s3://paper1-forty-20261125-7a4c/external-forest/us-nlcd2021-s2-v1/fusion_route_v2/results.zip,1085490,084749b3227934f9e72733dad25426aeb3166dbe4d07906c70a6bd56121e3794,"""3028198f489cdf06e0d77c854e0a7ed6""",5NR0RVGDNPKTARBN,5NREMB5P5D3DSESE
+s3://paper1-forty-20261125-7a4c/external-forest/us-nlcd2021-s2-v1/fusion_route_v2/artifact_receipts.csv,2176,8f2fe79a82970a88931c26c7e2ce041c560efe581d968342203b3e23e49b829a,"""79137cca14168bc9cc87585378f0af99""",5NR5D4136VG6548E,5NR04TWRA7F8XCWP
+s3://paper1-forty-20261125-7a4c/external-forest/us-nlcd2021-s2-v1/fusion_route_v2/summary.json,49694,02f873f340c79352a9636257029af92e9f258a6c18dfd8ac1316241dd5b521f2,"""dbbd0a30160b65230ee0911767aeb8ee""",5NRBAX9HKGE8DBCT,KQRN6N1ZF41MD580
+s3://paper1-forty-20261125-7a4c/external-forest/us-nlcd2021-s2-v1/fusion_route_v2/verification.json,1299,eebf46be7dbc10af4e9e070f23186406b61da464006128e7da20efe03bc35729,"""3082faaa6d88a2d5dae24187f35f22ac""",K1846C9QTDZEXA4P,K185PB6CDAKYKSSG

@@ -1,0 +1,1 @@
+3a3260cb475e992a97ab42d6362ed2e0c2c2e6aa192b3330d3f40c143d4139c8  s3://paper1-forty-20261125-7a4c/pastis/cac-finetune-clear-single-20261216/fold5/clear_single.json

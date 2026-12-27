@@ -1,0 +1,45 @@
+{
+  "stage": "clean-only-A",
+  "fold": 4,
+  "group": "A",
+  "seed": 20261113,
+  "train_patches": 1465,
+  "val_patches": 494,
+  "test_accessed": false,
+  "train_manifest_sha256": "4f1fe8bcc85e3a2d0f5819343065a7155b578fb3e8ffa8e0a604ef6f247fc833",
+  "val_manifest_sha256": "0a17452fc1f61ae906b808ecf9cfd3ba71df4915fb8574c24f0d14350122fdba",
+  "normalization_sha256": "6d0d442590737ddc831313b28e4a024ec3e869a5d12f114f97bbf5298c0041c3",
+  "utae_commit": "987874e27a98bb399277f2d55eb010744d26f881",
+  "training_code_sha256": "25d49bc20e8f5b1542d8a5c44581b73fdbfe45f7c1395dcecb14a99ca642ea02",
+  "loss_code_sha256": "6041b2e95004c2e47249b256556156a17792701f0a80607d8b4d691bf5068bf0",
+  "batch_size": 2,
+  "lr": 0.0001,
+  "max_epochs": 100,
+  "patience": 20,
+  "selection_metric": "clean validation crop mIoU only",
+  "cac_cloud_weight": 0.2,
+  "cac_kl_weight": 1.0,
+  "epochs_completed": 100,
+  "selected_epoch": 96,
+  "selected_val": {
+    "epoch": 96,
+    "training_loss": 0.38538583008239574,
+    "updates": 733,
+    "val": {
+      "clean": {
+        "miou": 0.49069964103193736,
+        "macro_f1": 0.6158378030878949,
+        "crop_classes_with_support": 18,
+        "pixels": 4058773
+      },
+      "cloud": {
+        "miou": 0.07830600155213865,
+        "macro_f1": 0.13409848352883127,
+        "crop_classes_with_support": 18,
+        "pixels": 4058773
+      }
+    },
+    "val_selection_miou": 0.49069964103193736
+  },
+  "checkpoint_sha256": "d9eb0535903b6f95ec3c79c5b5b14ea8335f147ddb6254d66786cf4774b3492a"
+}

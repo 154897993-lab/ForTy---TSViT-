@@ -1,0 +1,2 @@
+train {'pairs': 1210, 'valid': 8465137, 'cloud': 6077259, 'forest': 2317642, 'cloud_forest': 1611186, 'empty': 0, 'no_cloud_forest': 0, 'both': 1207, 'extra': 1210, 'previous': 882, 'clean0': 564, 'mixed': 862}
+valid {'pairs': 91, 'valid': 683347, 'cloud': 487903, 'forest': 159158, 'cloud_forest': 107233, 'empty': 0, 'no_cloud_forest': 0, 'both': 91, 'extra': 53, 'previous': 28, 'clean0': 36, 'mixed': 69}

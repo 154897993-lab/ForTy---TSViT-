@@ -1,0 +1,41 @@
+{
+  "family": "AR",
+  "split": "validation",
+  "samples": 19661,
+  "official_test_accessed": false,
+  "scan_points_per_model": 27,
+  "anchor_points_per_model": 3,
+  "models": {
+    "AR13": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+    "AR14": "ab4985d937aa743f9309ef115526c1e0c42298a60a65babbdab1c04eec7a61f2",
+    "AR15": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d"
+  },
+  "anchor_sha256": {
+    "AR13": "6833246b2a282e64ceeb2b153eb668ab03174a9553074aff348baad938ae0de6",
+    "AR14": "998e976a14ca2d4c68fa8fa1b106057a41630adeabb00ef37e876b5a8c74ee54",
+    "AR15": "4e229678c9b692963a9a465cfacaaea14c9d679f0bcd87421a500d5d9d6ba93f"
+  },
+  "scanner_sha256": "62b9b6062da0014efda36d74f18611177126f14a94d4c6e6ba5aeef993af28c0",
+  "grid_sha256": "bfae7f50e8b2cb2fd2856a937e668899e6213b09a74fe9390f1880887d0c52e5",
+  "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "engine_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "raw_reports": {
+    "coverage20_20261201.json.gz": "c1ac381fd7ddbca41cb5aed9ee011de7393ff168a18da71ed0449a0df88a09b5",
+    "coverage20_20261202.json.gz": "e84b2c83656070b51bd8609172a728368b0a392bc0e0e4a9fbd0d3257a5be02e",
+    "coverage20_20261203.json.gz": "777cbb9287f4d68d1c01b426f4f301634b778793b57571472873694c05cfa404",
+    "coverage40_20261201.json.gz": "128acdc56a58dbb5b40c19ab953e79876be353c78b1bdf64dde2937fb8cf2720",
+    "coverage40_20261202.json.gz": "f513ff18dc71b131cb6a839daece9cd529bcb56f320f9256bae6c615bdf122cc",
+    "coverage40_20261203.json.gz": "f2df0a173abce6f6dd5b6340074727a6b08772a660e62ab5cb09b411dc763428",
+    "coverage60_20261201.json.gz": "e273b722bf61efb60aaa50e2e64f68c31f7c47d3139e68126e2b53617c7ba3e5",
+    "coverage60_20261202.json.gz": "d6822c07a4b126dc0969ec8f82fa58777b9156cf0bc364631fbfa86ea1767a73",
+    "coverage60_20261203.json.gz": "9885584140c171e778e33c33732d533260eafd612a17b85ab5895ba4b39b0ebf",
+    "coverage80_20261201.json.gz": "81022b94d69d38bef4e03b9c6956434fcb0b8a6a2acdcc8e97c44a7cb7542232",
+    "coverage80_20261202.json.gz": "c2ad2657f0cfe193e5bc36b6b6a98721a293f902fc5b823e776f331c54094a74",
+    "coverage80_20261203.json.gz": "77bfef77c00ae191a2785416d19f1ffebe6a39ecac6042bb1a178afbff91b62a"
+  },
+  "output_sha256": {
+    "all_points_by_cloud_seed.csv": "9ccdf99cb48d9f48c9d96f1a293922f774ca75114793ee993fda33011cbc1a8b",
+    "curves_by_training_seed.csv": "a07a5ee7168803500f8429f38b347225da3b47213e2b56ba0fac247712823066",
+    "curves_three_seed_summary.csv": "8e7c6b90cce71257a828a87b6356faab51b6ae1395d9cab30024432ac44b79b9"
+  }
+}

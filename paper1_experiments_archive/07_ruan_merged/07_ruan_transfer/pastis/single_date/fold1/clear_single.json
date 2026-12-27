@@ -1,0 +1,77 @@
+{
+  "fold": 1,
+  "val_patches": 482,
+  "val_manifest_sha256": "7a875414ef98d1a0e9b7b547b5c2d1a0c52b921dce2894d97b952a296513d4d4",
+  "initial_sha256": "f98947b218d82a167f529583897ed63af6d03ed330ca35163e0154bb9a8edb4c",
+  "checkpoint_sha256": "b1323dd5ad11489865e86ea5dae562e684db6e836ab552296adcf6e22e09f981",
+  "single": {
+    "before": {
+      "miou": 0.35912111435299127,
+      "macro_f1": 0.4765937058288377,
+      "crop_classes_with_support": 18,
+      "pixels": 3961114
+    },
+    "after": {
+      "miou": 0.3610038749283877,
+      "macro_f1": 0.4770848954464155,
+      "crop_classes_with_support": 18,
+      "pixels": 3961114
+    }
+  },
+  "composite_and_cloud": {
+    "fold": 1,
+    "stage": "one-epoch continuation",
+    "method": "CACstar",
+    "learning_rate": 1e-05,
+    "optimizer": "AdamW with fresh state",
+    "batch_size": 2,
+    "seed": 20261113,
+    "initial_epoch": 87,
+    "initial_sha256": "f98947b218d82a167f529583897ed63af6d03ed330ca35163e0154bb9a8edb4c",
+    "train_patches": 1455,
+    "val_patches": 482,
+    "train_manifest_sha256": "8f295d27a9ebca69b47d6538e69a7342a6c6817add72c152b604e7deaf95d046",
+    "val_manifest_sha256": "7a875414ef98d1a0e9b7b547b5c2d1a0c52b921dce2894d97b952a296513d4d4",
+    "normalization_sha256": "409b7273c5a3c07a9626f93431798befa9a1285cd48535e8b0b79f652e51b185",
+    "utae_commit": "987874e27a98bb399277f2d55eb010744d26f881",
+    "torch_version": "2.13.0+cu126",
+    "test_accessed": false,
+    "training_script_sha256": "6e7fcddd661d5abeba99cae733776bcaadff452d930742bef2b5208d89b4f90d",
+    "updates": 728,
+    "mean_train_loss": 1.5184877848887182,
+    "gradient_clip_norm": 1.0,
+    "before": {
+      "clean": {
+        "miou": 0.4847339900883547,
+        "macro_f1": 0.6073834250678539,
+        "crop_classes_with_support": 18,
+        "pixels": 3961114
+      },
+      "cloud": {
+        "miou": 0.20316662856848858,
+        "macro_f1": 0.3038968559001989,
+        "crop_classes_with_support": 18,
+        "pixels": 3961114
+      }
+    },
+    "after": {
+      "clean": {
+        "miou": 0.48194473924883563,
+        "macro_f1": 0.6031326344092692,
+        "crop_classes_with_support": 18,
+        "pixels": 3961114
+      },
+      "cloud": {
+        "miou": 0.20899220524365691,
+        "macro_f1": 0.31031495738502884,
+        "crop_classes_with_support": 18,
+        "pixels": 3961114
+      }
+    },
+    "miou_delta_pp": {
+      "clean": -0.2789250839519086,
+      "cloud": 0.5825576675168337
+    },
+    "checkpoint_sha256": "b1323dd5ad11489865e86ea5dae562e684db6e836ab552296adcf6e22e09f981"
+  }
+}

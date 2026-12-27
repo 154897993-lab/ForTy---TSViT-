@@ -1,0 +1,9 @@
+﻿setting,S2_pass_rate,S3_pass_rate,S3_fallbacks_retained,max_coverage_error
+main,1.0,0.982,9,5.30950623805343e-05
+strict,1.0,1.0,0,4.882812499995559e-05
+intensity_light,1.0,1.0,0,3.6621093750022204e-05
+intensity_medium,1.0,1.0,0,3.6621093750022204e-05
+intensity_heavy,1.0,1.0,0,3.6621093750022204e-05
+coverage_0.2,1.0,0.96,20,4.88281250000111e-05
+coverage_0.4,1.0,1.0,0,3.6621093750022204e-05
+coverage_0.7,1.0,1.0,0,4.882812499995559e-05

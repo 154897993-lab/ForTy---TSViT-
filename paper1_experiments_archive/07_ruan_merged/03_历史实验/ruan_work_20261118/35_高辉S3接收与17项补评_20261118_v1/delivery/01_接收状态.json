@@ -1,0 +1,16 @@
+{
+  "status": "MATERIAL_AND_LIVE_TRAINING_INTAKE_PASS_EVALUATION_NOT_LAUNCHED",
+  "source_archive_sha256": "f7507b782028f7fccc697ef999bf4a7477601c8adce164da04bc0d9618582b0a",
+  "package_files_verified": 16,
+  "live_training_matrix": 22,
+  "live_best_last_strict_loads": 44,
+  "already_evaluated_model_seed_items": 5,
+  "supplement_items": 17,
+  "supplement_predictions_expected": 153000,
+  "official_test_accessed": false,
+  "training_started_or_modified": false,
+  "supplement_evaluation_started": false,
+  "blocker": "New server SSH port22291 repeatedly timed out after successful intake/preflight; connectivity must return before launch",
+  "new_server": "ssh -p 22291 root@connect.westb.seetacloud.com",
+  "server_batch_plan": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/batch_plan.json"
+}

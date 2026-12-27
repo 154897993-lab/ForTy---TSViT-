@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETED",
+  "model_seed_runs": 17,
+  "preserved_prior_runs": 5,
+  "predictions": 153000,
+  "phases": [
+    {
+      "phase": "main_four_scenes",
+      "models": 17,
+      "predictions": 34000
+    },
+    {
+      "phase": "derived_scenes",
+      "models": 17,
+      "predictions": 119000
+    }
+  ],
+  "seconds": 837.2903911592439,
+  "official_test_accessed": false
+}

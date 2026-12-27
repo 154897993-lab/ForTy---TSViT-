@@ -1,0 +1,10 @@
+{
+  "status": "PENDING_ACTUAL_REPLIES_NOT_A_SIGNED_AGREEMENT",
+  "proposed_D_minus_A_boundary_scene": "S0",
+  "proposed_exact_zero_rule": "中性，不计作三个种子同向的非零收益",
+  "Ruan_reply": null,
+  "Gaohui_reply": null,
+  "actual_reply_times": null,
+  "scope": "若现在达成一致，按真实时间记录；不作为此前训练开跑前约定的证据",
+  "does_not_change_existing_predictions_or_metrics": true
+}

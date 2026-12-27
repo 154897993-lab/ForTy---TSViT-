@@ -1,0 +1,83 @@
+{
+  "status": "INDEPENDENT_P2_SCENE_ASSET_REVIEW_PASS",
+  "stage": "p2_pre3000_atomic10_review_v1_20261118",
+  "implementation_sha256": "3bdc6eeefa2dcf65e9fcdbf2f11a04f49f9e031ea46bd762f9144fc6354ec924",
+  "numpy": "2.3.2",
+  "package_hash_files_verified": 6050,
+  "main_rows": 2000,
+  "derived_rows": 7000,
+  "scene_rows_verified": 9000,
+  "paired_setting_sample_checks": 4000,
+  "fresh_namespace_geometry_fields_exact": 1000,
+  "unique_aligned_placement_sequences_fully_replayed": 2000,
+  "source_manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+  "main_manifest_sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+  "derived_manifest_sha256": "5247b58c4d1f7d4655daa87ff93e50eaf6de98b025c49ec34c2b01f8691994eb",
+  "summary": {
+    "main": {
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 0.982,
+      "S3_fallbacks_retained": 9,
+      "maximum_coverage_error": 5.30950623805343e-05
+    },
+    "strict": {
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks_retained": 0,
+      "maximum_coverage_error": 4.882812499995559e-05
+    },
+    "intensity_light": {
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks_retained": 0,
+      "maximum_coverage_error": 3.6621093750022204e-05
+    },
+    "intensity_medium": {
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks_retained": 0,
+      "maximum_coverage_error": 3.6621093750022204e-05
+    },
+    "intensity_heavy": {
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks_retained": 0,
+      "maximum_coverage_error": 3.6621093750022204e-05
+    },
+    "coverage_0.2": {
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 0.96,
+      "S3_fallbacks_retained": 20,
+      "maximum_coverage_error": 4.88281250000111e-05
+    },
+    "coverage_0.4": {
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks_retained": 0,
+      "maximum_coverage_error": 3.6621093750022204e-05
+    },
+    "coverage_0.7": {
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks_retained": 0,
+      "maximum_coverage_error": 4.882812499995559e-05
+    }
+  },
+  "all_fallback_rows_retained": true,
+  "intensity_curve_geometry_offsets_and_physical_seed_fixed": true,
+  "geometric_region_rows_verified": 9000,
+  "original_images_and_GT_read": false,
+  "model_inference_started": false,
+  "test_accessed": false,
+  "formal_freeze": false,
+  "P2_allowed": false,
+  "seconds": 22.214319214224815
+}

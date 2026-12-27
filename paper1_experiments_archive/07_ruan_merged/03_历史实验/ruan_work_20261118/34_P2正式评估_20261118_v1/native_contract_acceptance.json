@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "contract": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/P2_eval_contract_FROZEN_20261118_v2.json",
+  "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840",
+  "completed_checkpoints_verified": 5,
+  "negative_provenance_checks": [
+    {
+      "case": "wrong_protocol",
+      "rejected": true
+    },
+    {
+      "case": "wrong_data",
+      "rejected": true
+    },
+    {
+      "case": "wrong_scene",
+      "rejected": true
+    },
+    {
+      "case": "wrong_scope",
+      "rejected": true
+    },
+    {
+      "case": "wrong_runtime",
+      "rejected": true
+    },
+    {
+      "case": "wrong_seed",
+      "rejected": true
+    },
+    {
+      "case": "bool_seed",
+      "rejected": true
+    },
+    {
+      "case": "wrong_batch",
+      "rejected": true
+    },
+    {
+      "case": "wrong_variant",
+      "rejected": true
+    },
+    {
+      "case": "wrong_model_source",
+      "rejected": true
+    },
+    {
+      "case": "B_mul_forbidden_extra_seed",
+      "rejected": true
+    }
+  ],
+  "metric_engine_sha256_unchanged": true,
+  "scene_engine_sha256_unchanged": true,
+  "official_test_accessed": false
+}

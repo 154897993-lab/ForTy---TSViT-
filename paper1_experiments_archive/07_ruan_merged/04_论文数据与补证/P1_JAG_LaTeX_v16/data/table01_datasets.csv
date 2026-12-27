@@ -1,0 +1,6 @@
+﻿Dataset,Scope,Task,Evidence,Metric
+ForTy,Global,Forest types,160191 train / 19661 val / 20148 test,3-class macro-F1
+PASTIS,France,Crops,2433 patches / 5 folds / retrained,18-class mIoU
+FLAIR-HUB,France,Forest,520 plots / frozen,Forest F1
+NLCD 2021,CONUS,Forest,1045 plots / frozen,Forest F1
+CloudSEN12,Global,Pilot,147 evaluation ROIs / adapted,Tree IoU

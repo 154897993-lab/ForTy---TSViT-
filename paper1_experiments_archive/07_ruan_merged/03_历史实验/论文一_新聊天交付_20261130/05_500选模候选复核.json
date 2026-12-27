@@ -1,0 +1,17 @@
+{
+  "candidate_count": 500,
+  "sources": {
+    "ruan_work_20261124\\AWS数据准备\\500选模样本ID_预实验来源_待正式复核.txt": "a09829187a22ea37c116dcac70cdeb2bd0817a5cb392991aae46c461bd083ef0",
+    "server_data_17128\\report_snapshot\\00_inputs\\frozen_split_manifest_3500.csv": "2ee133bccbbfd8a27aca7144de8a163d6bf22043e3a8158dab007c02564611c2",
+    "ruan_work_20261118\\39_组长38号审查补证与执行边界_20261118_v1\\01_场景清单与审计原件\\scenes\\eval_manifest.csv": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340"
+  },
+  "candidate_intersections": {
+    "preexperiment_S0": 500,
+    "historical_3500_validation": 500,
+    "historical_3500_train": 0
+  },
+  "official_full_manifest_verified": false,
+  "official_test_accessed": false,
+  "candidate_locator_sha256": "5a27f6c170eb8092047e660e5ef203cf1688343d63b7a6237b17babe64da0279",
+  "validation_shards": 28
+}

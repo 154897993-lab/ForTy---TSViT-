@@ -1,0 +1,45 @@
+{
+  "version": "RUAN_TWO_PROTOCOL_CONTENT_FREEZE_20261118_V1",
+  "status": "EXACT_BYTES_CONFIRMED_BY_RUAN",
+  "content_frozen": true,
+  "confirmed_by": "阮业诚",
+  "confirmation_basis": "本聊天用户指示：冻结一下这两个协议；请你以最快速度帮我完成冻结。绑定截图所示两个完整SHA256。",
+  "recorded_at": "2026-11-18T08:56:43+08:00",
+  "confirmation_type": "user instruction recorded by assistant, not a cryptographic personal signature",
+  "server_directory": "/root/autodl-tmp/paper1_forty_unet/contracts/ruan_countersigned_20261118_v1",
+  "documents": [
+    {
+      "original_path": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/pre3000_protocol_PROVISIONAL_20261118.json",
+      "snapshot_path": "/root/autodl-tmp/paper1_forty_unet/contracts/ruan_countersigned_20261118_v1/pre3000_protocol_PROVISIONAL_20261118.json",
+      "sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+    },
+    {
+      "original_path": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/P2_eval_contract_PROVISIONAL_20261118.json",
+      "snapshot_path": "/root/autodl-tmp/paper1_forty_unet/contracts/ruan_countersigned_20261118_v1/P2_eval_contract_PROVISIONAL_20261118.json",
+      "sha256": "1e48b94ab5ed486e12f411cefee1a784b396f1cbd6a4524ec07ef264217e6118"
+    }
+  ],
+  "ruan_consent": "CONFIRMED_FOR_THE_TWO_REFERENCED_DOCUMENT_BYTE_VERSIONS",
+  "supersedes": "仅取代原文件中阮同意/签署待定的状态，不改写原文、高辉授权来源或历史运行时间。",
+  "parameters_changed": false,
+  "originals_overwritten": false,
+  "dependency_hash_checks_passed": 36,
+  "official_test_allowed": false,
+  "new_training_launched_by_this_action": false,
+  "release_scope": "这两份现有协议的内容确认与版本锁定；不等同于正式评估入口已验收或补签之前运行已获提前批准。",
+  "remaining_technical_issue": "P2文件是临时哈希包装器，并非contracts_v2.read_contract接受的原生正式评价合同；原生版本、split、training_sources、scenes、runtime_configs等需另行接入并验收。不能仅把frozen改true声称正式评估可运行。",
+  "review_reports": {
+    "guard_replay/independent_guard_report.json": {
+      "local_file": "高辉_independent_guard_report.json",
+      "sha256": "554e7a91e63a0b56a578804a09e15312923196d03c8748d40e33ec0dd83df626"
+    },
+    "review_summary.json": {
+      "local_file": "高辉_review_summary.json",
+      "sha256": "9eb09938202edd020f7e713306d92a7977f956ae81d726f630cd076772e43b8e"
+    },
+    "p2_scene_acceptance/independent_p2_scene_report.json": {
+      "local_file": "高辉_independent_p2_scene_report.json",
+      "sha256": "61b88df4ab08e6d54cacf1945e47a09ad0ead97d3c6a1af6baa72b8658a81225"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+﻿Protocol,Method,Clear,Cloudy scene,Clear in cloudy,Cloud pixels,Clear change vs A [95% CI]
+FLAIR-HUB,A,81.93,59.46,80.31,41.96,Reference
+FLAIR-HUB,DualSup,81.54,74.59,80.49,71.46,"-0.39 [-0.75, -0.04]"
+FLAIR-HUB,CAC,81.53,76.09,81.08,73.52,"-0.40 [-0.80, -0.04]"
+CONUS,A,81.55,75.06,—,64.23,Reference
+CONUS,DualSup,81.40,78.24,—,74.86,"-0.15 [-0.31, +0.02]"
+CONUS,CAC,81.53,79.06,—,76.62,"-0.01 [-0.22, +0.20]"
+CONUS + SCL,Masked DualSup,81.40,79.79,—,78.98,"-0.15 [-0.31, +0.02]"
+CONUS + SCL,Routing,81.55,80.33,—,79.79,"+0.00 [+0.00, +0.00]"
+CONUS + SCL,Routing + fusion,81.66,80.33,—,79.79,"+0.11 [-0.11, +0.33]"
+CONUS 560,A,80.62,74.52,—,64.39,Reference
+CONUS 560,DualSup,80.58,77.64,—,74.44,"-0.04 [-0.26, +0.16]"
+CONUS 560,CAC,80.61,78.38,—,76.08,"-0.01 [-0.27, +0.24]"

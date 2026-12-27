@@ -1,0 +1,52 @@
+PASTIS_CACHE 250/1455 verified
+PASTIS_CACHE 500/1455 verified
+PASTIS_CACHE 750/1455 verified
+PASTIS_CACHE 1000/1455 verified
+PASTIS_CACHE 1250/1455 verified
+PASTIS_CACHE 1455/1455 verified
+2026-12-14T05:20:47+00:00 PASTIS_G1_START
+Traceback (most recent call last):
+  File "/home/ubuntu/pastis-g1/train_fold1_smoke.py", line 207, in <module>
+    main()
+  File "/home/ubuntu/pastis-g1/train_fold1_smoke.py", line 203, in main
+    run_group(UTAE, group, data, args)
+  File "/home/ubuntu/pastis-g1/train_fold1_smoke.py", line 142, in run_group
+    model, opt, history = train(architecture, group, data, args, args.steps)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/pastis-g1/train_fold1_smoke.py", line 129, in train
+    loss = losses(model, positions, group, data.batch(step, args), args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/pastis-g1/train_fold1_smoke.py", line 111, in losses
+    ce_clean = F.cross_entropy(logits_clean, labels, ignore_index=0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/pastis-g1/.venv/lib/python3.12/site-packages/torch/nn/functional.py", line 3555, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: nll_loss2d_forward_out_cuda_template does not have a deterministic implementation, but you set 'torch.use_deterministic_algorithms(True)'. You can turn off determinism just for this operation, or you can use the 'warn_only=True' option, if that's acceptable for your application. You can also file an issue at https://github.com/pytorch/pytorch/issues to help us prioritize adding deterministic support for this operation.
+2026-12-14T05:22:28+00:00 PASTIS_FAILED line=16 status=1
+2026-12-14T05:23:09+00:00 PASTIS_G1_START
+G1_PROGRESS DualSup 1/200 loss=6.4413934
+G1_PROGRESS DualSup 20/200 loss=5.8405881
+G1_PROGRESS DualSup 40/200 loss=5.3235998
+G1_PROGRESS DualSup 60/200 loss=5.1134710
+G1_PROGRESS DualSup 80/200 loss=5.1372881
+G1_PROGRESS DualSup 100/200 loss=5.2990499
+G1_PROGRESS DualSup 120/200 loss=5.0115414
+G1_PROGRESS DualSup 140/200 loss=4.9867387
+G1_PROGRESS DualSup 160/200 loss=5.6467190
+G1_PROGRESS DualSup 180/200 loss=5.1215153
+G1_PROGRESS DualSup 200/200 loss=5.2252002
+G1_CHECK_OK DualSup G1 replay=20 seconds=40.36
+G1_PROGRESS CACstar 1/200 loss=4.0716667
+G1_PROGRESS CACstar 20/200 loss=3.5166149
+G1_PROGRESS CACstar 40/200 loss=3.0361366
+G1_PROGRESS CACstar 60/200 loss=2.9836602
+G1_PROGRESS CACstar 80/200 loss=3.0265183
+G1_PROGRESS CACstar 100/200 loss=3.2926741
+G1_PROGRESS CACstar 120/200 loss=2.8272896
+G1_PROGRESS CACstar 140/200 loss=2.7384555
+G1_PROGRESS CACstar 160/200 loss=3.3989358
+G1_PROGRESS CACstar 180/200 loss=2.9004145
+G1_PROGRESS CACstar 200/200 loss=2.9993622
+G1_CHECK_OK CACstar G1 replay=20 seconds=26.1
+2026-12-14T05:24:19+00:00 PASTIS_G1_ALL_DONE

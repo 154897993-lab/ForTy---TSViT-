@@ -1,0 +1,57 @@
+[
+  {
+    "group": "A",
+    "seed": 20261113,
+    "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/A_seed20261113/best.pt",
+    "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/A_seed20261113/best.pt",
+    "sha256": "ec4a70e38343d2ee8d3f6e5d71e2d713e1a8ea40f888b5875215da586eb3372a",
+    "best_epoch": 66,
+    "completed_epochs": 100,
+    "history_sha256": "19b485e5fa37f718006adf32fddf78dc54b907099f56f243de7357bdb43d76e8",
+    "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+  },
+  {
+    "group": "B_ind_D",
+    "seed": 20261113,
+    "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ind+D_seed20261113/best.pt",
+    "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/B_ind_D_seed20261113/best.pt",
+    "sha256": "9646123d122476eb925d89238d2ab49b39196bf99141ec2c677f613e108426db",
+    "best_epoch": 74,
+    "completed_epochs": 100,
+    "history_sha256": "1e991de93236540d3a8a9564dc5019385ef4b004a63c1f6126658ed77b69f1d9",
+    "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+  },
+  {
+    "group": "B_ind",
+    "seed": 20261113,
+    "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ind_seed20261113/best.pt",
+    "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/B_ind_seed20261113/best.pt",
+    "sha256": "d7d45c3258e0b0ea0607ff84b3501efa4847e8a3e29ea7ac33f91bb89977001c",
+    "best_epoch": 89,
+    "completed_epochs": 100,
+    "history_sha256": "3e327425202c4437a05c9ca08029f1ceedf3503d0872e7c587b70f6f944e2a92",
+    "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+  },
+  {
+    "group": "B_ovl",
+    "seed": 20261113,
+    "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ovl_seed20261113/best.pt",
+    "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/B_ovl_seed20261113/best.pt",
+    "sha256": "53f8479ff315fbbc8d56f85a2a6038f0b59f6211799d57e2cdae0a50fb7a7460",
+    "best_epoch": 74,
+    "completed_epochs": 100,
+    "history_sha256": "47cc03c03ff0e296004bd011c53eec960bbd513c030d028d8a613d2ec1f5fac2",
+    "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+  },
+  {
+    "group": "D",
+    "seed": 20261113,
+    "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/D_seed20261113/best.pt",
+    "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/D_seed20261113/best.pt",
+    "sha256": "b981a115b9b08ddaa937bcb653c892ff76a586620787b2709732b5ee92addc25",
+    "best_epoch": 84,
+    "completed_epochs": 100,
+    "history_sha256": "46aeaaddff97c9029b8433ac346750adeacbf388344e5b6de7eda3549f0e4722",
+    "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+  }
+]

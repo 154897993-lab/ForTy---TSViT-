@@ -1,0 +1,3 @@
+﻿region,cloud_cover_lower_pct,shared_roi_count,mean_delta_pp,ci95_low_pp,ci95_high_pp
+cloud,all,141,14.3057,8.5316,20.0202
+clear,0,65,5.1416,1.8567,8.6634

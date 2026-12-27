@@ -1,0 +1,10 @@
+{
+  "base": "55aa0d506c5998301b301d57e55cf22d6e38e6c5",
+  "patch_url": "https://github.com/154897993-lab/ForTy---TSViT-/blob/9172ff9e1966374de3d2a41422946e4ac72a2fce/paper1_experiments_archive/04_v73_step2c/step2c_v73_2c1/scripts/patch_2c1_repo.py",
+  "patch_sha256": "2280017c5c94fc3c7bdc1dfc716ba106441a0f86391fa848b7c5cf78ce9e1466",
+  "is_verified_training_snapshot": false,
+  "file_sha256": {
+    "train_v72.py": "6228de58d8b66059cc2e4b6f37fbd10c59ed4c0b9ec7b5877a921cb756091863",
+    "v72_losses.py": "930327c8465296118ddd2e9b7dfafb2e4c6921f1ef71045eb8beaff1422b24f0"
+  }
+}

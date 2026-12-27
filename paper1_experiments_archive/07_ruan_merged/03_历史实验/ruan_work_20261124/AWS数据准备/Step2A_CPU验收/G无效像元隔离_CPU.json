@@ -1,0 +1,17 @@
+{
+  "commit": "326d1987c7c48458ea300ed985666153916aba9d",
+  "scope": "G production loss and masked metrics, synthetic logits",
+  "all_passed": true,
+  "groups": {
+    "G": {
+      "passed": true,
+      "delta_loss": 0.0,
+      "delta_aux_denom": 0.0,
+      "delta_forest_macro_f1": 0.0,
+      "delta_miou": 0.0,
+      "max_grad_clean_invalid": 0.0,
+      "max_grad_cloud_invalid": 0.0,
+      "teacher_stopgrad_max_err": 0.0
+    }
+  }
+}

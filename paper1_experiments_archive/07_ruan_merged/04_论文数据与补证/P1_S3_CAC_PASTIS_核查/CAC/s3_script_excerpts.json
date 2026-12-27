@@ -1,0 +1,78 @@
+{
+  "forty_v1/spot-gaohui-20261212/bootstrap/scripts/spot_s3_backup_loop.sh": {
+    "sha256": "bf5d788b905bd9540eeb468ac903f0e30e24ae5b17a8ece254708763b59286a6",
+    "lines": [
+      [
+        2,
+        "G=/home/ubuntu/paper1-v72/step3_160k_gaohui"
+      ],
+      [
+        6,
+        "for sub in eval scg logs handoff; do"
+      ],
+      [
+        7,
+        "aws s3 sync \"$G/$sub/\" \"$B/$sub/\" --only-show-errors >> \"$LOG\" 2>&1"
+      ]
+    ]
+  },
+  "forty_v1/spot-gaohui-20261212/bootstrap/scripts/run_pipeline_gaohui.sh": {
+    "sha256": "28b89e40f348cfb9311e0c7312f9eb05249f85d3adec55f0377066e3f72c93fd",
+    "lines": [
+      [
+        19,
+        "W=/home/ubuntu/paper1-v72/step3_160k_gaohui"
+      ],
+      [
+        344,
+        "local args=(\"$PY\" \"$W/repo/train_v72.py\""
+      ],
+      [
+        355,
+        "--clean-bn --cloud-ce-weight 0.2 --kl-weight 1.0 --log-every 200)"
+      ],
+      [
+        357,
+        "run_watched_training \"CACstar${n}_stage1\" \"$s1\" \"CACstar${n}_stage1.log\" \\"
+      ]
+    ]
+  },
+  "forty_v1/spot-gaohui-20261212/bootstrap/spot_bootstrap.sh": {
+    "sha256": "3a2385df78b625dac2f617ec8a32e5a4eae05ba4031ea6c79ae6152386c3f217",
+    "lines": [
+      [
+        5,
+        "G=/home/ubuntu/paper1-v72/step3_160k_gaohui"
+      ],
+      [
+        34,
+        "rsync -a --bwlimit=100000 -e \"$SYNC\" \"$SRC\":/home/ubuntu/paper1-v72/step2c_v73_2c1/repo/ /home/ubuntu/paper1-v72/step2c_v73_2c1/repo/ >> \"$LOG\" 2>&1"
+      ],
+      [
+        35,
+        "rsync -a --bwlimit=100000 -e \"$SYNC\" \"$SRC\":$G/repo/ \"$G\"/repo/ >> \"$LOG\" 2>&1"
+      ]
+    ]
+  },
+  "forty_v1/spot-gaohui-20261212/bootstrap/scripts/run_rcac15_v53.sh": {
+    "sha256": "ed7c143c2eb7848fe7f91d2a248653e9b7077490bcd513540c82b7a1e38dff37",
+    "lines": [
+      [
+        4,
+        "W=/home/ubuntu/paper1-v72/step3_160k_gaohui"
+      ],
+      [
+        15,
+        "PYTHONUNBUFFERED=1 \"$PY\" \"$W/repo/train_v72.py\" \\"
+      ],
+      [
+        16,
+        "--group CAC --seed 20261115 --output \"$W/train/CACstar15_v53_stage1\" \\"
+      ],
+      [
+        26,
+        "--clean-bn --cloud-ce-weight 0.2 --kl-weight 1.0 --log-every 200 \\"
+      ]
+    ]
+  }
+}

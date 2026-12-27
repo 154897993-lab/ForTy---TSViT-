@@ -1,0 +1,38 @@
+{
+  "source_sha256": "2b7908f7862d7f8a157f898b1b318775d15e046811a931ade3694d3f4950289c",
+  "v3_sha256": "2ffec8395b99c20e31a21e9a98b777c37c098cf7d97a9b6cda17b69f39d05d66",
+  "basis": "2026-11-16已归档pilot比较CSV；本次未重跑训练或统一评估",
+  "summary": [
+    {
+      "group": "A",
+      "qualifying_scenes": 0,
+      "consistent_degradation": false
+    },
+    {
+      "group": "D",
+      "qualifying_scenes": 0,
+      "consistent_degradation": false
+    },
+    {
+      "group": "B_ind",
+      "qualifying_scenes": 0,
+      "consistent_degradation": false
+    },
+    {
+      "group": "B_ind+D",
+      "qualifying_scenes": 0,
+      "consistent_degradation": false
+    },
+    {
+      "group": "B_ovl",
+      "qualifying_scenes": 0,
+      "consistent_degradation": false
+    },
+    {
+      "group": "B_ovl+D",
+      "qualifying_scenes": 0,
+      "consistent_degradation": false
+    }
+  ],
+  "conclusion": "原六组均无一致劣化；按v3可将batch32写入拟冻结pre3000协议，但这不代表G已接入或P1全通过。"
+}

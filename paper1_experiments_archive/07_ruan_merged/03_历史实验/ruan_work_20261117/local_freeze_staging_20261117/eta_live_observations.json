@@ -1,0 +1,9 @@
+[
+  {
+    "unix": 1794901398.0956461,
+    "rows_read": 29102,
+    "recent_rows_per_second": 10.084590511985253,
+    "comparison_unix": 1794901216.6306677,
+    "comparison_rows": 27272
+  }
+]

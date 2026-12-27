@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "unique_metric_rows": 1584,
+  "paired_differences_checked": 6336,
+  "paired_summary_rows_checked": 2304,
+  "B_mul_no_extra_seeds": true,
+  "std_implementation": "separate sum-of-squares n-1 calculation",
+  "max_allowed_roundoff": 1e-12
+}

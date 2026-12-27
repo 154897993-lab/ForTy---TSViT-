@@ -1,0 +1,30 @@
+{
+  "status": "cpu_staging_preflight_pass",
+  "samples": {
+    "train": 160191,
+    "validation": 19661
+  },
+  "s3_artifact_checksums": 7,
+  "staging_samples": {
+    "train": {
+      "sample_id": 72105,
+      "archive_key": "forty_v1/v72-staging-20261130/train/00000.tar",
+      "usable_pixels": 13680
+    },
+    "validation": {
+      "sample_id": 96774,
+      "archive_key": "forty_v1/v72-staging-20261130/validation/00000.tar",
+      "usable_pixels": 16308
+    }
+  },
+  "tentative_subsets": {
+    "train": [
+      3000,
+      20000
+    ],
+    "validation": 2000
+  },
+  "official_test_accessed": false,
+  "gpu_used": false,
+  "actual_trainer_loader_tested": false
+}

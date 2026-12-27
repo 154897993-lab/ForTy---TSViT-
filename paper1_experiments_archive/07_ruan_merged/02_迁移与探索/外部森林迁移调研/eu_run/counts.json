@@ -1,0 +1,31 @@
+{
+  "updated": "Fri Dec 18 19:39:01 2026",
+  "finished": false,
+  "screened": 3136,
+  "labels": {
+    "eligible": 1902,
+    "forest_filter": 1197,
+    "invalid_or_missing": 37,
+    "pending": 4070
+  },
+  "primary_checks": 5426,
+  "primary_status": {
+    "not_clear": 1474,
+    "pass": 682,
+    "no_cloud": 191,
+    "missing_date": 3079
+  },
+  "alternate_checks": 1724,
+  "alternate_status": {
+    "no_alt": 1557,
+    "pass": 166,
+    "error": 1
+  },
+  "sites": 743,
+  "pairs": 1785,
+  "images": 2633,
+  "clear": 848,
+  "cloud": 1785,
+  "original_pairs": 1426,
+  "four_seasons": 0
+}

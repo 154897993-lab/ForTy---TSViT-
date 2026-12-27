@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETED",
+  "result": {
+    "status": "PASS",
+    "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418",
+    "runs": [
+      {
+        "group": "A",
+        "seed": 20261113,
+        "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/A_seed20261113",
+        "predictions": 7000
+      },
+      {
+        "group": "B_ind_D",
+        "seed": 20261113,
+        "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/B_ind_D_seed20261113",
+        "predictions": 7000
+      },
+      {
+        "group": "B_ind",
+        "seed": 20261113,
+        "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/B_ind_seed20261113",
+        "predictions": 7000
+      },
+      {
+        "group": "B_ovl",
+        "seed": 20261113,
+        "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/B_ovl_seed20261113",
+        "predictions": 7000
+      },
+      {
+        "group": "D",
+        "seed": 20261113,
+        "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/D_seed20261113",
+        "predictions": 7000
+      }
+    ],
+    "settings": [
+      "coverage_0.2",
+      "coverage_0.4",
+      "coverage_0.7",
+      "intensity_heavy",
+      "intensity_light",
+      "intensity_medium",
+      "strict"
+    ],
+    "scene_rows": 7000,
+    "actual_inferences": 30000,
+    "degradations": 6000,
+    "seconds": 440.7680181246251,
+    "official_test_accessed": false
+  }
+}

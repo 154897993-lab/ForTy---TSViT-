@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\codex工作区\森林\ruan_work_20261117\resume_train_only.py", line 64, in <module>
+    try: main()
+         ~~~~^^
+  File "D:\codex工作区\森林\ruan_work_20261117\resume_train_only.py", line 54, in main
+    if errors: raise RuntimeError('Training shards still incomplete; checkpoints preserved')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Training shards still incomplete; checkpoints preserved
+Traceback (most recent call last):
+  File "D:\codex工作区\森林\ruan_work_20261117\resume_train_only.py", line 64, in <module>
+    try: main()
+         ~~~~^^
+  File "D:\codex工作区\森林\ruan_work_20261117\resume_train_only.py", line 54, in main
+    if errors: raise RuntimeError('Training shards still incomplete; checkpoints preserved')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Training shards still incomplete; checkpoints preserved

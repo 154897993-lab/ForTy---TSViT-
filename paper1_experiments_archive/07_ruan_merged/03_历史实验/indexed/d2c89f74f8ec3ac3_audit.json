@@ -1,0 +1,26 @@
+{
+  "CACstar13": {
+    "block_rows": 14967,
+    "scenes": 9,
+    "blocks_per_scene": 1663,
+    "sha256": "ec018c1d84b88f740d92a82af4bd6686f0ec18ee76c606f4d52fea7bf6f9fd19",
+    "matches_previous_sha256": true,
+    "max_delta_vs_previous_pp": 1.1128459220799414e-06
+  },
+  "CACstar14": {
+    "block_rows": 14967,
+    "scenes": 9,
+    "blocks_per_scene": 1663,
+    "sha256": "c0e4554e604b50f2fa06ecf18c10451f6af9179b61e014c7250a6e6024c36aed",
+    "matches_previous_sha256": true,
+    "max_delta_vs_previous_pp": 6.321594838709643e-07
+  },
+  "CACstar15": {
+    "block_rows": 14967,
+    "scenes": 9,
+    "blocks_per_scene": 1663,
+    "sha256": "877b5ec70bd18f362d81521d6eb5a645e1ad399f58bdd934b197763123c2b72d",
+    "matches_previous_sha256": true,
+    "max_delta_vs_previous_pp": 6.355918742428912e-07
+  }
+}

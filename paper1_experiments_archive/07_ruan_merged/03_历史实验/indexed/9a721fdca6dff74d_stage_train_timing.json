@@ -1,0 +1,13 @@
+{
+  "sha256_calls": 3000,
+  "sha256_bytes": 3533122663,
+  "sha256_worker_seconds": 5.181010886944932,
+  "s3_response_body_bytes": 52066560000,
+  "s3_get_headers_worker_seconds": 128.15054163101559,
+  "s3_read_worker_seconds": 5827.51506557786,
+  "stage_wall_seconds": 380.6522079410006,
+  "succeeded": true,
+  "workers": 16,
+  "repository_entry_point": "stage_v72_subset_s3.py",
+  "timing_note": "Stage wall time includes transfer, tar extraction, SHA256 and writes. Worker seconds sum parallel operations."
+}

@@ -1,0 +1,19 @@
+{
+  "commit": "326d1987c7c48458ea300ed985666153916aba9d",
+  "scope": "CPU synthetic CAC, single batch per epoch",
+  "stopped_at_epoch": 2,
+  "completed_epochs": 4,
+  "compared_equal": {
+    "state_dict": true,
+    "optimizer": true,
+    "scheduler": true,
+    "epoch": true,
+    "global_step": true,
+    "history": true,
+    "selected_epoch": true,
+    "best_weights": true
+  },
+  "changed_lr_rejected": true,
+  "completed_run_resume_rejected": true,
+  "official_test_accessed": false
+}

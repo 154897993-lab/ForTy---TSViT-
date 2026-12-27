@@ -1,0 +1,97 @@
+{
+ "01": [
+  "fig01_protocol",
+  510,
+  401
+ ],
+ "02": [
+  "fig02_datasets",
+  510,
+  392
+ ],
+ "03": [
+  "fig03_method",
+  510,
+  306
+ ],
+ "04": [
+  "fig04_cloud_stress_7series",
+  510,
+  430
+ ],
+ "05": [
+  "fig05_tsvit_pareto",
+  510,
+  235
+ ],
+ "06": [
+  "fig06_real_cloud",
+  510,
+  396
+ ],
+ "07": [
+  "fig07_domains",
+  510,
+  336
+ ],
+ "08": [
+  "fig08_cloudy_predictions",
+  510,
+  727
+ ],
+ "S1": [
+  "figS1_cloudsen",
+  510,
+  185
+ ],
+ "S2": [
+  "figS2_transfer_errors",
+  510,
+  240
+ ],
+ "S3": [
+  "figS3_US_observations",
+  510,
+  586
+ ],
+ "S4": [
+  "figS4_reference_predictions",
+  510,
+  727
+ ],
+ "S5": [
+  "figS5_cloudy_errors",
+  510,
+  727
+ ],
+ "S6": [
+  "figS6_France_matched",
+  510,
+  267
+ ],
+ "S7": [
+  "figS7_France_seasons",
+  510,
+  366
+ ],
+ "S8": [
+  "figS8_US_season_removal",
+  510,
+  258
+ ],
+ "graphical": [
+  "graphical_abstract",
+  560,
+  216
+ ],
+ "S9": [
+  "figS9_paired_effects",
+  510,
+  330
+ ],
+ "S10": [
+  "figS10_repeated_flags",
+  510,
+  193
+ ]
+}

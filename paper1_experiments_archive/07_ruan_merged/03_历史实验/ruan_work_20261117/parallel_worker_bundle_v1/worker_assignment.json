@@ -1,0 +1,22 @@
+{
+  "ranges": {
+    "train": [
+      [
+        768,
+        1023
+      ]
+    ],
+    "validation": [
+      [
+        0,
+        1023
+      ]
+    ]
+  },
+  "official_test_accessed": false,
+  "P2_allowed": false,
+  "priority": "train_then_validation",
+  "server_root": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/population_parallel_20261117_v1",
+  "local_root": "G:\\\u7b2c\u4e00\u7bc7\u8bba\u6587\\19_\u672c\u5730\u6b63\u5f0f\u51bb\u7ed3_20261117\\\u7eed\u63a5\u8fd0\u884c_v2\\run_data",
+  "created_unix": 1794905175.9694738
+}

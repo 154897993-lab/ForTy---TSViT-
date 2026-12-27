@@ -1,0 +1,21 @@
+{
+  "status": "FORMAL_VALIDATION_EVALUATION_COMPLETED_FOR_CURRENT_FINISHED_RUNS",
+  "completed_model_seed_runs": 5,
+  "planned_model_seed_runs": 22,
+  "missing_runs": 17,
+  "validation_samples": 500,
+  "main_predictions": 10000,
+  "derived_predictions": 35000,
+  "main_contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840",
+  "derived_contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418",
+  "metric_region_rows": 360,
+  "confusion_matrices_recomputed": 360,
+  "prediction_file_hashes_verified": 45000,
+  "official_test_accessed": false,
+  "three_seed_gate_decision": "NOT_YET_EVALUABLE",
+  "training_restarted_or_modified": false,
+  "original_weight_hashes_unchanged": true,
+  "predictions_root_server": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1",
+  "contract_root_server": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2",
+  "full_P2_matrix_completed": false
+}

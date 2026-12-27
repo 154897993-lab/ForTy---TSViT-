@@ -1,0 +1,11 @@
+2026-11-29T23:03:29Z
+train_shards=121 validation_shards=125 failed_shards=0
+pastis_downloaded_bytes=12369477632
+18680 bash -c cd /mnt/forty-data/pilot-run-20261127-ICPw5mF5 && nohup flock -n /mnt/forty-data/v72-staging.lock ./venv/bin/python ./v72_stage_forty.py /mnt/forty-data ./v72_source_shards.json --workers 6 > /mnt/forty-data/v72-stage-forty.log 2>&1 < /dev/null &
+18681 flock -n /mnt/forty-data/v72-staging.lock ./venv/bin/python ./v72_stage_forty.py /mnt/forty-data ./v72_source_shards.json --workers 6
+18682 ./venv/bin/python ./v72_stage_forty.py /mnt/forty-data ./v72_source_shards.json --workers 6
+22672 curl -fL --connect-timeout 20 --retry 6 --retry-delay 8 --continue-at - -o PASTIS.zip.part https://zenodo.org/records/5012942/files/PASTIS.zip
+25989 flock /mnt/forty-data/v72-staging.lock ./venv/bin/python ./v72_finalize_forty.py ./v72_source_shards.json
+33224 bash -c date -u +%FT%TZ; awk '/"split": "train"/ {t++} /"split": "validation"/ {v++} /FAILED / {f++} END {printf "train_shards=%d validation_shards=%d failed_shards=%d\n",t,v,f}' /mnt/forty-data/v72-stage-forty.log; if [ -f /mnt/forty-data/pastis-v72/PASTIS.zip.part ]; then stat -c "pastis_downloaded_bytes=%s" /mnt/forty-data/pastis-v72/PASTIS.zip.part; fi; pgrep -af "v72_stage_forty.py|v72_finalize_forty.py|curl.*PASTIS.zip" | head -n 9; df -h /mnt/forty-data
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1    147G   18G  129G  13% /mnt/forty-data

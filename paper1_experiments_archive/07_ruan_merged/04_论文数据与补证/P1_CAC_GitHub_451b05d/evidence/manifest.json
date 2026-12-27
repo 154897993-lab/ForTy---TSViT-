@@ -1,0 +1,89 @@
+{
+  "commit": "451b05de3e59435cff9961a09dc56d61bf24e8dc",
+  "committed": "2026-12-26T18:11:07+08:00",
+  "parent": "9172ff9e1966374de3d2a41422946e4ac72a2fce",
+  "stage1": [
+    {
+      "path": "paper1_experiments_archive/05_step3_160k_gaohui/train/CACstar13_stage1/run_summary.json",
+      "group": "CAC",
+      "seed": 20261113,
+      "git_commit": "55aa0d5",
+      "kl_weight": 1.0,
+      "kl_warmup_epochs": 2.0,
+      "kl_warmup_mode": "epoch",
+      "clean_bn": true,
+      "cloud_ce_weight": 0.2,
+      "last_completed_epoch": 25,
+      "selected_last3_epoch": 25,
+      "best_pt_sha256": "040dd4cd13d9a6f4c371f0b8bfbfcf356c3293bd06252bec23658fc786e94c34",
+      "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+      "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+      "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+      "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+      "rand_cloud_v81": "absent",
+      "raw_step_loss_fields_in_history": false
+    },
+    {
+      "path": "paper1_experiments_archive/05_step3_160k_gaohui/train/CACstar14_stage1/run_summary.json",
+      "group": "CAC",
+      "seed": 20261114,
+      "git_commit": "55aa0d5",
+      "kl_weight": 1.0,
+      "kl_warmup_epochs": 2.0,
+      "kl_warmup_mode": "epoch",
+      "clean_bn": true,
+      "cloud_ce_weight": 0.2,
+      "last_completed_epoch": 25,
+      "selected_last3_epoch": 25,
+      "best_pt_sha256": "23e44988151e5bcc21f5dd79d540f332ef463cc39ced8ef871e0378bd0d8c4ae",
+      "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+      "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+      "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+      "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+      "rand_cloud_v81": "absent",
+      "raw_step_loss_fields_in_history": false
+    },
+    {
+      "path": "paper1_experiments_archive/05_step3_160k_gaohui/train/CACstar15_v53_stage1/run_summary.json",
+      "group": "CAC",
+      "seed": 20261115,
+      "git_commit": "55aa0d5",
+      "kl_weight": 1.0,
+      "kl_warmup_epochs": 2.0,
+      "kl_warmup_mode": "epoch",
+      "clean_bn": true,
+      "cloud_ce_weight": 0.2,
+      "last_completed_epoch": 25,
+      "selected_last3_epoch": 24,
+      "best_pt_sha256": "53b9165c1dda00d5aaabffc5d5507e312274d28b4d14d89664f790b9e1e2605a",
+      "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+      "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+      "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+      "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+      "rand_cloud_v81": false,
+      "raw_step_loss_fields_in_history": false
+    }
+  ],
+  "source_checks": {
+    "train_v72.py": {
+      "sha256": "2f05c194e726eb4effd1f255b8f35718e5c1c561cd727d216a72933014045b99",
+      "git_blob": "95ba8fdecd3249777becd6ba743f503758ee338d",
+      "same_as_local_reconstruction_or_dependency": true
+    },
+    "v72_losses.py": {
+      "sha256": "930327c8465296118ddd2e9b7dfafb2e4c6921f1ef71045eb8beaff1422b24f0",
+      "git_blob": "6ed486983685dc251d4dcef3e783dd37f9770bc2",
+      "same_as_local_reconstruction_or_dependency": true
+    },
+    "forty_adapter.py": {
+      "sha256": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+      "git_blob": "f35cad446868bc5f0ef1713901a7cb93013fb907",
+      "same_as_local_reconstruction_or_dependency": true
+    },
+    "metrics_reference.py": {
+      "sha256": "f3cca6c9b623c463d1b7a0c3bec2bd71926b9edc6a7338173f7b83e84ac0ce87",
+      "git_blob": "17ac3a8f698a16926868d3f93310e30a460b5a31",
+      "same_as_local_reconstruction_or_dependency": true
+    }
+  }
+}

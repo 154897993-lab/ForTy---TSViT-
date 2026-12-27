@@ -1,0 +1,592 @@
+{
+  "reviewer": "Gaohui-side independent Codex reviewer, not the guard generator",
+  "numpy": "2.1.3",
+  "implementation_sha256": "e2f54b0ec9d95f9c2b547101ff6093c48aaac5dfd701d7e2a75a1db726782eee",
+  "generator_code_imported": false,
+  "archived_replay_implementation_imported": false,
+  "quantile_implementation": "sort and select floor/ceil((n-1)*q), not numpy.quantile",
+  "test_accessed": false,
+  "P2_allowed": false,
+  "splits": {
+    "train": {
+      "population": 160191,
+      "subset_size": 3000,
+      "draws": 2000,
+      "metadata_sha256": "2de8b0b68fe0afc27da2e5b99c873e08b3a4f8a8f5a14b6fa09620292a248a33",
+      "archive_sha256": "30a75ffab86b70f233cfe95c0c3a88188c1b17f5bc821fb48eb81863cbfd2114",
+      "numeric_sample_order": "ascending integer sample_id",
+      "seed": 16780333441403811141,
+      "initial_state": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 7761890087338610711848922949041441726,
+          "inc": 313988660119610228612850576631290132611
+        },
+        "has_uint32": 0,
+        "uinteger": 0
+      },
+      "final_state": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 123991908685578080003070299114568210012,
+          "inc": 313988660119610228612850576631290132611
+        },
+        "has_uint32": 1,
+        "uinteger": 3333705458
+      },
+      "all_19_thresholds_exact": true,
+      "final_rng_state_exact": true,
+      "guards": {
+        "samples_min": {
+          "natural": 1970,
+          "planted": 1463,
+          "tree_crops": 1008,
+          "other_vegetation": 2571,
+          "built": 1797,
+          "water": 861,
+          "ice": 48,
+          "bare": 2188
+        },
+        "pixels_min": {
+          "natural": 9277968,
+          "planted": 3520894,
+          "tree_crops": 4403687,
+          "other_vegetation": 12818295,
+          "built": 2810690,
+          "water": 2541062,
+          "ice": 115069,
+          "bare": 3895653
+        },
+        "planted_grids_min": 1057,
+        "planted_max_grid_share": 0.013003901170351105,
+        "planted_sample_share_max": 0.5233333333333333
+      },
+      "candidate_checks": {
+        "original": [
+          {
+            "criterion": "natural_samples_min",
+            "observed": 1999,
+            "threshold": 1970,
+            "passed": true
+          },
+          {
+            "criterion": "natural_pixels_min",
+            "observed": 9184527,
+            "threshold": 9277968,
+            "passed": false
+          },
+          {
+            "criterion": "planted_samples_min",
+            "observed": 1580,
+            "threshold": 1463,
+            "passed": true
+          },
+          {
+            "criterion": "planted_pixels_min",
+            "observed": 4078458,
+            "threshold": 3520894,
+            "passed": true
+          },
+          {
+            "criterion": "tree_crops_samples_min",
+            "observed": 1059,
+            "threshold": 1008,
+            "passed": true
+          },
+          {
+            "criterion": "tree_crops_pixels_min",
+            "observed": 4634610,
+            "threshold": 4403687,
+            "passed": true
+          },
+          {
+            "criterion": "other_vegetation_samples_min",
+            "observed": 2601,
+            "threshold": 2571,
+            "passed": true
+          },
+          {
+            "criterion": "other_vegetation_pixels_min",
+            "observed": 13762420,
+            "threshold": 12818295,
+            "passed": true
+          },
+          {
+            "criterion": "built_samples_min",
+            "observed": 1891,
+            "threshold": 1797,
+            "passed": true
+          },
+          {
+            "criterion": "built_pixels_min",
+            "observed": 3160859,
+            "threshold": 2810690,
+            "passed": true
+          },
+          {
+            "criterion": "water_samples_min",
+            "observed": 925,
+            "threshold": 861,
+            "passed": true
+          },
+          {
+            "criterion": "water_pixels_min",
+            "observed": 2912531,
+            "threshold": 2541062,
+            "passed": true
+          },
+          {
+            "criterion": "ice_samples_min",
+            "observed": 52,
+            "threshold": 48,
+            "passed": true
+          },
+          {
+            "criterion": "ice_pixels_min",
+            "observed": 172917,
+            "threshold": 115069,
+            "passed": true
+          },
+          {
+            "criterion": "bare_samples_min",
+            "observed": 2276,
+            "threshold": 2188,
+            "passed": true
+          },
+          {
+            "criterion": "bare_pixels_min",
+            "observed": 4224660,
+            "threshold": 3895653,
+            "passed": true
+          },
+          {
+            "criterion": "planted_grids_min",
+            "observed": 1124,
+            "threshold": 1057,
+            "passed": true
+          },
+          {
+            "criterion": "planted_max_grid_share",
+            "observed": 0.010126582278481013,
+            "threshold": 0.013003901170351105,
+            "passed": true
+          },
+          {
+            "criterion": "planted_sample_share_max",
+            "observed": 0.5266666666666666,
+            "threshold": 0.5233333333333333,
+            "passed": false
+          }
+        ],
+        "atomic10": [
+          {
+            "criterion": "natural_samples_min",
+            "observed": 2009,
+            "threshold": 1970,
+            "passed": true
+          },
+          {
+            "criterion": "natural_pixels_min",
+            "observed": 9348289,
+            "threshold": 9277968,
+            "passed": true
+          },
+          {
+            "criterion": "planted_samples_min",
+            "observed": 1570,
+            "threshold": 1463,
+            "passed": true
+          },
+          {
+            "criterion": "planted_pixels_min",
+            "observed": 4077418,
+            "threshold": 3520894,
+            "passed": true
+          },
+          {
+            "criterion": "tree_crops_samples_min",
+            "observed": 1049,
+            "threshold": 1008,
+            "passed": true
+          },
+          {
+            "criterion": "tree_crops_pixels_min",
+            "observed": 4604372,
+            "threshold": 4403687,
+            "passed": true
+          },
+          {
+            "criterion": "other_vegetation_samples_min",
+            "observed": 2592,
+            "threshold": 2571,
+            "passed": true
+          },
+          {
+            "criterion": "other_vegetation_pixels_min",
+            "observed": 13667138,
+            "threshold": 12818295,
+            "passed": true
+          },
+          {
+            "criterion": "built_samples_min",
+            "observed": 1881,
+            "threshold": 1797,
+            "passed": true
+          },
+          {
+            "criterion": "built_pixels_min",
+            "observed": 3140641,
+            "threshold": 2810690,
+            "passed": true
+          },
+          {
+            "criterion": "water_samples_min",
+            "observed": 921,
+            "threshold": 861,
+            "passed": true
+          },
+          {
+            "criterion": "water_pixels_min",
+            "observed": 2910533,
+            "threshold": 2541062,
+            "passed": true
+          },
+          {
+            "criterion": "ice_samples_min",
+            "observed": 52,
+            "threshold": 48,
+            "passed": true
+          },
+          {
+            "criterion": "ice_pixels_min",
+            "observed": 172917,
+            "threshold": 115069,
+            "passed": true
+          },
+          {
+            "criterion": "bare_samples_min",
+            "observed": 2266,
+            "threshold": 2188,
+            "passed": true
+          },
+          {
+            "criterion": "bare_pixels_min",
+            "observed": 4219513,
+            "threshold": 3895653,
+            "passed": true
+          },
+          {
+            "criterion": "planted_grids_min",
+            "observed": 1124,
+            "threshold": 1057,
+            "passed": true
+          },
+          {
+            "criterion": "planted_max_grid_share",
+            "observed": 0.0070063694267515925,
+            "threshold": 0.013003901170351105,
+            "passed": true
+          },
+          {
+            "criterion": "planted_sample_share_max",
+            "observed": 0.5233333333333333,
+            "threshold": 0.5233333333333333,
+            "passed": true
+          }
+        ]
+      }
+    },
+    "validation": {
+      "population": 19661,
+      "subset_size": 500,
+      "draws": 2000,
+      "metadata_sha256": "1bca16a5949bc7d0773d5539735d0e0b8346da71e16b60f1f4a3be234852f0aa",
+      "archive_sha256": "6a7a3b6b0961b9473c734971ab98d52495747daad2ae9dc158afd6542e7a2b09",
+      "numeric_sample_order": "ascending integer sample_id",
+      "seed": 249609378886218385,
+      "initial_state": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 116042265178175106710277401666794207035,
+          "inc": 41207504685655751585646972889983728481
+        },
+        "has_uint32": 0,
+        "uinteger": 0
+      },
+      "final_state": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 105284507375961722128111405508464187176,
+          "inc": 41207504685655751585646972889983728481
+        },
+        "has_uint32": 1,
+        "uinteger": 168168566
+      },
+      "all_19_thresholds_exact": true,
+      "final_rng_state_exact": true,
+      "guards": {
+        "samples_min": {
+          "natural": 301,
+          "planted": 236,
+          "tree_crops": 154,
+          "other_vegetation": 416,
+          "built": 290,
+          "water": 142,
+          "ice": 6,
+          "bare": 358
+        },
+        "pixels_min": {
+          "natural": 1339201,
+          "planted": 507341,
+          "tree_crops": 722249,
+          "other_vegetation": 2039627,
+          "built": 406681,
+          "water": 373006,
+          "ice": 7599,
+          "bare": 577074
+        },
+        "planted_grids_min": 150,
+        "planted_max_grid_share": 0.1,
+        "planted_sample_share_max": 0.56
+      },
+      "candidate_checks": {
+        "original": [
+          {
+            "criterion": "natural_samples_min",
+            "observed": 322,
+            "threshold": 301,
+            "passed": true
+          },
+          {
+            "criterion": "natural_pixels_min",
+            "observed": 1509823,
+            "threshold": 1339201,
+            "passed": true
+          },
+          {
+            "criterion": "planted_samples_min",
+            "observed": 246,
+            "threshold": 236,
+            "passed": true
+          },
+          {
+            "criterion": "planted_pixels_min",
+            "observed": 514529,
+            "threshold": 507341,
+            "passed": true
+          },
+          {
+            "criterion": "tree_crops_samples_min",
+            "observed": 192,
+            "threshold": 154,
+            "passed": true
+          },
+          {
+            "criterion": "tree_crops_pixels_min",
+            "observed": 1106916,
+            "threshold": 722249,
+            "passed": true
+          },
+          {
+            "criterion": "other_vegetation_samples_min",
+            "observed": 429,
+            "threshold": 416,
+            "passed": true
+          },
+          {
+            "criterion": "other_vegetation_pixels_min",
+            "observed": 2196105,
+            "threshold": 2039627,
+            "passed": true
+          },
+          {
+            "criterion": "built_samples_min",
+            "observed": 297,
+            "threshold": 290,
+            "passed": true
+          },
+          {
+            "criterion": "built_pixels_min",
+            "observed": 501666,
+            "threshold": 406681,
+            "passed": true
+          },
+          {
+            "criterion": "water_samples_min",
+            "observed": 168,
+            "threshold": 142,
+            "passed": true
+          },
+          {
+            "criterion": "water_pixels_min",
+            "observed": 484561,
+            "threshold": 373006,
+            "passed": true
+          },
+          {
+            "criterion": "ice_samples_min",
+            "observed": 17,
+            "threshold": 6,
+            "passed": true
+          },
+          {
+            "criterion": "ice_pixels_min",
+            "observed": 112443,
+            "threshold": 7599,
+            "passed": true
+          },
+          {
+            "criterion": "bare_samples_min",
+            "observed": 377,
+            "threshold": 358,
+            "passed": true
+          },
+          {
+            "criterion": "bare_pixels_min",
+            "observed": 664163,
+            "threshold": 577074,
+            "passed": true
+          },
+          {
+            "criterion": "planted_grids_min",
+            "observed": 155,
+            "threshold": 150,
+            "passed": true
+          },
+          {
+            "criterion": "planted_max_grid_share",
+            "observed": 0.06097560975609756,
+            "threshold": 0.1,
+            "passed": true
+          },
+          {
+            "criterion": "planted_sample_share_max",
+            "observed": 0.492,
+            "threshold": 0.56,
+            "passed": true
+          }
+        ],
+        "atomic10": [
+          {
+            "criterion": "natural_samples_min",
+            "observed": 322,
+            "threshold": 301,
+            "passed": true
+          },
+          {
+            "criterion": "natural_pixels_min",
+            "observed": 1509823,
+            "threshold": 1339201,
+            "passed": true
+          },
+          {
+            "criterion": "planted_samples_min",
+            "observed": 246,
+            "threshold": 236,
+            "passed": true
+          },
+          {
+            "criterion": "planted_pixels_min",
+            "observed": 514529,
+            "threshold": 507341,
+            "passed": true
+          },
+          {
+            "criterion": "tree_crops_samples_min",
+            "observed": 192,
+            "threshold": 154,
+            "passed": true
+          },
+          {
+            "criterion": "tree_crops_pixels_min",
+            "observed": 1106916,
+            "threshold": 722249,
+            "passed": true
+          },
+          {
+            "criterion": "other_vegetation_samples_min",
+            "observed": 429,
+            "threshold": 416,
+            "passed": true
+          },
+          {
+            "criterion": "other_vegetation_pixels_min",
+            "observed": 2196105,
+            "threshold": 2039627,
+            "passed": true
+          },
+          {
+            "criterion": "built_samples_min",
+            "observed": 297,
+            "threshold": 290,
+            "passed": true
+          },
+          {
+            "criterion": "built_pixels_min",
+            "observed": 501666,
+            "threshold": 406681,
+            "passed": true
+          },
+          {
+            "criterion": "water_samples_min",
+            "observed": 168,
+            "threshold": 142,
+            "passed": true
+          },
+          {
+            "criterion": "water_pixels_min",
+            "observed": 484561,
+            "threshold": 373006,
+            "passed": true
+          },
+          {
+            "criterion": "ice_samples_min",
+            "observed": 17,
+            "threshold": 6,
+            "passed": true
+          },
+          {
+            "criterion": "ice_pixels_min",
+            "observed": 112443,
+            "threshold": 7599,
+            "passed": true
+          },
+          {
+            "criterion": "bare_samples_min",
+            "observed": 377,
+            "threshold": 358,
+            "passed": true
+          },
+          {
+            "criterion": "bare_pixels_min",
+            "observed": 664163,
+            "threshold": 577074,
+            "passed": true
+          },
+          {
+            "criterion": "planted_grids_min",
+            "observed": 155,
+            "threshold": 150,
+            "passed": true
+          },
+          {
+            "criterion": "planted_max_grid_share",
+            "observed": 0.06097560975609756,
+            "threshold": 0.1,
+            "passed": true
+          },
+          {
+            "criterion": "planted_sample_share_max",
+            "observed": 0.492,
+            "threshold": 0.56,
+            "passed": true
+          }
+        ]
+      }
+    }
+  },
+  "all_new_candidate_guards_pass": true,
+  "seconds": 2.5094180032610893,
+  "status": "INDEPENDENT_NUMERICAL_REPLAY_PASS",
+  "acceptance_scope": "numerical and data-only evidence; not a human signature or complete P2 release"
+}

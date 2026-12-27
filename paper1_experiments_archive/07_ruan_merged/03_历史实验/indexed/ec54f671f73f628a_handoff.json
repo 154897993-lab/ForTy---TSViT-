@@ -1,0 +1,96 @@
+{
+  "model_id": "CACstar15",
+  "owner": "高辉 (GPU-A, 184.73.81.241)",
+  "timestamp_utc": "2026-12-13T01:16:44Z",
+  "seed": 20261115,
+  "group": "CAC",
+  "stage1": {
+    "output_dir": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar15_v53_stage1",
+    "epoch_25_pt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar15_v53_stage1/epoch_25.pt",
+    "epoch_25_pt_sha256": "aa73e192fe0a8242180920fb5bbc2020bc5cc5f58ed8f05b0ad64f3a4fb19c49",
+    "best_pt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar15_v53_stage1/best.pt",
+    "best_pt_sha256": "53b9165c1dda00d5aaabffc5d5507e312274d28b4d14d89664f790b9e1e2605a",
+    "selected_epoch": 24,
+    "last3_select_s0_scores": [
+      {
+        "epoch": 23,
+        "s0_forest_macro_f1": 0.6990695432775963
+      },
+      {
+        "epoch": 24,
+        "s0_forest_macro_f1": 0.7011385175389728
+      },
+      {
+        "epoch": 25,
+        "s0_forest_macro_f1": 0.7003532291328671
+      }
+    ],
+    "global_step": 125150,
+    "wall_seconds": 95747.808356761,
+    "peak_vram_allocated_mb": 1863.01,
+    "peak_vram_reserved_mb": 2454.0,
+    "training_completed": true
+  },
+  "stage2": {
+    "output_dir": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar15_v53_ft",
+    "init_ckpt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar15_v53_stage1/best.pt",
+    "init_ckpt_sha256": "53b9165c1dda00d5aaabffc5d5507e312274d28b4d14d89664f790b9e1e2605a",
+    "anchor_ckpt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/A15/best.pt",
+    "anchor_ckpt_sha256": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d",
+    "anchor_epoch": 23,
+    "selected_epoch": 5,
+    "epoch_5_pt": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/CACstar15_v53_ft/epoch_5.pt",
+    "epoch_5_pt_sha256": "cfd4e280d9a08eb750480785df4c4463b6419f1d7b9c2598aa3dc22d9bf360e7",
+    "global_step": 25030,
+    "wall_seconds": 17095.2,
+    "peak_vram_note": "train_anchored_160k.py does not instrument max_memory_allocated; observed nvidia-smi memory.used ~2713 MiB during FT",
+    "recipe": {
+      "epochs": 5,
+      "lr": 5e-05,
+      "lr_min": 1e-05,
+      "alpha": 0.1,
+      "lam": 1.0,
+      "gamma": 0.5,
+      "mu": 0.0
+    }
+  },
+  "evaluation": {
+    "split": "validation",
+    "official_test_accessed": false,
+    "samples": 19661,
+    "S0": 0.7008099595229001,
+    "S1": 0.6959366119480462,
+    "S2": 0.6885983076019037,
+    "S3": 0.6871926800895505,
+    "F_cloud": 0.6905758665465002,
+    "alpha_op": 0.6,
+    "target_coverage": 0.4,
+    "eval_cloud_seeds": [
+      20261201,
+      20261202,
+      20261203
+    ],
+    "scg_mean_f1": 0.6418689633277714,
+    "scg_blocks": 4989,
+    "scg_passed": true
+  },
+  "provenance": {
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+    "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+    "monitor_val_manifest_sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+    "select_val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "sampling": {
+      "coverage": "U(0.20, 0.65)",
+      "alpha_choices": [
+        0.35,
+        0.6,
+        0.85
+      ],
+      "granularity": "per_sample",
+      "rand_cloud_v81": false
+    }
+  },
+  "split": "validation",
+  "official_test_accessed": false
+}

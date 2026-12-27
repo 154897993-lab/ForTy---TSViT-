@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "scope": "existing 500 train + 500 validation only",
+  "checked_samples": 1000,
+  "errors": [],
+  "all_archived_npz_hashes_verified": true,
+  "label_counts_and_validity_match_source_statistics": true,
+  "train_validation_overlap": 0,
+  "duplicate_full_optical_arrays": 0,
+  "planted": [
+    {
+      "split": "train",
+      "class_id": 2,
+      "class_name": "planted",
+      "containing_samples": 275,
+      "valid_label_pixels": 752205,
+      "covered_grids": 250,
+      "max_grid_sample_share": 0.01090909090909091
+    },
+    {
+      "split": "validation",
+      "class_id": 2,
+      "class_name": "planted",
+      "containing_samples": 246,
+      "valid_label_pixels": 514529,
+      "covered_grids": 155,
+      "max_grid_sample_share": 0.06097560975609756
+    }
+  ],
+  "normalization": {
+    "unit": "reflectance",
+    "already_divided_by": 10000,
+    "repeat_division_allowed": false,
+    "training_valid_pixel_band_means": [
+      0.1243288879547345,
+      0.1436889392279437,
+      0.14632913212412604,
+      0.18729170859332064,
+      0.2713831661336158,
+      0.3010484938025646,
+      0.30761255218692174,
+      0.3183909203335524,
+      0.20805433481477792,
+      0.14275091659937028
+    ],
+    "training_valid_pixel_counts": [
+      32754953,
+      32754953,
+      32754953,
+      32754953,
+      32754953,
+      32754953,
+      32754953,
+      32754953,
+      32754953,
+      32754953
+    ]
+  },
+  "official_test_accessed": false,
+  "formal_p2_frozen": false,
+  "population_warning": "This is a pilot subset, not the official full split population; no numerical support thresholds were frozen."
+}

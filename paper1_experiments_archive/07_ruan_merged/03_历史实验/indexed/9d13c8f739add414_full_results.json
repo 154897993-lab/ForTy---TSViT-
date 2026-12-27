@@ -1,0 +1,28 @@
+{
+  "model": "G13-restart",
+  "group": "G",
+  "seed": 20261113,
+  "final_epoch": 25,
+  "final_step": 125150,
+  "selected_epoch": 24,
+  "split": "validation",
+  "samples": 19661,
+  "official_test_accessed": false,
+  "scores": {
+    "S0": 0.6909296908501092,
+    "S1": 0.5604200664111391,
+    "S2": 0.4142708430527158,
+    "S3": 0.49276498291579895,
+    "F_cloud": 0.4891519641265513,
+    "SCG": 0.4306450184635909
+  },
+  "s3_readback_sha256": {
+    "best.pt": "8883df593dca09d7a83a3b2d9c07f8c62d156b6e69936ef55351c7bc8932a21c",
+    "epoch_25.pt": "3a11c259c051b94f9325002b2331d3b6b4c8228b3fbac3e97758b23a7b65ac80",
+    "eval/eval_summary.json": "30a06279542a8e8e37a8027c0c252eb29915889d40dd6df14b7e79d98fbc097a",
+    "scg/scg_interface_check.json": "047f31fb57d7cd5f17f98f951ae50baa3a92dcb319525afc196c5fb367360168",
+    "handoff.json": "a506895cc0648edb3aa668eefdbd26b7aadb79223c3c86d32ce400ae3bf5a958"
+  },
+  "s3_destination": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/G13-restart",
+  "verified_at": "2026-12-13T12:44:11.977421+00:00"
+}

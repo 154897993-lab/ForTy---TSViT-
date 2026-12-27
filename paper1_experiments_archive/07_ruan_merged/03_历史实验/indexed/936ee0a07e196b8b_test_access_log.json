@@ -1,0 +1,11 @@
+{
+  "run_id": "forty-test-20148-20261215",
+  "split": "test",
+  "stage": "download_and_convert",
+  "authorized_in": "current research chat",
+  "started_at_utc": "2026-12-14T18:11:35.779421+00:00",
+  "predecessor_sha256": "d039578d4210f412f5aa936e77d81e775f54ab4df8336d68cb572e4027258117",
+  "expected_samples": 20148,
+  "official_source": "gs://forest_typology/forty_v1/1.0.0",
+  "selection_from_test": false
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "split": "train",
+    "shard": 0,
+    "id": 72105,
+    "raw_observed_min": 213.0,
+    "raw_observed_max": 5637.0,
+    "npz_sha256": "eaae890220a3fd6dc9646a9d93f15d21f48ac40ae5fd20fb990de2bb44560806",
+    "reflectance_equals_single_divide_and_clip": true,
+    "missing_values_zero": true
+  },
+  {
+    "split": "validation",
+    "shard": 0,
+    "id": 96774,
+    "raw_observed_min": 18.0,
+    "raw_observed_max": 3812.0,
+    "npz_sha256": "6af1552f9e8d72ad774dae2a381cfdb4895cdf8d124eb29495aa9fb8b23a1424",
+    "reflectance_equals_single_divide_and_clip": true,
+    "missing_values_zero": true
+  }
+]

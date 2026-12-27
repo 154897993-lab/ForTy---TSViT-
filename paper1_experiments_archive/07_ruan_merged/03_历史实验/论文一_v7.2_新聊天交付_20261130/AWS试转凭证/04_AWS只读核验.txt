@@ -1,0 +1,13 @@
+[
+    "forty_v1/"
+]
+[
+    "forty_v1/pilot-20261125a/"
+]
+{
+    "objects": 356,
+    "bytes": 404284554
+}
+2377a12387302de0b22bc41601d3efc5636ca408557e6247e1db35aaa2d882f7  -
+2377a12387302de0b22bc41601d3efc5636ca408557e6247e1db35aaa2d882f7  /mnt/forty-data/forty-cpu-pilot-f9mz5xjk/pilot_report.json
+0

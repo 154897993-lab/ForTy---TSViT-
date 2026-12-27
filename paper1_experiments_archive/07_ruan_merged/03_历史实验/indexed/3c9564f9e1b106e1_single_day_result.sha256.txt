@@ -1,0 +1,1 @@
+3eb916ad82a6015a6b37a0fcfb4a4d75a0ce4e8a9e896c26b0a0400b33295f55  s3://paper1-forty-20261125-7a4c/pastis/a-clear-single-20261215/fold5/single_day_result.json

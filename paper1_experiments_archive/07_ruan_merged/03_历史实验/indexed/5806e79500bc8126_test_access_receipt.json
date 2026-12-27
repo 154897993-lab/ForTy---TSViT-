@@ -1,0 +1,8 @@
+{
+  "run_id": "g4-official-20261215",
+  "frozen_weights_sha256": "bc4802351fec51e5ca13cb1d7f10fdedbbac872c88154742fae1502ecc578665",
+  "manifest_lock_sha256": "a0a899b9beb4f83841ed80e54ca4f896080bb088d9320f75272331db0c085b0d",
+  "selection_from_test": false,
+  "forty_test_20148_accessed": false,
+  "opened_at_utc": "2026-12-15T07:40:50.526876+00:00"
+}

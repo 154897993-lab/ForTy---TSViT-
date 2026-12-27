@@ -1,0 +1,111 @@
+{
+  "mode": "cpu_verify_batch",
+  "purpose": "synthetic",
+  "git_commit": "unknown",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "norm_stats_sha256": "synthetic-smoke-only",
+  "all_passed": true,
+  "train_batch_health": {
+    "split": "train",
+    "batch_size": 2,
+    "passed": true,
+    "reflectance_O1_in_01": true,
+    "zscore_all_finite": true,
+    "clean_z_at_O0_max_abs": 0.0,
+    "cloud_z_at_O0_max_abs": 0.0,
+    "valid_mask_V_exact": true,
+    "forest_B8_gt_B4_ratio": 1.0,
+    "valid_pixel_fraction": 0.9921875
+  },
+  "val_batch_health": {
+    "split": "validation",
+    "batch_size": 2,
+    "passed": true,
+    "reflectance_O1_in_01": true,
+    "zscore_all_finite": true,
+    "clean_z_at_O0_max_abs": 0.0,
+    "cloud_z_at_O0_max_abs": 0.0,
+    "valid_mask_V_exact": true,
+    "forest_B8_gt_B4_ratio": 1.0,
+    "valid_pixel_fraction": 0.9921875
+  },
+  "dualsup_cac_cloud_parity_max_err": 0.0,
+  "dualsup_cac_mask_parity_max_err": 0.0,
+  "cac_sequential_forward_loss": 4.477832317352295,
+  "cac_grads_finite": true,
+  "invalid_pixel_V0_isolation_test": {
+    "all_passed": true,
+    "groups": {
+      "A": {
+        "passed": true,
+        "delta_loss": 0.0,
+        "delta_aux_denom": 0.0,
+        "delta_forest_macro_f1": 0.0,
+        "delta_miou": 0.0,
+        "max_grad_clean_invalid": 0.0,
+        "max_grad_cloud_invalid": 0.0,
+        "teacher_stopgrad_max_err": 0.0
+      },
+      "DualSup": {
+        "passed": true,
+        "delta_loss": 0.0,
+        "delta_aux_denom": 0.0,
+        "delta_forest_macro_f1": 0.0,
+        "delta_miou": 0.0,
+        "max_grad_clean_invalid": 0.0,
+        "max_grad_cloud_invalid": 0.0,
+        "teacher_stopgrad_max_err": 0.0
+      },
+      "CAC": {
+        "passed": true,
+        "delta_loss": 0.0,
+        "delta_aux_denom": 0.0,
+        "delta_forest_macro_f1": 0.0,
+        "delta_miou": 0.0,
+        "max_grad_clean_invalid": 0.0,
+        "max_grad_cloud_invalid": 0.0,
+        "teacher_stopgrad_max_err": 0.0
+      },
+      "M-CAC": {
+        "passed": true,
+        "delta_loss": 0.0,
+        "delta_aux_denom": 0.0,
+        "delta_forest_macro_f1": 0.0,
+        "delta_miou": 0.0,
+        "max_grad_clean_invalid": 0.0,
+        "max_grad_cloud_invalid": 0.0,
+        "teacher_stopgrad_max_err": 0.0
+      },
+      "P-CAC": {
+        "passed": true,
+        "delta_loss": 0.0,
+        "delta_aux_denom": 0.0,
+        "delta_forest_macro_f1": 0.0,
+        "delta_miou": 0.0,
+        "max_grad_clean_invalid": 0.0,
+        "max_grad_cloud_invalid": 0.0,
+        "teacher_stopgrad_max_err": 0.0
+      },
+      "VF-CAC": {
+        "passed": true,
+        "delta_loss": 0.0,
+        "delta_aux_denom": 0.0,
+        "delta_forest_macro_f1": 0.0,
+        "delta_miou": 0.0,
+        "max_grad_clean_invalid": 0.0,
+        "max_grad_cloud_invalid": 0.0,
+        "teacher_stopgrad_max_err": 0.0
+      },
+      "Mask-CE": {
+        "passed": true,
+        "delta_loss": 0.0,
+        "delta_aux_denom": 0.0,
+        "delta_forest_macro_f1": 0.0,
+        "delta_miou": 0.0,
+        "max_grad_clean_invalid": 0.0,
+        "max_grad_cloud_invalid": 0.0,
+        "teacher_stopgrad_max_err": 0.0
+      }
+    }
+  }
+}

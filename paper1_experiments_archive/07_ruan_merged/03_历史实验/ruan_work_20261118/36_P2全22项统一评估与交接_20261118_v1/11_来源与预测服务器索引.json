@@ -1,0 +1,741 @@
+{
+  "incoming_zip_sha256": "f7507b782028f7fccc697ef999bf4a7477601c8adce164da04bc0d9618582b0a",
+  "batch_plan": {
+    "status": "READY_AFTER_LIVE_PREFLIGHT",
+    "main_contract": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/P2_eval_contract_FROZEN_20261118_v2.json",
+    "main_contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840",
+    "derived_contract": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/P2_derived_contract_FROZEN_20261118_v1.json",
+    "derived_contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418",
+    "ready": [
+      {
+        "group": "B_ovl_D",
+        "seed": 20261113,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ovl_D_seed20261113/best.pt",
+        "sha256": "703478930ce17daf3fd87c64858b542a3c29b19c70c98bb96d8aa94cf94bf1e0",
+        "best_epoch": 82,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ovl+D_seed20261113/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ovl+D_seed20261113/history.json",
+        "history_sha256": "978e7c659307f670fa33ec0b0deeaf8b94527b18b1e18c04b11fa650d14f2be2"
+      },
+      {
+        "group": "G",
+        "seed": 20261113,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/G_seed20261113/best.pt",
+        "sha256": "2e63085b6839cfd79fe00ad5d8347c61f6a93832a15e938fcd6936119fe0dea3",
+        "best_epoch": 93,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/G_seed20261113/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/G_seed20261113/history.json",
+        "history_sha256": "742a68340330af39211c07b33ef293a2f0e1c2d8707fe6b02799f0869e8fd75f"
+      },
+      {
+        "group": "A",
+        "seed": 20261114,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/A_seed20261114/best.pt",
+        "sha256": "fddea422219df82b8fee760f9aea4e492329a928bfcbd133b9071458e804d0bb",
+        "best_epoch": 87,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/A_seed20261114/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/A_seed20261114/history.json",
+        "history_sha256": "8c0b9379f9b7805ce2a2095537f46ce4cf674bbd5cd321ed963333658d0a51f2"
+      },
+      {
+        "group": "D",
+        "seed": 20261114,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/D_seed20261114/best.pt",
+        "sha256": "2fdabb040ea4b87387cd680e2eb8e4270bd9ae9763f466ec5a6daf361037996d",
+        "best_epoch": 65,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/D_seed20261114/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/D_seed20261114/history.json",
+        "history_sha256": "2713afcecd4a3044a95a5b24a6e152a3e39778212e26ce543396c3c21d772ed4"
+      },
+      {
+        "group": "B_ind",
+        "seed": 20261114,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ind_seed20261114/best.pt",
+        "sha256": "b2ed5d13c6c053fb9ad98374525778917f0815a8a0fa5701c6f44aa5f6eb6cf8",
+        "best_epoch": 68,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/B_ind_seed20261114/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/B_ind_seed20261114/history.json",
+        "history_sha256": "c256293a5a2a49e3aeb332c5819c559d030660f071dcb9ea873e3917985c4906"
+      },
+      {
+        "group": "B_ind_D",
+        "seed": 20261114,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ind_D_seed20261114/best.pt",
+        "sha256": "fba952410e9fbaf58b0f7b73f99172385962715805e738ac56c5a136cb7dfeea",
+        "best_epoch": 82,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/B_ind+D_seed20261114/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/B_ind+D_seed20261114/history.json",
+        "history_sha256": "05b42b28e8fb4ea6abb7dd6fdfbc17a94e123054625821b988087ae7b4032198"
+      },
+      {
+        "group": "B_ovl",
+        "seed": 20261114,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ovl_seed20261114/best.pt",
+        "sha256": "1f1584fdaeaac0d5ed1fd6e02d397a720b74c30a5419275add7d873d21129a01",
+        "best_epoch": 70,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/B_ovl_seed20261114/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/B_ovl_seed20261114/history.json",
+        "history_sha256": "70d773bb4631c5904dbdad9862e4f5b5808ea6a692030a85184e2ff0f01c9c68"
+      },
+      {
+        "group": "B_ovl_D",
+        "seed": 20261114,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ovl_D_seed20261114/best.pt",
+        "sha256": "d23fea197883cba2c3d48a9714d04f878af53ef74ba5f775725f017027935672",
+        "best_epoch": 81,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/B_ovl+D_seed20261114/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/B_ovl+D_seed20261114/history.json",
+        "history_sha256": "c99ec26d12004b419d5f85b8cd4fe9b7407b11203fd7637d87568527fcb1e965"
+      },
+      {
+        "group": "G",
+        "seed": 20261114,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/G_seed20261114/best.pt",
+        "sha256": "51be667636105e8ab9cc67f469a709129ccf4057c6228eec02be446f1ac3af72",
+        "best_epoch": 84,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/G_seed20261114/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261114_atomic10_20261118_v1/G_seed20261114/history.json",
+        "history_sha256": "6438fa75abe0a6aab362399b31f2033cde507c00603051bf3ea79a3d7345c3d5"
+      },
+      {
+        "group": "A",
+        "seed": 20261115,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/A_seed20261115/best.pt",
+        "sha256": "f5dc99eeddb915cd9a694c76ae5efd02057bfe1a81c75f3518ec5070790e8cea",
+        "best_epoch": 69,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/A_seed20261115/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/A_seed20261115/history.json",
+        "history_sha256": "c04283e1d4200dd225ab413ce1d99ff4683cc01f18043b5f432c73aad5287b4a"
+      },
+      {
+        "group": "D",
+        "seed": 20261115,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/D_seed20261115/best.pt",
+        "sha256": "bb54f9413d2c0391614e8ef05f904cac2fa611c6a5cfa891a4a4c06e62a82900",
+        "best_epoch": 75,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/D_seed20261115/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/D_seed20261115/history.json",
+        "history_sha256": "2e84b7a0b84da76b0aa3a91204e23c9271c687d44ad5557e1b8312ef2b1ba949"
+      },
+      {
+        "group": "B_ind",
+        "seed": 20261115,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ind_seed20261115/best.pt",
+        "sha256": "ad3b70f2da952c10ce70f0c28676e9103d792a6258b7393e809048d912fce312",
+        "best_epoch": 90,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ind_seed20261115/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ind_seed20261115/history.json",
+        "history_sha256": "b52d59ecede22671f2b4585654e4d164e7a514d8a683d9b5a8e23251297b4582"
+      },
+      {
+        "group": "B_ind_D",
+        "seed": 20261115,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ind_D_seed20261115/best.pt",
+        "sha256": "abfe078c4a5f2e94bf5f1c66a44684d2e6ad44ae300e6f116e42519f2cda38b2",
+        "best_epoch": 81,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ind+D_seed20261115/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ind+D_seed20261115/history.json",
+        "history_sha256": "4f3ead98011d85aa1db9dc6c3a55202262ede53892a03b724d7811d22aaee402"
+      },
+      {
+        "group": "B_ovl",
+        "seed": 20261115,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ovl_seed20261115/best.pt",
+        "sha256": "bb57c2fa2882bd6d088ce080eeb96faf706afd107501d5232cf278238e9905e3",
+        "best_epoch": 79,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ovl_seed20261115/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ovl_seed20261115/history.json",
+        "history_sha256": "2bd00c232fbc12ccada382fa689b2fedfc4d63b6a308019fea46285bdf9c1944"
+      },
+      {
+        "group": "B_ovl_D",
+        "seed": 20261115,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_ovl_D_seed20261115/best.pt",
+        "sha256": "b538307ac1df7951026d26b2573dc12ec3e31b1909c93ba4e3c5778fd8a434d5",
+        "best_epoch": 80,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ovl+D_seed20261115/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ovl+D_seed20261115/history.json",
+        "history_sha256": "0ae690820c03ffa5c9866be652bfe482598c78340a6392dbad2b328e0f8d84e9"
+      },
+      {
+        "group": "G",
+        "seed": 20261115,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/G_seed20261115/best.pt",
+        "sha256": "696dc3f24a524a531773e019e995f7f1665dc49351bb726779f5e87fc321d869",
+        "best_epoch": 83,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/G_seed20261115/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/G_seed20261115/history.json",
+        "history_sha256": "9f0e3106a4b3a8f971f1a2e07461d14aba8bda0856a890429d3883eeae2063a0"
+      },
+      {
+        "group": "B_mul",
+        "seed": 20261113,
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/s3_supplement17_20261118_v1/checkpoint_snapshots/B_mul_seed20261113/best.pt",
+        "sha256": "5abd70485486fcfc75324995ff72ce4218bc33c21afa9a1eb29965f5efc7db08",
+        "best_epoch": 81,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_mul_atomic10_20261118_v1/B_mul_seed20261113/best.pt",
+        "history": "/root/autodl-tmp/paper1_forty_unet/results/P2_mul_atomic10_20261118_v1/B_mul_seed20261113/history.json",
+        "history_sha256": "5234e0b1bf8ee348f99f508af810ddb2d3021b25f2a3c0b76c9b4d257bac3b04"
+      }
+    ],
+    "preserved_existing": [
+      {
+        "group": "A",
+        "seed": 20261113,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/A_seed20261113/best.pt",
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/A_seed20261113/best.pt",
+        "sha256": "ec4a70e38343d2ee8d3f6e5d71e2d713e1a8ea40f888b5875215da586eb3372a",
+        "best_epoch": 66,
+        "completed_epochs": 100,
+        "history_sha256": "19b485e5fa37f718006adf32fddf78dc54b907099f56f243de7357bdb43d76e8",
+        "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+      },
+      {
+        "group": "B_ind_D",
+        "seed": 20261113,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ind+D_seed20261113/best.pt",
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/B_ind_D_seed20261113/best.pt",
+        "sha256": "9646123d122476eb925d89238d2ab49b39196bf99141ec2c677f613e108426db",
+        "best_epoch": 74,
+        "completed_epochs": 100,
+        "history_sha256": "1e991de93236540d3a8a9564dc5019385ef4b004a63c1f6126658ed77b69f1d9",
+        "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+      },
+      {
+        "group": "B_ind",
+        "seed": 20261113,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ind_seed20261113/best.pt",
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/B_ind_seed20261113/best.pt",
+        "sha256": "d7d45c3258e0b0ea0607ff84b3501efa4847e8a3e29ea7ac33f91bb89977001c",
+        "best_epoch": 89,
+        "completed_epochs": 100,
+        "history_sha256": "3e327425202c4437a05c9ca08029f1ceedf3503d0872e7c587b70f6f944e2a92",
+        "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+      },
+      {
+        "group": "B_ovl",
+        "seed": 20261113,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/B_ovl_seed20261113/best.pt",
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/B_ovl_seed20261113/best.pt",
+        "sha256": "53f8479ff315fbbc8d56f85a2a6038f0b59f6211799d57e2cdae0a50fb7a7460",
+        "best_epoch": 74,
+        "completed_epochs": 100,
+        "history_sha256": "47cc03c03ff0e296004bd011c53eec960bbd513c030d028d8a613d2ec1f5fac2",
+        "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+      },
+      {
+        "group": "D",
+        "seed": 20261113,
+        "source": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_atomic10_20261118_v1/D_seed20261113/best.pt",
+        "snapshot": "/root/autodl-tmp/paper1_forty_unet/contracts/P2_formal_eval_20261118_v2/checkpoint_snapshots/D_seed20261113/best.pt",
+        "sha256": "b981a115b9b08ddaa937bcb653c892ff76a586620787b2709732b5ee92addc25",
+        "best_epoch": 84,
+        "completed_epochs": 100,
+        "history_sha256": "46aeaaddff97c9029b8433ac346750adeacbf388344e5b6de7eda3549f0e4722",
+        "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+      }
+    ],
+    "old_results_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1",
+    "new_results_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1",
+    "required_matrix": [
+      [
+        "A",
+        20261113
+      ],
+      [
+        "D",
+        20261113
+      ],
+      [
+        "B_ind",
+        20261113
+      ],
+      [
+        "B_ind_D",
+        20261113
+      ],
+      [
+        "B_ovl",
+        20261113
+      ],
+      [
+        "B_ovl_D",
+        20261113
+      ],
+      [
+        "G",
+        20261113
+      ],
+      [
+        "A",
+        20261114
+      ],
+      [
+        "D",
+        20261114
+      ],
+      [
+        "B_ind",
+        20261114
+      ],
+      [
+        "B_ind_D",
+        20261114
+      ],
+      [
+        "B_ovl",
+        20261114
+      ],
+      [
+        "B_ovl_D",
+        20261114
+      ],
+      [
+        "G",
+        20261114
+      ],
+      [
+        "A",
+        20261115
+      ],
+      [
+        "D",
+        20261115
+      ],
+      [
+        "B_ind",
+        20261115
+      ],
+      [
+        "B_ind_D",
+        20261115
+      ],
+      [
+        "B_ovl",
+        20261115
+      ],
+      [
+        "B_ovl_D",
+        20261115
+      ],
+      [
+        "G",
+        20261115
+      ],
+      [
+        "B_mul",
+        20261113
+      ]
+    ],
+    "test_allowed": false
+  },
+  "execution_profile": {
+    "driver_sha256": "4dd6f303a7b487b9cf465bf28ac00972a93f2ce73a1f5910cafd740138b855e3",
+    "main_contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840",
+    "derived_contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418",
+    "inference_batch": 1,
+    "threads": 1,
+    "scope": "17 supplementary model-seed items; validation only",
+    "metrics_model_engine_scene_sources_changed": false,
+    "reuse": "share identical degraded input and region masks; exact-input deduplication only; verify 32 prior predictions first",
+    "official_test_allowed": false
+  },
+  "run_outputs": [
+    {
+      "group": "A",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/main_four_scenes/A_seed20261113",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ind_D",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/main_four_scenes/B_ind_D_seed20261113",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ind",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/main_four_scenes/B_ind_seed20261113",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ovl",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/main_four_scenes/B_ovl_seed20261113",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "D",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/main_four_scenes/D_seed20261113",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "A",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/A_seed20261113",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ind_D",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/B_ind_D_seed20261113",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ind",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/B_ind_seed20261113",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ovl",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/B_ovl_seed20261113",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "D",
+      "seed": 20261113,
+      "batch": "existing5",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_20261118_v1/derived_scenes/D_seed20261113",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ovl_D",
+      "seed": 20261113,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ovl_D_seed20261113",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "G",
+      "seed": 20261113,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/G_seed20261113",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "A",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/A_seed20261114",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "D",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/D_seed20261114",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ind",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ind_seed20261114",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ind_D",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ind_D_seed20261114",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ovl",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ovl_seed20261114",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ovl_D",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ovl_D_seed20261114",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "G",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/G_seed20261114",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "A",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/A_seed20261115",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "D",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/D_seed20261115",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ind",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ind_seed20261115",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ind_D",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ind_D_seed20261115",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ovl",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ovl_seed20261115",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ovl_D",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_ovl_D_seed20261115",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "G",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/G_seed20261115",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_mul",
+      "seed": 20261113,
+      "batch": "supplement17",
+      "phase": "main_four_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/main_four_scenes/B_mul_seed20261113",
+      "predictions": 2000,
+      "contract_sha256": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840"
+    },
+    {
+      "group": "B_ovl_D",
+      "seed": 20261113,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ovl_D_seed20261113",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "G",
+      "seed": 20261113,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/G_seed20261113",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "A",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/A_seed20261114",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "D",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/D_seed20261114",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ind",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ind_seed20261114",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ind_D",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ind_D_seed20261114",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ovl",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ovl_seed20261114",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ovl_D",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ovl_D_seed20261114",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "G",
+      "seed": 20261114,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/G_seed20261114",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "A",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/A_seed20261115",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "D",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/D_seed20261115",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ind",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ind_seed20261115",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ind_D",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ind_D_seed20261115",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ovl",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ovl_seed20261115",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_ovl_D",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_ovl_D_seed20261115",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "G",
+      "seed": 20261115,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/G_seed20261115",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    },
+    {
+      "group": "B_mul",
+      "seed": 20261113,
+      "batch": "supplement17",
+      "phase": "derived_scenes",
+      "directory": "/root/autodl-tmp/paper1_forty_unet/results/P2_formal_validation_supplement17_20261118_v1/derived_scenes/B_mul_seed20261113",
+      "predictions": 7000,
+      "contract_sha256": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "fold": 3,
+  "val_patches": 487,
+  "val_manifest_sha256": "ff3c73d339a7a1125ef119ad36603041b9573a67958730d0c9699835d84c86c4",
+  "initial_sha256": "34ff4441370fcc6e4bc1eb976e809c63165cfacefe707b3f61009c6acd37e55a",
+  "checkpoint_sha256": "93773cb04ff87b706dc8008624307564e887bc71d1833add5af0bb290a2d0897",
+  "single": {
+    "before": {
+      "miou": 0.3494382219366225,
+      "macro_f1": 0.47474432440875236,
+      "crop_classes_with_support": 18,
+      "pixels": 4029740
+    },
+    "after": {
+      "miou": 0.36107675187870214,
+      "macro_f1": 0.4867782514891021,
+      "crop_classes_with_support": 18,
+      "pixels": 4029740
+    }
+  },
+  "composite_and_cloud": {
+    "fold": 3,
+    "stage": "one-epoch continuation",
+    "method": "CACstar",
+    "learning_rate": 1e-05,
+    "optimizer": "AdamW with fresh state",
+    "batch_size": 2,
+    "seed": 20261113,
+    "initial_epoch": 97,
+    "initial_sha256": "34ff4441370fcc6e4bc1eb976e809c63165cfacefe707b3f61009c6acd37e55a",
+    "train_patches": 1452,
+    "val_patches": 487,
+    "train_manifest_sha256": "c5b4bfee5e950c4690af0b0ad6104e394eedf221ff10e0fed218e71e0052d7ff",
+    "val_manifest_sha256": "ff3c73d339a7a1125ef119ad36603041b9573a67958730d0c9699835d84c86c4",
+    "normalization_sha256": "41773754aad8587cf78dfa313b40b4c100f94dc126d2580c4d9a68fb6444884e",
+    "utae_commit": "987874e27a98bb399277f2d55eb010744d26f881",
+    "torch_version": "2.13.0+cu126",
+    "test_accessed": false,
+    "training_script_sha256": "e4fbeaa2ac6c0ade72aff7bdcc44e6bd0ffcf5b937638cc289b075d34222d347",
+    "updates": 726,
+    "mean_train_loss": 1.5090502966451909,
+    "gradient_clip_norm": 1.0,
+    "before": {
+      "clean": {
+        "miou": 0.4850401418086714,
+        "macro_f1": 0.6141035803725547,
+        "crop_classes_with_support": 18,
+        "pixels": 4029740
+      },
+      "cloud": {
+        "miou": 0.2216839185915519,
+        "macro_f1": 0.32427937700979037,
+        "crop_classes_with_support": 18,
+        "pixels": 4029740
+      }
+    },
+    "after": {
+      "clean": {
+        "miou": 0.4864304636597331,
+        "macro_f1": 0.6133100612187784,
+        "crop_classes_with_support": 18,
+        "pixels": 4029740
+      },
+      "cloud": {
+        "miou": 0.21339282752552674,
+        "macro_f1": 0.3146924625769662,
+        "crop_classes_with_support": 18,
+        "pixels": 4029740
+      }
+    },
+    "miou_delta_pp": {
+      "clean": 0.13903218510616933,
+      "cloud": -0.8291091066025158
+    },
+    "checkpoint_sha256": "93773cb04ff87b706dc8008624307564e887bc71d1833add5af0bb290a2d0897"
+  }
+}

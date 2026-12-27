@@ -1,0 +1,64 @@
+{
+  "task": "EXTRA_20261219_CACstar_S1S3_blocks",
+  "generated_utc": "2026-12-20T14:49:50Z",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "pastis_test_accessed": false,
+  "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "samples": 19661,
+  "eval_batch_size": 8,
+  "elapsed_seconds": 1246.596702337265,
+  "models": {
+    "CACstar13": {
+      "checkpoint_sha256": "178b0f9de2708bd98949b9c8153018b4b2278cdcdbdb969220e4c8adeb0d2e85",
+      "headline": {
+        "S1": 0.6987364463063656,
+        "S2": 0.6894155370657106,
+        "S3": 0.6898270446552592,
+        "F_cloud": 0.6926596760091117
+      },
+      "block_rows": 14967,
+      "bins_forest_macro_f1": {
+        "M <= 0.1": 0.6994508932965434,
+        "0.1 < M <= 0.5": 0.6959111108326735,
+        "0.5 < M <= 0.9": 0.6918147373628453,
+        "M > 0.9": 0.6847200530467396
+      }
+    },
+    "CACstar14": {
+      "checkpoint_sha256": "a9d51b2538601b5b73b4153eebf1d9a39ec491d5f783d1dab3d7e5db4fda4678",
+      "headline": {
+        "S1": 0.6948269241044939,
+        "S2": 0.689642659897637,
+        "S3": 0.689609931268008,
+        "F_cloud": 0.6913598384233796
+      },
+      "block_rows": 14967,
+      "bins_forest_macro_f1": {
+        "M <= 0.1": 0.6963954660511428,
+        "0.1 < M <= 0.5": 0.693602223401776,
+        "0.5 < M <= 0.9": 0.6907626921449014,
+        "M > 0.9": 0.6855136780506531
+      }
+    },
+    "CACstar15": {
+      "checkpoint_sha256": "cfd4e280d9a08eb750480785df4c4463b6419f1d7b9c2598aa3dc22d9bf360e7",
+      "headline": {
+        "S1": 0.6959390176126644,
+        "S2": 0.6885999234978705,
+        "S3": 0.6871929671379252,
+        "F_cloud": 0.6905773027494867
+      },
+      "block_rows": 14967,
+      "bins_forest_macro_f1": {
+        "M <= 0.1": 0.6973338448580421,
+        "0.1 < M <= 0.5": 0.6940443801495352,
+        "0.5 < M <= 0.9": 0.6897571396851379,
+        "M > 0.9": 0.6825249273684513
+      }
+    }
+  }
+}

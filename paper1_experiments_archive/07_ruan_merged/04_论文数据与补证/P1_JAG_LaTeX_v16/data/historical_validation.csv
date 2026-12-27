@@ -1,0 +1,7 @@
+method,budget,n,S0_mean,S0_sd,Fcloud_mean,Fcloud_sd,SCG_mean,SCG_sd,source
+A,160k,3,70.101,0.066,45.741,3.376,39.777,4.677,v3.1 aggregate
+CAC,160k,3,70.166,0.322,69.153,0.105,64.826,0.559,v3.1 aggregate
+A,20k,3,63.331,0.855,39.602,4.436,31.079,7.583,v3.1 aggregate historical 2B
+G,20k,3,61.069,0.450,45.400,1.033,42.639,1.200,v3.1 aggregate historical 2B
+DualSup,20k,3,61.577,0.242,59.781,0.154,56.369,1.303,v3.1 aggregate historical 2B
+CloudAug,20k,1,60.093,,59.101,,56.226,,EXTRA 20261219

@@ -1,0 +1,29 @@
+{
+  "s2_max_iou": 0.35,
+  "s3_min_iou": 0.75,
+  "min_iou_at_80pct": 0.6,
+  "proof": "For two masks each covering p of a tile, intersection >= 2p-1 and union <= 1.",
+  "s3_entry_checks_s2_before_emitting_s3": true,
+  "synthetic_check": [
+    {
+      "coverage": 0.4,
+      "successes": 3,
+      "failures": []
+    },
+    {
+      "coverage": 0.6,
+      "successes": 3,
+      "failures": []
+    },
+    {
+      "coverage": 0.8,
+      "successes": 0,
+      "failures": [
+        "Failed to sample S2 mask with IoU < 0.35",
+        "Failed to sample S2 mask with IoU < 0.35",
+        "Failed to sample S2 mask with IoU < 0.35"
+      ]
+    }
+  ],
+  "official_test_accessed": false
+}

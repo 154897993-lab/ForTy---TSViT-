@@ -1,0 +1,23 @@
+{
+  "status": "metadata_audited_only",
+  "patches": 2433,
+  "fold_counts": {
+    "1": 487,
+    "2": 494,
+    "3": 474,
+    "4": 482,
+    "5": 496
+  },
+  "cloud_fields": [],
+  "properties": [
+    "Fold",
+    "ID_PATCH",
+    "N_Parcel",
+    "Parcel_Cover",
+    "TILE",
+    "dates-S2",
+    "id"
+  ],
+  "model_selection_metric": "mIoU",
+  "pastis_test_evaluated": false
+}

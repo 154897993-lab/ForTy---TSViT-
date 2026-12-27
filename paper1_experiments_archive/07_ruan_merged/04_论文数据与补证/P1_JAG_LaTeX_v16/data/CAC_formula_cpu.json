@@ -1,0 +1,165 @@
+{
+  "commit": "451b05de3e59435cff9961a09dc56d61bf24e8dc",
+  "device": "CPU",
+  "torch": "2.9.1+cpu",
+  "type": "synthetic tensors only",
+  "quick_loss_call_line": 449,
+  "quick_loss_call_passed": true,
+  "train_call_line": 765,
+  "missing_keywords": [],
+  "passed": 15,
+  "checks": [
+    {
+      "random_tensor_seed": 20261113,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 1,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261113,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 2,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261113,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 25,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261113,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 0.0,
+      "epoch": 2,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261113,
+      "group": "DualSup",
+      "cloud_ce": 1.0,
+      "kl_weight": 1.0,
+      "epoch": 1,
+      "loss_error": 4.76837158203125e-07,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261114,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 1,
+      "loss_error": 2.384185791015625e-07,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261114,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 2,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261114,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 25,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261114,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 0.0,
+      "epoch": 2,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261114,
+      "group": "DualSup",
+      "cloud_ce": 1.0,
+      "kl_weight": 1.0,
+      "epoch": 1,
+      "loss_error": 4.76837158203125e-07,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261115,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 1,
+      "loss_error": 2.384185791015625e-07,
+      "gradient_error": 1.862645149230957e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261115,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 2,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261115,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 1.0,
+      "epoch": 25,
+      "loss_error": 0.0,
+      "gradient_error": 2.7939677238464355e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261115,
+      "group": "CAC",
+      "cloud_ce": 0.2,
+      "kl_weight": 0.0,
+      "epoch": 2,
+      "loss_error": 2.384185791015625e-07,
+      "gradient_error": 1.862645149230957e-09,
+      "invalid_gradient": 0.0
+    },
+    {
+      "random_tensor_seed": 20261115,
+      "group": "DualSup",
+      "cloud_ce": 1.0,
+      "kl_weight": 1.0,
+      "epoch": 1,
+      "loss_error": 4.76837158203125e-07,
+      "gradient_error": 1.862645149230957e-09,
+      "invalid_gradient": 0.0
+    }
+  ],
+  "max_loss_error": 4.76837158203125e-07,
+  "max_gradient_error": 2.7939677238464355e-09
+}

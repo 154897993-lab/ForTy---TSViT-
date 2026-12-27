@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "archive": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1.zip",
+  "readme": "D:\\codex工作区\\森林\\ruan_work_20261118\\36_P2全22项统一评估与交接_20261118_v1\\00_给阮与高辉_全22项交付说明.md",
+  "G_archive": null,
+  "sha256": "90f1de3b68b2b747aff5323443a53f8b2aef8a3e7f58fabc2886c68f2ef72940",
+  "bytes": 11169814,
+  "evaluation": {
+    "status": "ALL_22_P2_VALIDATION_EVALUATIONS_COMPLETED_AND_MERGED",
+    "models": 22,
+    "core_three_seed_groups": 7,
+    "B_mul_seeds": [
+      20261113
+    ],
+    "validation_samples": 500,
+    "main_predictions": 44000,
+    "derived_predictions": 154000,
+    "prediction_file_hashes_verified": 198000,
+    "metrics_rows": 1584,
+    "confusion_matrices_recomputed": 1584,
+    "preserved_old5": true,
+    "new17": true,
+    "official_test_accessed": false,
+    "full_experiment_started": false,
+    "note": "仅P2小样本正式轮（预实验），非全量论文主表",
+    "seconds": 16.45509427320212
+  },
+  "gates": {
+    "main_B_effectiveness_and_seed_stability": true,
+    "main_B_clean_cost": false,
+    "specific_cloud_extra_benefit_vs_G": true,
+    "D_standalone_numeric_under_Ruan_S0_scope": false,
+    "D_increment_independent": false,
+    "D_increment_overlap": false,
+    "overlap_eligibility_numeric": false,
+    "overlap_S3_mean_gain_pp": 1.7225790707979545,
+    "overlap_gain_band": "1_to_3pp_keep_two_no_advantage_claim",
+    "core_full_experiment_prerequisites_pass": false,
+    "D_scope_note": "Latest Gaohui handoff still marks D-A scene/zero rule pending. Numeric table uses Ruan previously confirmed S0 and exact-zero neutral; confirm same wording before final joint claim. Does not block reporting all scenes.",
+    "official_test_allowed": false,
+    "full_training_started": false,
+    "final_full_group_list_authority": "组长；本包仅按原门槛出数，不自动开全量或test"
+  }
+}

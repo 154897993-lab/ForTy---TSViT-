@@ -1,0 +1,290 @@
+{
+  "bucket": "paper1-forty-20261125-7a4c",
+  "prefix": "pastis/fold1-supplement-20261215/A/",
+  "files": {
+    "receipt.json": {
+      "size": 1510,
+      "sha256": "6ac4242f1dcf372fb2a671f30449624bc9f5b3d9296f2daefefd5f255a04ad5c",
+      "etag": "ddfe7c1ce3cc3cd53b4545a499844d83",
+      "last_modified": "2026-12-15 09:22:05+00:00"
+    },
+    "history.json": {
+      "size": 46701,
+      "sha256": "4c88d93d6d416edd25739475437c15ce80e54b09cb2d3a9c95e8eadc3f9306c4",
+      "etag": "406d655528e74b8fd32810a0ecd0f727",
+      "last_modified": "2026-12-15 09:22:03+00:00",
+      "epochs": 95,
+      "max_clean_mIoU_epoch": 75
+    },
+    "best.pt": {
+      "size": 13225565,
+      "sha256": "c7983707c1395d8f937a293af0d27b9f3cd13e954925bb9218ac4cfdbb318b8b",
+      "etag": "2212239dd14daf58d9793b828a558e81-2",
+      "last_modified": "2026-12-15 09:04:29+00:00",
+      "optimizer_excerpt": [
+        [
+          "BINUNICODE",
+          "param_groups"
+        ],
+        [
+          "EMPTY_LIST",
+          null
+        ],
+        [
+          "EMPTY_DICT",
+          null
+        ],
+        [
+          "MARK",
+          null
+        ],
+        [
+          "LONG_BINGET",
+          340
+        ],
+        [
+          "BINFLOAT",
+          0.0001
+        ],
+        [
+          "BINUNICODE",
+          "betas"
+        ],
+        [
+          "BINFLOAT",
+          0.9
+        ],
+        [
+          "BINFLOAT",
+          0.999
+        ],
+        [
+          "TUPLE2",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "eps"
+        ],
+        [
+          "BINFLOAT",
+          1e-08
+        ],
+        [
+          "BINUNICODE",
+          "weight_decay"
+        ],
+        [
+          "BINFLOAT",
+          0.01
+        ],
+        [
+          "BINUNICODE",
+          "amsgrad"
+        ],
+        [
+          "NEWFALSE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "maximize"
+        ],
+        [
+          "NEWFALSE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "foreach"
+        ],
+        [
+          "NONE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "capturable"
+        ],
+        [
+          "NEWFALSE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "differentiable"
+        ],
+        [
+          "NEWFALSE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "fused"
+        ],
+        [
+          "NONE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "decoupled_weight_decay"
+        ],
+        [
+          "NEWTRUE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "params"
+        ],
+        [
+          "EMPTY_LIST",
+          null
+        ],
+        [
+          "MARK",
+          null
+        ]
+      ],
+      "training_code_sha_matches": true,
+      "loss_code_sha_matches": true,
+      "optimizer_class_literal": false
+    },
+    "last.pt": {
+      "size": 13228317,
+      "sha256": "7a610abb3e9e56214f0ce744d48789c08452637c519e9850c96384e0eeb1987f",
+      "etag": "33000fa962acfadaab8488a564787796-2",
+      "last_modified": "2026-12-15 09:22:01+00:00",
+      "optimizer_excerpt": [
+        [
+          "BINUNICODE",
+          "param_groups"
+        ],
+        [
+          "EMPTY_LIST",
+          null
+        ],
+        [
+          "EMPTY_DICT",
+          null
+        ],
+        [
+          "MARK",
+          null
+        ],
+        [
+          "LONG_BINGET",
+          420
+        ],
+        [
+          "BINFLOAT",
+          0.0001
+        ],
+        [
+          "BINUNICODE",
+          "betas"
+        ],
+        [
+          "BINFLOAT",
+          0.9
+        ],
+        [
+          "BINFLOAT",
+          0.999
+        ],
+        [
+          "TUPLE2",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "eps"
+        ],
+        [
+          "BINFLOAT",
+          1e-08
+        ],
+        [
+          "BINUNICODE",
+          "weight_decay"
+        ],
+        [
+          "BINFLOAT",
+          0.01
+        ],
+        [
+          "BINUNICODE",
+          "amsgrad"
+        ],
+        [
+          "NEWFALSE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "maximize"
+        ],
+        [
+          "NEWFALSE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "foreach"
+        ],
+        [
+          "NONE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "capturable"
+        ],
+        [
+          "NEWFALSE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "differentiable"
+        ],
+        [
+          "NEWFALSE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "fused"
+        ],
+        [
+          "NONE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "decoupled_weight_decay"
+        ],
+        [
+          "NEWTRUE",
+          null
+        ],
+        [
+          "BINUNICODE",
+          "params"
+        ],
+        [
+          "EMPTY_LIST",
+          null
+        ],
+        [
+          "MARK",
+          null
+        ]
+      ],
+      "training_code_sha_matches": true,
+      "loss_code_sha_matches": true,
+      "optimizer_class_literal": false
+    }
+  }
+}

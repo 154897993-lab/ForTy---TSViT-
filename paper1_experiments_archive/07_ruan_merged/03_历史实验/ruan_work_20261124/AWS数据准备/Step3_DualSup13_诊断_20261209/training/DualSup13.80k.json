@@ -1,0 +1,18 @@
+{
+  "protocol": "step3_160k_fastcheck_v1",
+  "split": "validation",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "val_manifest": "/home/ubuntu/paper1-v72/step3_160k_ruan/inputs/val_2000.csv",
+  "samples": 2000,
+  "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_ruan/fastcheck/DualSup13.80k.pt",
+  "checkpoint_sha256": "e294820adf3b8ed18cb4a6c93c05c04af30ee31648c963ad29ed8b41277d9f45",
+  "group": "DualSup",
+  "seed": 20261113,
+  "epoch": 16,
+  "global_step": 80096,
+  "S0": 70.921,
+  "F_cloud": 70.287,
+  "S0_planted": 57.691,
+  "elapsed_seconds": 147.1
+}

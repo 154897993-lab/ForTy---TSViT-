@@ -1,0 +1,111 @@
+{
+  "split": "validation",
+  "official_test_accessed": false,
+  "objects": {
+    "summary/A/receipt.json": {
+      "sha256": "02f8f4ed00c117295133260e9c242988736d50857a5486c83365255810c45939",
+      "bytes": 2629,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/summary/A/receipt.json"
+    },
+    "A/coverage20_20261201.json.gz": {
+      "sha256": "963bccd21e0c5bbf278b40883cf9e9caf90286f9f5dd14f68af8efa80ed2b9e8",
+      "bytes": 859170,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage20_20261201.json.gz"
+    },
+    "A/coverage20_20261202.json.gz": {
+      "sha256": "0d5a172cb3bd1e8a410df3f5506621211371ad7ea343a197bd873541c2dfd3be",
+      "bytes": 858222,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage20_20261202.json.gz"
+    },
+    "A/coverage20_20261203.json.gz": {
+      "sha256": "592a5e2c57a1ad6b324777f0279b96db5543bf80f722f1f567dcef058e4e0c64",
+      "bytes": 858283,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage20_20261203.json.gz"
+    },
+    "A/coverage40_20261201.json.gz": {
+      "sha256": "43790aaaecbf34dfa511f835513e015582ddee2f3b9a888cce6182300d4a4d3c",
+      "bytes": 5140131,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage40_20261201.json.gz"
+    },
+    "A/coverage40_20261202.json.gz": {
+      "sha256": "2cda00ea9dd26d8e9c3e9a045f00525d4fa67d0ca483784497987feab03e7b13",
+      "bytes": 5134007,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage40_20261202.json.gz"
+    },
+    "A/coverage40_20261203.json.gz": {
+      "sha256": "503adb7960d5e60c85ec5fb99dc687559fd1aacb582b8191e6796c43cb3aa3be",
+      "bytes": 5135255,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage40_20261203.json.gz"
+    },
+    "A/coverage60_20261201.json.gz": {
+      "sha256": "8bf1539359901e1f5a947414d0e8d97819b5f5e810425cb2d78507d5502f8466",
+      "bytes": 841375,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage60_20261201.json.gz"
+    },
+    "A/coverage60_20261202.json.gz": {
+      "sha256": "4ae8820d74cbbcf150289231b84c3f586689d846b026bf6201222d5935641cc9",
+      "bytes": 840484,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage60_20261202.json.gz"
+    },
+    "A/coverage60_20261203.json.gz": {
+      "sha256": "8534978feee20cef3ce9e53cb20ebd28428dbceaa83c315c6d00fc80475d84e4",
+      "bytes": 840077,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage60_20261203.json.gz"
+    },
+    "A/coverage80_20261201.json.gz": {
+      "sha256": "6a63601432f82a3e6a91502a544202d06178882b528b463e89b4d8ffeaa159d6",
+      "bytes": 554080,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage80_20261201.json.gz"
+    },
+    "A/coverage80_20261202.json.gz": {
+      "sha256": "35f3f1a06e1622752ac696268a35848de87a9df5f9ea19eba916f7b7668cbe1d",
+      "bytes": 553206,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage80_20261202.json.gz"
+    },
+    "A/coverage80_20261203.json.gz": {
+      "sha256": "d9c99b91a4676c0e18a56697fa5ba56bf6d6ec44e951917a4950b5a42113184e",
+      "bytes": 553777,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/coverage80_20261203.json.gz"
+    },
+    "summary/A/all_points_by_cloud_seed.csv": {
+      "sha256": "eda4e31ebef4157b778d661d25be17c513cf044d2b5e17ba6074d93b8be13749",
+      "bytes": 9203,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/summary/A/all_points_by_cloud_seed.csv"
+    },
+    "summary/A/curves_by_training_seed.csv": {
+      "sha256": "8f5bba06488276724d3b9a60dbb7ef70e26db542606c96e07f3cb0ed9a764947",
+      "bytes": 2711,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/summary/A/curves_by_training_seed.csv"
+    },
+    "summary/A/curves_three_seed_summary.csv": {
+      "sha256": "f1e0794ceeb51ffb5194a475f308f766b976524cb4fee72e15bea652801c3e62",
+      "bytes": 1761,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/summary/A/curves_three_seed_summary.csv"
+    },
+    "source/eval/A13/eval_summary.json": {
+      "sha256": "db4ee552e8746c7f5d14d7c2ce90f26f04cc4c8ee79af538700c59a6a4f6a7b4",
+      "bytes": 60402,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/source/eval/A13/eval_summary.json"
+    },
+    "source/eval/A14/eval_summary.json": {
+      "sha256": "f3dee1c8f1aee6c8c2a6e9db7575090e28db78ed32d8d990b21dfc320ba1f61d",
+      "bytes": 60495,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/source/eval/A14/eval_summary.json"
+    },
+    "source/eval/A15/eval_summary.json": {
+      "sha256": "63679db4b712c7abf687ce14e160bc8324b7664aaec721ff48bc9dfb6803180f",
+      "bytes": 60406,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/source/eval/A15/eval_summary.json"
+    },
+    "A/partition-0.done": {
+      "sha256": "3e4515ae25b6969423563fdc8d9bfdcbf1fa3af971b0bee42a96ebf85b892867",
+      "bytes": 41,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/partition-0.done"
+    },
+    "A/partition-1.done": {
+      "sha256": "2013ad25716727e8ff749dbe3027cc31f3a762f113fd3d91e12b73dbaa0dc1e4",
+      "bytes": 41,
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/baseline-curves-20261214/A/partition-1.done"
+    }
+  }
+}

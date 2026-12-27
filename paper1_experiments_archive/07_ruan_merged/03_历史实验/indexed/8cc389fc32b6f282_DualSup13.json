@@ -1,0 +1,8 @@
+{
+  "group": "DualSup",
+  "seed": 20261113,
+  "final_epoch": 25,
+  "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_ruan/train/DualSup13/best.pt",
+  "sha256": "5c8159d9254fba1bff175da18dfde6e4ff02bdb0b32724216040783e67cc50d2",
+  "selected_epoch": 25
+}

@@ -1,0 +1,10 @@
+{
+  "model": "DualSup15",
+  "sha256": "6718816da097b0ef3218b9824154cef691c078d5359e261c5151ebd9f7e5041b",
+  "final_epoch": 25,
+  "selected_epoch": 24,
+  "checkpoint": "/home/ubuntu/paper1-forty-v54-eval/train/DualSup15/best.pt",
+  "checkpoint_s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/DualSup15/best.pt",
+  "split": "validation",
+  "official_test_accessed": false
+}

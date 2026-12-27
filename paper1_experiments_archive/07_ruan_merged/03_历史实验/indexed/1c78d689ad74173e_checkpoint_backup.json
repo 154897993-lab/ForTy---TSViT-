@@ -1,0 +1,7 @@
+{
+  "instance": "on-demand A10G",
+  "path": "/home/ubuntu/paper1-v72/step3_160k_ruan_backup/train/G13/last.pt",
+  "sha256": "786486cd9dad8a929bcbb1af5e626d33f726b4a23fe96b4eca43312dbf91f597",
+  "bytes": 23723839,
+  "checkpoint_matches_fastcheck": true
+}

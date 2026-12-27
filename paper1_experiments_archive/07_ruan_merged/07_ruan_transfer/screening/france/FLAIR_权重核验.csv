@@ -1,0 +1,16 @@
+method,seed,chosen_epoch,before,after
+A,13,45,OK,OK
+A,14,45,OK,OK
+A,15,95,OK,OK
+ACloudAug,13,75,OK,OK
+ACloudAug,14,80,OK,OK
+ACloudAug,15,95,OK,OK
+CACNoKL,13,35,OK,OK
+CACNoKL,14,45,OK,OK
+CACNoKL,15,95,OK,OK
+CACstar,13,75,OK,OK
+CACstar,14,45,OK,OK
+CACstar,15,100,OK,OK
+DualSup,13,40,OK,OK
+DualSup,14,80,OK,OK
+DualSup,15,70,OK,OK

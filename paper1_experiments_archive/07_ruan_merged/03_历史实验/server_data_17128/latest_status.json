@@ -1,0 +1,85 @@
+{
+  "candidate_files_present": {
+    "train": 3000,
+    "validation": 500
+  },
+  "verified_download_receipts": 2500,
+  "progress.json": {
+    "stage": "complete",
+    "completed": 3500,
+    "failed": 0,
+    "elapsed_seconds": 1233.4
+  },
+  "completion.json": {
+    "status": "CANDIDATE_3000_TRAIN_500_VALIDATION_PREPARED_AND_AUDITED",
+    "formal_p2_frozen": false,
+    "actual_counts": {
+      "train": 3000,
+      "validation": 500
+    },
+    "unique_ids": 3500,
+    "train_validation_id_overlap": 0,
+    "all_reference_label_counts_and_optical_masks_verified": true,
+    "full_optical_duplicate_count": 0,
+    "forest_zero_support": {
+      "train": [],
+      "validation": []
+    },
+    "planted": [
+      {
+        "split": "train",
+        "class_id": 2,
+        "class_name": "planted",
+        "containing_samples": 1580,
+        "valid_label_pixels": 4078458,
+        "covered_grids": 1124,
+        "max_single_grid_sample_share": 0.010126582278481013,
+        "containing_sample_share": 0.5266666666666666
+      },
+      {
+        "split": "validation",
+        "class_id": 2,
+        "class_name": "planted",
+        "containing_samples": 246,
+        "valid_label_pixels": 514529,
+        "covered_grids": 155,
+        "max_single_grid_sample_share": 0.06097560975609756,
+        "containing_sample_share": 0.492
+      }
+    ],
+    "reference_population_scope": "historical candidate 3500 only; official split full-pool distribution is NOT available here",
+    "remaining_before_formal_p2": [
+      "official split population distribution and numerical support/protection thresholds",
+      "apply prescribed within-split replacement if needed and re-audit",
+      "new paired evaluation manifests and IoU audits",
+      "G/B_mul acceptance and shared protocol freeze"
+    ],
+    "official_test_accessed": false,
+    "training_started": false,
+    "source_manifest_sha256": "2ee133bccbbfd8a27aca7144de8a163d6bf22043e3a8158dab007c02564611c2"
+  },
+  "initial_inventory.json": {
+    "expected": 3500,
+    "available": 2004,
+    "missing": 1496,
+    "by_split": {
+      "train": {
+        "expected": 3000,
+        "missing": 1496
+      },
+      "validation": {
+        "expected": 500,
+        "missing": 0
+      }
+    },
+    "official_test_accessed": false
+  },
+  "pid": 4461,
+  "process_alive": false,
+  "log_tail": [
+    "{\"stage\": \"audit\", \"completed\": 3300, \"expected\": 3500}",
+    "{\"stage\": \"audit\", \"completed\": 3400, \"expected\": 3500}",
+    "{\"stage\": \"audit\", \"completed\": 3500, \"expected\": 3500}",
+    "{\"status\": \"CANDIDATE_3000_TRAIN_500_VALIDATION_PREPARED_AND_AUDITED\", \"formal_p2_frozen\": false, \"actual_counts\": {\"train\": 3000, \"validation\": 500}, \"unique_ids\": 3500, \"train_validation_id_overlap\": 0, \"all_reference_label_counts_and_optical_masks_verified\": true, \"full_optical_duplicate_count\": 0, \"forest_zero_support\": {\"train\": [], \"validation\": []}, \"planted\": [{\"split\": \"train\", \"class_id\": 2, \"class_name\": \"planted\", \"containing_samples\": 1580, \"valid_label_pixels\": 4078458, \"covered_grids\": 1124, \"max_single_grid_sample_share\": 0.010126582278481013, \"containing_sample_share\": 0.5266666666666666}, {\"split\": \"validation\", \"class_id\": 2, \"class_name\": \"planted\", \"containing_samples\": 246, \"valid_label_pixels\": 514529, \"covered_grids\": 155, \"max_single_grid_sample_share\": 0.06097560975609756, \"containing_sample_share\": 0.492}], \"reference_population_scope\": \"historical candidate 3500 only; official split full-pool distribution is NOT available here\", \"remaining_before_formal_p2\": [\"official split population distribution and numerical support/protection thresholds\", \"apply prescribed within-split replacement if needed and re-audit\", \"new paired evaluation manifests and IoU audits\", \"G/B_mul acceptance and shared protocol freeze\"], \"official_test_accessed\": false, \"training_started\": false, \"source_manifest_sha256\": \"2ee133bccbbfd8a27aca7144de8a163d6bf22043e3a8158dab007c02564611c2\"}"
+  ]
+}

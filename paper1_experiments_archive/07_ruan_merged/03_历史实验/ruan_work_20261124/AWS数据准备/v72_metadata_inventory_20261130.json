@@ -1,0 +1,11 @@
+{
+  "validation_rows": 19661,
+  "validation_shards": 1024,
+  "validation_source_metadata_sha256": "1bca16a5949bc7d0773d5539735d0e0b8346da71e16b60f1f4a3be234852f0aa",
+  "train_rows": 31382,
+  "train_shards": 200,
+  "train_missing_rows": 128809,
+  "train_validation_intersection": 0,
+  "train_manifest_complete": false,
+  "official_test_accessed": false
+}

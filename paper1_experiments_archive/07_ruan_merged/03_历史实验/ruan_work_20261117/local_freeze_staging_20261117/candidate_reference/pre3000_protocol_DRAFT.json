@@ -1,0 +1,57 @@
+{
+  "frozen": false,
+  "execution_allowed": false,
+  "training_commit": "494ebd32aa07a2c527bfa1bb80ff0cb306b5c7f0",
+  "model": "ForestUNet unet_v0.1 base16",
+  "training": {
+    "epochs": 100,
+    "batch_size": null,
+    "batch_candidates": [
+      16,
+      32
+    ],
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.9999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "grad_clip": 10,
+    "precision": "float32",
+    "deterministic": true,
+    "seeds": [
+      20261113,
+      20261114,
+      20261115
+    ],
+    "best_selection": "clean validation eight-class macro F1"
+  },
+  "manifest_sha256": "1b733e69c165bdf32217c00a78ba9022e8b60d17801cd85569f2d1c48eb8876f",
+  "index_sha256": "36ffe23c877e3835d64a019bb4a695c8852ce9f821965bda6c7d0ae9d80a6b8a",
+  "G_fill_stats_sha256": "6dc82ebde55b9a943e97fcb9d6268b19f0304d8eba912a4efd5bc2a0955559cc",
+  "main_metric": "forest3 macro F1; null if any forest GT support zero",
+  "boundary": "four-neighbor valid class transitions, 3x3 dilation twice, exclude unknown radius2",
+  "stages_do_not_share_paired_manifests": [
+    "S1 candidate500",
+    "P2",
+    "full validation",
+    "official test"
+  ],
+  "cloud_source": "synthetic procedural clouds, frozen vendor blob fe65c15f0ecc91535633efee544639d2a51e652e",
+  "groups_core": [
+    "A",
+    "D",
+    "B_ind",
+    "B_ind+D",
+    "B_ovl",
+    "B_ovl+D",
+    "G"
+  ],
+  "B_mul_seeds": [
+    20261113
+  ],
+  "planned_P2_runs": 22,
+  "test_allowed": false
+}

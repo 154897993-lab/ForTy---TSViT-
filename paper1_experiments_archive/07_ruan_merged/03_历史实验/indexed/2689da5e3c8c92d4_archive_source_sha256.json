@@ -1,0 +1,26 @@
+[
+  {
+    "file": "ForTy_test_20148_正式终测_Table1与回执.zip",
+    "sha256": "46772e51f4bac4699224abc4539ed89dcb3a0918b6286b985fb352be2008c490"
+  },
+  {
+    "file": "DualSup_三种子未见浓度扫描_验证结果.zip",
+    "sha256": "2fd943483a0bbd32a30d01bfdbb0476c700e5418df9bbd5edbcab02f4167be51"
+  },
+  {
+    "file": "CACstar_三种子未见浓度扫描_验证结果.zip",
+    "sha256": "497c9e200a2d282b94c293402dea9aa310dc1b491c8f42bb5b847f954b1529f3"
+  },
+  {
+    "file": "A与A+R_三种子基线浓度曲线_验证结果.zip",
+    "sha256": "76aca2f087c4e94230296b4f52c04ad52105cda5c6dc857c739705eea12c6a4c"
+  },
+  {
+    "file": "G_三种子未见浓度扫描_验证结果.zip",
+    "sha256": "91010620d2efc71a25c3cdb25296bf487020d94de99a73a5f6c6ce980bb470b0"
+  },
+  {
+    "file": "PASTIS_Fold1_G3_DualSup与CACstar_验证与回执.zip",
+    "sha256": "5438d7ca85491eea97f84b06b4d063a06411b56b7bbfe950b7cde289ee9aeb02"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "protocol": "step3_160k_fastcheck_v1",
+  "split": "validation",
+  "official_test_accessed": false,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "val_manifest": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/val_2000.csv",
+  "samples": 2000,
+  "checkpoint": "/home/ubuntu/paper1-v72/step3_160k_ruan/fastcheck/G13.40k.pt",
+  "checkpoint_sha256": "786486cd9dad8a929bcbb1af5e626d33f726b4a23fe96b4eca43312dbf91f597",
+  "group": "G",
+  "seed": 20261113,
+  "epoch": 8,
+  "global_step": 40048,
+  "S0": 67.052,
+  "F_cloud": 48.593,
+  "S0_planted": 52.965,
+  "elapsed_seconds": 145.1
+}

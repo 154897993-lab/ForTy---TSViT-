@@ -1,0 +1,63 @@
+{
+  "run_id": "g4-official-20261215",
+  "approved_sequence": "training and S3 verification, frozen validation-selected weights, one PASTIS test run",
+  "sample_count": 2433,
+  "folds": 5,
+  "views": [
+    "clean",
+    "cloud"
+  ],
+  "metrics_scale": "0\u20131",
+  "evaluated_classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "ignored_label": 0,
+  "aggregation": "unweighted fold mean and sample standard deviation",
+  "fold_metric_classes": "crop classes with ground-truth support in each fold",
+  "per_class_mean": "computed across folds with ground-truth support for that class",
+  "test_manifest_locks": {
+    "fold1_test.csv": {
+      "sha256": "8541a8fa68df7dcf175a5e0f64583de2d6c58281c378859adec76fcbd32d704d",
+      "mtime_ns": 1797094156029130078,
+      "patches": 496
+    },
+    "fold2_test.csv": {
+      "sha256": "ff3c73d339a7a1125ef119ad36603041b9573a67958730d0c9699835d84c86c4",
+      "mtime_ns": 1797094156085130876,
+      "patches": 487
+    },
+    "fold3_test.csv": {
+      "sha256": "0a17452fc1f61ae906b808ecf9cfd3ba71df4915fb8574c24f0d14350122fdba",
+      "mtime_ns": 1797094156115131304,
+      "patches": 494
+    },
+    "fold4_test.csv": {
+      "sha256": "df43ba32fe97bbe98b97dc9f3b0d5ec9fdb9bc886f4fc1c211964cc089564e2d",
+      "mtime_ns": 1797094156127131475,
+      "patches": 474
+    },
+    "fold5_test.csv": {
+      "sha256": "7a875414ef98d1a0e9b7b547b5c2d1a0c52b921dce2894d97b952a296513d4d4",
+      "mtime_ns": 1797094156138450431,
+      "patches": 482
+    }
+  },
+  "normalization": "train-only clean statistics for each fold"
+}

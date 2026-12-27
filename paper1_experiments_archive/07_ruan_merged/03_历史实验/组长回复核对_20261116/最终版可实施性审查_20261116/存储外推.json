@@ -1,0 +1,8 @@
+{
+  "prepared_train500_bytes": 575866882,
+  "prepared_val500_bytes": 571842055,
+  "prepared_pre3000_estimate_bytes": 4027043347,
+  "prepared_full_train_val_rough_bytes": 206983356675.63397,
+  "available_bytes": 49310838784,
+  "note": "按当前500训练/500验证平均压缩大小线性外推；不是全量实测，也不含原始分片、权重、预测和日志"
+}

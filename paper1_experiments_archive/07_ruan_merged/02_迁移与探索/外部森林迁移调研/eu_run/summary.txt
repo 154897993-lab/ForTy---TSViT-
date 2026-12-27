@@ -1,0 +1,1 @@
+{'labels': 3136, 'eligible': 1902, 'tested': 5400, 'expected': 7608, 'states': {'not_clear': 1465, 'pass': 679, 'no_cloud': 191, 'missing_date': 3065}, 'sites': 623, 'pairs': 1418, 'unique_images': 2097, 'clear': 679, 'cloud': 1418, 'four_seasons_matched': 0}

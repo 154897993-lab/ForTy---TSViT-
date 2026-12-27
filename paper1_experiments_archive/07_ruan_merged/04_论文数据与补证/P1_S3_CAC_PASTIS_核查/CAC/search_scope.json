@@ -1,0 +1,150 @@
+{
+  "bucket": "paper1-forty-20261125-7a4c",
+  "timestamp_utc": "2026-12-26T09:18:25.635798+00:00",
+  "version_lists": {
+    "forty_v1/spot-gaohui-20261212/": {
+      "n": 90,
+      "possible": []
+    },
+    "forty_v1/spot-gaohui-20261213/": {
+      "n": 17,
+      "possible": []
+    },
+    "forty_v1/checkpoints/": {
+      "n": 237,
+      "possible": []
+    }
+  },
+  "current_key_counts": {
+    "forty_v1/v72-step2-data-20261130/": 4,
+    "forty_v1/v72-staging-20261130/manifests/": 7,
+    "forty_v1/checkpoints/": 237,
+    "forty_v1/spot-gaohui-20261212/": 90,
+    "forty_v1/spot-gaohui-20261213/": 17,
+    "external-forest/ssl4eo-eu-forest-2018-v1/checkpoints/": 1,
+    "external-forest/us-nlcd2021-s2-v1/protocol/": 13,
+    "external-forest/us-nlcd2021-s2-v1/release/": 7,
+    "external-forest/transfer-figures-v05/": 8,
+    "pastis/fold1-supplement-20261215/": 33
+  },
+  "other_key_counts": {
+    "pastis/": 2596,
+    "external-forest/": 32223,
+    "forty_v1/v72-staging-20261130/train/": 3072,
+    "forty_v1/v72-staging-20261130/validation/": 3072
+  },
+  "number_of_archives_by_type": {
+    "zip": 82,
+    "gz": 66,
+    "tgz": 6
+  },
+  "unread_zip_entries": {},
+  "excluded_data_packages": [
+    "external-forest/cloudsen12-ablation-v1/staging/train-data.tar",
+    "external-forest/flair-hub-main-v1/formal-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/development/development-gpu1.tar",
+    "external-forest/flair-hub-main-v1/formal-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/development/development-gpu2.tar",
+    "external-forest/us-nlcd2021-s2-v1/protocol/us_train.geo.gz"
+  ],
+  "script_names_in_seoul_input": [
+    "flair-direct-seed13/collect_overnight_verified.py",
+    "flair-direct-seed13/flair_fourSpot.py",
+    "flair-direct-seed13/seven_report.py",
+    "flair-direct-seed13/gap33_align.py",
+    "flair-direct-seed13/six_fetch.py",
+    "flair-direct-seed13/flair_gap33.py",
+    "flair-direct-seed13/flair_factorial.py",
+    "flair-direct-seed13/flair_cohort10.py",
+    "flair-direct-seed13/audit_forest_pixels.py",
+    "flair-direct-seed13/night_plan.py",
+    "flair-direct-seed13/night_meta.py",
+    "flair-direct-seed13/flair_epoch100_diag.py",
+    "flair-direct-seed13/collect_adaptive10.py",
+    "flair-direct-seed13/collect_six_and_audit.py",
+    "flair-direct-seed13/opt_eval.py",
+    "flair-direct-seed13/gap33_summary.py",
+    "flair-direct-seed13/flair_recovery.py",
+    "flair-direct-seed13/flair_formal_train.py",
+    "flair-direct-seed13/seven_watch.py",
+    "flair-direct-seed13/night_rebuild.py",
+    "flair-direct-seed13/target_label_fractions.py",
+    "flair-direct-seed13/purity.py",
+    "flair-direct-seed13/flair_zeroLR.py",
+    "flair-direct-seed13/cloud_haze_v2.py",
+    "flair-direct-seed13/zero_roi.py",
+    "flair-direct-seed13/external_pilot.py",
+    "flair-direct-seed13/flair_zeroAudit.py",
+    "flair-direct-seed13/flair_prepare_main.py",
+    "flair-direct-seed13/flair_restore10.py",
+    "flair-direct-seed13/six_eval.py",
+    "flair-direct-seed13/flair_long100.py",
+    "flair-direct-seed13/flair_formal_stage.py",
+    "flair-direct-seed13/six_report.py",
+    "flair-direct-seed13/seven_fetch.py",
+    "flair-direct-seed13/six_rebuild.py",
+    "flair-direct-seed13/flair_adaptive10.py",
+    "flair-direct-seed13/flair_clean_vs_mixed.py",
+    "flair-direct-seed13/seven_eval.py",
+    "flair-direct-seed13/night_eval.py",
+    "flair-direct-seed13/night_report.py",
+    "flair-direct-seed13/night_fetch.py",
+    "flair-direct-seed13/flair_direct_seed13.py",
+    "flair-direct-seed13/flair_region_kl.py",
+    "flair-direct-seed13/six_metadata.py",
+    "flair-direct-seed13/six_check.py",
+    "flair-direct-seed13/flair_matched_extra.py",
+    "flair-direct-seed13/forty-zero15/forty_zero_forest_unet.py",
+    "flair-direct-seed13/forty-zero14/forty_zero_forest_unet.py",
+    "flair-direct-seed13/forty-zero/forty_zero_forest_unet.py",
+    "eu18/eu_eval.py",
+    "eu18/eu_summary.py",
+    "eu18/eu_seoul_run.py"
+  ],
+  "excluded_evaluation_checkout": {
+    "paper1-v72/ext_v31_ocm_r/repo/v72_losses.py": {
+      "sha": "4da2838caa6d57c37b135a18d9da6ac5b57d83441d4317600bf0f8d558ca4826",
+      "lf": "4da2838caa6d57c37b135a18d9da6ac5b57d83441d4317600bf0f8d558ca4826",
+      "api": {
+        "definition": [
+          "group",
+          "logits_clean",
+          "target_encoded",
+          "valid_mask",
+          "logits_cloud",
+          "soft_cloud_mask",
+          "epoch_progress",
+          "warmup_epochs",
+          "w0",
+          "eps"
+        ],
+        "call401": [
+          "logits_cloud",
+          "soft_cloud_mask",
+          "epoch_progress"
+        ],
+        "call414": [
+          "logits_cloud",
+          "soft_cloud_mask",
+          "epoch_progress"
+        ]
+      }
+    },
+    "paper1-v72/ext_v31_ocm_r/repo/train_v72.py": {
+      "sha": "d92c2a5d3dd3be1ef636eaab00500672d168ed00125d4f852d5e16ed739b8cf8",
+      "lf": "d92c2a5d3dd3be1ef636eaab00500672d168ed00125d4f852d5e16ed739b8cf8",
+      "api": {
+        "call422": [
+          "logits_cloud",
+          "soft_cloud_mask",
+          "epoch_progress"
+        ],
+        "call713": [
+          "logits_cloud",
+          "soft_cloud_mask",
+          "epoch_progress",
+          "warmup_epochs"
+        ]
+      }
+    }
+  },
+  "note": "Counts for overlapping prefixes are not additive. Project key names, selected training metadata, code entries and archive indexes only. No general search of the contents of dataset shards. Excludes the sealed test split. Headers of the three second-stage weights were inspected for provenance. Hash values in the CAC linkage report identify their stage-one inputs."
+}

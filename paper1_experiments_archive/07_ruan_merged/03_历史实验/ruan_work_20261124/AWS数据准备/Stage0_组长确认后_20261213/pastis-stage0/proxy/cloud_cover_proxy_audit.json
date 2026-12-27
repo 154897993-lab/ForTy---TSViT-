@@ -1,0 +1,41 @@
+{
+  "method": "spectral_cloud_cover_proxy",
+  "patches": 2433,
+  "frames": 115222,
+  "fold_patch_counts": {
+    "1": 487,
+    "2": 494,
+    "3": 474,
+    "4": 482,
+    "5": 496
+  },
+  "source_uri": "s3://paper1-forty-20261125-7a4c/pastis/v72-staging-20261130/PASTIS.zip",
+  "source_etag": "\"98806ab5e0d32cd40d3635d9cac5e7c9-3429\"",
+  "source_metadata_sha256": "0a71d6bafbf63358341ac7daf6040ffb131483afcceec8e322877bbef873a2cd",
+  "band_indices_zero_based": {
+    "B02": 0,
+    "B04": 2,
+    "B08": 6
+  },
+  "reflectance_divisor": 10000.0,
+  "criteria": {
+    "B02_gt": 0.2,
+    "NDVI_lt": 0.15,
+    "NDVI_formula": "(B08-B04)/(B08+B04+1e-6)"
+  },
+  "denominator": "all 128x128 pixels in each frame",
+  "quantiles": {
+    "min": 0.0,
+    "p10": 0.0,
+    "p50": 0.000244140625,
+    "p90": 0.637268066406,
+    "max": 1.0
+  },
+  "qc_frames": 30,
+  "usage": "date selection only",
+  "used_as_model_input": false,
+  "pastis_test_evaluated": false,
+  "forty_official_test_accessed": false,
+  "script_sha256": "1cb14977a2badfdcd85def455c31c757e0184b2877a73bed5406d898e0fbdfaf",
+  "csv_sha256": "14bb9ec91a9d0e51d515575a7b32dc93ece89fa43fc31f42835dccaa4fb42a51"
+}

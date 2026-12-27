@@ -1,0 +1,9 @@
+{
+  "commit": "326d1987c7c48458ea300ed985666153916aba9d",
+  "samples": 32,
+  "changed_channel_values": 4041660,
+  "rectangle_channel_positions": 4041660,
+  "changes_confined_to_rectangles": true,
+  "labels_observations_and_validity_unchanged": true,
+  "missing_values_stayed_zero": true
+}

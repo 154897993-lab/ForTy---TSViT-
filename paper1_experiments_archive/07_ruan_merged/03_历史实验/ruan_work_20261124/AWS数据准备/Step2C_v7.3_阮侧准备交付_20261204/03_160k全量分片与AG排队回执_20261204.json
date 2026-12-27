@@ -1,0 +1,71 @@
+{
+  "checked_beijing": "2026-12-04T22:41:16+08:00",
+  "s3_archive_sets_match_manifests": {
+    "train": {
+      "archive_keys": 1024,
+      "archive_bytes": 189150105600
+    },
+    "validation": {
+      "archive_keys": 1024,
+      "archive_bytes": 23188992000
+    }
+  },
+  "files": {
+    "train_parent.csv": {
+      "sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+      "rows": 160191
+    },
+    "validation_manifest.csv": {
+      "sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+      "rows": 19661
+    },
+    "train_20k.csv": {
+      "sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+      "rows": 20000
+    },
+    "val_2000.csv": {
+      "sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+      "rows": 2000
+    },
+    "norm_stats.json": {
+      "sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+      "rows": null
+    }
+  },
+  "train_validation_ids_disjoint": true,
+  "cache": {
+    "train_parent.csv": {
+      "already_present_npz": 20000,
+      "count_to_stage": 140191,
+      "needed_fs_bytes": 165738696704
+    },
+    "validation_manifest.csv": {
+      "already_present_npz": 19661,
+      "count_to_stage": 0,
+      "needed_fs_bytes": 0
+    }
+  },
+  "available_bytes": 179184156672,
+  "projected_free_after_incremental_stage": 13445459968,
+  "official_test_accessed": false,
+  "baseline_queue": {
+    "host_role": "on-demand A10G",
+    "tmux_session": "p1-v73-160k-ag",
+    "work_directory": "/home/ubuntu/paper1-v72/step3_160k_baselines_20261204",
+    "groups": [
+      "A",
+      "G"
+    ],
+    "launch_order": "serial",
+    "seed": 20261113,
+    "epochs": 18,
+    "selection": "validation S0, last three epochs",
+    "verified_progress": {
+      "beijing": "2026-12-04T22:45:21+08:00",
+      "stage": "extracting_train_npz",
+      "train_npz_present": 21597
+    },
+    "official_test_in_inputs": false
+  },
+  "test_evidence_scope": "Frozen train and validation manifest hashes and allow_test=False entry points. S3 listing restricted to the train and validation prefixes. This is not an account-wide access-log audit."
+}

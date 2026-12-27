@@ -1,0 +1,12 @@
+{
+  "status": "reference_pass",
+  "scope": "independent reference contract, not the GitHub trainer",
+  "ce_delta": 0.0,
+  "kl_delta": 0.0,
+  "denominator_delta": 0,
+  "confusion_matrix_delta": 0,
+  "invalid_clean_gradient_max": 0.0,
+  "invalid_cloud_gradient_max": 0.0,
+  "gpu_used": false,
+  "official_test_accessed": false
+}

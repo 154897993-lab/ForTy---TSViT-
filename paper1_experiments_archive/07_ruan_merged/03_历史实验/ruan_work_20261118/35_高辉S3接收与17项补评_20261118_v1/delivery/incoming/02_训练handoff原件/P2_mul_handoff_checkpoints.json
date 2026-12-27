@@ -1,0 +1,33 @@
+{
+  "scope": "P2_PRE3000_ATOMIC10_PROVISIONAL_20261118",
+  "evaluation_owner": "ruan",
+  "root": "/root/autodl-tmp/paper1_forty_unet/results/P2_mul_atomic10_20261118_v1",
+  "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_mul_atomic10_20261118_v1/handoff_checkpoints.json",
+  "note": "Unified four-scene evaluation is performed by Ruan's fixed entry with the frozen eval manifest; this runner does not produce official metrics.",
+  "protocol_sha256": "1e48b94ab5ed486e12f411cefee1a784b396f1cbd6a4524ec07ef264217e6118",
+  "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a",
+  "train_manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+  "eval_manifest_sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+  "matrix": [
+    {
+      "group": "B_mul",
+      "delivery_group": "B_mul",
+      "seed": 20261113,
+      "core": false,
+      "variant": "multiplicative",
+      "path": "B_mul_seed20261113/best.pt",
+      "sha256": "5abd70485486fcfc75324995ff72ce4218bc33c21afa9a1eb29965f5efc7db08"
+    }
+  ],
+  "checkpoints": [
+    {
+      "group": "B_mul",
+      "delivery_group": "B_mul",
+      "seed": 20261113,
+      "core": false,
+      "variant": "multiplicative",
+      "path": "B_mul_seed20261113/best.pt",
+      "sha256": "5abd70485486fcfc75324995ff72ce4218bc33c21afa9a1eb29965f5efc7db08"
+    }
+  ]
+}

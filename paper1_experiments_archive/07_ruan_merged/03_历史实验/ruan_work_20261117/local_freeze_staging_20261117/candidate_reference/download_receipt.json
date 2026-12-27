@@ -1,0 +1,18 @@
+{
+  "candidate_manifest_3500.csv": {
+    "server_path": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_p2_candidate_20261116/02_candidate_data/candidate_manifest_3500.csv",
+    "sha256": "1b733e69c165bdf32217c00a78ba9022e8b60d17801cd85569f2d1c48eb8876f"
+  },
+  "sample_statistics.csv": {
+    "server_path": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_p2_candidate_20261116/03_audit/sample_statistics.csv",
+    "sha256": "38bc6ca4a14ce721e8b4e8dde7eaa4c372d9a73bd5acb6b8a8c1edaa23ed57b3"
+  },
+  "candidate_manifest_3500_with_hashes.csv": {
+    "server_path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/task05_data_acceptance/candidate_manifest_3500_with_hashes.csv",
+    "sha256": "65ed65b7ecfaba51987bcc7756649b95751d3da5cbe5c9499d4e297b351f7b59"
+  },
+  "pre3000_protocol_DRAFT.json": {
+    "server_path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/task06_protocol_materials/pre3000_protocol_DRAFT.json",
+    "sha256": "d9ea6d3849360fc4f76bc740526c72034104b065ad2a7bc4649afe5e531795b4"
+  }
+}

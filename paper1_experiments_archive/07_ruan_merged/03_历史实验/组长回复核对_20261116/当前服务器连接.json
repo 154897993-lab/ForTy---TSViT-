@@ -1,0 +1,8 @@
+{
+  "host": "connect.westc.seetacloud.com",
+  "port": 32944,
+  "user": "root",
+  "project": "/root/autodl-tmp/paper1_forty_unet",
+  "ssh": "ssh -p 32944 root@connect.westc.seetacloud.com",
+  "verified": true
+}

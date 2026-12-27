@@ -1,0 +1,35 @@
+{
+  "checked_date": "2026-11-17",
+  "repository": "154897993-lab/ForTy---TSViT-",
+  "branches": {
+    "main": {
+      "commit": "cde0183d745808085b0b395450409b21de770a01",
+      "truncated": false,
+      "files": 293,
+      "weight_or_archive_files": []
+    },
+    "s1-g-bmul-interface-20261117": {
+      "commit": "494ebd32aa07a2c527bfa1bb80ff0cb306b5c7f0",
+      "truncated": false,
+      "files": 298,
+      "weight_or_archive_files": []
+    }
+  },
+  "releases": [],
+  "workflow_runs": {
+    "total_count": 0,
+    "workflow_runs": []
+  },
+  "existing_handoff_groups": [
+    "A",
+    "B_ind_D",
+    "B_ind",
+    "B_ovl_D",
+    "B_ovl",
+    "D"
+  ],
+  "handoff_contains_G_or_B_mul": false,
+  "gitattributes": "ruan_vendor/** -text\nevidence/** -text\n*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol\nresults/** -text -whitespace\n*.gz binary\n",
+  "gitignore": "__pycache__/\n*.py[cod]\nruns/\n/evidence/\n/reports/\n/logs/\n/checkpoints/\n/data/\n*.pt\n*.pth\n*.npz\n*.tfrecord\ncloud_haze/自测输出/\ndocs/交接_*.md\ndocs/反馈闭环_*.md\ndocs/决策记录_*.md\ndocs/清单修订建议_*.md\n",
+  "conclusion": "Both current public branches have no actual G/B_mul checkpoint or weight archive. Existing handoff contains only older six-group server paths and hashes. This does not establish whether G/B_mul checkpoints exist outside GitHub."
+}

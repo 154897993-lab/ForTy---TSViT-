@@ -1,0 +1,25 @@
+{
+  "sha256_readback_verified": true,
+  "files": {
+    "DualSup/g1_checkpoint.pt": {
+      "sha256": "55c98fbb2686cba8d390b65b9567157d21dc6697bb42e3a2d4b743444881704e",
+      "s3": "s3://paper1-forty-20261125-7a4c/pastis/g1-fold1-20261214-spot-000e5edd/DualSup/g1_checkpoint.pt",
+      "size": 13213388
+    },
+    "DualSup/receipt.json": {
+      "sha256": "3d01109f356f8117ca1570a74c493b660ebd662a922bca366423cf7feec1d501",
+      "s3": "s3://paper1-forty-20261125-7a4c/pastis/g1-fold1-20261214-spot-000e5edd/DualSup/receipt.json",
+      "size": 5283
+    },
+    "CACstar/g1_checkpoint.pt": {
+      "sha256": "e3faba4a65cf7549553297d7bf6714f907359b8dc01da78e3d97814e0e338547",
+      "s3": "s3://paper1-forty-20261125-7a4c/pastis/g1-fold1-20261214-spot-000e5edd/CACstar/g1_checkpoint.pt",
+      "size": 13213388
+    },
+    "CACstar/receipt.json": {
+      "sha256": "21fff64b1ab4912ac97664f93cd9423af3499d0d2e352f23f914f71d389aa2f5",
+      "s3": "s3://paper1-forty-20261125-7a4c/pastis/g1-fold1-20261214-spot-000e5edd/CACstar/receipt.json",
+      "size": 5368
+    }
+  }
+}

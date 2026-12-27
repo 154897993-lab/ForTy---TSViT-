@@ -1,0 +1,36 @@
+{
+  "protocol_version": "P1-v7.2",
+  "gate": "Section 3.2 Check 6 - Visual Inspection & Engine SHA256 Lock",
+  "status": "CONFIRMED_BY_TEAM_LEAD",
+  "confirmed_date": "2026-11-30",
+  "confirmed_by": "team_lead",
+  "recorded_by": "Gao Hui",
+  "git_branch": "v7.2-step1-integration",
+  "git_commit": "39dbfc0f166f7f086978bce311409fc9e6b104c4",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "automated_checks_1_to_5_passed": true,
+  "official_test_accessed": false,
+  "approved_figures": [
+    {
+      "filename": "图A_98046_RGB与近红外假彩_300dpi.png",
+      "forest_class": "natural",
+      "sample_id": 98046,
+      "sha256": "1140ec947a8ce4913a27cd34952c5f7f838bb6b36cfe0008d4e7c524b124d2fc"
+    },
+    {
+      "filename": "图B_119361_S2S3跨季重叠增强_300dpi.png",
+      "forest_class": "planted",
+      "sample_id": 119361,
+      "s2_iou": 0.16329428470003549,
+      "s3_iou": 0.8556058890147226,
+      "sha256": "d441a7fd97b201e43711b91c75eb8496254013a794bf18a93139e066c3dd2b5b"
+    },
+    {
+      "filename": "附图_30314_树作物验收样例_300dpi.png",
+      "forest_class": "tree_crops",
+      "sample_id": 30314,
+      "sha256": "da7473dd24ea647a8da49230a16a78019449361af3f45f668bbb824603fb319d"
+    }
+  ],
+  "note": "Original render script output 图AB_重绘与质检.json is preserved unaltered; this record captures the post-review team lead approval."
+}

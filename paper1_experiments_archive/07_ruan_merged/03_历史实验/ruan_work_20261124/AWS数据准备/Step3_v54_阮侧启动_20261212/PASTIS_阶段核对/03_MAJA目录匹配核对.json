@@ -1,0 +1,12 @@
+{
+  "status": "catalog_only",
+  "tile_days": 162,
+  "no_catalog_match": 17,
+  "single_catalog_match": 145,
+  "patch_frames_matched_in_catalog": 88889,
+  "patch_frames_total": 99311,
+  "usable_mask_pairs_verified": 0,
+  "sample_download_status": "GEODES HTTP 500 DownloadQuotaPlugin; provider datalake disconnected",
+  "s3_prefix": "s3://paper1-forty-20261125-7a4c/pastis/v72-staging-20261130/maja-catalog/",
+  "s3_matches_csv_sha256": "e690dae8181283189161f4e40d6a5386f589452e9649f3030883c28515f1748c"
+}

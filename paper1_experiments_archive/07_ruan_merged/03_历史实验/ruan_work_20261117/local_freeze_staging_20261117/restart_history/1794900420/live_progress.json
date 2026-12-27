@@ -1,0 +1,12 @@
+{
+  "stage": "FULL_SCAN_RUNNING",
+  "rows_read_including_partial": 20055,
+  "total_expected": 179852,
+  "shards_started": 157,
+  "shards_completed": 107,
+  "updated_unix": 1794900406.2314553,
+  "local": true,
+  "official_test_accessed": false,
+  "formal_freeze_complete": false,
+  "uploaded": false
+}

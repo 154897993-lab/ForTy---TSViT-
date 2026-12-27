@@ -1,0 +1,50 @@
+{
+  "status": "full_train_and_validation_staging_checked",
+  "samples": {
+    "train": 160191,
+    "validation": 19661
+  },
+  "shard_counts": {
+    "train": 1024,
+    "validation": 1024
+  },
+  "archive_bytes": {
+    "train": 189150105600,
+    "validation": 23188992000
+  },
+  "index_and_stats": [
+    {
+      "key": "forty_v1/v72-staging-20261130/manifests/train_manifest.csv",
+      "bytes": 44752355,
+      "sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e"
+    },
+    {
+      "key": "forty_v1/v72-staging-20261130/manifests/validation_manifest.csv",
+      "bytes": 5747541,
+      "sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3"
+    },
+    {
+      "key": "forty_v1/v72-staging-20261130/manifests/norm_stats_train160k_staging.json",
+      "bytes": 3383,
+      "sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0"
+    },
+    {
+      "key": "forty_v1/v72-staging-20261130/manifests/train_20k_DRAFT.csv",
+      "bytes": 5585596,
+      "sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229"
+    },
+    {
+      "key": "forty_v1/v72-staging-20261130/manifests/train_3k_DRAFT.csv",
+      "bytes": 840517,
+      "sha256": "9437e1beb63c43dfca599f990c7ddb2e6552e862bf96cbba77ddf463668513b1"
+    },
+    {
+      "key": "forty_v1/v72-staging-20261130/manifests/val_2000_DRAFT.csv",
+      "bytes": 584777,
+      "sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8"
+    }
+  ],
+  "official_test_accessed": false,
+  "formal_trainer_contract_frozen": false,
+  "subset_status": "draft only; proportional allocation by 1-degree block and dominant valid class"
+}

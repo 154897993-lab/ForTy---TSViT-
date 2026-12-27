@@ -1,0 +1,40 @@
+{
+  "candidate_files_present": {
+    "train": 90,
+    "validation": 0
+  },
+  "verified_download_receipts": 75,
+  "progress.json": {
+    "stage": "recover",
+    "completed": 80,
+    "expected": 3500,
+    "failed": 0,
+    "elapsed_seconds": 1310.1,
+    "downloaded_records": 64,
+    "downloaded_bytes": 349210110
+  },
+  "initial_inventory.json": {
+    "expected": 3500,
+    "available": 1002,
+    "missing": 2498,
+    "by_split": {
+      "train": {
+        "expected": 3000,
+        "missing": 2498
+      },
+      "validation": {
+        "expected": 500,
+        "missing": 0
+      }
+    },
+    "official_test_accessed": false
+  },
+  "pid": 4071,
+  "process_alive": true,
+  "log_tail": [
+    "{\"stage\": \"recover\", \"completed\": 20, \"expected\": 3500, \"failed\": 0, \"elapsed_seconds\": 321.1, \"downloaded_records\": 14, \"downloaded_bytes\": 76389712}",
+    "{\"stage\": \"recover\", \"completed\": 40, \"expected\": 3500, \"failed\": 0, \"elapsed_seconds\": 657.3, \"downloaded_records\": 31, \"downloaded_bytes\": 169148648}",
+    "{\"stage\": \"recover\", \"completed\": 60, \"expected\": 3500, \"failed\": 0, \"elapsed_seconds\": 946.9, \"downloaded_records\": 47, \"downloaded_bytes\": 256451175}",
+    "{\"stage\": \"recover\", \"completed\": 80, \"expected\": 3500, \"failed\": 0, \"elapsed_seconds\": 1310.1, \"downloaded_records\": 64, \"downloaded_bytes\": 349210110}"
+  ]
+}

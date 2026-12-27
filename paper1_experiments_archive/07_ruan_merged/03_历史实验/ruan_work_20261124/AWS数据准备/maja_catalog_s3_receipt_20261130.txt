@@ -1,0 +1,20 @@
+[
+    [
+        "pastis/v72-staging-20261130/maja-catalog/maja_candidate_frames.csv",
+        2756427
+    ],
+    [
+        "pastis/v72-staging-20261130/maja-catalog/maja_candidate_scenes.csv",
+        3443
+    ],
+    [
+        "pastis/v72-staging-20261130/maja-catalog/maja_catalog_matches.csv",
+        62592
+    ],
+    [
+        "pastis/v72-staging-20261130/maja-catalog/maja_catalog_report.json",
+        108
+    ]
+]
+e690dae8181283189161f4e40d6a5386f589452e9649f3030883c28515f1748c  maja_catalog_matches.csv
+e690dae8181283189161f4e40d6a5386f589452e9649f3030883c28515f1748c  -

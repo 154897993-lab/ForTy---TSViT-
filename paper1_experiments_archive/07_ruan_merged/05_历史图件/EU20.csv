@@ -1,0 +1,4 @@
+﻿method,clear_F1_pct,cloudy_F1_pct,masked_F1_pct,clear_delta_pp,cloudy_delta_pp,masked_delta_pp
+A,82.9,67.9,50.59,0,0,0
+DualSup,82.68,75.43,68.95,-0.23,7.53,18.35
+CAC*,81.94,75.77,70.86,-0.97,7.87,20.26

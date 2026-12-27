@@ -1,0 +1,10 @@
+{
+  "model": "G13-restart",
+  "final_epoch": 25,
+  "selected_epoch": 24,
+  "checkpoint_s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/G13-restart/best.pt",
+  "sha256": "8883df593dca09d7a83a3b2d9c07f8c62d156b6e69936ef55351c7bc8932a21c",
+  "release_rule": "record-only",
+  "split": "validation",
+  "official_test_accessed": false
+}

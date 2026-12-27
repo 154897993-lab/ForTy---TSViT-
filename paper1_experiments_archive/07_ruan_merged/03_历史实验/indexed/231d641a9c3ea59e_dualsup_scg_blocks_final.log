@@ -1,0 +1,7 @@
+EVAL_START 2026-12-03T12:59:20+00:00 20261113
+{"group": "DualSup", "seed": 20261113, "samples": 19661, "blocks": 4989, "metrics_match_reference": true}
+EVAL_OK 2026-12-03T13:13:24+00:00 20261113
+EVAL_START 2026-12-03T13:13:24+00:00 20261114
+{"group": "DualSup", "seed": 20261114, "samples": 19661, "blocks": 4989, "metrics_match_reference": true}
+EVAL_OK 2026-12-03T13:27:38+00:00 20261114
+EVAL_START 2026-12-03T13:27:38+00:00 20261115

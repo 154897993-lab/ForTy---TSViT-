@@ -1,0 +1,6 @@
+{
+  "s3_bitwise_parity_cases": 36,
+  "coverage_80_S1_S3_cases": 12,
+  "s3_min_iou_at_80": 0.8726960994427775,
+  "official_test_accessed": false
+}

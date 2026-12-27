@@ -1,0 +1,20 @@
+{
+  "status": "ALL_22_P2_VALIDATION_EVALUATIONS_COMPLETED_AND_MERGED",
+  "models": 22,
+  "core_three_seed_groups": 7,
+  "B_mul_seeds": [
+    20261113
+  ],
+  "validation_samples": 500,
+  "main_predictions": 44000,
+  "derived_predictions": 154000,
+  "prediction_file_hashes_verified": 198000,
+  "metrics_rows": 1584,
+  "confusion_matrices_recomputed": 1584,
+  "preserved_old5": true,
+  "new17": true,
+  "official_test_accessed": false,
+  "full_experiment_started": false,
+  "note": "仅P2小样本正式轮（预实验），非全量论文主表",
+  "seconds": 16.45509427320212
+}

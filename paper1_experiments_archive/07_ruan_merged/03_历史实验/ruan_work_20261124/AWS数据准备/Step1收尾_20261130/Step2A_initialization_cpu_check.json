@@ -1,0 +1,25 @@
+{
+  "scope": "Initialization only, no data or training run",
+  "commit": "326d1987c7c48458ea300ed985666153916aba9d",
+  "torch": "2.9.1+cpu",
+  "seed": 20261113,
+  "groups": {
+    "A": {
+      "initial_trunk_sha256": "0b4d0d2294dd43077c391cd54dd7acec685ad2d55e0d05fb0479b21f7e6faec2",
+      "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+    },
+    "G": {
+      "initial_trunk_sha256": "0b4d0d2294dd43077c391cd54dd7acec685ad2d55e0d05fb0479b21f7e6faec2",
+      "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+    },
+    "DualSup": {
+      "initial_trunk_sha256": "0b4d0d2294dd43077c391cd54dd7acec685ad2d55e0d05fb0479b21f7e6faec2",
+      "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+    },
+    "CAC": {
+      "initial_trunk_sha256": "0b4d0d2294dd43077c391cd54dd7acec685ad2d55e0d05fb0479b21f7e6faec2",
+      "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+    }
+  },
+  "matches_gao": true
+}

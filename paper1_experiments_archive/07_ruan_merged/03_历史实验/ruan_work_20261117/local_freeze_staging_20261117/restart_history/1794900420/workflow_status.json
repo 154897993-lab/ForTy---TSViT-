@@ -1,0 +1,11 @@
+{
+  "stage": "FULL_SCAN_RUNNING",
+  "updated_unix": 1794894542.2802596,
+  "pid": 29792,
+  "root": "D:\\codex工作区\\森林\\ruan_work_20261117\\local_freeze_staging_20261117",
+  "local": true,
+  "official_test_accessed": false,
+  "uploaded": false,
+  "P2_allowed": false,
+  "final_destination": "G:\\第一篇论文\\19_本地正式冻结_20261117"
+}

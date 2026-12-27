@@ -1,0 +1,69 @@
+{
+  "report_type": "CACstar_3seed_summary_handoff",
+  "timestamp_utc": "2026-12-13T05:00:00Z",
+  "revision": "initial 2026-12-13T02:35Z; CAC*15 stage1 ablation added 03:56Z; official A+R three seeds added 05:00Z",
+  "owner": "高辉侧执行 Agent (GPU-A, 184.73.81.241)",
+  "instruction": "01_Step3_160k_执行Agent任务指令书.md v5.3",
+  "protocol": {
+    "split": "validation",
+    "official_test_accessed": false,
+    "samples": 19661,
+    "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+    "eval_grid": {"coverage": 0.4, "alpha_op": 0.6, "cloud_seeds": 3},
+    "scg_blocks": 4989,
+    "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da"
+  },
+  "weights": {
+    "CACstar13": {"path": "train/CACstar13_ft/epoch_5.pt", "sha256": "178b0f9de2708bd98949b9c8153018b4b2278cdcdbdb969220e4c8adeb0d2e85", "stage1_selected_epoch": 25},
+    "CACstar14": {"path": "train/CACstar14_ft/epoch_5.pt", "sha256": "a9d51b2538601b5b73b4153eebf1d9a39ec491d5f783d1dab3d7e5db4fda4678", "stage1_selected_epoch": 25},
+    "CACstar15": {"path": "train/CACstar15_v53_ft/epoch_5.pt", "sha256": "cfd4e280d9a08eb750480785df4c4463b6419f1d7b9c2598aa3dc22d9bf360e7", "stage1_selected_epoch": 24, "stage1_best_sha256": "53b9165c1dda00d5aaabffc5d5507e312274d28b4d14d89664f790b9e1e2605a", "stage1_epoch25_sha256": "aa73e192fe0a8242180920fb5bbc2020bc5cc5f58ed8f05b0ad64f3a4fb19c49", "anchor": "train/A15/best.pt", "anchor_sha256": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d", "anchor_epoch": 23},
+    "A": {
+      "A13": {"path": "train/A13/best.pt", "sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098", "S0_full_pct": 70.032},
+      "A14": {"path": "train/A14/best.pt", "sha256": "ab4985d937aa743f9309ef115526c1e0c42298a60a65babbdab1c04eec7a61f2", "S0_full_pct": 70.11},
+      "A15": {"path": "train/A15/best.pt", "sha256": "aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d", "S0_full_pct": 70.162}
+    }
+  },
+  "results_pct": {
+    "CACstar13": {"S0": 70.5223, "S1": 69.8737, "S2": 68.9416, "S3": 68.9828, "F_cloud": 69.266, "SCG": 65.2261},
+    "CACstar14": {"S0": 69.8954, "S1": 69.4823, "S2": 68.9638, "S3": 68.9605, "F_cloud": 69.1356, "SCG": 65.0652},
+    "CACstar15": {"S0": 70.081, "S1": 69.5937, "S2": 68.8598, "S3": 68.7193, "F_cloud": 69.0576, "SCG": 64.1869}
+  },
+  "mean_sd_pct": {
+    "S0": {"mean": 70.1662, "sd": 0.3221},
+    "S1": {"mean": 69.6499, "sd": 0.2017},
+    "S2": {"mean": 68.9217, "sd": 0.0548},
+    "S3": {"mean": 68.8875, "sd": 0.1461},
+    "F_cloud": {"mean": 69.1531, "sd": 0.1053, "min": 69.0576},
+    "SCG": {"mean": 64.8261, "sd": 0.5594}
+  },
+  "criteria": {
+    "S0_per_seed": {
+      "line_pct": {"13": 69.932, "14": 70.01, "15": 70.062},
+      "margin_pp": {"13": 0.5903, "14": -0.1146, "15": 0.019},
+      "pass": {"13": true, "14": false, "15": true},
+      "note": "CAC*14 未过 0.115 pp；按协议不重跑、不改配方、不挑 epoch"
+    },
+    "S0_mean": {"line_pct": 70.001, "value_pct": 70.1662, "pass": true},
+    "F_cloud_base": {"line_pct": 58.5, "mean_pct": 69.1531, "min_pct": 69.0576, "pass": true},
+    "F_cloud_vs_AR_plus_1_5": {
+      "status": "complete",
+      "AR_final_pct": {"13": 64.1156, "14": 63.6089, "15": 62.6644},
+      "AR_source": {"13": "GPU-A", "14": "GPU-A", "15": "Spot"},
+      "threshold_pct": {"13": 65.6156, "14": 65.1089, "15": 64.1644},
+      "margin_pp": {"13": 3.6504, "14": 4.0267, "15": 4.8932},
+      "pass": {"13": true, "14": true, "15": true}
+    },
+    "SCG": {"line_pct": 52.0, "values_pct": {"13": 65.2261, "14": 65.0652, "15": 64.1869}, "mean_pct": 64.8261, "pass": true}
+  },
+  "stage1_vs_ft_ablation_pct": {
+    "CACstar13": {"stage1_S0": 70.2017, "ft_S0": 70.5223, "delta_S0": 0.3206, "stage1_F": 69.1177, "ft_F": 69.266, "delta_F": 0.1483, "stage1_SCG": 64.909, "ft_SCG": 65.2261, "delta_SCG": 0.3171},
+    "CACstar14": {"stage1_S0": 70.2433, "ft_S0": 69.8954, "delta_S0": -0.3479, "stage1_F": 69.4195, "ft_F": 69.1356, "delta_F": -0.2839, "stage1_SCG": 65.629, "ft_SCG": 65.0652, "delta_SCG": -0.5638},
+    "CACstar15": {"stage1_S0": 70.1147, "ft_S0": 70.081, "delta_S0": -0.0337, "stage1_F": 69.0832, "ft_F": 69.0576, "delta_F": -0.0256, "stage1_SCG": 64.132, "ft_SCG": 64.1869, "delta_SCG": 0.0549}
+  },
+  "conclusion": {
+    "CACstar15_single_seed": "S0 70.081 贴线通过 (+0.019 pp)；F_cloud/SCG 通过；无需补跑",
+    "three_seed_mean": "S0 70.166 >= 70.001 通过",
+    "not_passed": "CAC*14 per-seed S0 69.895 < 70.010 by 0.115 pp",
+    "pending": "none; all criteria evaluated"
+  }
+}

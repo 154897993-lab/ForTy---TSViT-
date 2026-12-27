@@ -1,0 +1,2 @@
+0a915694f80d6eb47ddf3da6909905ce1a160f7d01de9166a3bac06d1ec03a1f  /mnt/forty-data/forty-cpu-pilot-f9mz5xjk/publish/index.csv
+0a915694f80d6eb47ddf3da6909905ce1a160f7d01de9166a3bac06d1ec03a1f  -

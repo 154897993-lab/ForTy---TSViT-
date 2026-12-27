@@ -1,0 +1,84 @@
+{
+  "generator": "EXTRA_20261219_CACstar_S1S3_blocks",
+  "model": "CACstar13",
+  "variant": "standard",
+  "split": "validation",
+  "official_test_accessed": false,
+  "test_20148_accessed": false,
+  "pastis_test_accessed": false,
+  "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "norm_stats_sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "checkpoint_sha256": "178b0f9de2708bd98949b9c8153018b4b2278cdcdbdb969220e4c8adeb0d2e85",
+  "group": "CAC",
+  "train_seed": 20261113,
+  "epoch": 5,
+  "samples": 19661,
+  "scenes": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "eval_cloud_seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "alpha_op": 0.6,
+  "target_coverage": 0.4,
+  "headline": {
+    "S1": 0.6987364463063656,
+    "S2": 0.6894155370657106,
+    "S3": 0.6898270446552592,
+    "F_cloud": 0.6926596760091117
+  },
+  "scenario_metrics": {
+    "S1:20261201": {
+      "forest_macro_f1": 0.6985342872728081,
+      "miou": 0.6365294496826029,
+      "valid_pixels": 277262477
+    },
+    "S1:20261202": {
+      "forest_macro_f1": 0.6987978534664689,
+      "miou": 0.6364360289221433,
+      "valid_pixels": 277262477
+    },
+    "S1:20261203": {
+      "forest_macro_f1": 0.6988771981798197,
+      "miou": 0.6364349804321933,
+      "valid_pixels": 277262477
+    },
+    "S2:20261201": {
+      "forest_macro_f1": 0.6899799857791349,
+      "miou": 0.6285606047782204,
+      "valid_pixels": 277262477
+    },
+    "S2:20261202": {
+      "forest_macro_f1": 0.6886891230287965,
+      "miou": 0.6280260414169251,
+      "valid_pixels": 277262477
+    },
+    "S2:20261203": {
+      "forest_macro_f1": 0.6895775023892003,
+      "miou": 0.627934161310051,
+      "valid_pixels": 277262477
+    },
+    "S3:20261201": {
+      "forest_macro_f1": 0.6904834533364603,
+      "miou": 0.6283660241688239,
+      "valid_pixels": 277262477
+    },
+    "S3:20261202": {
+      "forest_macro_f1": 0.6891465751753971,
+      "miou": 0.6279746894929876,
+      "valid_pixels": 277262477
+    },
+    "S3:20261203": {
+      "forest_macro_f1": 0.6898511054539204,
+      "miou": 0.6281858498765528,
+      "valid_pixels": 277262477
+    }
+  },
+  "block_confusion_rows": 14967,
+  "elapsed_seconds": 1246.596702337265
+}

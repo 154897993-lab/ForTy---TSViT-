@@ -1,0 +1,110 @@
+--- original/train_fold1_full.py
++++ Fold1_A/train_a.py
+@@ -8,7 +8,7 @@
+ import sys
+ from pathlib import Path
+ 
+-from train_fold1_smoke import Fold1TrainingData, UTAE_COMMIT, build, losses, sha
++from train_fold1_smoke import Fold1TrainingData, UTAE_COMMIT, build, masked_cross_entropy, sha
+ 
+ import torch
+ from torch.utils.data import DataLoader, Dataset
+@@ -25,6 +25,11 @@
+ 
+     def __getitem__(self, index):
+         return self.data.read(index)
++
++
++class CleanPatches(Patches):
++    def __getitem__(self, index):
++        return self.data.read(index, clean_only=True)
+ 
+ 
+ def data_splits(args):
+@@ -92,7 +97,7 @@
+     parser.add_argument("--stage0", type=Path, required=True)
+     parser.add_argument("--utae", type=Path, required=True)
+     parser.add_argument("--output", type=Path, required=True)
+-    parser.add_argument("--group", choices=("DualSup", "CACstar"), required=True)
++    parser.add_argument("--group", choices=("A",), required=True)
+     parser.add_argument("--epochs", type=int, default=100)
+     parser.add_argument("--patience", type=int, default=20)
+     parser.add_argument("--backup-plan", type=Path)
+@@ -112,12 +117,12 @@
+     torch.use_deterministic_algorithms(True)
+     torch.backends.cudnn.benchmark = False
+     training, validation = data_splits(args)
+-    config = dict(stage="G3", fold=1, group=args.group, seed=args.seed, train_patches=1455,
++    config = dict(stage="Fold1-clean-A", fold=1, group=args.group, seed=args.seed, train_patches=1455,
+                   val_patches=482, test_accessed=False, train_manifest_sha256=training.manifest_sha,
+                   val_manifest_sha256=VAL_SHA, normalization_sha256=training.norm_sha, utae_commit=UTAE_COMMIT,
+                   training_code_sha256=sha(Path(__file__)), loss_code_sha256=sha(Path(__file__).with_name("train_fold1_smoke.py")),
+                   batch_size=args.batch_size, lr=args.learning_rate, max_epochs=args.epochs, patience=args.patience,
+-                  selection_metric="mean of clean and cloud validation crop mIoU",
++                  selection_metric="clean validation crop mIoU only",
+                   cac_cloud_weight=args.cac_cloud_weight, cac_kl_weight=args.cac_kl_weight)
+ 
+     args.output.mkdir(parents=True, exist_ok=True)
+@@ -126,7 +131,7 @@
+     opt = torch.optim.AdamW(model.parameters(), lr=args.learning_rate)
+     generator = torch.Generator()
+     options = dict(batch_size=args.batch_size, num_workers=2, pin_memory=True, persistent_workers=True)
+-    train = DataLoader(Patches(training), shuffle=True, generator=generator, **options)
++    train = DataLoader(CleanPatches(training), shuffle=True, generator=generator, **options)
+     val = DataLoader(Patches(validation), shuffle=False, **options)
+     last = args.output / "last.pt"
+     best = args.output / "best.pt"
+@@ -150,7 +155,7 @@
+             backup(args.backup_plan, f"{args.group}/last.pt", last)
+             backup(args.backup_plan, f"{args.group}/best.pt", best)
+ 
+-    print(f"G3_START {args.group} epoch={len(history) + 1} train={len(training.rows)} val={len(validation.rows)}", flush=True)
++    print(f"A_START {args.group} epoch={len(history) + 1} train={len(training.rows)} val={len(validation.rows)}", flush=True)
+     for epoch in range(len(history) + 1, args.epochs + 1):
+         generator.manual_seed(args.seed + epoch)
+         model.train()
+@@ -158,11 +163,11 @@
+         updates = 0
+         for batch in train:
+             paired = to_device(batch, args.device)
+-            if not (paired[2] != 0).any():
++            if not (paired[-1] != 0).any():
+                 continue
+-            positions = torch.arange(4, device=args.device).expand(len(paired[2]), 4)
++            positions = torch.arange(4, device=args.device).expand(len(paired[-1]), 4)
+             opt.zero_grad(set_to_none=True)
+-            loss = losses(model, positions, args.group, paired, args)
++            loss = masked_cross_entropy(model(paired[0], batch_positions=positions), paired[1], paired[1] != 0)
+             loss_value = loss.item()
+             if not math.isfinite(loss_value):
+                 raise ValueError(f"Non-finite loss in epoch {epoch}")
+@@ -171,9 +176,9 @@
+             loss_sum += loss_value
+             updates += 1
+             if updates == 1 or updates % 100 == 0:
+-                print(f"G3_PROGRESS {args.group} epoch={epoch} update={updates} loss={loss_value:.7f}", flush=True)
++                print(f"A_PROGRESS {args.group} epoch={epoch} update={updates} loss={loss_value:.7f}", flush=True)
+         metrics = evaluate(model, val, args)
+-        score = (metrics["clean"]["miou"] + metrics["cloud"]["miou"]) / 2
++        score = metrics["clean"]["miou"]
+         if not math.isfinite(score):
+             raise ValueError("Non-finite selection metric")
+         improved = score > best_score
+@@ -192,7 +197,7 @@
+             if improved:
+                 backup(args.backup_plan, f"{args.group}/best.pt", best)
+             backup(args.backup_plan, f"{args.group}/history.json", args.output / "history.json")
+-        print("G3_EPOCH " + json.dumps(row), flush=True)
++        print("A_EPOCH " + json.dumps(row), flush=True)
+         if epoch - best_epoch >= args.patience:
+             break
+     receipt = dict(**config, epochs_completed=len(history), selected_epoch=best_epoch,
+@@ -200,7 +205,7 @@
+     atomic_json(receipt, args.output / "receipt.json")
+     if args.backup_plan is not None:
+         backup(args.backup_plan, f"{args.group}/receipt.json", args.output / "receipt.json")
+-    print(f"G3_COMPLETE {args.group} selected_epoch={best_epoch} val_miou={best_score:.7f}", flush=True)
++    print(f"A_COMPLETE {args.group} selected_epoch={best_epoch} val_miou={best_score:.7f}", flush=True)
+ 
+ 
+ if __name__ == "__main__":

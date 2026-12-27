@@ -1,0 +1,100 @@
+{
+  "split": "validation",
+  "official_test_accessed": false,
+  "raw_reports": 12,
+  "result_tables": 4,
+  "objects": {
+    "G/coverage20_20261201.json.gz": {
+      "bytes": 5969557,
+      "sha256": "286fcefff89a56f0eb37c87fb3153b67ddae4142a32761d713c841a96a4c7d38",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage20_20261201.json.gz"
+    },
+    "G/coverage20_20261202.json.gz": {
+      "bytes": 860535,
+      "sha256": "b1edaad4f1af2ae8879647e9cb1427cc8996a2973a63d77e31561613443f6a09",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage20_20261202.json.gz"
+    },
+    "G/coverage20_20261203.json.gz": {
+      "bytes": 861154,
+      "sha256": "9077b163c40f300509e18375602568ec1a567a6676048200313bbfb3c831748c",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage20_20261203.json.gz"
+    },
+    "G/coverage40_20261201.json.gz": {
+      "bytes": 5118438,
+      "sha256": "e98c3f576408d73e639d6efe00fec996d607fa75a53d64de6de68783f5ed81bb",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage40_20261201.json.gz"
+    },
+    "G/coverage40_20261202.json.gz": {
+      "bytes": 5115189,
+      "sha256": "826ddf2a168f78dc8d0c468d30db8171e6027b58ba6db728cff276ddfe2c35cd",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage40_20261202.json.gz"
+    },
+    "G/coverage40_20261203.json.gz": {
+      "bytes": 5115142,
+      "sha256": "f1f4eed8483f523506947d16cff0970a275119667517c09464e747c626d7a791",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage40_20261203.json.gz"
+    },
+    "G/coverage60_20261201.json.gz": {
+      "bytes": 5847570,
+      "sha256": "d7954df1baf2c1955e4d5df1c41d95296263cefbdaadebabeee7ad38782be77f",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage60_20261201.json.gz"
+    },
+    "G/coverage60_20261202.json.gz": {
+      "bytes": 842361,
+      "sha256": "1194d9c016e79baf362f7ad6cc13c681d333b307f740cdaee0e3e90e5d1bcc82",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage60_20261202.json.gz"
+    },
+    "G/coverage60_20261203.json.gz": {
+      "bytes": 842224,
+      "sha256": "ebd9e78af2dbe90f548b16e58db181b94a822e20d259eb5a35de2c27815b6a06",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage60_20261203.json.gz"
+    },
+    "G/coverage80_20261201.json.gz": {
+      "bytes": 3837350,
+      "sha256": "698abdc87b2f9cddf62b0fea9f9071c49742850523a77b231147cf94e3a08d77",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage80_20261201.json.gz"
+    },
+    "G/coverage80_20261202.json.gz": {
+      "bytes": 553256,
+      "sha256": "c4be6d693bb0b2f5bf2a1708fdf518bf6e658db9abd734042e9d8e98b414eb9f",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage80_20261202.json.gz"
+    },
+    "G/coverage80_20261203.json.gz": {
+      "bytes": 553511,
+      "sha256": "3d9ad69e59818eef5801b4fe3766f3912d0a617a7534853cbd3c078089b9840d",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/coverage80_20261203.json.gz"
+    },
+    "summary/all_points_by_cloud_seed.csv": {
+      "bytes": 14313,
+      "sha256": "c1029914984cd711e341e9e8ecbc2a310a737028d095a21a7c3032f49c156d37",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/summary/all_points_by_cloud_seed.csv"
+    },
+    "summary/curves_by_training_seed.csv": {
+      "bytes": 2707,
+      "sha256": "587caf7aee3d19c72a6dd79b467306508f73dc8aa89142b2343f98dc1b0a9457",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/summary/curves_by_training_seed.csv"
+    },
+    "summary/curves_three_seed_summary.csv": {
+      "bytes": 1760,
+      "sha256": "0c7a738b6e33a3e643671099277578bafafadf40f89fe5608b455addae1b653f",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/summary/curves_three_seed_summary.csv"
+    },
+    "summary/heatmap_seed20261201.csv": {
+      "bytes": 8242,
+      "sha256": "0ceeffa488619680d468aebdb4bd5e59d4c129a3fb864ecb4ca0ca5326ecac59",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/summary/heatmap_seed20261201.csv"
+    },
+    "G/partition-0.done": {
+      "bytes": 41,
+      "sha256": "e8d3a8fa3d540a9b39866dd42557252fcfbdda6495fc320ce488b20c3e1ce637",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/partition-0.done"
+    },
+    "G/partition-1.done": {
+      "bytes": 41,
+      "sha256": "8d06f3de6039f412728fdbee055cbdf75c4f69925a648a5ec750b0fed339f28a",
+      "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/G/partition-1.done"
+    }
+  },
+  "receipt_s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/g-scan-v2-20261214/summary/receipt.json",
+  "receipt_sha256": "d039578d4210f412f5aa936e77d81e775f54ab4df8336d68cb572e4027258117"
+}

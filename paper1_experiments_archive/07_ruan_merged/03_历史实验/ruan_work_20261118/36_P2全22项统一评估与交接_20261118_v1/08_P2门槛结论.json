@@ -1,0 +1,16 @@
+{
+  "main_B_effectiveness_and_seed_stability": true,
+  "main_B_clean_cost": false,
+  "specific_cloud_extra_benefit_vs_G": true,
+  "D_standalone_numeric_under_Ruan_S0_scope": false,
+  "D_increment_independent": false,
+  "D_increment_overlap": false,
+  "overlap_eligibility_numeric": false,
+  "overlap_S3_mean_gain_pp": 1.7225790707979545,
+  "overlap_gain_band": "1_to_3pp_keep_two_no_advantage_claim",
+  "core_full_experiment_prerequisites_pass": false,
+  "D_scope_note": "Latest Gaohui handoff still marks D-A scene/zero rule pending. Numeric table uses Ruan previously confirmed S0 and exact-zero neutral; confirm same wording before final joint claim. Does not block reporting all scenes.",
+  "official_test_allowed": false,
+  "full_training_started": false,
+  "final_full_group_list_authority": "组长；本包仅按原门槛出数，不自动开全量或test"
+}

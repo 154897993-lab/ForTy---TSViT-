@@ -1,0 +1,653 @@
+{
+  "documents": {
+    "pre3000_protocol_PROVISIONAL_20261118.json": {
+      "version": "P2_PRE3000_ATOMIC10_PROVISIONAL_20261118",
+      "frozen": true,
+      "freeze_status": "PROVISIONAL_USER_AUTHORIZED_PENDING_RUAN_SIGNATURE",
+      "execution_allowed": true,
+      "official_test_allowed": false,
+      "purpose": "research",
+      "stage": "p2_pre3000_atomic10_provisional_20261118",
+      "provisional_authorization": {
+        "authorized_by": "高辉（项目执行方）",
+        "authorized_at": "2026-11-18T02:25:00+08:00",
+        "instruction": "用户明确指示：生成待签署协议候选，然后启动训练；后续由用户单独取得阮同意。",
+        "joint_signature": false,
+        "ruan_consent": "PENDING",
+        "note": "本文件不是共同冻结协议。frozen=true 仅为运行器加载所必需，含义是本次临时执行的配置固定；checkpoint 会同时记录 runtime_protocol_sha256 与 delivery protocol SHA256，便于后续补签或重跑判定。"
+      },
+      "training_commit": "494ebd32aa07a2c527bfa1bb80ff0cb306b5c7f0",
+      "performance_parent_commit": "cde0183d745808085b0b395450409b21de770a01",
+      "performance_parent_train_py_sha256": "cb1f264fd37a64167b47ab72ebe103f68a710f3c9e9ca628cb7dcb830fc3781a",
+      "actual_train_py_sha256": "76cfc3246512182c471eaf37c609ccb12695cac47b81c325833e3bd3010b7e78",
+      "training_source_hashes": {
+        "train.py": "76cfc3246512182c471eaf37c609ccb12695cac47b81c325833e3bd3010b7e78",
+        "fit_train32.py": "9d3510c9dcf5ea0981d55bade4e65e9b16bab2cfe988a1c694b3af7cfc105ec8",
+        "evaluate.py": "9b8798f71bddc71bfb15f89c3261fccd8246ba9af9c8f1fea82b8f1d8c27e177",
+        "check_data.py": "b2faa3c868addb33e6eb02c4828d9cf4e5b0baa3a53eb410832d09d4dc45b2a4",
+        "run_experiments.py": "f66062de41093a39e71ecbb20b6c33ff6c2197461fe9f4cbe52ff3a412ce1b70",
+        "summarize_runs.py": "6f75914307a4cd39b80c5f5e5f18b5d449afb7191e58977f8a038619023692c3",
+        "pipeline.py": "1d2f8c5558adce12eb9a54a025726f377455f735b7dcc743ab33742a31fe56ea",
+        "data.py": "60e22753c3dcecd5e386d27d3996d869ce747927fc642f0e3be1d5ae36388a7d",
+        "record_io.py": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2",
+        "model.py": "07ed4e16b5c9dafdf6a2a8b825f0507f39d267c38a6bd97c75da46890d531cc8",
+        "forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+        "forty_adapter.py": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+        "metrics_reference.py": "f3cca6c9b623c463d1b7a0c3bec2bd71926b9edc6a7338173f7b83e84ac0ce87",
+        "ruan_cloud_provider.py": "fd8f77b998cf037d0a9a2ca48bd34a1c2b5d197dbd10745f45ae46d8efb5c961",
+        "ruan_cloud_provider_v1_2.py": "b6295ee57d2c1f750d26721d13c25b30f4a8d311fa0114c8a0c451162d7302af",
+        "g_erase.py": "bd1a0ee79b8cc0a72c41ef789be8cae3a3fb213cbaff218dcdf3ce1f2f6bd110"
+      },
+      "model": {
+        "name": "ForestUNet",
+        "version": "unet_v0.1",
+        "base_channels": 16,
+        "groups_with_edge": [
+          "D",
+          "B_ind+D",
+          "B_ovl+D"
+        ]
+      },
+      "seasons": [
+        "DJF",
+        "MAM",
+        "JJA",
+        "SON"
+      ],
+      "bands": [
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8A",
+        "B11",
+        "B12"
+      ],
+      "groups_core": [
+        "A",
+        "D",
+        "B_ind",
+        "B_ind+D",
+        "B_ovl",
+        "B_ovl+D",
+        "G"
+      ],
+      "B_mul_seeds": [
+        20261113
+      ],
+      "planned_P2_runs": 22,
+      "matrix_note": "核心7组×3种子=21次；B_mul仅20261113一次；全部100 epochs；core与B_mul使用两个不同输出根。",
+      "training_seeds": [
+        20261113,
+        20261114,
+        20261115
+      ],
+      "data": {
+        "root": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/prepared",
+        "manifest": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/inputs/atomic10_candidate_manifest_3500_FOR_REVIEW.csv",
+        "manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+        "test_manifest": null,
+        "test_manifest_sha256": null,
+        "format": "prepared",
+        "divisor": 1.0,
+        "index_sha256": "723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a",
+        "expected_counts": {
+          "train": 3000,
+          "validation": 500,
+          "test": null
+        },
+        "limits": {},
+        "cache_samples": true
+      },
+      "training": {
+        "epochs": 100,
+        "batch_size": 32,
+        "eval_batch_size": 32,
+        "workers": 0,
+        "cpu_threads": 4,
+        "base_channels": 16,
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "betas": [
+          0.9,
+          0.9999
+        ],
+        "eps": 1e-08,
+        "grad_clip_norm": 10.0,
+        "precision": "float32",
+        "deterministic": true,
+        "measure_train": false,
+        "select_metric": "macro_f1"
+      },
+      "batch_status": "TECHNICAL_AGREEMENT_BATCH32_CPU_THREADS4; joint signature pending; provisional start authorized by user 2026-11-18",
+      "clouds": {
+        "provider": "ruan_cloud_provider_v1_2:augment",
+        "sha256": "b6295ee57d2c1f750d26721d13c25b30f4a8d311fa0114c8a0c451162d7302af",
+        "settings": {
+          "variant": "additive",
+          "probability": 0.5,
+          "cpu_workers": 4
+        }
+      },
+      "g": {
+        "fill_stats": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/audit/g_fill_stats_atomic10_train3000_valid_only.json",
+        "fill_stats_sha256": "e35806d7ea93f9b489e88d00630e780705d4386b9e23bc0961fbe1a4becd90de",
+        "probability": 0.5,
+        "seasons_min": 2,
+        "seasons_max": 4,
+        "coverage_min": 0.1,
+        "coverage_max": 0.7,
+        "aspect_ratio_min": 0.5,
+        "aspect_ratio_max": 2.0
+      },
+      "evaluation": {
+        "seed": 20261116,
+        "boundary_width": 2,
+        "manifest_sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340"
+      },
+      "d_minus_a_boundary": {
+        "proposed": "S0",
+        "zero_difference": "neutral; does not satisfy same-three-seed non-zero direction",
+        "status": "PENDING_JOINT_CONFIRMATION_NOT_USED_BY_TRAINING"
+      },
+      "delivery": {
+        "protocol": "/root/autodl-tmp/paper1_forty_unet/contracts/provisional_20261118/P2_eval_contract_PROVISIONAL_20261118.json",
+        "scope": "P2_PRE3000_ATOMIC10_PROVISIONAL_20261118",
+        "eval_manifest": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/eval_manifest.csv",
+        "engine_source": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/ruan_vendor/vendor/cloud_haze.py",
+        "training_cloud_source": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/ruan_vendor/src/training_clouds.py"
+      },
+      "delivery_group_names": {
+        "A": "A",
+        "D": "D",
+        "B_ind": "B_ind",
+        "B_ind+D": "B_ind_D",
+        "B_ovl": "B_ovl",
+        "B_ovl+D": "B_ovl_D",
+        "G": "G",
+        "B_mul": "B_mul"
+      },
+      "official_test": "SEALED",
+      "test_allowed": false
+    },
+    "P2_eval_contract_PROVISIONAL_20261118.json": {
+      "version": "P2_PROVISIONAL_EVAL_WRAPPER_20261118",
+      "status": "PROVISIONAL_NOT_RUAN_SIGNED",
+      "frozen": false,
+      "P2_allowed": false,
+      "official_test_allowed": false,
+      "scope": "P2_PRE3000_ATOMIC10_PROVISIONAL_20261118",
+      "stage": "p2_pre3000_atomic10_provisional_20261118",
+      "evaluator_version": "ruan-fixed-eval-v2.1-20261117",
+      "evaluator_source_root": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator",
+      "evaluator_sources": {
+        "common.py": "64e6c06fe2d07eb2dc6b22d7833d163079d0b3d73b2743b5da4d16732d1e6516",
+        "contracts_v2.py": "b1d81d0ec3cc697f72bf00406561bc6baf1921d63914d5f9304f3e923c16b557",
+        "evaluate_v2.py": "c2d53928714f9289ddcea1cfe58ac5f41cf5bc5707c73f117b1556fbfbc0753a",
+        "metrics_v2.py": "9ee55a3441837f02c0d06e9d3925a321c7c8e586c3507ca2a1d4d2ac9d71ae1b",
+        "paired_v2.py": "63bc6eb94f45676cf64658b6910f6b304fbe3be5e226ba4992b695a1b71a33bf",
+        "scenes_v2.py": "4f7f3a64d31ad4027cebb873665ccc5095019922ba9e577b56738e4287896136",
+        "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "vendor/cloud_haze.py": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+        "vendor/forest_unet.py": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e"
+      },
+      "data": {
+        "manifest": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/inputs/atomic10_candidate_manifest_3500_FOR_REVIEW.csv",
+        "manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+        "counts": {
+          "train": 3000,
+          "validation": 500,
+          "test": null
+        }
+      },
+      "eval_manifest": {
+        "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/eval_manifest.csv",
+        "sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+        "rows": 2000,
+        "unique_validation_ids": 500
+      },
+      "derived_manifest": {
+        "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/derived_manifest.csv",
+        "sha256": "5247b58c4d1f7d4655daa87ff93e50eaf6de98b025c49ec34c2b01f8691994eb",
+        "rows": 7000
+      },
+      "scene_manifests": {
+        "manifest_S0.csv": {
+          "sha256": "9907f20caf03f32741bcd16a86b883d5c32bf111a917d1fad35a7c56b2923a4a",
+          "rows": 500
+        },
+        "manifest_S1.csv": {
+          "sha256": "6d90c1cdee09ea3ac6f8fa04f7b436386489add8949d151cfe15dc156c819b50",
+          "rows": 500
+        },
+        "paired_manifest_S2.csv": {
+          "sha256": "06c5fa0abbd8eb40e453593c899a30d4c9ffc3873029cae1da1290a79c8a0576",
+          "rows": 500
+        },
+        "paired_manifest_S3.csv": {
+          "sha256": "026544e4fee5ee41c7d5c5b5cfaed2814b7c6fd0199cb7cdc00328e59561ea25",
+          "rows": 500
+        }
+      },
+      "independent_audit_sha256": "57a8885eb8b80c0aa45498d8b198f91f6ced4a17895d65db30ac1b0a5c1a74ce",
+      "region_manifest_sha256": "8ed1b09379d9145cc7ef4eef436b5cb8f92910fecf94aa2df65163ea35fef757",
+      "rules": {
+        "strict_metric": "coverage 0.70 heavy; fixed scene list",
+        "intensity_grid": "three levels at fixed coverage 0.4",
+        "coverage_grid": "0.2/0.4/0.7 at fixed medium intensity",
+        "region_layers": [
+          "cloud_union",
+          "noncloud"
+        ],
+        "boundary": "4-neighbor valid GT transition; 3x3 square dilation twice; exclude unknown neighborhood",
+        "na_policy": "zero GT support -> per-class null; macro over support>0 with valid_classes; forest macro null if any of natural/planted/tree_crops missing; planted_f1 null if planted support 0",
+        "units": "0-1 ratio internally; percentage points for reporting/thresholds; paired differences computed in ratio then multiplied by 100",
+        "statistics": "per-seed values; paired differences; mean; sample standard deviation ddof=1; no deletion of adverse seeds"
+      },
+      "note": "这是高辉执行侧为临时 P2 训练创建的交付哈希包装器，不是阮签署的 P2 正式评价合同。frozen=false、P2_allowed=false。checkpoint provenance 会记录本文件 SHA256；若阮最终合同字节不同，正式评估前需按最终合同核对或重跑受影响作业。",
+      "authorization": {
+        "authorized_by": "高辉（项目执行方）",
+        "authorized_at": "2026-11-18T02:25:00+08:00",
+        "ruan_consent": "PENDING",
+        "note": "临时执行；用户明确表示后续单独取得阮同意。"
+      }
+    }
+  },
+  "dependency_checks": [
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/inputs/atomic10_candidate_manifest_3500_FOR_REVIEW.csv",
+      "expected": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+      "actual": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/prepared/index.csv",
+      "expected": "723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a",
+      "actual": "723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/data_preparation/ruan_atomic10_review_20261117_v1/audit/g_fill_stats_atomic10_train3000_valid_only.json",
+      "expected": "e35806d7ea93f9b489e88d00630e780705d4386b9e23bc0961fbe1a4becd90de",
+      "actual": "e35806d7ea93f9b489e88d00630e780705d4386b9e23bc0961fbe1a4becd90de",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/train.py",
+      "expected": "76cfc3246512182c471eaf37c609ccb12695cac47b81c325833e3bd3010b7e78",
+      "actual": "76cfc3246512182c471eaf37c609ccb12695cac47b81c325833e3bd3010b7e78",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/fit_train32.py",
+      "expected": "9d3510c9dcf5ea0981d55bade4e65e9b16bab2cfe988a1c694b3af7cfc105ec8",
+      "actual": "9d3510c9dcf5ea0981d55bade4e65e9b16bab2cfe988a1c694b3af7cfc105ec8",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/evaluate.py",
+      "expected": "9b8798f71bddc71bfb15f89c3261fccd8246ba9af9c8f1fea82b8f1d8c27e177",
+      "actual": "9b8798f71bddc71bfb15f89c3261fccd8246ba9af9c8f1fea82b8f1d8c27e177",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/check_data.py",
+      "expected": "b2faa3c868addb33e6eb02c4828d9cf4e5b0baa3a53eb410832d09d4dc45b2a4",
+      "actual": "b2faa3c868addb33e6eb02c4828d9cf4e5b0baa3a53eb410832d09d4dc45b2a4",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/run_experiments.py",
+      "expected": "f66062de41093a39e71ecbb20b6c33ff6c2197461fe9f4cbe52ff3a412ce1b70",
+      "actual": "f66062de41093a39e71ecbb20b6c33ff6c2197461fe9f4cbe52ff3a412ce1b70",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/summarize_runs.py",
+      "expected": "6f75914307a4cd39b80c5f5e5f18b5d449afb7191e58977f8a038619023692c3",
+      "actual": "6f75914307a4cd39b80c5f5e5f18b5d449afb7191e58977f8a038619023692c3",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/pipeline.py",
+      "expected": "1d2f8c5558adce12eb9a54a025726f377455f735b7dcc743ab33742a31fe56ea",
+      "actual": "1d2f8c5558adce12eb9a54a025726f377455f735b7dcc743ab33742a31fe56ea",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/data.py",
+      "expected": "60e22753c3dcecd5e386d27d3996d869ce747927fc642f0e3be1d5ae36388a7d",
+      "actual": "60e22753c3dcecd5e386d27d3996d869ce747927fc642f0e3be1d5ae36388a7d",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/record_io.py",
+      "expected": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2",
+      "actual": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/model.py",
+      "expected": "07ed4e16b5c9dafdf6a2a8b825f0507f39d267c38a6bd97c75da46890d531cc8",
+      "actual": "07ed4e16b5c9dafdf6a2a8b825f0507f39d267c38a6bd97c75da46890d531cc8",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/forest_unet.py",
+      "expected": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+      "actual": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/forty_adapter.py",
+      "expected": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+      "actual": "1c9e3758f2a31741f845e84ddb50acb57d8224ea10d898b3c394ee2467a41ac5",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/metrics_reference.py",
+      "expected": "f3cca6c9b623c463d1b7a0c3bec2bd71926b9edc6a7338173f7b83e84ac0ce87",
+      "actual": "f3cca6c9b623c463d1b7a0c3bec2bd71926b9edc6a7338173f7b83e84ac0ce87",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/ruan_cloud_provider.py",
+      "expected": "fd8f77b998cf037d0a9a2ca48bd34a1c2b5d197dbd10745f45ae46d8efb5c961",
+      "actual": "fd8f77b998cf037d0a9a2ca48bd34a1c2b5d197dbd10745f45ae46d8efb5c961",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/ruan_cloud_provider_v1_2.py",
+      "expected": "b6295ee57d2c1f750d26721d13c25b30f4a8d311fa0114c8a0c451162d7302af",
+      "actual": "b6295ee57d2c1f750d26721d13c25b30f4a8d311fa0114c8a0c451162d7302af",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/training_494ebd3/g_erase.py",
+      "expected": "bd1a0ee79b8cc0a72c41ef789be8cae3a3fb213cbaff218dcdf3ce1f2f6bd110",
+      "actual": "bd1a0ee79b8cc0a72c41ef789be8cae3a3fb213cbaff218dcdf3ce1f2f6bd110",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/common.py",
+      "expected": "64e6c06fe2d07eb2dc6b22d7833d163079d0b3d73b2743b5da4d16732d1e6516",
+      "actual": "64e6c06fe2d07eb2dc6b22d7833d163079d0b3d73b2743b5da4d16732d1e6516",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/contracts_v2.py",
+      "expected": "b1d81d0ec3cc697f72bf00406561bc6baf1921d63914d5f9304f3e923c16b557",
+      "actual": "b1d81d0ec3cc697f72bf00406561bc6baf1921d63914d5f9304f3e923c16b557",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/evaluate_v2.py",
+      "expected": "c2d53928714f9289ddcea1cfe58ac5f41cf5bc5707c73f117b1556fbfbc0753a",
+      "actual": "c2d53928714f9289ddcea1cfe58ac5f41cf5bc5707c73f117b1556fbfbc0753a",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/metrics_v2.py",
+      "expected": "9ee55a3441837f02c0d06e9d3925a321c7c8e586c3507ca2a1d4d2ac9d71ae1b",
+      "actual": "9ee55a3441837f02c0d06e9d3925a321c7c8e586c3507ca2a1d4d2ac9d71ae1b",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/paired_v2.py",
+      "expected": "63bc6eb94f45676cf64658b6910f6b304fbe3be5e226ba4992b695a1b71a33bf",
+      "actual": "63bc6eb94f45676cf64658b6910f6b304fbe3be5e226ba4992b695a1b71a33bf",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/scenes_v2.py",
+      "expected": "4f7f3a64d31ad4027cebb873665ccc5095019922ba9e577b56738e4287896136",
+      "actual": "4f7f3a64d31ad4027cebb873665ccc5095019922ba9e577b56738e4287896136",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/vendor/__init__.py",
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/vendor/cloud_haze.py",
+      "expected": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+      "actual": "a6170460e07998798fa1549dff6f9572b07c205a7b473bcf32bb868ac7bea210",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/code/accepted_evaluator/vendor/forest_unet.py",
+      "expected": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+      "actual": "5dfcf81163be83fa7af0345d476efe7bc41796a88a09ec81f3d15b20225d9a2e",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/eval_manifest.csv",
+      "expected": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+      "actual": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/derived_manifest.csv",
+      "expected": "5247b58c4d1f7d4655daa87ff93e50eaf6de98b025c49ec34c2b01f8691994eb",
+      "actual": "5247b58c4d1f7d4655daa87ff93e50eaf6de98b025c49ec34c2b01f8691994eb",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/manifest_S0.csv",
+      "expected": "9907f20caf03f32741bcd16a86b883d5c32bf111a917d1fad35a7c56b2923a4a",
+      "actual": "9907f20caf03f32741bcd16a86b883d5c32bf111a917d1fad35a7c56b2923a4a",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/manifest_S1.csv",
+      "expected": "6d90c1cdee09ea3ac6f8fa04f7b436386489add8949d151cfe15dc156c819b50",
+      "actual": "6d90c1cdee09ea3ac6f8fa04f7b436386489add8949d151cfe15dc156c819b50",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/paired_manifest_S2.csv",
+      "expected": "06c5fa0abbd8eb40e453593c899a30d4c9ffc3873029cae1da1290a79c8a0576",
+      "actual": "06c5fa0abbd8eb40e453593c899a30d4c9ffc3873029cae1da1290a79c8a0576",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/paired_manifest_S3.csv",
+      "expected": "026544e4fee5ee41c7d5c5b5cfaed2814b7c6fd0199cb7cdc00328e59561ea25",
+      "actual": "026544e4fee5ee41c7d5c5b5cfaed2814b7c6fd0199cb7cdc00328e59561ea25",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/independent_audit.json",
+      "expected": "57a8885eb8b80c0aa45498d8b198f91f6ced4a17895d65db30ac1b0a5c1a74ce",
+      "actual": "57a8885eb8b80c0aa45498d8b198f91f6ced4a17895d65db30ac1b0a5c1a74ce",
+      "passed": true
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/p2_assets_atomic10_review_20261118_v1/scenes/region_derivation_manifest.csv",
+      "expected": "8ed1b09379d9145cc7ef4eef436b5cb8f92910fecf94aa2df65163ea35fef757",
+      "actual": "8ed1b09379d9145cc7ef4eef436b5cb8f92910fecf94aa2df65163ea35fef757",
+      "passed": true
+    }
+  ],
+  "review_files": [
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/data_acceptance/independent_data_G_report.json",
+      "sha256": "6ee7221436481fa9f2a961b974edb79657116580b45f9c0b2b06de72874b89aa"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/guard_replay/independent_guard_report.json",
+      "sha256": "554e7a91e63a0b56a578804a09e15312923196d03c8748d40e33ec0dd83df626"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/guard_replay/train_replayed_guards.json",
+      "sha256": "71ab2274ecee875c061fc50374131938ddd0f98a401bf536e60ff6028c023f0e"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/guard_replay/validation_replayed_guards.json",
+      "sha256": "63c9b07804d08b802d4fd6be1092a2f1a7335dabef2f88f4d6eadedcb1dc4fbe"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/numpy213_official_wheel_hash.json",
+      "sha256": "b49b5ecd0ed3ef6766a631359a5c7f7101867ac13c393b94a8d12e67afec2ffa"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/p2_scene_acceptance/binding_crosschecks.json",
+      "sha256": "d0fcf445b58e9ad5727c648bd11cb392ff0b4945edc144c41b8379bbefcfe876"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/p2_scene_acceptance/independent_p2_scene_report.json",
+      "sha256": "61b88df4ab08e6d54cacf1945e47a09ad0ead97d3c6a1af6baa72b8658a81225"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/SHA256SUMS.json",
+      "sha256": "8cc66053057df688c09057bb55df81afe44103038677234e4cbce2435804dc84"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/conditional_approval_scope.json",
+      "sha256": "3d41282838046379972637da5876c1b9109a7851b07a16082c49a4af9b9a36fb"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/inputs/approved_fixed_atomic10_proposal.json",
+      "sha256": "5d7224dba9d7a4045b53fd605dd84f86987a209fcd199830c1d466695a451205"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/inputs/dataset_info.json",
+      "sha256": "1445a04db7dea19a6577fa67946b36f609f4b15c45feca18a2241662225e3e85"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/inputs/train_guard_archive.json",
+      "sha256": "30a75ffab86b70f233cfe95c0c3a88188c1b17f5bc821fb48eb81863cbfd2114"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/inputs/validation_guard_archive.json",
+      "sha256": "6a7a3b6b0961b9473c734971ab98d52495747daad2ae9dc158afd6542e7a2b09"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/pre3000_附条件补数复审稿_v3.json",
+      "sha256": "bda8e03368a8be3728cb16d78fe1683d54dd68eff14997a5986792a9462f90b4"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/review/geographic_impact_summary.json",
+      "sha256": "d23722b8472003e910fe2341ce4b3d86df276471c1c07c4fe66e47874ded4f2c"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/review/ruan_side_separate_implementation_replay/replay_report.json",
+      "sha256": "cc3c437d5dcdfa048679182a05fcbf1b7c9d30462f3ddbfa9b1504f30a8c2f72"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/audit/G_incremental_crosscheck.json",
+      "sha256": "cc9ad888c28a27e310ddf986f62b520dd63e182b92424817386a1de4a9e64f62"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/audit/G_two_methods_acceptance.json",
+      "sha256": "f908d72c996699d61d4e19ab487860fc0fec66a82de86f8f7931975e4f1acd15"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/audit/completion.json",
+      "sha256": "b16e9fcbd74e9676e60bdb0f9cf7488d444b1636d5acd94cee5192c3617bd19e"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/audit/g_fill_stats_atomic10_train3000_valid_only.json",
+      "sha256": "e35806d7ea93f9b489e88d00630e780705d4386b9e23bc0961fbe1a4becd90de"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/audit/gaohui_loader_readonly_acceptance.json",
+      "sha256": "380df25e3cb0505729fc41f987f4a9068089f755f7db325ad1fe75e046c13b31"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/audit/new10_crc_and_source_receipts.json",
+      "sha256": "dd1f0ff8f02b61017eb939b074c857461731f80fa52252b5dcefde2a0b4c341f"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/audit/runtime_versions.json",
+      "sha256": "d92fe7d5602bfae3dd06b2197802550a04e2095bbe02a633cb84825aa0acaba7"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/audit_bundle_sha256.json",
+      "sha256": "9af911f86fb747ad5f57a73d7819e96d83a6fe019685ed584036b25adfb1fd75"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/133512.json",
+      "sha256": "2dc26b8410bb49f81880d7069b256bc3efaf66f569b16180b56e7148acfa418e"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/135696.json",
+      "sha256": "a069f3b237d07f801fa3aef6e0c0a60ed20393a29c6ec317892219b4cf36c4df"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/136349.json",
+      "sha256": "def249d002baa7f0f370aab85fe4a2a8b1c9f5d7217a73b0fd4977f661f5a2a7"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/180824.json",
+      "sha256": "3d480fc43e8ed92767b5979fff620bde2ea55cc62705b862609448cf89afd57a"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/182578.json",
+      "sha256": "f385ea073ddbb3dc878024527f6b9cbbe6b64387f6a97ea755aeb1b4df2eab76"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/20829.json",
+      "sha256": "3176aa53d6c20c4435f2f248930408989b06f94149152f388e236ce51886eabe"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/41459.json",
+      "sha256": "e35f507554fa6128e047326fea9d64d3b3180e537290794e3848381b832d075b"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/57024.json",
+      "sha256": "3efcfa419200af64ffad4482324ee688a768e3bfed88d73ee62dd32e810a4f82"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/59146.json",
+      "sha256": "b644e2ff233d138581f973498374b1d8efeb5ab54dcd774a9a1ea1107e512e67"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/server_acceptance/source_records/receipts/train/85455.json",
+      "sha256": "03d7a4032f744eb330bc5ff78820ff86e1f0a88258c250c3a9b6a0e4171bae1e"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/先看这里_给组长与高辉复审.md",
+      "sha256": "fad90c1e9340e7633375c7d21ff0a425f96798c5a8cf73c409421073d2245cc4"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/地理影响说明.md",
+      "sha256": "370a0ec16199e53e9efa5c267dbd8fac22669bf6e4f766ab3604db57c366f317"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/复审验收总状态.json",
+      "sha256": "4ece60b20e6fb54dd19684a25758df4845f09c1dc2b8ed509c70351bfa4f6812"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package30/官方1024口径出处.md",
+      "sha256": "08baa0915d33b543532045538965f166b7777110a5aa2970fe31eca05bd6a34d"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/package_intake.json",
+      "sha256": "32f29cad6f0112ac81ef8007327b1470fbc662bc53178efdd25aa0d7f40f348b"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/replay_env/lib/python3.12/site-packages/numpy/random/LICENSE.md",
+      "sha256": "103166b62b80443afb9eb3488e052ea06be0cff566b908f199e561fde49af19f"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/replay_environment.json",
+      "sha256": "318f577948ad680a828d5e1478ce81d6bfb0a253485e01d3d663267944631a50"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/report_files_sha256.json",
+      "sha256": "22aaf9875a20354b71428ab53524a35e0825aad205ba27e578842f002682d487"
+    },
+    {
+      "path": "/root/autodl-tmp/paper1_forty_unet/review/gaohui_atomic10_independent_20261118_v1/review_summary.json",
+      "sha256": "9eb09938202edd020f7e713306d92a7977f956ae81d726f630cd076772e43b8e"
+    }
+  ],
+  "scene_stage_note": "Original protocol stage and asset stage are preserved, not renamed.",
+  "native_evaluator_wrapper_compatible": false
+}

@@ -1,0 +1,23 @@
+train d4a4bb41fba0e39d49328db29868273d093f982e84716d7f2b836e852f5349f4
+train None roi 1698 grid mismatch 0
+15 352 312 both2020 roi 103
+30 735 589 both2020 roi 188
+60 1488 992 both2020 roi 294
+99999 6791 1698 both2020 roi 425
+train 10 roi 609 grid mismatch 0
+15 129 109 both2020 roi 39
+30 264 217 both2020 roi 72
+60 527 365 both2020 roi 111
+99999 2436 609 both2020 roi 158
+val 35e7afd8f5feafa6ce6b04415a3e4426ad147b5beed3f84db68839ac12d29097
+val None roi 107 grid mismatch 0
+15 14 13 both2020 roi 4
+30 41 34 both2020 roi 13
+60 85 61 both2020 roi 20
+99999 428 107 both2020 roi 27
+val 10 roi 33 grid mismatch 0
+15 6 5 both2020 roi 2
+30 8 7 both2020 roi 4
+60 24 18 both2020 roi 6
+99999 132 33 both2020 roi 9
+ROI overlap 0

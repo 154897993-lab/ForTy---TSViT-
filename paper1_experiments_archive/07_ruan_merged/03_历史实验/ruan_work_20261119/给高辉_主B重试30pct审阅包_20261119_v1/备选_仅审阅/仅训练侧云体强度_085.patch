@@ -1,0 +1,22 @@
+--- a/ruan_vendor/src/training_clouds.py
++++ b/ruan_vendor/src/training_clouds.py
+@@ -1,6 +1,6 @@
+ """Training-only budget matching; unchanged official engine and frozen eval path."""
+ import numpy as np
+-from vendor.cloud_haze import CloudHazeEngine, iou
++from vendor.cloud_haze import CloudHazeEngine, LEVEL_PRESETS, iou
+ from .protocol import _check_reflectance, derived_seed, mask_hash, LEVELS
+ import itertools
+ 
+@@ -32,8 +32,10 @@
+         pair=min(pairs)
+         if mode!="overlap" or pair>=.6 or shift==0:break
+         shift//=2
++    cloud_strength = 0.85 * LEVEL_PRESETS[level]["cloud_strength"] if mode == "independent" else None
+     out,meta=ENGINE.degrade(x,seed=cloud_seed,level=level,variant=variant,seasons=seasons,
+-        cloud_coverage=coverage,overlap=mode=="overlap",overlap_shift=shift)
++        cloud_coverage=coverage,cloud_strength=cloud_strength,
++        overlap=mode=="overlap",overlap_shift=shift)
+     meta.update(applied=True,mode=mode,epoch=int(epoch),sample_id=int(sample_id),
+         pair_iou_min=pair,mask_sha256=mask_hash(masks),training_protocol=VERSION,
+         coverage_jitter=0.0,effective_max_shift=shift)

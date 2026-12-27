@@ -1,0 +1,34 @@
+{
+  "split": "validation",
+  "validation_rows": 19661,
+  "validation_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "curve_jobs": 27,
+  "heatmap_jobs": 18,
+  "rand_rows": 58983,
+  "excluded_anchor": [
+    "0.40",
+    "0.60"
+  ],
+  "cloud_seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "heatmap_seed": 20261201,
+  "val_rand_ranges": {
+    "coverage": [
+      "0.10",
+      "0.70"
+    ],
+    "alpha_op": [
+      "0.35",
+      "0.85"
+    ]
+  },
+  "val_rand_sampler": "SHA-256 derived independent uniform draw per sample, cloud seed and field",
+  "official_test_accessed": false,
+  "files": {
+    "val_19661_scan45.csv": "7de2e16abaac97331682a856570a9f08e60d24970d47a36a4547e3024cb5811f",
+    "val_19661_val_rand.csv": "a0248e83fa561bfbc63080efc5a598ff34854c82c933870129314ffa02cc3d36"
+  }
+}

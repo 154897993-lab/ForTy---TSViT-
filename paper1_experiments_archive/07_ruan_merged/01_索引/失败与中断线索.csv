@@ -1,0 +1,45 @@
+﻿来源,包内证据,命中词_需结合上下文判断
+ruan_work_20261117/receipt_followup_20261117_v2/01_核验报告.md,03_历史实验/ruan_work_20261117/receipt_followup_20261117_v2/01_核验报告.md,未通过
+ruan_work_20261117/resume_train_only.stderr.log,03_历史实验/ruan_work_20261117/resume_train_only.stderr.log,Traceback (most recent call last)
+ruan_work_20261118/34_P2正式评估_20261118_v1/prepare_native_p2_remote.stderr,03_历史实验/ruan_work_20261118/34_P2正式评估_20261118_v1/prepare_native_p2_remote.stderr,Traceback (most recent call last)
+ruan_work_20261118/35_高辉S3接收与17项补评_20261118_v1/delivery/incoming/01_核查结论与补评索引/00_S3独立核查结论与交阮说明.md,03_历史实验/ruan_work_20261118/35_高辉S3接收与17项补评_20261118_v1/delivery/incoming/01_核查结论与补评索引/00_S3独立核查结论与交阮说明.md,中断
+ruan_work_20261118/35_高辉S3接收与17项补评_20261118_v1/incoming/01_核查结论与补评索引/00_S3独立核查结论与交阮说明.md,03_历史实验/ruan_work_20261118/35_高辉S3接收与17项补评_20261118_v1/delivery/incoming/01_核查结论与补评索引/00_S3独立核查结论与交阮说明.md,中断
+ruan_work_20261118/35_高辉S3接收回执_待启动17项补评_20261118_v1.zip!/incoming/01_核查结论与补评索引/00_S3独立核查结论与交阮说明.md,03_历史实验/ruan_work_20261118/35_高辉S3接收与17项补评_20261118_v1/delivery/incoming/01_核查结论与补评索引/00_S3独立核查结论与交阮说明.md,中断
+ruan_work_20261118/36_P2全22项统一评估与交接_20261118_v1/00_给阮与高辉_全22项交付说明.md,03_历史实验/ruan_work_20261118/36_P2全22项统一评估与交接_20261118_v1/00_给阮与高辉_全22项交付说明.md,未通过
+ruan_work_20261118/36_P2全22项统一评估与交接_20261118_v1.zip!/00_给阮与高辉_全22项交付说明.md,03_历史实验/ruan_work_20261118/36_P2全22项统一评估与交接_20261118_v1/00_给阮与高辉_全22项交付说明.md,未通过
+ruan_work_20261118/37_论文一P2预实验组长审阅_20261118_v1/先看这里_文件说明.md,03_历史实验/ruan_work_20261118/37_论文一P2预实验组长审阅_20261118_v1/先看这里_文件说明.md,未通过
+ruan_work_20261120/主B重试_S0-S3评估_组长附件/00_主B重试评估总结_发组长.md,03_历史实验/ruan_work_20261120/主B重试_S0-S3评估_组长附件/00_主B重试评估总结_发组长.md,未通过
+ruan_work_20261124/AWS数据准备/ForTy160k与PASTIS_交付_20261214/ForTy与PASTIS_ForTy终测与PASTIS五折终测_整合包.zip!/Stage0_组长确认后_20261213/pastis-g1/PASTIS_Fold1_G1_两组联调回执.zip!/g1.log,03_历史实验/indexed/6b5ec7ceae3c9cf8_g1.log,Traceback (most recent call last)
+ruan_work_20261124/AWS数据准备/ForTy160k与PASTIS_交付_20261214/ForTy与PASTIS_全部现有成果_阶段总包.zip!/Stage0_组长确认后_20261213/pastis-g1/PASTIS_Fold1_G1_两组联调回执.zip!/g1.log,03_历史实验/indexed/6b5ec7ceae3c9cf8_g1.log,Traceback (most recent call last)
+ruan_work_20261124/AWS数据准备/gaohui_v72_a586b87/docs/pipeline.md,03_历史实验/ruan_work_20261124/AWS数据准备/gaohui_v72_a586b87/docs/pipeline.md,中断
+ruan_work_20261124/AWS数据准备/Stage0_组长确认后_20261213/pastis-g1/PASTIS_Fold1_G1_两组联调回执.zip!/g1.log,03_历史实验/indexed/6b5ec7ceae3c9cf8_g1.log,Traceback (most recent call last)
+ruan_work_20261124/AWS数据准备/Step2A_CPU验收/验收小结.md,03_历史实验/ruan_work_20261124/AWS数据准备/Step2A_CPU验收/验收小结.md,中断
+ruan_work_20261124/AWS数据准备/Step2B_交付_20261203/给组长_P1_v7.2_Step2B最终验收与放行判定_20261203.zip!/00_给组长_最终验收摘要.md,03_历史实验/indexed/28872180d3755b93_00_给组长_最终验收摘要.md,未通过
+ruan_work_20261124/AWS数据准备/Step2B_交付_20261203/给组长_P1_v7.2_Step2B最终验收与放行判定_20261203.zip!/02_放行核对/原任务清单及冻结判定规则.md,03_历史实验/indexed/c4546efaf0b40a98_原任务清单及冻结判定规则.md,未通过
+ruan_work_20261124/AWS数据准备/Step2B_交付_20261203/给组长_P1_v7.2_Step2B阶段验收与放行结论_20261203.zip!/02_放行核对/原任务清单及冻结判定规则.md,03_历史实验/indexed/c4546efaf0b40a98_原任务清单及冻结判定规则.md,未通过
+ruan_work_20261124/AWS数据准备/Step2B_交付_20261203/给高辉_P1_v7.2_Step2B复核数据与接力_20261203.zip!/02_复算数据/原任务清单及冻结判定规则.md,03_历史实验/indexed/c4546efaf0b40a98_原任务清单及冻结判定规则.md,未通过
+ruan_work_20261124/AWS数据准备/Step2B_交付_20261203/给高辉_P1_v7.2_Step2B最终数据与接力_20261203.zip!/02_复算数据/原任务清单及冻结判定规则.md,03_历史实验/indexed/c4546efaf0b40a98_原任务清单及冻结判定规则.md,未通过
+ruan_work_20261124/AWS数据准备/Step2B_四项审查_20261202/P1_2B窗口期任务清单_第25行勘误版.md,03_历史实验/indexed/c4546efaf0b40a98_原任务清单及冻结判定规则.md,未通过
+ruan_work_20261124/AWS数据准备/Step2B_阮侧接力_20261202/README.md,03_历史实验/ruan_work_20261124/AWS数据准备/Step2B_阮侧接力_20261202/README.md,中断
+ruan_work_20261124/AWS数据准备/Step2B_阮侧接力_20261202.zip!/README.md,03_历史实验/ruan_work_20261124/AWS数据准备/Step2B_阮侧接力_20261202/README.md,中断
+ruan_work_20261124/AWS数据准备/Step2C1_v7.3_组长交付_20261204/给组长_P1_v7.3_Step2C1验收与兜底判定_20261204.zip!/00_给组长_2C1验收摘要.md,03_历史实验/indexed/361fc56b680066d1_00_给组长_2C1验收摘要.md,未通过
+ruan_work_20261124/AWS数据准备/Step3_G13_40k复核交付_20261206/给组长_P1_Step3_G13_40k快检与续跑确认_20261206.zip!/00_给组长_G13复核摘要.md,03_历史实验/indexed/480cdf4ab33af848_00_给组长_G13复核摘要.md,未通过
+ruan_work_20261124/AWS数据准备/Step3_G13_40k复核交付_20261206/给组长_P1_Step3_G13_40k快检与续跑确认_20261206.zip!/02_可直接发送.txt,03_历史实验/indexed/c28b27183ceca3fc_02_可直接发送.txt,停在第
+ruan_work_20261124/AWS数据准备/给组长_P1_v7.2_Step2B四项审查包_20261202.zip!/P1_2B窗口期任务清单_第25行勘误版.md,03_历史实验/indexed/c4546efaf0b40a98_原任务清单及冻结判定规则.md,未通过
+github_handoff_20261117/snapshot/docs/pipeline.md,03_历史实验/github_handoff_20261117/snapshot/docs/pipeline.md,中断
+组长回复核对_20261116/v3执行整理_20261116/核对依据_第一篇方案v3_原文.md,03_历史实验/组长回复核对_20261116/v3执行整理_20261116/核对依据_第一篇方案v3_原文.md,未通过
+组长回复核对_20261116/最终版可实施性审查_20261116/核对依据_最终版原文.md,03_历史实验/组长回复核对_20261116/最终版可实施性审查_20261116/核对依据_最终版原文.md,中断
+组长回复核对_20261116/核对依据_第一篇正式清单v2_20261116.md,03_历史实验/组长回复核对_20261116/核对依据_第一篇正式清单v2_20261116.md,回滚
+外部森林迁移调研/eu18.zip!/eu_run/readme.txt,02_迁移与探索/indexed/d7f30aabc47800cf_readme.txt,未通过
+外部森林迁移调研/eu_run/match.log,02_迁移与探索/外部森林迁移调研/eu_run/match.log,Traceback (most recent call last)
+外部森林迁移调研/eu_run/readme.txt,02_迁移与探索/indexed/d7f30aabc47800cf_readme.txt,未通过
+外部森林迁移调研/FLAIR-HUB_晴空零训练复测_结果与S3回执.zip!/zeroAudit.log,02_迁移与探索/indexed/9657860d19e523e7_zeroAudit.log,Traceback (most recent call last)
+外部森林迁移调研/FLAIR_第一批9组_三种子验证与回执.zip!/restore10.log,02_迁移与探索/indexed/4aeeb013fd3101e9_restore10.log,Traceback (most recent call last)
+外部森林迁移调研/overnight_verified/SSL4EO_阶段配对.zip!/readme.txt,02_迁移与探索/indexed/d7f30aabc47800cf_readme.txt,未通过
+外部森林迁移调研/us_protocol.md,02_迁移与探索/外部森林迁移调研/us_protocol.md,未通过
+外部森林迁移调研/zeroAudit.log,02_迁移与探索/indexed/9657860d19e523e7_zeroAudit.log,Traceback (most recent call last)
+外部森林迁移调研/迁移选题_云影响范围与晴空保持/选题与文献.md,02_迁移与探索/外部森林迁移调研/迁移选题_云影响范围与晴空保持/选题与文献.md,未通过
+output/leader_delivery/给组长_森林零训练迁移补充实验_报告与S3回执.zip!/实验说明/数据筛选标准.md,02_迁移与探索/外部森林迁移调研/us_protocol.md,未通过
+论文一_v7.2_新聊天交付_20261130/原件/P1_第一篇_v7.2_原始对照与云况评测修订版.md,03_历史实验/论文一_v7.2_新聊天交付_20261130/原件/P1_第一篇_v7.2_原始对照与云况评测修订版.md,未通过
+论文一_新聊天交付_20261130/主B重试_S0-S3评估_组长附件/00_主B重试评估总结_发组长.md,03_历史实验/ruan_work_20261120/主B重试_S0-S3评估_组长附件/00_主B重试评估总结_发组长.md,未通过
+论文一_新聊天交付_20261130/历史_P2交接_20261119.md,03_历史实验/论文一_新聊天交付_20261130/历史_P2交接_20261119.md,未通过

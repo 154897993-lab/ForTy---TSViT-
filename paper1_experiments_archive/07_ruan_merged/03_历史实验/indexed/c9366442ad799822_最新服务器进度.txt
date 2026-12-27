@@ -1,0 +1,4 @@
+GPU 2: SCAN_SMOKE_OK DualSup; coverage=0.20 cloud_seed=20261201 800/19661 in 99.1 s.
+GPU 1: SCAN_SMOKE_OK DualSup; partition=1/2 begun.
+GPU 2 continues as partition=0/2 after the first group is uploaded; completed output is reused.
+CACstar starts after both DualSup partitions publish their completion markers.

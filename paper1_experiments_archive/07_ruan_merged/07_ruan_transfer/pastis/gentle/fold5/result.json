@@ -1,0 +1,56 @@
+{
+  "fold": 5,
+  "stage": "one-epoch continuation",
+  "method": "CACstar",
+  "learning_rate": 1e-05,
+  "optimizer": "AdamW with fresh state",
+  "batch_size": 2,
+  "seed": 20261113,
+  "initial_epoch": 97,
+  "initial_sha256": "9a25f8324ff9eb54251905c618d4e6ce11f33e03bb2dca1b7ee0eb51decfc054",
+  "train_patches": 1477,
+  "val_patches": 474,
+  "train_manifest_sha256": "4d06855e06e38d9684cf6c609ece7340d436983cdac0f60827db98c38aa608ea",
+  "val_manifest_sha256": "df43ba32fe97bbe98b97dc9f3b0d5ec9fdb9bc886f4fc1c211964cc089564e2d",
+  "normalization_sha256": "7c45726375b4e08959369c388853b61504255346e913c917c3e48756af3e45e1",
+  "utae_commit": "987874e27a98bb399277f2d55eb010744d26f881",
+  "torch_version": "2.13.0+cu126",
+  "test_accessed": false,
+  "training_script_sha256": "072be8d626695903ea6918913b09d26d8af8b22eb47ab0ac508fda479a0f2bed",
+  "updates": 739,
+  "mean_train_loss": 1.5093490160366518,
+  "gradient_clip_norm": 1.0,
+  "before": {
+    "clean": {
+      "miou": 0.4776366028831352,
+      "macro_f1": 0.6005975161107481,
+      "crop_classes_with_support": 18,
+      "pixels": 3986473
+    },
+    "cloud": {
+      "miou": 0.21370117396976585,
+      "macro_f1": 0.31159848646454624,
+      "crop_classes_with_support": 18,
+      "pixels": 3986473
+    }
+  },
+  "after": {
+    "clean": {
+      "miou": 0.4823126715773689,
+      "macro_f1": 0.6044876210306485,
+      "crop_classes_with_support": 18,
+      "pixels": 3986473
+    },
+    "cloud": {
+      "miou": 0.23169292107138306,
+      "macro_f1": 0.3355905624891735,
+      "crop_classes_with_support": 18,
+      "pixels": 3986473
+    }
+  },
+  "miou_delta_pp": {
+    "clean": 0.4676068694233704,
+    "cloud": 1.7991747101617217
+  },
+  "checkpoint_sha256": "dd16ce5b755d76f3720e91a538b3ada6d8ef638d3fa40ab23691a578ddf9f085"
+}

@@ -1,0 +1,16 @@
+method,seed,chosen_epoch,before,after,S3
+A,13,45,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/A/seed13/checkpoint.pt
+A,14,45,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/A/seed14/checkpoint.pt
+A,15,95,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/A/seed15/checkpoint.pt
+ACloudAug,13,75,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/ACloudAug/seed13/checkpoint.pt
+ACloudAug,14,80,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/ACloudAug/seed14/checkpoint.pt
+ACloudAug,15,95,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/ACloudAug/seed15/checkpoint.pt
+CACNoKL,13,35,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/CACNoKL/seed13/checkpoint.pt
+CACNoKL,14,45,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/CACNoKL/seed14/checkpoint.pt
+CACNoKL,15,95,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/CACNoKL/seed15/checkpoint.pt
+CACstar,13,75,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/CACstar/seed13/checkpoint.pt
+CACstar,14,45,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/CACstar/seed14/checkpoint.pt
+CACstar,15,100,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/CACstar/seed15/checkpoint.pt
+DualSup,13,40,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/DualSup/seed13/checkpoint.pt
+DualSup,14,80,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/DualSup/seed14/checkpoint.pt
+DualSup,15,70,OK,OK,s3://paper1-forty-20261125-7a4c/external-forest/flair-hub-main-v1/long100-v1/953a038abb0c3314ecc2c1e6c08a0f169a589f32ed97eddc40ff06c64100c808/DualSup/seed15/checkpoint.pt

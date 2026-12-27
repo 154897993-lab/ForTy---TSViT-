@@ -1,0 +1,29 @@
+{
+  "verified_zip_entries": 12,
+  "commit": "c508076f0e53a92509f61d97f389fc967883895a",
+  "local_torch": "2.9.1+cpu",
+  "peer_torch": "2.13.0+cu126",
+  "parity_diff_fields": [
+    "initialization"
+  ],
+  "local_initialization": {
+    "initial_trunk_sha256": "0b4d0d2294dd43077c391cd54dd7acec685ad2d55e0d05fb0479b21f7e6faec2",
+    "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+  },
+  "gao_initialization": {
+    "initial_trunk_sha256": "b2aa27ceb328991fd4962ad203179b560090764c62967dc9fa15c3854d17a870",
+    "initial_head_sha256": "581ed48230893910810d1c6a5df29325b19089927a9a77eb4a0e9e721f012e21"
+  },
+  "intra_peer_four_group_trunk_equal": true,
+  "target_gpu_resume_same_instance_verified_from_logs": true,
+  "replacement_instance_resume_evidence_present": false,
+  "ar_validation_isolation_verified_from_receipts": true,
+  "ar_gpu_s0_cache_verified": false,
+  "gpu_shutdown": {
+    "state": "stop_not_confirmed",
+    "stop_request": "UnauthorizedOperation",
+    "instance_id": "i-073151d1565d3964e",
+    "region": "us-east-1"
+  },
+  "live_gpu_status_query": "UnauthorizedOperation"
+}

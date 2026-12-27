@@ -1,0 +1,77 @@
+{
+  "branch": "s1-g-bmul-interface-20261117",
+  "commit": "494ebd32aa07a2c527bfa1bb80ff0cb306b5c7f0",
+  "files": [
+    {
+      "path": "make_g_fill_stats.py",
+      "sha256": "27deeceefece6ed8c5eb01b772af5fd450a2894af4645f0d11987b0aa1498511",
+      "git_blob_matches": true
+    },
+    {
+      "path": "merge_handoffs.py",
+      "sha256": "c7a213f8611fa3dfb2bac9edc279b1c2f7e83b565182929f84c5edf4755a3d6d",
+      "git_blob_matches": true
+    },
+    {
+      "path": "configs/protocol.s1_interface.example.json",
+      "sha256": "3c94662c4ecee230d45369d586146a1388935edb2f640afe3053bd37bfd63ec7",
+      "git_blob_matches": true
+    },
+    {
+      "path": "train.py",
+      "sha256": "76cfc3246512182c471eaf37c609ccb12695cac47b81c325833e3bd3010b7e78",
+      "git_blob_matches": true
+    },
+    {
+      "path": "ruan_cloud_provider.py",
+      "sha256": "fd8f77b998cf037d0a9a2ca48bd34a1c2b5d197dbd10745f45ae46d8efb5c961",
+      "git_blob_matches": true
+    },
+    {
+      "path": "run_experiments.py",
+      "sha256": "f66062de41093a39e71ecbb20b6c33ff6c2197461fe9f4cbe52ff3a412ce1b70",
+      "git_blob_matches": true
+    },
+    {
+      "path": "pipeline.py",
+      "sha256": "1d2f8c5558adce12eb9a54a025726f377455f735b7dcc743ab33742a31fe56ea",
+      "git_blob_matches": true
+    },
+    {
+      "path": "model.py",
+      "sha256": "07ed4e16b5c9dafdf6a2a8b825f0507f39d267c38a6bd97c75da46890d531cc8",
+      "git_blob_matches": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "efe751063222dc2cb6bd8b642e6a926a5163b9e84bcb5cd5a23ac50f0c7ed55c",
+      "git_blob_matches": true
+    },
+    {
+      "path": "g_erase.py",
+      "sha256": "bd1a0ee79b8cc0a72c41ef789be8cae3a3fb213cbaff218dcdf3ce1f2f6bd110",
+      "git_blob_matches": true
+    },
+    {
+      "path": "metrics_reference.py",
+      "sha256": "f3cca6c9b623c463d1b7a0c3bec2bd71926b9edc6a7338173f7b83e84ac0ce87",
+      "git_blob_matches": true
+    },
+    {
+      "path": "evaluate.py",
+      "sha256": "9b8798f71bddc71bfb15f89c3261fccd8246ba9af9c8f1fea82b8f1d8c27e177",
+      "git_blob_matches": true
+    },
+    {
+      "path": "ruan_cloud_provider_v1_2.py",
+      "sha256": "b6295ee57d2c1f750d26721d13c25b30f4a8d311fa0114c8a0c451162d7302af",
+      "git_blob_matches": true
+    }
+  ],
+  "all_git_blob_hashes_match": true,
+  "G_B_mul_registered": true,
+  "checkpoint_files_in_tree": [],
+  "interface_config_is_example_not_frozen": true,
+  "formal_evaluator_updated": false,
+  "end_to_end_acceptance_completed": false
+}

@@ -1,0 +1,8 @@
+﻿model,seed,selected_epoch,sha256,s3_best_pt,status
+A13,20261113,24,85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098,s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/plain-A-val19661/A13/best.pt,已留回读回执
+A14,20261114,25,ab4985d937aa743f9309ef115526c1e0c42298a60a65babbdab1c04eec7a61f2,s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/plain-A-val19661/A14/best.pt,已留回读回执
+A15,20261115,23,aa2c6d74cbfce9045035f0067aed244a20e20275c40e069dcd6654bad323c54d,s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/plain-A-val19661/A15/best.pt,已留回读回执
+DualSup13,20261113,25,5c8159d9254fba1bff175da18dfde6e4ff02bdb0b32724216040783e67cc50d2,s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/DualSup13/best.pt,已从项目 S3 回读并核对 SHA-256
+DualSup14,20261114,23,5ce24cfed2bb145b41be72d58cc6c3b70cf8cb63d1046f731682f7718816d3b0,s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/DualSup14/best.pt,已留回读回执
+DualSup15,20261115,24,6718816da097b0ef3218b9824154cef691c078d5359e261c5151ebd9f7e5041b,s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/DualSup15/best.pt,已留回读回执
+G13-restart,20261113,24,8883df593dca09d7a83a3b2d9c07f8c62d156b6e69936ef55351c7bc8932a21c,s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/G13-restart/best.pt,已留回读回执

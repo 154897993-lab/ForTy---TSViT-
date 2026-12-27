@@ -1,0 +1,15 @@
+{
+  "sha256_calls": 5000,
+  "sha256_bytes": 5892545757,
+  "sha256_worker_seconds": 12.162481426050363,
+  "s3_response_body_bytes": 4598823276,
+  "s3_get_and_read_worker_seconds": 1024.2999980059594,
+  "published": 3896,
+  "already_present_verified": 1103,
+  "won_by_tar_worker": 1,
+  "failures": 0,
+  "wall_seconds": 33.87279547900107,
+  "failure_examples": [],
+  "workers": 32,
+  "plan_source_sha256": "2a9f063ce0261698649a171094fbc660dac16f6c6b8e0c721387233516bbfebc"
+}

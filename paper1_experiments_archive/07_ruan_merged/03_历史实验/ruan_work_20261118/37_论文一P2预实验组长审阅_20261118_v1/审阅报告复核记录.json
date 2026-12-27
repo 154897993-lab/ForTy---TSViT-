@@ -1,0 +1,9 @@
+{
+  "pages": 3,
+  "renderer": "Microsoft Word native ExportAsFixedFormat; bundled Poppler PNG conversion",
+  "all_pages_visually_inspected": true,
+  "layout_findings": "No clipping, overlap, missing glyphs or extra pages observed",
+  "source_36_zip_sha256": "90f1de3b68b2b747aff5323443a53f8b2aef8a3e7f58fabc2886c68f2ef72940",
+  "numerical_tables": "generated directly from frozen 36 CSVs; means, sample SD and paired differences retained",
+  "packaged_renderer_fallback_reason": "Packaged render_docx.py attempted; native LibreOffice unavailable on Windows, used installed Word instead"
+}

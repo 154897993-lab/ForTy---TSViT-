@@ -1,0 +1,16 @@
+{
+  "seasons": [
+    "Sep-Nov",
+    "Dec-Feb",
+    "Mar-May",
+    "Jun-Aug"
+  ],
+  "season_reference_month": 9,
+  "clean": "per-season pointwise median of 3 lowest proxy dates",
+  "cloud": "per-season highest proxy within [0.20,0.60], otherwise highest of the season",
+  "equal_proxy_draws": "earliest date, then smallest frame index",
+  "missing_season": "zeros in both views",
+  "low_cloud_threshold": 0.1,
+  "label_mapping": "raw 0 background and raw 19 void -> internal 0 ignore; crops 1-18 unchanged",
+  "cloud_proxy_sha256": "14bb9ec91a9d0e51d515575a7b32dc93ece89fa43fc31f42835dccaa4fb42a51"
+}

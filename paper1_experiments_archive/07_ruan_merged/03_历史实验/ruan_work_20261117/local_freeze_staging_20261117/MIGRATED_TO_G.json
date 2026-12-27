@@ -1,0 +1,22 @@
+{
+  "status": "MIGRATION_CONTENT_HASH_PASS",
+  "from": "D:\\codex工作区\\森林\\ruan_work_20261117\\local_freeze_staging_20261117",
+  "to": "G:\\第一篇论文\\19_本地正式冻结_20261117\\续接运行_v2\\run_data",
+  "checked_files": 549,
+  "copied_bytes": 23031304,
+  "completed_shards_preserved": 199,
+  "saved_rows_including_partial": 35218,
+  "source_hashes": {
+    "local_population_scan.py": "8f7569eb77581bc40a8422ffb71f11971a9b8a1f5ca2c7b7b8fb93f6989938d0",
+    "recover_local_freeze.py": "adef847107fb655d14702902da39c5d2736c84a5db446b3f4e3211738f5951cd",
+    "population_aggregate.py": "cb4d09126d80b10283ec51818ee32565f4d594665216dd72c697cb4b9999fde0",
+    "local_population_verify_pilot.py": "5417ea08088faa012aa36ae61d4ad78bb218ea6d7a99836d4d04b13f45be72c6",
+    "training_494ebd3\\record_io.py": "c6d62c6cba738a5e7a010aaf76ac073972dd16d3a5184252f0a6fa075e3bd3c2"
+  },
+  "workers": 48,
+  "benchmark_speed_ratio_48_vs24": 1.3643901551374307,
+  "official_test_accessed": false,
+  "formal_freeze_complete": false,
+  "D_backup_retained": true,
+  "created_unix": 1794901928.3215015
+}

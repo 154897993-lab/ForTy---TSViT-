@@ -1,0 +1,74 @@
+{
+  "version": "20261130",
+  "protocol": "P1 v7.2",
+  "status": "DATA_FROZEN_STEP2A_RELEASE_PENDING",
+  "sampling": {
+    "method": "Hamilton by 1-degree geographic block and dominant valid class",
+    "seed": "v72-draft-20261130"
+  },
+  "manifests": {
+    "train_20k.csv": {
+      "count": 20000,
+      "archive_count": 1024,
+      "selected_npz_bytes": 23569319117,
+      "block_count": 9986,
+      "dominant_valid_class_counts": {
+        "0": 6,
+        "1": 5134,
+        "2": 1722,
+        "3": 2237,
+        "4": 7714,
+        "5": 656,
+        "6": 554,
+        "7": 25,
+        "8": 1952
+      },
+      "bytes": 5585596,
+      "sha256": "f854b2e2c65461cec2f043d57249310fae7cd681a6c70a12dd592a4e90af9229",
+      "staging_source": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-staging-20261130/manifests/train_20k_DRAFT.csv",
+      "frozen_s3_uri": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-step2-data-20261130/manifests/train_20k.csv",
+      "parent_manifest": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-staging-20261130/manifests/train_manifest.csv",
+      "parent_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e"
+    },
+    "val_2000.csv": {
+      "count": 2000,
+      "archive_count": 893,
+      "selected_npz_bytes": 2359423094,
+      "block_count": 1028,
+      "dominant_valid_class_counts": {
+        "1": 500,
+        "2": 175,
+        "3": 240,
+        "4": 824,
+        "5": 54,
+        "6": 39,
+        "7": 4,
+        "8": 164
+      },
+      "bytes": 584777,
+      "sha256": "17119879c9bbc2975885c1f46a20334c1c6f90e6be0b7d284d350a39e212c2d8",
+      "staging_source": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-staging-20261130/manifests/val_2000_DRAFT.csv",
+      "frozen_s3_uri": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-step2-data-20261130/manifests/val_2000.csv",
+      "parent_manifest": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-staging-20261130/manifests/validation_manifest.csv",
+      "parent_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3"
+    }
+  },
+  "normalization": {
+    "filename": "norm_stats.json",
+    "fit_split": "train",
+    "shape": [
+      4,
+      10
+    ],
+    "sha256": "bbe9370b99efc208be45b0b609eacc99093e1a6d633f2d8caeeb7e158023d6a0",
+    "source": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-staging-20261130/manifests/norm_stats_train160k_staging.json",
+    "frozen_s3_uri": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-step2-data-20261130/manifests/norm_stats.json"
+  },
+  "final_three_epochs_selection_manifest": {
+    "s3_uri": "s3://paper1-forty-20261125-7a4c/forty_v1/v72-staging-20261130/manifests/validation_manifest.csv",
+    "samples": 19661,
+    "sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3"
+  },
+  "official_test_accessed": false,
+  "official_test_lock_independently_verified": false
+}

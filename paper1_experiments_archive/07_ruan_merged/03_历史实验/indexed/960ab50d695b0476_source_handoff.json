@@ -1,0 +1,17 @@
+{
+  "model_id": "A13",
+  "owner": "高辉 (GPU-A, 184.73.81.241)",
+  "timestamp_utc": "2026-12-06T08:41:13+00:00",
+  "checkpoint_sha256": "85b61bb95665ae3a33ca4a67eb93a98fffc55611cbed0e9ac8061b642a100098",
+  "final_epoch": 24,
+  "global_step": 120144,
+  "seed": 20261113,
+  "group": "A",
+  "checkpoint_path": "/home/ubuntu/paper1-v72/step3_160k_gaohui/train/A13/best.pt",
+  "bytes": 23716991,
+  "cloud_haze_v2_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "train_manifest_sha256": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+  "split": "validation",
+  "official_test_accessed": false,
+  "notes": "160k A seed 20261113"
+}

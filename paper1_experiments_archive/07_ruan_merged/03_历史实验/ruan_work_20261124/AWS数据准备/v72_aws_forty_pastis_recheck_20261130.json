@@ -1,0 +1,57 @@
+{
+  "forty_s3_completed": {
+    "train": 348,
+    "validation": 353
+  },
+  "forty_samples_logged": {
+    "validation": 6783,
+    "train": 54907
+  },
+  "forty_failed_logged": 0,
+  "forty_s3_objects": 2105,
+  "forty_s3_bytes": 72836501882,
+  "forty_final_manifest_keys": [],
+  "pastis": {
+    "status": "official_optical_archive_verified",
+    "patches": 2433,
+    "folds": {
+      "1": 487,
+      "2": 494,
+      "4": 482,
+      "5": 496,
+      "3": 474
+    },
+    "sample": {
+      "member": "PASTIS/DATA_S2/S2_30000.npy",
+      "shape": [
+        46,
+        10,
+        128,
+        128
+      ],
+      "dtype": "int16"
+    },
+    "maja_masks_matched": false,
+    "source": "https://zenodo.org/records/5012942",
+    "source_bytes": 28760245504,
+    "source_md5": "cfc441bf18137ff0bbf4fad58828fb98",
+    "s3_zip_size": 28760245504,
+    "s3_zip_checksum_sha256": "5Jm916eRdl/sxkZAFePf/wqdxPFN6Gwi3wLSuyYHszc=-3429",
+    "metadata_hashes": {
+      "metadata.geojson": "0a71d6bafbf63358341ac7daf6040ffb131483afcceec8e322877bbef873a2cd",
+      "archive_report.json": "94864caec4bcfb5dd174ea8f65979a96738e2ad42ef8239f7a3ec79768857787"
+    }
+  },
+  "maja_catalog": {
+    "status": "catalog_only",
+    "tile_days": 162,
+    "no_catalog_match": 17,
+    "single_catalog_match": 145,
+    "patch_frames_matched_in_catalog": 88889,
+    "patch_frames_total": 99311,
+    "usable_mask_pairs_verified": 0,
+    "sample_download_status": "GEODES HTTP 500 DownloadQuotaPlugin; provider datalake disconnected",
+    "s3_prefix": "s3://paper1-forty-20261125-7a4c/pastis/v72-staging-20261130/maja-catalog/",
+    "s3_matches_csv_sha256": "e690dae8181283189161f4e40d6a5386f589452e9649f3030883c28515f1748c"
+  }
+}

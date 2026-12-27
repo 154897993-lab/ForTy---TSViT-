@@ -1,0 +1,12 @@
+[
+  {
+    "relative_key": "fusion_route_v2/by_seed.csv",
+    "bytes": "35543",
+    "sha256": "c3a56c7f55fd43e6f8628f60ceb1bfed37fb1baf055421d71a9bcd995e8e290c"
+  },
+  {
+    "relative_key": "fusion_route_v2/metrics.csv",
+    "bytes": "24684",
+    "sha256": "632b9301e74fad68b79b29ee40e3fbd8b1d20463edb64d56ef7cf884fbdb5889"
+  }
+]

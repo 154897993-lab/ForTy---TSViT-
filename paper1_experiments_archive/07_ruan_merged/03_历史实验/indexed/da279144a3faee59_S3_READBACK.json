@@ -1,0 +1,422 @@
+{
+  "results/A13_S0-S3/block_confusions.csv": {
+    "bytes": 5577160,
+    "sha256": "9990d5567781fb019955d8fc148021076bccc926024fbc631b2b3465da60bc38",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A13_S0-S3/block_confusions.csv"
+  },
+  "results/A13_S0-S3/eval_summary.json": {
+    "bytes": 60383,
+    "sha256": "561d3a77af3bc5d9b53212055db3db13c25256bcf56aa20796d0e8a163db01a8",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A13_S0-S3/eval_summary.json"
+  },
+  "results/A13_S0-S3/metrics.csv": {
+    "bytes": 15479,
+    "sha256": "da0c7733bb8c47f9f18a1de342820de1dc6efa83f1a73fe847802c12a629f477",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A13_S0-S3/metrics.csv"
+  },
+  "results/A13_S0-S3/scene_summary.csv": {
+    "bytes": 145,
+    "sha256": "bc4e32e3d1e74c4d04e2cd4ffb9631a3ee68121168c07f71e4294d9bde954edd",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A13_S0-S3/scene_summary.csv"
+  },
+  "results/A13_SCG/scg_block_summary.csv": {
+    "bytes": 2521639,
+    "sha256": "ec2b25c3cd7b0ffa72a233d8c6347bb75a0bbe1b20fefbaca131868d55c13821",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A13_SCG/scg_block_summary.csv"
+  },
+  "results/A13_SCG/scg_interface_check.json": {
+    "bytes": 23665,
+    "sha256": "4f7293e6ebc71bf487ab4c7aba1284d40086b97072cf072c38835c290f1d304e",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A13_SCG/scg_interface_check.json"
+  },
+  "results/A14_S0-S3/block_confusions.csv": {
+    "bytes": 5591323,
+    "sha256": "3c6491e49e3565000a720a2eb3952a93d61b7e9894ebc49614c3274d3d93eb9f",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A14_S0-S3/block_confusions.csv"
+  },
+  "results/A14_S0-S3/eval_summary.json": {
+    "bytes": 60483,
+    "sha256": "aa4e4db7e85300d5ff9197904d98abf7f3ad398e288113f377e898d0f5bee787",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A14_S0-S3/eval_summary.json"
+  },
+  "results/A14_S0-S3/metrics.csv": {
+    "bytes": 15498,
+    "sha256": "3e409b3ea5678aacc7b36f30236196d7fd34d7521846689a53c86c99ef6fd07e",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A14_S0-S3/metrics.csv"
+  },
+  "results/A14_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "6c9493bdbf2611e52920e88623ee2e8e2708470295b3eafc71879a313910ee49",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A14_S0-S3/scene_summary.csv"
+  },
+  "results/A14_SCG/scg_block_summary.csv": {
+    "bytes": 2531311,
+    "sha256": "29d36790ea70b9a537656ee22af8ab86a1ceb02352772853d72c72a06cc881ad",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A14_SCG/scg_block_summary.csv"
+  },
+  "results/A14_SCG/scg_interface_check.json": {
+    "bytes": 23692,
+    "sha256": "a47dd92c0a4ce55990000869d558b10389e8bb956d7f271d115a00fa8df2c037",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A14_SCG/scg_interface_check.json"
+  },
+  "results/A15_S0-S3/block_confusions.csv": {
+    "bytes": 5583213,
+    "sha256": "907244c448a25c408377e306ec57a3ffc2f88aebeb0ce0127489eac63eb31461",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A15_S0-S3/block_confusions.csv"
+  },
+  "results/A15_S0-S3/eval_summary.json": {
+    "bytes": 60410,
+    "sha256": "57e81f9492fca8b1ea95460be363f9f59320668d56e5563795f36b5b23474e86",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A15_S0-S3/eval_summary.json"
+  },
+  "results/A15_S0-S3/metrics.csv": {
+    "bytes": 15499,
+    "sha256": "f6feba8f434c31573132077a99a5b93b01cb8ab3ee23090d77821f2018155748",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A15_S0-S3/metrics.csv"
+  },
+  "results/A15_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "5a16b7de0447c99ce3617dcd63efbcdd180aa4b15b2dcbe4786eb55330bb5dd2",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A15_S0-S3/scene_summary.csv"
+  },
+  "results/A15_SCG/scg_block_summary.csv": {
+    "bytes": 2527552,
+    "sha256": "902e332a20237e9db07de30060f2bc341ab09f3588bebd9d6ac9e4a98774070f",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A15_SCG/scg_block_summary.csv"
+  },
+  "results/A15_SCG/scg_interface_check.json": {
+    "bytes": 23680,
+    "sha256": "d97f06aab43214d06964dac3f12426f815f097bc2cc3750e1042b8880227e13e",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/A15_SCG/scg_interface_check.json"
+  },
+  "results/AR13_S0-S3/block_confusions.csv": {
+    "bytes": 5587998,
+    "sha256": "7c30de251e04b42f8b191cd971d888f00a82fd20372e10b15c8f25010630b4b6",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR13_S0-S3/block_confusions.csv"
+  },
+  "results/AR13_S0-S3/eval_summary.json": {
+    "bytes": 60714,
+    "sha256": "1b095d7fdf0bcf8bf86bbe91394f6d27efec8d781e3e6a101240795f80c5d2b8",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR13_S0-S3/eval_summary.json"
+  },
+  "results/AR13_S0-S3/metrics.csv": {
+    "bytes": 15416,
+    "sha256": "868724a893ef24944c2f0fa3b79e8519587b582b739a28c1e651d2d014db6d30",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR13_S0-S3/metrics.csv"
+  },
+  "results/AR13_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "1ca8fec02d9fc21e75146951f09af96124fbff6db62425391ca8c165ce8167bd",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR13_S0-S3/scene_summary.csv"
+  },
+  "results/AR14_S0-S3/block_confusions.csv": {
+    "bytes": 5583185,
+    "sha256": "77f8b3c0a198fa293ee42975bff390df144987c308c5c39b0ed15705c12e91fe",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR14_S0-S3/block_confusions.csv"
+  },
+  "results/AR14_S0-S3/eval_summary.json": {
+    "bytes": 60682,
+    "sha256": "f357baa63515bbcd69ef3c4d121da411c7effe3c222d5a5e006fdcbae9287fd8",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR14_S0-S3/eval_summary.json"
+  },
+  "results/AR14_S0-S3/metrics.csv": {
+    "bytes": 15474,
+    "sha256": "a3a016e87283884577602b1bacf28512b6ca54f19eed9759d64450a7966bb37e",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR14_S0-S3/metrics.csv"
+  },
+  "results/AR14_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "41c268aeb093a2e44e339b6bfc2f64e4e360c51e3fdfbb977f2e8486b1567861",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR14_S0-S3/scene_summary.csv"
+  },
+  "results/AR15_S0-S3/block_confusions.csv": {
+    "bytes": 5583132,
+    "sha256": "221279d56bdd8fe26ad5c0d7dd4f419f3e00d988d166ee06cd21c095cf85f646",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR15_S0-S3/block_confusions.csv"
+  },
+  "results/AR15_S0-S3/eval_summary.json": {
+    "bytes": 60668,
+    "sha256": "6a751f0500e77bce3a99fcf3d21a8cb3f14f464b5643d8bda497a95afef238a7",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR15_S0-S3/eval_summary.json"
+  },
+  "results/AR15_S0-S3/metrics.csv": {
+    "bytes": 15499,
+    "sha256": "8f84044a464be23f75fed074a4fa1aec568e0e103c942da37a13cdc3d49e8bfb",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR15_S0-S3/metrics.csv"
+  },
+  "results/AR15_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "3026c3dad87e6611d6981ab69877a67f7e78bcf5b8416b1dbe82b449d4bb3147",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/AR15_S0-S3/scene_summary.csv"
+  },
+  "results/CACstar13_S0-S3/block_confusions.csv": {
+    "bytes": 5507368,
+    "sha256": "9d9e5269c171b66a2d0052f57ee7e860ad26f534766fa6cca092d44a4e2273a9",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar13_S0-S3/block_confusions.csv"
+  },
+  "results/CACstar13_S0-S3/eval_summary.json": {
+    "bytes": 60945,
+    "sha256": "22b8300df25200ed424bde0bf2e9b48da94a21e49689a97c90d21aa63e6cc8c1",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar13_S0-S3/eval_summary.json"
+  },
+  "results/CACstar13_S0-S3/metrics.csv": {
+    "bytes": 15470,
+    "sha256": "50c8bafc6937d9c80bf035f946bc1b0877d58fb562b27d0e1b3bca0e5f506c98",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar13_S0-S3/metrics.csv"
+  },
+  "results/CACstar13_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "df93f9a4762182b5e948b14481693232d68fa61ca48b42ad7b0aa628aae7ab79",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar13_S0-S3/scene_summary.csv"
+  },
+  "results/CACstar13_SCG/scg_block_summary.csv": {
+    "bytes": 2503010,
+    "sha256": "7d59360e6d8418c3bc85ec3940febebd33bb5695847fb30b7adba0c53106af21",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar13_SCG/scg_block_summary.csv"
+  },
+  "results/CACstar13_SCG/scg_interface_check.json": {
+    "bytes": 24209,
+    "sha256": "4cadfea5dcc5ac5afbdc76fe05346b891bb34a2c59696bec2da48581dbfff241",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar13_SCG/scg_interface_check.json"
+  },
+  "results/CACstar14_S0-S3/block_confusions.csv": {
+    "bytes": 5504344,
+    "sha256": "897b55adee48638b9e9b5aa3fbd0b3bf332ede1790187491df9cf84f45f70370",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar14_S0-S3/block_confusions.csv"
+  },
+  "results/CACstar14_S0-S3/eval_summary.json": {
+    "bytes": 60943,
+    "sha256": "204e49e40aee864a92e835b59f0c72fe76c6f284f8a6145a3789128524a36d6d",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar14_S0-S3/eval_summary.json"
+  },
+  "results/CACstar14_S0-S3/metrics.csv": {
+    "bytes": 15426,
+    "sha256": "85f8b44073a1ce6c845875bede6666c6967daf60244cf796739210cc9e0a5c7b",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar14_S0-S3/metrics.csv"
+  },
+  "results/CACstar14_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "f321e3212ad083e83e52357f5eacb35c0e7ea4742b2d7b37685879063d1a0cdf",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar14_S0-S3/scene_summary.csv"
+  },
+  "results/CACstar14_SCG/scg_block_summary.csv": {
+    "bytes": 2502799,
+    "sha256": "b86f237e1006d575edd1b9c1d7acc1402d13ec325f16d11b26519ceeb2bc7b0a",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar14_SCG/scg_block_summary.csv"
+  },
+  "results/CACstar14_SCG/scg_interface_check.json": {
+    "bytes": 24222,
+    "sha256": "f32e61e3a54af4bd584a7efbf5e8b24ff6b2df740e77311d2448f5e1fad4e3cb",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar14_SCG/scg_interface_check.json"
+  },
+  "results/CACstar15_S0-S3/block_confusions.csv": {
+    "bytes": 5507580,
+    "sha256": "bdac5ae0ff83d4d9f282bad1e68d2e045d72460ead996a5ac614b6fd0c78c938",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar15_S0-S3/block_confusions.csv"
+  },
+  "results/CACstar15_S0-S3/eval_summary.json": {
+    "bytes": 61336,
+    "sha256": "5f5552351edd34eacafdce9ccd7221e77b0f0cd001937c2e0bb2df23789c2284",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar15_S0-S3/eval_summary.json"
+  },
+  "results/CACstar15_S0-S3/metrics.csv": {
+    "bytes": 15462,
+    "sha256": "1310ed5f31df029d0027f9d39b98e099a4bf37dc1c7bd1ca964ffe20b9cc12f1",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar15_S0-S3/metrics.csv"
+  },
+  "results/CACstar15_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "ca48b0a2c9b740d8cf10425b61d294f94b6263595aaabf2e0d0b977e52681e76",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar15_S0-S3/scene_summary.csv"
+  },
+  "results/CACstar15_SCG/scg_block_summary.csv": {
+    "bytes": 2508400,
+    "sha256": "4e795f7e7f1f71bc2b9cd07fa92db7ee442108cb958f5af9dddb12b7f4588751",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar15_SCG/scg_block_summary.csv"
+  },
+  "results/CACstar15_SCG/scg_interface_check.json": {
+    "bytes": 24599,
+    "sha256": "cf00d9e4dec0e879a6becd986dc8b62fa037f42074afec08d60e87b8a5f088f4",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/CACstar15_SCG/scg_interface_check.json"
+  },
+  "results/DualSup13_S0-S3/block_confusions.csv": {
+    "bytes": 5508847,
+    "sha256": "2d973cbab30b952b577096502b8110487e5566891afddbe6b27f907a7965fc08",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup13_S0-S3/block_confusions.csv"
+  },
+  "results/DualSup13_S0-S3/eval_summary.json": {
+    "bytes": 60364,
+    "sha256": "a4990fb8f98ebd5908fb811ad2dea7e41d4e2465b3d1662095c40a73b248ca55",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup13_S0-S3/eval_summary.json"
+  },
+  "results/DualSup13_S0-S3/metrics.csv": {
+    "bytes": 15464,
+    "sha256": "23206d39529ec2025d625b7f445af339ea9d0e9e3b8facdc57682dbb40fa4630",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup13_S0-S3/metrics.csv"
+  },
+  "results/DualSup13_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "b03703be8ca24047f2f020619e26a5cad4f612c253e31b612a843a5f5b96b555",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup13_S0-S3/scene_summary.csv"
+  },
+  "results/DualSup13_SCG/scg_block_summary.csv": {
+    "bytes": 2505841,
+    "sha256": "fe823a70015d0d92d63dd096c5cfa5be658e7b6c1b0859fb3037fbf286a078d6",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup13_SCG/scg_block_summary.csv"
+  },
+  "results/DualSup13_SCG/scg_interface_check.json": {
+    "bytes": 23670,
+    "sha256": "70c5e9723ba5a36d256cc70a2b4f328242c7fe6d8fa79508c0f78da2ada63e15",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup13_SCG/scg_interface_check.json"
+  },
+  "results/DualSup14_S0-S3/block_confusions.csv": {
+    "bytes": 5514314,
+    "sha256": "d6330c7af744a294a5df1b4135f332cfc33164f558514d34a8e43a004e078bcf",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup14_S0-S3/block_confusions.csv"
+  },
+  "results/DualSup14_S0-S3/eval_summary.json": {
+    "bytes": 60365,
+    "sha256": "427e51f0ed6a357b2520044f1fde1f5524431bccf635a87f14200bce3be672b4",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup14_S0-S3/eval_summary.json"
+  },
+  "results/DualSup14_S0-S3/metrics.csv": {
+    "bytes": 15426,
+    "sha256": "83ee89fddadb6cda7f714fb13c911a417e565dc07065973c8565f08c1e162eb6",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup14_S0-S3/metrics.csv"
+  },
+  "results/DualSup14_S0-S3/scene_summary.csv": {
+    "bytes": 140,
+    "sha256": "501b1277b00aa7ff9bcad81dcab7ced1d9c6f4c2565a6cd656a15d34d7ba0697",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup14_S0-S3/scene_summary.csv"
+  },
+  "results/DualSup14_SCG/scg_block_summary.csv": {
+    "bytes": 2509024,
+    "sha256": "b6ffb50d3e11bf235067e3a58df4fb6487bf6d427f8d48754563ec8e58683d88",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup14_SCG/scg_block_summary.csv"
+  },
+  "results/DualSup14_SCG/scg_interface_check.json": {
+    "bytes": 23644,
+    "sha256": "ef27833e3a7d01b565d7ddb2080d398645462b27b1987dd82098762f1cd1c904",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup14_SCG/scg_interface_check.json"
+  },
+  "results/DualSup15_S0-S3/block_confusions.csv": {
+    "bytes": 5510761,
+    "sha256": "2942661a7e50915fb636ad54029d09dbcd2ee711b9684d4b9fce5efb3d566ba7",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup15_S0-S3/block_confusions.csv"
+  },
+  "results/DualSup15_S0-S3/eval_summary.json": {
+    "bytes": 60391,
+    "sha256": "8d1983d4914bfdc983be88ab3f69e15d6e87f8023a4ac7349f26e621ffe70965",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup15_S0-S3/eval_summary.json"
+  },
+  "results/DualSup15_S0-S3/metrics.csv": {
+    "bytes": 15442,
+    "sha256": "3923d969a2610969c4b072e1725b84cae2ce5b32a8e13e1e08638a5f3dd3daef",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup15_S0-S3/metrics.csv"
+  },
+  "results/DualSup15_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "388648a59b5c7d968229afd2eb798a592eacfc7175bae2d1dc114933d9f17695",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup15_S0-S3/scene_summary.csv"
+  },
+  "results/DualSup15_SCG/scg_block_summary.csv": {
+    "bytes": 2508149,
+    "sha256": "1b3274a69bf2281c60b1cda21424e64f5afd173471e14f19adb2ea1be1b89be7",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup15_SCG/scg_block_summary.csv"
+  },
+  "results/DualSup15_SCG/scg_interface_check.json": {
+    "bytes": 23657,
+    "sha256": "8c6ac38c096f0ebe1a5af534247a081191c284a3c5d3beb9c1e94ffc85112981",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/DualSup15_SCG/scg_interface_check.json"
+  },
+  "results/G13_S0-S3/block_confusions.csv": {
+    "bytes": 5592749,
+    "sha256": "c59542723f4d80b482684184923c36a4845895ada6b2881ad8f824d7e0bc89f3",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G13_S0-S3/block_confusions.csv"
+  },
+  "results/G13_S0-S3/eval_summary.json": {
+    "bytes": 60821,
+    "sha256": "864365724a831ab0ccd6b5ffe8d7385a63ba5c03824f52cf015cf422a2eb1914",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G13_S0-S3/eval_summary.json"
+  },
+  "results/G13_S0-S3/metrics.csv": {
+    "bytes": 15410,
+    "sha256": "1dfc10bb966d5c89bf0855d0e5257966bc6f612163e319f88bb17c63d8711c87",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G13_S0-S3/metrics.csv"
+  },
+  "results/G13_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "384557b065f2d78609e9916dee978d32655ebc7f1a343b205660e13ac71ec1b3",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G13_S0-S3/scene_summary.csv"
+  },
+  "results/G13_SCG/scg_block_summary.csv": {
+    "bytes": 2529620,
+    "sha256": "d473d81c6bc82bb4181bb1d88b9d5fbc28dc6ca5a72091131710014447b3f28d",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G13_SCG/scg_block_summary.csv"
+  },
+  "results/G13_SCG/scg_interface_check.json": {
+    "bytes": 24071,
+    "sha256": "a738ca682ac7109d10518e20edf8ea99fc388c37688ad22151888a91c75dfb49",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G13_SCG/scg_interface_check.json"
+  },
+  "results/G14_S0-S3/block_confusions.csv": {
+    "bytes": 5590353,
+    "sha256": "5319d7f139bb0e2b6aa703233a6b4e8f315547cbc184104a01ae7de73609812f",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G14_S0-S3/block_confusions.csv"
+  },
+  "results/G14_S0-S3/eval_summary.json": {
+    "bytes": 60830,
+    "sha256": "0b9431b2fb654770849787b3dcac1dfd1eb1dc07cac4f64d3156cfb237547a02",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G14_S0-S3/eval_summary.json"
+  },
+  "results/G14_S0-S3/metrics.csv": {
+    "bytes": 15422,
+    "sha256": "1c6d9a93c3683f55ae6ab7d1597b63bed4d3a04fd76270173b48355071a9cfa5",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G14_S0-S3/metrics.csv"
+  },
+  "results/G14_S0-S3/scene_summary.csv": {
+    "bytes": 142,
+    "sha256": "21675bdc1570727f70fa0c6380f1fce83c3f8b0feb45c63e3dc6c9a890c158f6",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G14_S0-S3/scene_summary.csv"
+  },
+  "results/G14_SCG/scg_block_summary.csv": {
+    "bytes": 2528159,
+    "sha256": "77e8c4b9332da7ba0a81b4888d67ca3c7794ff0231842ccbf99a3ab620fa961f",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G14_SCG/scg_block_summary.csv"
+  },
+  "results/G14_SCG/scg_interface_check.json": {
+    "bytes": 24065,
+    "sha256": "449754d38a9567f722218573ebf956a6c3da9268c8673228cfdf45e5f3e05ba5",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G14_SCG/scg_interface_check.json"
+  },
+  "results/G15_S0-S3/block_confusions.csv": {
+    "bytes": 5591917,
+    "sha256": "a26b333177d7ac3720168ecfdb7982140f93f90b31ecb48ebdd2418f3e4bef1f",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G15_S0-S3/block_confusions.csv"
+  },
+  "results/G15_S0-S3/eval_summary.json": {
+    "bytes": 60901,
+    "sha256": "6d8c41f9f69bd7fe216a2b4655635f1445e4e583bdf1ca2aaace710acb20d18b",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G15_S0-S3/eval_summary.json"
+  },
+  "results/G15_S0-S3/metrics.csv": {
+    "bytes": 15501,
+    "sha256": "68fd44632cdd8c5bc53aa1c31a1bb8a5675fe93de3383525732f0372b4fdef3d",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G15_S0-S3/metrics.csv"
+  },
+  "results/G15_S0-S3/scene_summary.csv": {
+    "bytes": 143,
+    "sha256": "5dc81677954c2f47d8a0ef67f7dcb439ce7818681977ae53242d5cc0e459ac0f",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G15_S0-S3/scene_summary.csv"
+  },
+  "results/G15_SCG/scg_block_summary.csv": {
+    "bytes": 2530568,
+    "sha256": "8fe90c9a0b9094c9536c45e41c9e0e1f716dcc4b0c42be215abbec47ef2f2da7",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G15_SCG/scg_block_summary.csv"
+  },
+  "results/G15_SCG/scg_interface_check.json": {
+    "bytes": 24072,
+    "sha256": "c1502e4953b918cfe2f2e9fc6b7712ac23f805dc8940b094ff82e1d02f7fdf65",
+    "s3": "s3://paper1-forty-20261125-7a4c/forty_v1/checkpoints/ruan-v54-oregon/forty-test-20148-20261215/results/G15_SCG/scg_interface_check.json"
+  }
+}

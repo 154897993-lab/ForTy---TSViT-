@@ -1,0 +1,28 @@
+{
+  "seasons": [
+    "Sep-Nov",
+    "Dec-Feb",
+    "Mar-May",
+    "Jun-Aug"
+  ],
+  "features_per_season": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B11",
+    "B12",
+    "NDVI"
+  ],
+  "reflectance_divisor": 10000.0,
+  "ndvi_epsilon": 1e-06,
+  "cache_ndvi_clip": [
+    -1.0,
+    1.0
+  ],
+  "cloud_data_in_model_input": false
+}

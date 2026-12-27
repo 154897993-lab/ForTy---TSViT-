@@ -1,0 +1,52 @@
+{
+  "guard_status": "INDEPENDENT_NUMERICAL_REPLAY_PASS",
+  "guard_seconds": 2.5094180032610893,
+  "train_guards_exact": true,
+  "train_rng_exact": true,
+  "validation_guards_exact": true,
+  "validation_rng_exact": true,
+  "natural_pixels_min": 9277968,
+  "planted_sample_share_max": 0.5233333333333333,
+  "original_train_failed": [
+    "natural_pixels_min",
+    "planted_sample_share_max"
+  ],
+  "atomic_train_all19_pass": true,
+  "data_status": "INDEPENDENT_ATOMIC_DATA_AND_VALID_OPTICAL_G_PASS",
+  "data_seconds": 74.48274224810302,
+  "samples": {
+    "train": 3000,
+    "validation": 500
+  },
+  "manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+  "index_sha256": "723703f0b90a7325b9811b1408531217e83f292bcf8d3c5ab222f6a47450a43a",
+  "G_sha256": "e35806d7ea93f9b489e88d00630e780705d4386b9e23bc0961fbe1a4becd90de",
+  "G_mean_max_difference": 0.0,
+  "G_counts_exact": true,
+  "geography": {
+    "before_train_grids": 2270,
+    "after_train_grids": 2276,
+    "total_variation": 0.0033333333333333335,
+    "added10_grids": {
+      "-10:-57": 2,
+      "-10:-54": 2,
+      "-10:-44": 1,
+      "-10:-53": 2,
+      "-10:-60": 1,
+      "-10:-55": 2
+    },
+    "planted_sample_count": 1570,
+    "planted_fraction": 0.5233333333333333,
+    "note": "descriptive review, not a new geographic gate or global generalization proof"
+  },
+  "training_numpy_after": "2.3.2",
+  "test_accessed": false,
+  "training_started": false,
+  "P2_allowed": false,
+  "prior_G500_statistics": {
+    "sha256": "2f824273ef5118bd0702b96a86dfe9ca3bca997ed6c8bf1b410bf21cf7e4d76d",
+    "definition": "four-season per-band mean over original valid optical pixels only; unknown semantic labels are retained; validation excluded; reflectance already divided once by10000",
+    "sample_count": 500,
+    "source": "current_training_manifest_only"
+  }
+}

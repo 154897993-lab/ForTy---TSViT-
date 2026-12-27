@@ -1,0 +1,91 @@
+{
+  "status": "P2_SCENE_PACKAGE_SERVER_VERIFIED_REVIEW_ONLY",
+  "archive": "/root/autodl-tmp/paper1_forty_unet/ruan_delivery_20261117/32_P2场景与配对清单复审_v1.zip",
+  "sha256": "c916967e996efb03ea2ae1193189923ca6984213260701d542c8e28b54bf3abb",
+  "bytes": 72127236,
+  "files": 6051,
+  "rows": 9000,
+  "summary": [
+    {
+      "setting": "main",
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 0.982,
+      "S3_fallbacks": 9,
+      "max_coverage_error": 5.30950623805343e-05,
+      "S2_iou_mean": 0.25946621606345865,
+      "S3_iou_mean": 0.7072537698919682
+    },
+    {
+      "setting": "strict",
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks": 0,
+      "max_coverage_error": 4.882812499995559e-05,
+      "S2_iou_mean": 0.5371899392757387,
+      "S3_iou_mean": 0.7035572593344462
+    },
+    {
+      "setting": "intensity_light",
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks": 0,
+      "max_coverage_error": 3.6621093750022204e-05,
+      "S2_iou_mean": 0.2486868880518042,
+      "S3_iou_mean": 0.7164902579157515
+    },
+    {
+      "setting": "intensity_medium",
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks": 0,
+      "max_coverage_error": 3.6621093750022204e-05,
+      "S2_iou_mean": 0.2486868880518042,
+      "S3_iou_mean": 0.7164902579157515
+    },
+    {
+      "setting": "intensity_heavy",
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks": 0,
+      "max_coverage_error": 3.6621093750022204e-05,
+      "S2_iou_mean": 0.2486868880518042,
+      "S3_iou_mean": 0.7164902579157515
+    },
+    {
+      "setting": "coverage_0.2",
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 0.96,
+      "S3_fallbacks": 20,
+      "max_coverage_error": 4.88281250000111e-05,
+      "S2_iou_mean": 0.10973368768979694,
+      "S3_iou_mean": 0.7109429808457189
+    },
+    {
+      "setting": "coverage_0.4",
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks": 0,
+      "max_coverage_error": 3.6621093750022204e-05,
+      "S2_iou_mean": 0.2486868880518042,
+      "S3_iou_mean": 0.7164902579157515
+    },
+    {
+      "setting": "coverage_0.7",
+      "pairs": 500,
+      "S2_pass_rate": 1.0,
+      "S3_pass_rate": 1.0,
+      "S3_fallbacks": 0,
+      "max_coverage_error": 4.882812499995559e-05,
+      "S2_iou_mean": 0.5371899392757387,
+      "S3_iou_mean": 0.7035572593344462
+    }
+  ],
+  "P2_allowed": false
+}

@@ -1,0 +1,36 @@
+{
+  "family": "G",
+  "split": "validation",
+  "samples": 19661,
+  "official_test_accessed": false,
+  "scan_points_per_model": 45,
+  "anchor_points_per_model": 3,
+  "models": {
+    "G13": "8883df593dca09d7a83a3b2d9c07f8c62d156b6e69936ef55351c7bc8932a21c",
+    "G14": "1a50c5aea857c5a762ea0322a79211bf431c243f378c8f096d1b0d92392a92ee",
+    "G15": "0ee4405aa7231d5252a1f6923e10f7766eddf2ab40edea17202dc0b964fc7480"
+  },
+  "grid_sha256": "bfae7f50e8b2cb2fd2856a937e668899e6213b09a74fe9390f1880887d0c52e5",
+  "val_manifest_sha256": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+  "engine_sha256": "19b34161d244cd5c29e669d09a9b7f1e434d1cd7355f6edcad882312cccb81da",
+  "raw_reports": {
+    "coverage20_20261201.json.gz": "286fcefff89a56f0eb37c87fb3153b67ddae4142a32761d713c841a96a4c7d38",
+    "coverage20_20261202.json.gz": "b1edaad4f1af2ae8879647e9cb1427cc8996a2973a63d77e31561613443f6a09",
+    "coverage20_20261203.json.gz": "9077b163c40f300509e18375602568ec1a567a6676048200313bbfb3c831748c",
+    "coverage40_20261201.json.gz": "e98c3f576408d73e639d6efe00fec996d607fa75a53d64de6de68783f5ed81bb",
+    "coverage40_20261202.json.gz": "826ddf2a168f78dc8d0c468d30db8171e6027b58ba6db728cff276ddfe2c35cd",
+    "coverage40_20261203.json.gz": "f1f4eed8483f523506947d16cff0970a275119667517c09464e747c626d7a791",
+    "coverage60_20261201.json.gz": "d7954df1baf2c1955e4d5df1c41d95296263cefbdaadebabeee7ad38782be77f",
+    "coverage60_20261202.json.gz": "1194d9c016e79baf362f7ad6cc13c681d333b307f740cdaee0e3e90e5d1bcc82",
+    "coverage60_20261203.json.gz": "ebd9e78af2dbe90f548b16e58db181b94a822e20d259eb5a35de2c27815b6a06",
+    "coverage80_20261201.json.gz": "698abdc87b2f9cddf62b0fea9f9071c49742850523a77b231147cf94e3a08d77",
+    "coverage80_20261202.json.gz": "c4be6d693bb0b2f5bf2a1708fdf518bf6e658db9abd734042e9d8e98b414eb9f",
+    "coverage80_20261203.json.gz": "3d9ad69e59818eef5801b4fe3766f3912d0a617a7534853cbd3c078089b9840d"
+  },
+  "output_sha256": {
+    "all_points_by_cloud_seed.csv": "c1029914984cd711e341e9e8ecbc2a310a737028d095a21a7c3032f49c156d37",
+    "curves_by_training_seed.csv": "587caf7aee3d19c72a6dd79b467306508f73dc8aa89142b2343f98dc1b0a9457",
+    "curves_three_seed_summary.csv": "0c7a738b6e33a3e643671099277578bafafadf40f89fe5608b455addae1b653f",
+    "heatmap_seed20261201.csv": "0ceeffa488619680d468aebdb4bd5e59d4c129a3fb864ecb4ca0ca5326ecac59"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "examples": 32,
+  "predictions_bitwise_equal_to_34": true,
+  "region_confusions_exact": true,
+  "metrics_source_unchanged": true,
+  "official_test_accessed": false
+}

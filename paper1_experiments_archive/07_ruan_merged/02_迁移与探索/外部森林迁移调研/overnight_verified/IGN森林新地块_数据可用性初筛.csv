@@ -1,0 +1,5 @@
+﻿region,lon,lat,distance_to_nearest_FLAIR_ROI_m,all_mask_forest_pct,label_year,scene_catalog_matches,scenes_with_scl_on_first_page,tile_cloud_lt10_on_first_page,tile_cloud_10to75_on_first_page
+Landes,-0.82,44.24,9079,66.33,2021,146,20,3,6
+Landes,-0.73,44.14,8498,76.99,2021,292,20,4,5
+Vosges,6.9,48.05,16164,83.66,2021,286,20,0,4
+Vosges,6.77,48.11,24027,70.08,2021,286,20,0,4

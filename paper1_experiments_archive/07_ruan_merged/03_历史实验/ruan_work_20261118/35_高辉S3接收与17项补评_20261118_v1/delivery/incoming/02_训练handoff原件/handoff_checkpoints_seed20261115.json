@@ -1,0 +1,141 @@
+{
+  "scope": "P2_PRE3000_ATOMIC10_PROVISIONAL_20261118",
+  "evaluation_owner": "ruan",
+  "root": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1",
+  "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/handoff_checkpoints_seed20261115.json",
+  "note": "seed20261115 shard handoff assembled from completed run dirs after the server-migration resume; checkpoints are best.pt; SHA256 recomputed.",
+  "protocol_sha256": "1e48b94ab5ed486e12f411cefee1a784b396f1cbd6a4524ec07ef264217e6118",
+  "runtime_protocol_sha256": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a",
+  "train_manifest_sha256": "996d78bd3bca6421adba799bb4833195229b9ab3c9fbadcc358af7238adce919",
+  "eval_manifest_sha256": "6ecc5861fe41cb5894fa79de19bdbc603c654b8f2910370bee84c58dde02f340",
+  "matrix": [
+    {
+      "group": "A",
+      "delivery_group": "A",
+      "seed": 20261115,
+      "core": true,
+      "variant": "none",
+      "path": "A_seed20261115/best.pt",
+      "sha256": "f5dc99eeddb915cd9a694c76ae5efd02057bfe1a81c75f3518ec5070790e8cea"
+    },
+    {
+      "group": "D",
+      "delivery_group": "D",
+      "seed": 20261115,
+      "core": true,
+      "variant": "none",
+      "path": "D_seed20261115/best.pt",
+      "sha256": "bb54f9413d2c0391614e8ef05f904cac2fa611c6a5cfa891a4a4c06e62a82900"
+    },
+    {
+      "group": "B_ind",
+      "delivery_group": "B_ind",
+      "seed": 20261115,
+      "core": true,
+      "variant": "additive",
+      "path": "B_ind_seed20261115/best.pt",
+      "sha256": "ad3b70f2da952c10ce70f0c28676e9103d792a6258b7393e809048d912fce312"
+    },
+    {
+      "group": "B_ind+D",
+      "delivery_group": "B_ind_D",
+      "seed": 20261115,
+      "core": true,
+      "variant": "additive",
+      "path": "B_ind+D_seed20261115/best.pt",
+      "sha256": "abfe078c4a5f2e94bf5f1c66a44684d2e6ad44ae300e6f116e42519f2cda38b2"
+    },
+    {
+      "group": "B_ovl",
+      "delivery_group": "B_ovl",
+      "seed": 20261115,
+      "core": true,
+      "variant": "additive",
+      "path": "B_ovl_seed20261115/best.pt",
+      "sha256": "bb57c2fa2882bd6d088ce080eeb96faf706afd107501d5232cf278238e9905e3"
+    },
+    {
+      "group": "B_ovl+D",
+      "delivery_group": "B_ovl_D",
+      "seed": 20261115,
+      "core": true,
+      "variant": "additive",
+      "path": "B_ovl+D_seed20261115/best.pt",
+      "sha256": "b538307ac1df7951026d26b2573dc12ec3e31b1909c93ba4e3c5778fd8a434d5"
+    },
+    {
+      "group": "G",
+      "delivery_group": "G",
+      "seed": 20261115,
+      "core": true,
+      "variant": "rect_erase",
+      "path": "G_seed20261115/best.pt",
+      "sha256": "696dc3f24a524a531773e019e995f7f1665dc49351bb726779f5e87fc321d869"
+    }
+  ],
+  "checkpoints": [
+    {
+      "group": "A",
+      "delivery_group": "A",
+      "seed": 20261115,
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/A_seed20261115/best.pt",
+      "sha256": "f5dc99eeddb915cd9a694c76ae5efd02057bfe1a81c75f3518ec5070790e8cea",
+      "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/handoff_checkpoints_seed20261115.json",
+      "source_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1"
+    },
+    {
+      "group": "D",
+      "delivery_group": "D",
+      "seed": 20261115,
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/D_seed20261115/best.pt",
+      "sha256": "bb54f9413d2c0391614e8ef05f904cac2fa611c6a5cfa891a4a4c06e62a82900",
+      "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/handoff_checkpoints_seed20261115.json",
+      "source_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1"
+    },
+    {
+      "group": "B_ind",
+      "delivery_group": "B_ind",
+      "seed": 20261115,
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ind_seed20261115/best.pt",
+      "sha256": "ad3b70f2da952c10ce70f0c28676e9103d792a6258b7393e809048d912fce312",
+      "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/handoff_checkpoints_seed20261115.json",
+      "source_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1"
+    },
+    {
+      "group": "B_ind+D",
+      "delivery_group": "B_ind_D",
+      "seed": 20261115,
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ind+D_seed20261115/best.pt",
+      "sha256": "abfe078c4a5f2e94bf5f1c66a44684d2e6ad44ae300e6f116e42519f2cda38b2",
+      "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/handoff_checkpoints_seed20261115.json",
+      "source_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1"
+    },
+    {
+      "group": "B_ovl",
+      "delivery_group": "B_ovl",
+      "seed": 20261115,
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ovl_seed20261115/best.pt",
+      "sha256": "bb57c2fa2882bd6d088ce080eeb96faf706afd107501d5232cf278238e9905e3",
+      "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/handoff_checkpoints_seed20261115.json",
+      "source_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1"
+    },
+    {
+      "group": "B_ovl+D",
+      "delivery_group": "B_ovl_D",
+      "seed": 20261115,
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/B_ovl+D_seed20261115/best.pt",
+      "sha256": "b538307ac1df7951026d26b2573dc12ec3e31b1909c93ba4e3c5778fd8a434d5",
+      "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/handoff_checkpoints_seed20261115.json",
+      "source_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1"
+    },
+    {
+      "group": "G",
+      "delivery_group": "G",
+      "seed": 20261115,
+      "path": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/G_seed20261115/best.pt",
+      "sha256": "696dc3f24a524a531773e019e995f7f1665dc49351bb726779f5e87fc321d869",
+      "source_manifest": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1/handoff_checkpoints_seed20261115.json",
+      "source_root": "/root/autodl-tmp/paper1_forty_unet/results/P2_core_s20261115_atomic10_20261118_v1"
+    }
+  ]
+}

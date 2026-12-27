@@ -1,0 +1,16 @@
+{
+  "sites": 1045,
+  "observations": 12553,
+  "clear": 4180,
+  "cloud": 8373,
+  "four_paired_seasons": 560,
+  "unique_s2_granules": 4232,
+  "tiles": 122,
+  "degree_groups": 130,
+  "paired_by_season": {
+    "spring": 2046,
+    "summer": 2921,
+    "winter": 969,
+    "fall": 2437
+  }
+}

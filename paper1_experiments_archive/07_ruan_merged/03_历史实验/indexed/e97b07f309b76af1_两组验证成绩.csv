@@ -1,0 +1,3 @@
+﻿alpha,train_seed,epochs,selected_epoch,S0_percent,S1_percent,S2_percent,S3_percent,F_cloud_percent,S0_gate_pass,F_cloud_gate_pass,completed_at_beijing
+0.0,20261113,25,23,62.140608398,61.075219211,59.631093459,59.686751423,60.131021364,False,True,2026-12-04T21:20:14+08:00
+0.2,20261113,25,25,62.418273993,60.833457835,59.026841859,59.481607430,59.780635708,False,True,2026-12-04T21:00:08+08:00

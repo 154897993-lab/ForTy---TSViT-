@@ -1,0 +1,18 @@
+{
+  "00_请先阅读_交付说明.md": "d4ff9689bd8861aa319db3b925ca37ace89f46b1bfc166a567a118b68549c9c7",
+  "01_核查结论与补评索引/00_S3独立核查结论与交阮说明.md": "ae5e40e6b0ac7ca218f8d136d9dc9450b0776af113d96bc39a4125a24ded6d9e",
+  "01_核查结论与补评索引/22项训练独立核验与权重路径.csv": "d5182b1a5bcd204560c1d0b15615be55473aaa2a578abb2a6fe6098b6eb93809",
+  "01_核查结论与补评索引/audit_s3_training.py": "ab34e25bebc52268c995ecc54b76b7dee23c2e65c83b9c10929e928f42691d87",
+  "01_核查结论与补评索引/交阮_待补评17项配置日志权重索引.csv": "36193edffe6428e628eb12149c1a50fcd8e066d2ca7319c99cd80904fb320763",
+  "01_核查结论与补评索引/独立核查原始报告.json": "8f73806d479fc2c8d8f37f8152cb7e9eda45ea699c317fdc11d4594474ef1c75",
+  "02_训练handoff原件/P2_core_merged_handoff_atomic10_20261118.json": "fcd2f6d3662effc260fd452628a2374c106f6235d11b9679d80f599e0d78cc4e",
+  "02_训练handoff原件/P2_mul_handoff_checkpoints.json": "5c29aecb93c8e9dc2409a3fb48aefa5b223eaf7eec30c2e56ffa228b0fcc2de0",
+  "02_训练handoff原件/handoff_checkpoints_seed20261113.json": "237f7c85d4a597a84fc0ad0ac6d183d7dafc7221768fcf3551cd42b4d36dc792",
+  "02_训练handoff原件/handoff_checkpoints_seed20261114.json": "96690d3515865dd9bad8b8a7048a3e217042e452aa93cc1a5d4f28b0f1d005f5",
+  "02_训练handoff原件/handoff_checkpoints_seed20261115.json": "19ab83c85f743742f7ba69d30f8d3550a1da01959909b0b8d532a048d8f2eb82",
+  "03_固定协议与来源/02_阮业诚协议冻结确认.json": "e1b6687a237f44786bbe1191967811ce4c5a37ed24da3b123934edc1eee4b253",
+  "03_固定协议与来源/P2_derived_contract_FROZEN_20261118_v1.json": "57d14a8660a6b2302fd59b84fd813bc93423c738721ede23740c10a5bfecc418",
+  "03_固定协议与来源/P2_eval_contract_FROZEN_20261118_v2.json": "1ac97baa8e5e6884ddfbc7be05be85989cfd8f2bf00bde59a5af5dfb8f126840",
+  "03_固定协议与来源/P2_eval_contract_PROVISIONAL_20261118.json": "1e48b94ab5ed486e12f411cefee1a784b396f1cbd6a4524ec07ef264217e6118",
+  "03_固定协议与来源/pre3000_protocol_PROVISIONAL_20261118.json": "a3d5ce86ad82b22a5583867105c3093c76c16b2f9df54e7c01a883555099607a"
+}

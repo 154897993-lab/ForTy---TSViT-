@@ -1,0 +1,1 @@
+8a6552d39848e8727f83fcc1e8e866d4760c72649fa1f2143b0cb7f68479d2a7  s3://paper1-forty-20261125-7a4c/pastis/fold1-supplement-20261215/single_day_result.json

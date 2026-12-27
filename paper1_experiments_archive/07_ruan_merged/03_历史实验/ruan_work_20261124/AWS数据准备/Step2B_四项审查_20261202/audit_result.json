@@ -1,0 +1,148 @@
+{
+  "task_list_change": {
+    "line": 25,
+    "source_sha256": "52e9e07553ee71e796b1151b0a4ebd5c2a393614ba9f32a0c060227f2dfcf3cc"
+  },
+  "perclass_receipts": 50,
+  "max_equal_weight_macro_f1_abs_error": 0.0,
+  "worst_weighted_macro_error": 0.05213453385656519,
+  "worst_weighted_macro_case": [
+    "G",
+    "S2",
+    20261203
+  ],
+  "min_valid_pixels_predicted_outside_3x3": 14698806,
+  "scg": {
+    "scenario": "SCG_1season",
+    "delta_pp": 0.07404727760514929,
+    "block_ci_available": false,
+    "scg_commit": "d0787cbdc1b39a7976f89aa085f1430f3207eda6",
+    "per_cloud_seed": [
+      {
+        "scenario": "SCG_1season",
+        "cloud_seed": 20261201,
+        "A": 0.2568868234456046,
+        "G": 0.4226110011183737,
+        "DualSup": 0.56612724020055,
+        "CAC": 0.564716700681471,
+        "CAC_minus_DualSup_pp": -0.14105395190791015
+      },
+      {
+        "scenario": "SCG_1season",
+        "cloud_seed": 20261202,
+        "A": 0.25579856099295684,
+        "G": 0.42581661739481125,
+        "DualSup": 0.562943893783623,
+        "CAC": 0.5660652951287306,
+        "CAC_minus_DualSup_pp": 0.3121401345107633
+      },
+      {
+        "scenario": "SCG_1season",
+        "cloud_seed": 20261203,
+        "A": 0.25870034828131966,
+        "G": 0.42541979320737505,
+        "DualSup": 0.5654178513099638,
+        "CAC": 0.5659284078120898,
+        "CAC_minus_DualSup_pp": 0.05105565021259473
+      }
+    ]
+  },
+  "fig3": {
+    "unaffected_seasons": [
+      4,
+      3,
+      2
+    ],
+    "cac_minus_dualsup_nll": [
+      -0.001836324101384829,
+      -0.010912665776972894,
+      -0.02418683470962352
+    ],
+    "ci95": [
+      [
+        -0.005412680636839474,
+        0.00165354003930104
+      ],
+      [
+        -0.014603353209842974,
+        -0.007501498764684724
+      ],
+      [
+        -0.027742342572940833,
+        -0.02084407328278906
+      ]
+    ],
+    "whole_tile_f1": [
+      {
+        "group": "A",
+        "overlap": "high_AA_BB",
+        "mean_forest_macro_f1": 0.4056824463111533
+      },
+      {
+        "group": "A",
+        "overlap": "low_AB_BA",
+        "mean_forest_macro_f1": 0.24733869656721838
+      },
+      {
+        "group": "DualSup",
+        "overlap": "high_AA_BB",
+        "mean_forest_macro_f1": 0.5908239484427931
+      },
+      {
+        "group": "DualSup",
+        "overlap": "low_AB_BA",
+        "mean_forest_macro_f1": 0.5911269478263507
+      },
+      {
+        "group": "CAC",
+        "overlap": "high_AA_BB",
+        "mean_forest_macro_f1": 0.6008149381833127
+      },
+      {
+        "group": "CAC",
+        "overlap": "low_AB_BA",
+        "mean_forest_macro_f1": 0.6030332156469891
+      }
+    ]
+  },
+  "epochs23_to25": [
+    {
+      "group": "A",
+      "S0_epoch_23": 0.6409017817793017,
+      "S0_epoch_24": 0.6393267469709308,
+      "S0_epoch_25": 0.6383892535083157,
+      "epoch24_minus_epoch23_pp": -0.15750348083708454,
+      "epoch25_minus_epoch24_pp": -0.09374934626151799,
+      "epoch25_minus_epoch23_pp": -0.2512528270986025
+    },
+    {
+      "group": "G",
+      "S0_epoch_23": 0.605525250402451,
+      "S0_epoch_24": 0.6026540058553366,
+      "S0_epoch_25": 0.6017685410619599,
+      "epoch24_minus_epoch23_pp": -0.28712445471144044,
+      "epoch25_minus_epoch24_pp": -0.08854647933767001,
+      "epoch25_minus_epoch23_pp": -0.37567093404911045
+    },
+    {
+      "group": "DualSup",
+      "S0_epoch_23": 0.6146012187377081,
+      "S0_epoch_24": 0.6071479834209242,
+      "S0_epoch_25": 0.6114824737986803,
+      "epoch24_minus_epoch23_pp": -0.7453235316783879,
+      "epoch25_minus_epoch24_pp": 0.43344903777560173,
+      "epoch25_minus_epoch23_pp": -0.3118744939027862
+    },
+    {
+      "group": "CAC",
+      "S0_epoch_23": 0.614937223085391,
+      "S0_epoch_24": 0.6013325993741123,
+      "S0_epoch_25": 0.6118845618020056,
+      "epoch24_minus_epoch23_pp": -1.3604623711278685,
+      "epoch25_minus_epoch24_pp": 1.0551962427893247,
+      "epoch25_minus_epoch23_pp": -0.30526612833854383
+    }
+  ],
+  "state_dict_equal_all_four": true,
+  "official_test_accessed": false
+}

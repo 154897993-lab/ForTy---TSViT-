@@ -1,0 +1,69 @@
+{
+  "pilot_only": true,
+  "official_test_accessed": false,
+  "s3_uri": "s3://paper1-forty-20261125-7a4c/forty_v1/pilot-20261125a/",
+  "shards": [
+    {
+      "split": "train",
+      "shard": 136,
+      "source": {
+        "name": "forty_v1/1.0.0/forty_v1-train.tfrecord-00136-of-01024",
+        "generation": "1746104026171395",
+        "size": "889394491",
+        "crc32c": "TwA+gg=="
+      },
+      "samples": 163,
+      "output_bytes": 186549548,
+      "download_seconds": 9.556144461000258,
+      "convert_and_verify_seconds": 16.283568565999758
+    },
+    {
+      "split": "train",
+      "shard": 812,
+      "source": {
+        "name": "forty_v1/1.0.0/forty_v1-train.tfrecord-00812-of-01024",
+        "generation": "1746107460119753",
+        "size": "840286819",
+        "crc32c": "m+QF6Q=="
+      },
+      "samples": 154,
+      "output_bytes": 175994677,
+      "download_seconds": 11.39145235900014,
+      "convert_and_verify_seconds": 15.43222231899972
+    },
+    {
+      "split": "validation",
+      "shard": 4,
+      "source": {
+        "name": "forty_v1/1.0.0/forty_v1-validation.tfrecord-00004-of-01024",
+        "generation": "1746108387834936",
+        "size": "81846117",
+        "crc32c": "6IAT1A=="
+      },
+      "samples": 15,
+      "output_bytes": 16958433,
+      "download_seconds": 1.9225027319998844,
+      "convert_and_verify_seconds": 1.505006074999983
+    },
+    {
+      "split": "validation",
+      "shard": 812,
+      "source": {
+        "name": "forty_v1/1.0.0/forty_v1-validation.tfrecord-00812-of-01024",
+        "generation": "1746109009856703",
+        "size": "120040975",
+        "crc32c": "Yd2BCg=="
+      },
+      "samples": 22,
+      "output_bytes": 24707107,
+      "download_seconds": 1.8528391859999829,
+      "convert_and_verify_seconds": 2.2119338100001187
+    }
+  ],
+  "raw_bytes": 1931568402,
+  "converted_bytes": 404209765,
+  "s3_objects_before_report": 355,
+  "upload_seconds": 2.7668982889999825,
+  "remote_verify_seconds": 1.9663728739997168,
+  "total_seconds_through_verification": 64.89104857500024
+}

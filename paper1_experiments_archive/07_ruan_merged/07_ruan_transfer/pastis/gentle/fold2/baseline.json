@@ -1,0 +1,34 @@
+{
+  "fold": 2,
+  "stage": "one-epoch continuation",
+  "method": "CACstar",
+  "learning_rate": 1e-05,
+  "optimizer": "AdamW with fresh state",
+  "batch_size": 2,
+  "seed": 20261113,
+  "initial_epoch": 93,
+  "initial_sha256": "9363ea7f84a0a8f18882874e2bafbbb98ef661b668fcbde4a65b92f4397dcd16",
+  "train_patches": 1450,
+  "val_patches": 496,
+  "train_manifest_sha256": "bc63f554be83bf5d3204be10334427a4a8387f108c7142d8dc48a19e464534eb",
+  "val_manifest_sha256": "8541a8fa68df7dcf175a5e0f64583de2d6c58281c378859adec76fcbd32d704d",
+  "normalization_sha256": "d6c24f095536610e74e4c9a33c1e5aac70dcdcbcce370ada445641be6f18ed72",
+  "utae_commit": "987874e27a98bb399277f2d55eb010744d26f881",
+  "torch_version": "2.13.0+cu126",
+  "test_accessed": false,
+  "training_script_sha256": "bedffcfa4e1e643f263efaf87ca6a84ffd61e7d5bdc2ef37f8ab15f413f1c625",
+  "before": {
+    "clean": {
+      "miou": 0.4737373927220405,
+      "macro_f1": 0.6009036992771384,
+      "crop_classes_with_support": 18,
+      "pixels": 4078898
+    },
+    "cloud": {
+      "miou": 0.20987803719779918,
+      "macro_f1": 0.3132431046053148,
+      "crop_classes_with_support": 18,
+      "pixels": 4078898
+    }
+  }
+}
