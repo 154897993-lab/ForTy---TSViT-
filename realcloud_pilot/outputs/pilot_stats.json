@@ -1,0 +1,57 @@
+{
+  "status": "COMPLETE",
+  "pending_scenes": 0,
+  "failed_scenes": 0,
+  "n_patches": 20,
+  "n_patch_season_slots": 80,
+  "patches_hit_2020": 20,
+  "patches_hit_total": 20,
+  "total_evaluated_patch_dates": 484,
+  "evaluated_2020_dates": 484,
+  "primary_total_filled": 80,
+  "primary_2020_only": 80,
+  "primary_2019_gapfill": 0,
+  "primary_2021_gapfill": 0,
+  "primary_unfilled": 0,
+  "hit_rate_2020_pct": 100.0,
+  "hit_rate_with_2019_2021_pct": 100.0,
+  "patches_with_all_4_seasons_2020": 20,
+  "patches_with_all_4_seasons_total": 20,
+  "clear_single_date_2020_slots": 67,
+  "primary_by_cloud_bin": {
+    "5-20%": 14,
+    "20-50%": 10,
+    ">=50%": 56
+  },
+  "primary_by_season": {
+    "DJF": {
+      "total_filled": 20,
+      "y2020": 20,
+      "y2021": 0,
+      "y2019": 0,
+      "unfilled": 0
+    },
+    "MAM": {
+      "total_filled": 20,
+      "y2020": 20,
+      "y2021": 0,
+      "y2019": 0,
+      "unfilled": 0
+    },
+    "JJA": {
+      "total_filled": 20,
+      "y2020": 20,
+      "y2021": 0,
+      "y2019": 0,
+      "unfilled": 0
+    },
+    "SON": {
+      "total_filled": 20,
+      "y2020": 20,
+      "y2021": 0,
+      "y2019": 0,
+      "unfilled": 0
+    }
+  },
+  "elapsed_seconds": 72.5
+}
