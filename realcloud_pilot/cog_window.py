@@ -112,6 +112,20 @@ class HttpRangeFile(io.RawIOBase):
         self._pos = cur
         return bytes(out)
 
+    def read_range_direct(self, offset: int, size: int) -> bytes:
+        """Fetch an exact byte span in a single HTTP Range request (avoids 64KB chunking)."""
+        if size <= 0:
+            return b""
+        if self._size is not None:
+            size = min(size, max(0, self._size - offset))
+            if size <= 0:
+                return b""
+        # Serve from cache if fully inside block 0 (already fetched in _init_size)
+        if offset + size <= len(self._cache.get(0, b"")):
+            return self._cache[0][offset : offset + size]
+        data, _ = self._request_range(offset, offset + size - 1)
+        return data
+
 
 _TRANSFORMER_CACHE: dict[int, Transformer] = {}
 
@@ -212,8 +226,7 @@ def read_cog_window(
                     bytecount = page.databytecounts[tile_index]
                     if bytecount == 0:
                         continue
-                    fh.seek(offset)
-                    raw_tile = fh.read(bytecount)
+                    raw_tile = hf.read_range_direct(offset, bytecount)
                     decoded, _, _ = page.decode(raw_tile, tile_index)
                     tile_arr = np.squeeze(decoded)
                     if tile_arr.ndim != 2:

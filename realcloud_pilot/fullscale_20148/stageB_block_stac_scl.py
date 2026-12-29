@@ -86,7 +86,7 @@ def classify_bin(c: float) -> str:
     return "<5%" if c < 0.05 else ("5-20%" if c < 0.20 else ("20-50%" if c < 0.50 else ">=50%"))
 
 
-def stac_search_bbox(bbox: List[float], dt_range: str, session: requests.Session, retries: int = 5) -> List[dict]:
+def stac_search_bbox(bbox: List[float], dt_range: str, session: requests.Session, retries: int = 10) -> List[dict]:
     """Query Earth Search STAC by [lon_min, lat_min, lon_max, lat_max] bbox."""
     payload = {
         "collections": [COLLECTION],
@@ -102,17 +102,18 @@ def stac_search_bbox(bbox: List[float], dt_range: str, session: requests.Session
         last_err = None
         for att in range(retries):
             try:
-                r = session.post(next_url, json=next_body, timeout=30) if next_body else session.get(next_url, timeout=30)
+                r = session.post(next_url, json=next_body, timeout=(12, 40)) if next_body else session.get(next_url, timeout=(12, 40))
                 if r.status_code == 200:
                     data = r.json()
                     break
                 if r.status_code in (429, 500, 502, 503, 504):
-                    time.sleep(0.8 * (1.7 ** att))
+                    last_err = f"HTTP {r.status_code}"
+                    time.sleep(min(30.0, 1.5 * (1.7 ** att)))
                     continue
                 r.raise_for_status()
             except Exception as exc:
-                last_err = exc
-                time.sleep(0.8 * (1.7 ** att))
+                last_err = str(exc)
+                time.sleep(min(30.0, 1.5 * (1.7 ** att)))
         if data is None:
             raise RuntimeError(f"STAC bbox failed {bbox} {dt_range}: {last_err}")
         for feat in data.get("features", []):
@@ -284,7 +285,10 @@ def process_block(
             gf_jobs = []
             for yr in (2021, 2019):
                 for s in sorted(missing_seasons):
-                    gf_feats = stac_search_bbox(bbox, season_range(yr, s), get_session())
+                    try:
+                        gf_feats = stac_search_bbox(bbox, season_range(yr, s), get_session(), retries=4)
+                    except Exception:
+                        continue
                     for prow, ms in missing_pairs:
                         if ms != s:
                             continue
@@ -312,7 +316,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--index-dir", type=Path, required=True, help="Output dir from Stage A")
     p.add_argument("--out-dir", type=Path, required=True)
-    p.add_argument("--workers", type=int, default=64, help="Concurrent COG readers (use 4 on home proxy, 64 on AWS)")
+    p.add_argument("--workers", type=int, default=64, help="Concurrent COG readers per block (or total if block-workers=1)")
+    p.add_argument("--block-workers", type=int, default=8, help="Concurrent 100 km blocks to process in parallel")
     p.add_argument("--max-dates-per-slot", type=int, default=8, help="Max dates sampled per (patch, season); 0=all")
     p.add_argument("--no-gapfill", action="store_true")
     p.add_argument("--max-blocks", type=int, default=0, help="0=all blocks; >0 for smoke testing")
@@ -331,16 +336,34 @@ def main() -> None:
 
     t0 = time.perf_counter()
     csv_files = []
-    for idx, bid in enumerate(block_ids):
+    bw = max(1, min(args.block_workers, len(block_ids)))
+    inner_w = max(2, args.workers // bw) if bw > 1 else args.workers
+
+    def _run_bid(bid: str) -> Path:
         b_patches = df_sel[df_sel["block_id_100km"] == bid].to_dict(orient="records")
-        out_csv = process_block(
+        return process_block(
             bid, blocks[bid]["bbox"], b_patches, cache_dir, scl_dir,
-            workers=args.workers, max_dates_per_slot=args.max_dates_per_slot,
+            workers=inner_w, max_dates_per_slot=args.max_dates_per_slot,
             enable_gapfill=not args.no_gapfill,
         )
-        csv_files.append(out_csv)
-        if (idx + 1) % 10 == 0 or (idx + 1) == len(block_ids):
-            print(f"  Stage B blocks done: {idx + 1}/{len(block_ids)} ({time.perf_counter()-t0:.1f}s)", flush=True)
+
+    failed_blocks = []
+    with ThreadPoolExecutor(max_workers=bw) as ex:
+        futs = {ex.submit(_run_bid, bid): bid for bid in block_ids}
+        for idx, fut in enumerate(as_completed(futs), 1):
+            bid = futs[fut]
+            try:
+                csv_files.append(fut.result())
+            except Exception as exc:
+                failed_blocks.append({"block_id_100km": bid, "error": str(exc)})
+                print(f"  [WARN] Block {bid} failed: {exc}", flush=True)
+            if idx % 20 == 0 or idx == len(block_ids):
+                dt = time.perf_counter() - t0
+                rate = idx / max(dt, 1e-3)
+                eta_m = (len(block_ids) - idx) / max(rate, 1e-6) / 60.0
+                print(f"  Stage B blocks done: {idx}/{len(block_ids)} fail={len(failed_blocks)} ({dt:.1f}s, {rate:.2f} blk/s, ETA {eta_m:.1f}m)", flush=True)
+    if failed_blocks:
+        pd.DataFrame(failed_blocks).to_csv(args.out_dir / "stageB_failed_blocks.csv", index=False)
 
     # Merge & emit strictly separated manifests for Exp 1, Exp 2, Clear Controls, and Exp 4
     frames = [pd.read_csv(f) for f in csv_files if f.stat().st_size > 20]

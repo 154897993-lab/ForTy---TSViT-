@@ -1,0 +1,8 @@
+{
+  "manifest": "/root/autodl-tmp/run_20148/stageC_manifest_300.csv",
+  "downloaded_ok": 300,
+  "failed": 0,
+  "ocm_version": "1.8.1",
+  "mean_scl_ocm_iou": 0.5253,
+  "elapsed_s": 502.2
+}

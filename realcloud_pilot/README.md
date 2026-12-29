@@ -3,6 +3,13 @@
 本目录实现了从官方只读测试分片 `_build_jag/forty_sample/test-00000.tfrecord`（20 个官方 test patch）出发，经 Earth Search STAC 检索、1.28 km 窗口远程 SCL COG 像元计云分层、2019/2021 同季补缺机制，到 10 波段真实云裁剪下载与人工抽查校验的**全链路可复现试点**。
 
 > **合规红线**：本目录所有脚本均为只读解析官方 test shard 与外部拉图，**不修改现有论文、不改动任何模型代码或冻结权重、不修改 ForTy 标签、不使用任何模型预测或误差挑图**。
+>
+> **GitHub 远端归档（已推送并核验 38/38 文件）**：
+> - 仓库：`https://github.com/154897993-lab/ForTy---TSViT-`
+> - 分支：`main`（`83fcf9d..76b28dc`）
+> - 提交哈希：`76b28dc640cc901e6ef2894081f5c37d87bb43ec`
+> - 提交 URL：`https://github.com/154897993-lab/ForTy---TSViT-/commit/76b28dc640cc901e6ef2894081f5c37d87bb43ec`
+> - 目录 URL：`https://github.com/154897993-lab/ForTy---TSViT-/tree/main/realcloud_pilot`
 
 ---
 
@@ -18,6 +25,7 @@
 | 主候选三档云量分布（SCL 8–10） | `5–20%`: **14** ｜ `20–50%`: **10** ｜ `≥50%`: **56** | `outputs/pilot_stats.json` |
 | 同地点 2020 `<5%` 晴空单景槽位 | **67 / 80** 槽位已命中 | `outputs/candidates_all.csv` |
 | 2020 真实云 10 波段裁剪 + 目视抽查 | **8 / 8 PASS**（含 10 波段 `.npz` + RGB/NIR/SCL `.png`） | `outputs/download_verify.csv`、`downloads/` |
+| **AutoDL RTX 4090 规模化扩展（64 官方分片）** | **1,272 patch → 1,009 森林 patch / 509 个 100 km 块**；Stage B 实测 **35,050** 景 → **3,854** 2020 主表槽位（`95.5%`）、**81** 跨年补缺（`2.0%`）、**3,289** 晴空对照、**915** 四季全云 patch；Stage C **300 / 300** 景完成 **`omnicloudmask==1.8.1`** GPU 双掩膜核对 + 12 组四联对比图 | `fullscale_20148/autodl_run_64shards/` |
 
 ---
 

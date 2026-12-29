@@ -1,0 +1,56 @@
+{
+  "stageB_2020_by_bin": {
+    ">=50%": 2342,
+    "20-50%": 864,
+    "5-20%": 648
+  },
+  "stageB_2020_by_season": {
+    "SON": 975,
+    "MAM": 968,
+    "DJF": 956,
+    "JJA": 955
+  },
+  "stageB_gapfill_by_year": {
+    "2021": 41,
+    "2019": 40
+  },
+  "stageC_n": 300,
+  "stageC_finite_ok_rate": 1.0,
+  "stageC_veg_b8_gt_b4_mean": 0.9996,
+  "stageC_veg_valid_n": 189,
+  "stageC_scl_cloud_mean": 0.446,
+  "stageC_ocm_cloud_mean": 0.5011,
+  "stageC_pearson_r_scl_ocm": 0.5221,
+  "stageC_spearman_rho_scl_ocm": 0.5068,
+  "stageC_mean_iou_all": 0.5253,
+  "stageC_median_iou_all": 0.5843,
+  "stageC_by_bin": {
+    "20-50%": {
+      "n": 100,
+      "scl_cloud_mean": 0.3423,
+      "ocm_cloud_mean": 0.449,
+      "scl_shadow_mean": 0.1228,
+      "ocm_shadow_mean": 0.156,
+      "mean_iou": 0.5124,
+      "median_iou": 0.5878
+    },
+    "5-20%": {
+      "n": 100,
+      "scl_cloud_mean": 0.1165,
+      "ocm_cloud_mean": 0.3068,
+      "scl_shadow_mean": 0.1259,
+      "ocm_shadow_mean": 0.1335,
+      "mean_iou": 0.31,
+      "median_iou": 0.2909
+    },
+    ">=50%": {
+      "n": 100,
+      "scl_cloud_mean": 0.8794,
+      "ocm_cloud_mean": 0.7473,
+      "scl_shadow_mean": 0.0393,
+      "ocm_shadow_mean": 0.0739,
+      "mean_iou": 0.7536,
+      "median_iou": 0.8976
+    }
+  }
+}

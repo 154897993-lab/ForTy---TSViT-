@@ -98,8 +98,22 @@ def download_one(row: dict, out_dir: Path) -> dict:
         epsg = int(data["epsg"])
     else:
         sess = get_session()
-        r = sess.get(str(row["stac_item_url"]), timeout=25)
-        r.raise_for_status()
+        r = None
+        last_err = None
+        for att in range(4):
+            try:
+                r = sess.get(str(row["stac_item_url"]), timeout=(10, 25))
+                if r.status_code == 200:
+                    break
+                if r.status_code in (429, 500, 502, 503, 504):
+                    time.sleep(1.0 * (2 ** att))
+                    continue
+                r.raise_for_status()
+            except Exception as exc:
+                last_err = exc
+                time.sleep(1.0 * (2 ** att))
+        if r is None or r.status_code != 200:
+            raise RuntimeError(f"STAC item fetch failed: {last_err}")
         assets = r.json()["assets"]
         bands = []
         epsg = 0
@@ -214,7 +228,7 @@ def main() -> None:
             except Exception as exc:
                 r = futs[fut]
                 failed.append({"patch_id": int(r["patch_id"]), "date": str(r["date"]), "error": str(exc)})
-            if i % 100 == 0 or i == len(futs):
+            if i % 20 == 0 or i == len(futs):
                 print(f"  Stage C download: {i}/{len(futs)} ok={len(records)} fail={len(failed)} ({time.perf_counter()-t0:.1f}s)", flush=True)
 
     records = run_ocm_on_downloaded(records, predict_fn, ocm_ver or "SKIPPED")

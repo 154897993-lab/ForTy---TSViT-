@@ -1,0 +1,11 @@
+{
+  "shards_indexed": 64,
+  "total_patches_indexed": 1272,
+  "total_forest3_patches": 1009,
+  "selected_patches": 1009,
+  "selected_blocks_100km": 509,
+  "selected_has_natural": 818,
+  "selected_has_planted": 572,
+  "selected_has_tree_crops": 458,
+  "elapsed_s": 1218.3
+}
