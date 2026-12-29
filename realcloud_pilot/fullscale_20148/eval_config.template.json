@@ -1,0 +1,31 @@
+{
+  "repo_dir": "/home/ubuntu/ForTy---TSViT-",
+  "norm_stats_json": "/home/ubuntu/paper1-v72/step2a_seed20261113/inputs/norm_stats.json",
+  "test_shard_pattern": "/data/forty_v1/test-*.tfrecord",
+  "stageB_dir": "./run_20148/stageB",
+  "stageC_dir": "./run_20148/stageC",
+  "device": "cuda:0",
+  "n_bootstrap": 5000,
+  "checkpoints": {
+    "Clear-Only": {
+      "20261113": "/path/to/A13/best.pt",
+      "20261114": "/path/to/A14/best.pt",
+      "20261115": "/path/to/A15/best.pt"
+    },
+    "DualSup": {
+      "20261113": "/path/to/DualSup13/best.pt",
+      "20261114": "/path/to/DualSup14/best.pt",
+      "20261115": "/path/to/DualSup15/best.pt"
+    },
+    "DualSup-30ep": {
+      "20261113": "/path/to/E05/seed13/epoch_5.pt",
+      "20261114": "/path/to/E05/seed14/epoch_5.pt",
+      "20261115": "/path/to/E05/seed15/epoch_5.pt"
+    },
+    "CAC-2Stage": {
+      "20261113": "/path/to/CACstar13_ft/epoch_5.pt",
+      "20261114": "/path/to/CACstar14_ft/epoch_5.pt",
+      "20261115": "/path/to/CACstar15_v53_ft/epoch_5.pt"
+    }
+  }
+}
