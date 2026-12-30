@@ -1,0 +1,521 @@
+roi,domain,base_seasons,k_pairs,missing_seasons,missing_ref_flags,common_pixels,keep,reason_primary,reason_detail,pairs4,label_forest,label_other,observations,clear_dates,all_dates
+D012-2019_AA-S1-12,D012-2019,4,4,NONE,NONE,8134,1,KEEP,all 4 seasons paired; common evaluation support present,1,802,7971,39,10,144
+D012-2019_AA-S1-18,D012-2019,4,4,NONE,NONE,3754,1,KEEP,all 4 seasons paired; common evaluation support present,1,49,4548,39,24,46
+D012-2019_AA-S1-9,D012-2019,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,261,6731,39,34,56
+D012-2019_AF-S1-20,D012-2019,4,2,DJF;MAM,DJF=no_pair;MAM=no_pair,0,0,NO_QUALIFYING_PAIR,"base_seasons=4; missing qualifying pair in DJF,MAM; k_pairs=2",0,1864,6932,39,33,60
+D012-2019_AF-S1-27,D012-2019,4,4,NONE,NONE,5234,1,KEEP,all 4 seasons paired; common evaluation support present,1,2040,6066,39,11,144
+D012-2019_AU-S1-18,D012-2019,4,4,NONE,NONE,134,1,KEEP,all 4 seasons paired; common evaluation support present,1,557,7121,39,11,144
+D012-2019_FF-S1-1,D012-2019,4,3,JJA,JJA=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in JJA; k_pairs=3,0,1328,68,39,30,45
+D012-2019_FF-S1-13,D012-2019,4,4,NONE,NONE,6113,1,KEEP,all 4 seasons paired; common evaluation support present,1,5767,1760,39,8,144
+D012-2019_FF-S1-14,D012-2019,4,4,NONE,NONE,2989,1,KEEP,all 4 seasons paired; common evaluation support present,1,1977,1794,39,19,85
+D012-2019_FF-S1-2,D012-2019,4,4,NONE,NONE,1663,1,KEEP,all 4 seasons paired; common evaluation support present,1,1754,86,39,16,72
+D012-2019_FF-S1-30,D012-2019,4,4,NONE,NONE,9378,1,KEEP,all 4 seasons paired; common evaluation support present,1,8070,1308,39,17,144
+D012-2019_FF-S1-5,D012-2019,4,4,NONE,NONE,1873,1,KEEP,all 4 seasons paired; common evaluation support present,1,2082,118,39,17,73
+D012-2019_FN-S1-17,D012-2019,4,4,NONE,NONE,5502,1,KEEP,all 4 seasons paired; common evaluation support present,1,1799,3976,39,10,72
+D012-2019_FN-S1-25,D012-2019,4,4,NONE,NONE,4166,1,KEEP,all 4 seasons paired; common evaluation support present,1,3167,1088,39,13,144
+D012-2019_FU-S1-11,D012-2019,4,4,NONE,NONE,3804,1,KEEP,all 4 seasons paired; common evaluation support present,1,3402,992,39,12,144
+D012-2019_NA-S1-22,D012-2019,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,222,1826,39,29,60
+D012-2019_NF-S1-15,D012-2019,4,4,NONE,NONE,8773,1,KEEP,all 4 seasons paired; common evaluation support present,1,561,8221,39,23,45
+D012-2019_NF-S1-28,D012-2019,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,1419,6843,39,36,56
+D012-2019_NF-S1-3,D012-2019,4,4,NONE,NONE,2857,1,KEEP,all 4 seasons paired; common evaluation support present,1,1227,2013,39,25,45
+D012-2019_NF-S1-4,D012-2019,4,4,NONE,NONE,713,1,KEEP,all 4 seasons paired; common evaluation support present,1,57,858,39,19,72
+D012-2019_NF-S1-6,D012-2019,4,4,NONE,NONE,3643,1,KEEP,all 4 seasons paired; common evaluation support present,1,1569,2167,39,22,46
+D012-2019_NF-S1-7,D012-2019,4,4,NONE,NONE,4981,1,KEEP,all 4 seasons paired; common evaluation support present,1,2847,2770,39,16,73
+D012-2019_UA-S1-19,D012-2019,4,4,NONE,NONE,11876,1,KEEP,all 4 seasons paired; common evaluation support present,1,957,11852,39,21,45
+D012-2019_UA-S1-23,D012-2019,4,4,NONE,NONE,9374,1,KEEP,all 4 seasons paired; common evaluation support present,1,937,9340,39,24,66
+D012-2019_UF-S1-10,D012-2019,4,4,NONE,NONE,4644,1,KEEP,all 4 seasons paired; common evaluation support present,1,3493,1155,39,13,144
+D012-2019_UF-S1-16,D012-2019,4,4,NONE,NONE,7684,1,KEEP,all 4 seasons paired; common evaluation support present,1,431,8943,39,24,45
+D012-2019_UF-S1-26,D012-2019,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,1187,2718,39,32,56
+D012-2019_UF-S1-7,D012-2019,4,4,NONE,NONE,4432,1,KEEP,all 4 seasons paired; common evaluation support present,1,1644,5726,39,22,48
+D012-2019_UF-S1-8,D012-2019,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,1360,6433,39,31,56
+D012-2019_UN-S1-12,D012-2019,4,1,DJF;MAM;JJA,DJF=no_pair;MAM=no_pair;JJA=no_pair,0,0,NO_QUALIFYING_PAIR,"base_seasons=4; missing qualifying pair in DJF,MAM,JJA; k_pairs=1",0,1939,6860,39,38,56
+D012-2019_UU-S1-21,D012-2019,4,4,NONE,NONE,1126,1,KEEP,all 4 seasons paired; common evaluation support present,1,438,7509,39,23,71
+D012-2019_UU-S1-24,D012-2019,4,4,NONE,NONE,6187,1,KEEP,all 4 seasons paired; common evaluation support present,1,405,7998,39,26,66
+D012-2019_UU-S1-29,D012-2019,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,621,7188,39,33,56
+D012-2019_UU-S1-9,D012-2019,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,255,8120,39,34,56
+D015-2020_AA-S1-11,D015-2020,4,4,NONE,NONE,8944,1,KEEP,all 4 seasons paired; common evaluation support present,1,175,8907,39,11,146
+D015-2020_AA-S1-19,D015-2020,4,4,NONE,NONE,8431,1,KEEP,all 4 seasons paired; common evaluation support present,1,1932,6507,39,28,66
+D015-2020_AA-S1-27,D015-2020,4,4,NONE,NONE,8309,1,KEEP,all 4 seasons paired; common evaluation support present,1,1331,7592,39,29,63
+D015-2020_AA-S1-30,D015-2020,4,4,NONE,NONE,8404,1,KEEP,all 4 seasons paired; common evaluation support present,1,188,8596,39,12,89
+D015-2020_AA-S1-33,D015-2020,4,4,NONE,NONE,16,1,KEEP,all 4 seasons paired; common evaluation support present,1,195,9220,39,10,146
+D015-2020_AF-S1-17,D015-2020,4,4,NONE,NONE,8579,1,KEEP,all 4 seasons paired; common evaluation support present,1,1591,7217,39,11,146
+D015-2020_AF-S1-21,D015-2020,4,4,NONE,NONE,1297,1,KEEP,all 4 seasons paired; common evaluation support present,1,2479,6056,39,28,66
+D015-2020_AF-S1-4,D015-2020,4,4,NONE,NONE,4552,1,KEEP,all 4 seasons paired; common evaluation support present,1,1954,6010,39,26,73
+D015-2020_AN-S1-18,D015-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,1755,5635,39,35,63
+D015-2020_AN-S1-28,D015-2020,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,1356,6765,39,34,63
+D015-2020_FA-S1-1,D015-2020,4,4,NONE,NONE,8133,1,KEEP,all 4 seasons paired; common evaluation support present,1,4951,4206,39,11,146
+D015-2020_FA-S1-23,D015-2020,4,4,NONE,NONE,39,1,KEEP,all 4 seasons paired; common evaluation support present,1,7358,1867,39,11,146
+D015-2020_FA-S1-24,D015-2020,4,4,NONE,NONE,81,1,KEEP,all 4 seasons paired; common evaluation support present,1,4677,4024,39,31,66
+D015-2020_FA-S1-29,D015-2020,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,4827,3433,39,32,66
+D015-2020_FF-S1-13,D015-2020,4,4,NONE,NONE,8898,1,KEEP,all 4 seasons paired; common evaluation support present,1,6517,2735,39,25,66
+D015-2020_FF-S1-16,D015-2020,4,4,NONE,NONE,8049,1,KEEP,all 4 seasons paired; common evaluation support present,1,7986,116,39,20,77
+D015-2020_FF-S1-25,D015-2020,4,4,NONE,NONE,8457,1,KEEP,all 4 seasons paired; common evaluation support present,1,7398,1102,39,10,146
+D015-2020_FF-S1-3,D015-2020,4,4,NONE,NONE,5179,1,KEEP,all 4 seasons paired; common evaluation support present,1,6454,858,39,22,77
+D015-2020_FF-S1-31,D015-2020,4,4,NONE,NONE,4136,1,KEEP,all 4 seasons paired; common evaluation support present,1,9152,26,39,8,146
+D015-2020_FN-S1-2,D015-2020,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,3191,4083,39,30,73
+D015-2020_FN-S1-32,D015-2020,4,4,NONE,NONE,9192,1,KEEP,all 4 seasons paired; common evaluation support present,1,8568,624,39,10,146
+D015-2020_FN-S1-9,D015-2020,4,4,NONE,NONE,8552,1,KEEP,all 4 seasons paired; common evaluation support present,1,7007,1545,39,12,89
+D015-2020_FU-S1-15,D015-2020,4,4,NONE,NONE,8118,1,KEEP,all 4 seasons paired; common evaluation support present,1,5822,2430,39,20,74
+D015-2020_FU-S1-5,D015-2020,4,4,NONE,NONE,7069,1,KEEP,all 4 seasons paired; common evaluation support present,1,6035,1677,39,8,146
+D015-2020_NA-S1-35,D015-2020,4,4,NONE,NONE,8662,1,KEEP,all 4 seasons paired; common evaluation support present,1,2023,6808,39,9,146
+D015-2020_NF-S1-22,D015-2020,4,4,NONE,NONE,6119,1,KEEP,all 4 seasons paired; common evaluation support present,1,3134,4833,39,8,146
+D015-2020_NN-S1-6,D015-2020,4,4,NONE,NONE,6433,1,KEEP,all 4 seasons paired; common evaluation support present,1,574,6615,39,10,146
+D015-2020_UA-S1-20,D015-2020,4,4,NONE,NONE,5494,1,KEEP,all 4 seasons paired; common evaluation support present,1,706,6928,39,30,66
+D015-2020_UA-S1-26,D015-2020,4,4,NONE,NONE,6838,1,KEEP,all 4 seasons paired; common evaluation support present,1,1942,5577,39,27,72
+D015-2020_UA-S1-7,D015-2020,4,4,NONE,NONE,7695,1,KEEP,all 4 seasons paired; common evaluation support present,1,618,8350,39,9,146
+D015-2020_UF-S1-10,D015-2020,4,4,NONE,NONE,7291,1,KEEP,all 4 seasons paired; common evaluation support present,1,3162,4934,39,19,72
+D015-2020_UU-S1-12,D015-2020,4,4,NONE,NONE,6215,1,KEEP,all 4 seasons paired; common evaluation support present,1,1313,6239,39,10,146
+D015-2020_UU-S1-14,D015-2020,4,4,NONE,NONE,5987,1,KEEP,all 4 seasons paired; common evaluation support present,1,188,7924,39,10,146
+D015-2020_UU-S1-8,D015-2020,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,726,7307,39,31,66
+D022-2021_AA-S1-20,D022-2021,4,4,NONE,NONE,11371,1,KEEP,all 4 seasons paired; common evaluation support present,1,1431,10726,39,17,55
+D022-2021_AA-S1-22,D022-2021,4,4,NONE,NONE,11870,1,KEEP,all 4 seasons paired; common evaluation support present,1,4198,8396,39,17,55
+D022-2021_AA-S1-23,D022-2021,4,4,NONE,NONE,10656,1,KEEP,all 4 seasons paired; common evaluation support present,1,2737,10547,30,21,32
+D022-2021_AF-S1-2,D022-2021,4,4,NONE,NONE,6698,1,KEEP,all 4 seasons paired; common evaluation support present,1,2909,4040,39,25,55
+D022-2021_AN-S1-24,D022-2021,4,4,NONE,NONE,4996,1,KEEP,all 4 seasons paired; common evaluation support present,1,2058,10467,32,21,32
+D022-2021_AU-S1-7,D022-2021,4,4,NONE,NONE,6450,1,KEEP,all 4 seasons paired; common evaluation support present,1,2038,6017,39,17,55
+D022-2021_AU-S1-9,D022-2021,4,4,NONE,NONE,4303,1,KEEP,all 4 seasons paired; common evaluation support present,1,2255,10379,31,20,32
+D022-2021_FF-S1-10,D022-2021,4,4,NONE,NONE,10268,1,KEEP,all 4 seasons paired; common evaluation support present,1,10233,211,32,20,32
+D022-2021_FF-S1-11,D022-2021,4,4,NONE,NONE,9501,1,KEEP,all 4 seasons paired; common evaluation support present,1,9200,844,39,11,73
+D022-2021_FF-S1-12,D022-2021,4,4,NONE,NONE,7921,1,KEEP,all 4 seasons paired; common evaluation support present,1,9368,153,32,22,32
+D022-2021_FF-S1-3,D022-2021,4,4,NONE,NONE,6964,1,KEEP,all 4 seasons paired; common evaluation support present,1,5911,1262,39,18,55
+D022-2021_NF-S1-21,D022-2021,4,4,NONE,NONE,3,1,KEEP,all 4 seasons paired; common evaluation support present,1,1705,6295,31,23,31
+D022-2021_NN-S1-13,D022-2021,4,4,NONE,NONE,7826,1,KEEP,all 4 seasons paired; common evaluation support present,1,275,9004,39,10,146
+D022-2021_NN-S1-15,D022-2021,4,4,NONE,NONE,48,1,KEEP,all 4 seasons paired; common evaluation support present,1,183,1844,39,20,77
+D022-2021_NU-S1-14,D022-2021,4,4,NONE,NONE,7236,1,KEEP,all 4 seasons paired; common evaluation support present,1,50,9497,39,12,146
+D022-2021_UA-S1-1,D022-2021,4,4,NONE,NONE,6461,1,KEEP,all 4 seasons paired; common evaluation support present,1,220,9284,39,12,72
+D022-2021_UF-S1-19,D022-2021,4,4,NONE,NONE,3081,1,KEEP,all 4 seasons paired; common evaluation support present,1,4238,7849,39,15,55
+D022-2021_UF-S1-6,D022-2021,4,4,NONE,NONE,7344,1,KEEP,all 4 seasons paired; common evaluation support present,1,3050,5232,39,17,55
+D022-2021_UN-S1-5,D022-2021,4,4,NONE,NONE,3630,1,KEEP,all 4 seasons paired; common evaluation support present,1,1547,10793,39,16,64
+D022-2021_UN-S1-8,D022-2021,4,4,NONE,NONE,504,1,KEEP,all 4 seasons paired; common evaluation support present,1,2013,4292,39,16,77
+D022-2021_UU-S1-16,D022-2021,4,4,NONE,NONE,1205,1,KEEP,all 4 seasons paired; common evaluation support present,1,321,7813,39,10,77
+D022-2021_UU-S1-17,D022-2021,4,4,NONE,NONE,3552,1,KEEP,all 4 seasons paired; common evaluation support present,1,1634,6215,39,11,84
+D022-2021_UU-S1-18,D022-2021,4,4,NONE,NONE,2682,1,KEEP,all 4 seasons paired; common evaluation support present,1,872,7158,39,11,84
+D022-2021_UU-S1-4,D022-2021,4,4,NONE,NONE,3864,1,KEEP,all 4 seasons paired; common evaluation support present,1,2832,4835,39,20,64
+D026-2020_AA-S2-1,D026-2020,4,4,NONE,NONE,5744,1,KEEP,all 4 seasons paired; common evaluation support present,1,1656,4223,39,30,79
+D026-2020_AF-S1-18,D026-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,3294,3380,39,32,79
+D026-2020_AU-S1-25,D026-2020,4,4,NONE,NONE,8346,1,KEEP,all 4 seasons paired; common evaluation support present,1,73,9257,39,21,79
+D026-2020_AU-S1-41,D026-2020,4,4,NONE,NONE,8076,1,KEEP,all 4 seasons paired; common evaluation support present,1,124,8796,39,30,79
+D026-2020_AU-S2-11,D026-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,4041,6717,39,34,79
+D026-2020_AU-S2-9,D026-2020,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,2191,6222,39,32,79
+D026-2020_FA-S1-22,D026-2020,4,4,NONE,NONE,8189,1,KEEP,all 4 seasons paired; common evaluation support present,1,5886,2544,39,29,79
+D026-2020_FA-S1-43,D026-2020,4,4,NONE,NONE,2817,1,KEEP,all 4 seasons paired; common evaluation support present,1,6271,1939,39,27,79
+D026-2020_FA-S2-12,D026-2020,4,4,NONE,NONE,7798,1,KEEP,all 4 seasons paired; common evaluation support present,1,6550,1870,39,27,79
+D026-2020_FF-S1-16,D026-2020,4,4,NONE,NONE,5205,1,KEEP,all 4 seasons paired; common evaluation support present,1,1425,4187,39,13,102
+D026-2020_FF-S1-20,D026-2020,4,4,NONE,NONE,4184,1,KEEP,all 4 seasons paired; common evaluation support present,1,3652,552,39,9,146
+D026-2020_FF-S1-27,D026-2020,4,4,NONE,NONE,8591,1,KEEP,all 4 seasons paired; common evaluation support present,1,8355,283,39,10,146
+D026-2020_FF-S1-28,D026-2020,4,4,NONE,NONE,5358,1,KEEP,all 4 seasons paired; common evaluation support present,1,2055,3563,39,12,146
+D026-2020_FF-S1-37,D026-2020,4,4,NONE,NONE,4218,1,KEEP,all 4 seasons paired; common evaluation support present,1,4202,706,39,28,79
+D026-2020_FF-S1-9,D026-2020,4,4,NONE,NONE,9357,1,KEEP,all 4 seasons paired; common evaluation support present,1,8973,500,39,8,146
+D026-2020_FF-S2-6,D026-2020,4,4,NONE,NONE,8625,1,KEEP,all 4 seasons paired; common evaluation support present,1,8601,36,39,11,146
+D026-2020_FF-S2-7,D026-2020,4,4,NONE,NONE,12959,1,KEEP,all 4 seasons paired; common evaluation support present,1,11174,1888,39,21,79
+D026-2020_FN-S1-17,D026-2020,4,4,NONE,NONE,5788,1,KEEP,all 4 seasons paired; common evaluation support present,1,3781,4103,39,16,93
+D026-2020_FN-S1-26,D026-2020,4,4,NONE,NONE,6263,1,KEEP,all 4 seasons paired; common evaluation support present,1,6625,887,39,9,146
+D026-2020_FN-S1-30,D026-2020,4,4,NONE,NONE,7175,1,KEEP,all 4 seasons paired; common evaluation support present,1,6341,1486,39,7,146
+D026-2020_FN-S1-38,D026-2020,4,4,NONE,NONE,1755,1,KEEP,all 4 seasons paired; common evaluation support present,1,490,1288,39,26,79
+D026-2020_FU-S1-42,D026-2020,4,4,NONE,NONE,356,1,KEEP,all 4 seasons paired; common evaluation support present,1,1881,258,39,27,79
+D026-2020_NF-S1-11,D026-2020,4,4,NONE,NONE,7669,1,KEEP,all 4 seasons paired; common evaluation support present,1,4300,3375,39,13,79
+D026-2020_NF-S1-13,D026-2020,3,3,DJF,DJF=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in DJF; k_pairs=3,0,595,11909,39,6,146
+D026-2020_NF-S1-14,D026-2020,4,4,NONE,NONE,6951,1,KEEP,all 4 seasons paired; common evaluation support present,1,2649,6532,39,11,93
+D026-2020_NF-S1-15,D026-2020,4,4,NONE,NONE,4738,1,KEEP,all 4 seasons paired; common evaluation support present,1,2920,3228,39,10,146
+D026-2020_NF-S1-19,D026-2020,4,4,NONE,NONE,6307,1,KEEP,all 4 seasons paired; common evaluation support present,1,542,5766,39,12,146
+D026-2020_NF-S1-3,D026-2020,4,4,NONE,NONE,3981,1,KEEP,all 4 seasons paired; common evaluation support present,1,3457,2350,39,19,79
+D026-2020_NF-S1-31,D026-2020,4,4,NONE,NONE,6604,1,KEEP,all 4 seasons paired; common evaluation support present,1,3759,3130,39,26,79
+D026-2020_NF-S1-32,D026-2020,4,4,NONE,NONE,5162,1,KEEP,all 4 seasons paired; common evaluation support present,1,2798,5428,39,21,93
+D026-2020_NF-S1-40,D026-2020,4,4,NONE,NONE,6679,1,KEEP,all 4 seasons paired; common evaluation support present,1,5364,3454,39,10,79
+D026-2020_NF-S2-13,D026-2020,4,4,NONE,NONE,6818,1,KEEP,all 4 seasons paired; common evaluation support present,1,6162,2208,39,10,146
+D026-2020_NF-S2-5,D026-2020,4,4,NONE,NONE,6371,1,KEEP,all 4 seasons paired; common evaluation support present,1,4782,2595,39,16,79
+D026-2020_UA-S1-29,D026-2020,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,2560,5821,39,32,79
+D026-2020_UA-S1-35,D026-2020,4,4,NONE,NONE,3655,1,KEEP,all 4 seasons paired; common evaluation support present,1,603,3382,39,30,79
+D026-2020_UA-S1-5,D026-2020,4,4,NONE,NONE,7728,1,KEEP,all 4 seasons paired; common evaluation support present,1,207,8905,39,25,79
+D026-2020_UA-S1-6,D026-2020,4,4,NONE,NONE,0,0,EMPTY_COMMON_SUPPORT,pairs4=1; all 4 multi pairs present; common support pixels=0 (absent from multi_combo/0/all),1,195,3936,39,15,91
+D026-2020_UA-S1-7,D026-2020,4,4,NONE,NONE,6186,1,KEEP,all 4 seasons paired; common evaluation support present,1,336,8178,39,27,74
+D026-2020_UA-S1-8,D026-2020,4,4,NONE,NONE,145,1,KEEP,all 4 seasons paired; common evaluation support present,1,472,5941,39,27,74
+D026-2020_UA-S2-10,D026-2020,4,4,NONE,NONE,9113,1,KEEP,all 4 seasons paired; common evaluation support present,1,389,11830,39,27,74
+D026-2020_UA-S2-3,D026-2020,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,1794,2065,39,29,74
+D026-2020_UA-S2-4,D026-2020,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,1062,5340,39,22,79
+D026-2020_UF-S1-1,D026-2020,4,4,NONE,NONE,6506,1,KEEP,all 4 seasons paired; common evaluation support present,1,1466,7337,39,9,146
+D026-2020_UF-S1-10,D026-2020,4,4,NONE,NONE,5690,1,KEEP,all 4 seasons paired; common evaluation support present,1,4484,1957,39,16,79
+D026-2020_UF-S1-12,D026-2020,4,4,NONE,NONE,1357,1,KEEP,all 4 seasons paired; common evaluation support present,1,526,1609,39,18,79
+D026-2020_UF-S1-33,D026-2020,4,4,NONE,NONE,4553,1,KEEP,all 4 seasons paired; common evaluation support present,1,3129,4253,39,25,79
+D026-2020_UF-S1-34,D026-2020,4,4,NONE,NONE,2171,1,KEEP,all 4 seasons paired; common evaluation support present,1,1332,839,39,32,79
+D026-2020_UF-S1-36,D026-2020,4,4,NONE,NONE,3077,1,KEEP,all 4 seasons paired; common evaluation support present,1,2265,1261,39,11,146
+D026-2020_UF-S1-39,D026-2020,4,4,NONE,NONE,3144,1,KEEP,all 4 seasons paired; common evaluation support present,1,1869,1593,39,12,146
+D026-2020_UU-S1-2,D026-2020,4,4,NONE,NONE,4722,1,KEEP,all 4 seasons paired; common evaluation support present,1,734,7478,39,30,79
+D026-2020_UU-S1-23,D026-2020,4,4,NONE,NONE,1949,1,KEEP,all 4 seasons paired; common evaluation support present,1,254,3662,39,22,79
+D026-2020_UU-S1-24,D026-2020,3,3,JJA,JJA=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in JJA; k_pairs=3,0,96,6521,39,3,79
+D026-2020_UU-S1-4,D026-2020,4,4,NONE,NONE,2108,1,KEEP,all 4 seasons paired; common evaluation support present,1,612,5433,39,27,79
+D026-2020_UU-S2-2,D026-2020,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,976,6695,39,26,79
+D026-2020_UU-S2-8,D026-2020,3,3,MAM,MAM=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in MAM; k_pairs=3,0,118,6442,39,4,79
+D036-2020_AA-S1-14,D036-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,735,8597,39,28,68
+D036-2020_AA-S1-21,D036-2020,4,4,NONE,NONE,3726,1,KEEP,all 4 seasons paired; common evaluation support present,1,3303,1358,37,29,37
+D036-2020_AF-S1-22,D036-2020,4,4,NONE,NONE,2967,1,KEEP,all 4 seasons paired; common evaluation support present,1,1044,3707,39,27,64
+D036-2020_AN-S1-1,D036-2020,4,4,NONE,NONE,5765,1,KEEP,all 4 seasons paired; common evaluation support present,1,3312,5463,39,28,68
+D036-2020_AN-S1-11,D036-2020,4,4,NONE,NONE,1488,1,KEEP,all 4 seasons paired; common evaluation support present,1,784,8522,39,28,68
+D036-2020_AN-S1-15,D036-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,351,9115,39,28,68
+D036-2020_AU-S1-5,D036-2020,4,4,NONE,NONE,1931,1,KEEP,all 4 seasons paired; common evaluation support present,1,440,7957,39,29,40
+D036-2020_FA-S1-9,D036-2020,4,4,NONE,NONE,5607,1,KEEP,all 4 seasons paired; common evaluation support present,1,4876,3747,39,22,68
+D036-2020_FF-S1-18,D036-2020,4,4,NONE,NONE,5359,1,KEEP,all 4 seasons paired; common evaluation support present,1,5655,494,39,29,40
+D036-2020_FN-S1-2,D036-2020,4,4,NONE,NONE,6967,1,KEEP,all 4 seasons paired; common evaluation support present,1,2705,6249,39,22,68
+D036-2020_FN-S1-8,D036-2020,4,4,NONE,NONE,4546,1,KEEP,all 4 seasons paired; common evaluation support present,1,6708,2739,39,23,64
+D036-2020_FU-S1-20,D036-2020,4,4,NONE,NONE,2182,1,KEEP,all 4 seasons paired; common evaluation support present,1,1735,2389,39,24,74
+D036-2020_NF-S1-19,D036-2020,4,4,NONE,NONE,278,1,KEEP,all 4 seasons paired; common evaluation support present,1,3326,2877,39,26,68
+D036-2020_UA-S1-16,D036-2020,4,4,NONE,NONE,6541,1,KEEP,all 4 seasons paired; common evaluation support present,1,1174,7250,39,13,68
+D036-2020_UA-S1-17,D036-2020,4,4,NONE,NONE,4107,1,KEEP,all 4 seasons paired; common evaluation support present,1,563,5610,39,27,40
+D036-2020_UA-S1-3,D036-2020,4,4,NONE,NONE,4,1,KEEP,all 4 seasons paired; common evaluation support present,1,1775,6541,39,30,45
+D036-2020_UA-S1-7,D036-2020,2,2,MAM;SON,MAM=no_reference;SON=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,"base_seasons=2; missing base reference in MAM,SON; k_pairs=2",0,144,8966,39,2,40
+D036-2020_UN-S1-10,D036-2020,4,4,NONE,NONE,1268,1,KEEP,all 4 seasons paired; common evaluation support present,1,2475,6012,39,23,77
+D036-2020_UU-S1-12,D036-2020,4,4,NONE,NONE,903,1,KEEP,all 4 seasons paired; common evaluation support present,1,719,7642,39,28,40
+D036-2020_UU-S1-4,D036-2020,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,466,3808,35,29,35
+D036-2020_UU-S1-6,D036-2020,4,4,NONE,NONE,2,1,KEEP,all 4 seasons paired; common evaluation support present,1,237,8716,39,28,40
+D061-2020_AA-S1-1,D061-2020,4,4,NONE,NONE,8394,1,KEEP,all 4 seasons paired; common evaluation support present,1,1211,7448,37,23,39
+D061-2020_AA-S1-24,D061-2020,4,4,NONE,NONE,7523,1,KEEP,all 4 seasons paired; common evaluation support present,1,2300,6396,35,21,35
+D061-2020_AN-S1-23,D061-2020,4,4,NONE,NONE,8119,1,KEEP,all 4 seasons paired; common evaluation support present,1,2286,6025,39,10,72
+D061-2020_AU-S1-10,D061-2020,4,4,NONE,NONE,2033,1,KEEP,all 4 seasons paired; common evaluation support present,1,403,8475,39,8,73
+D061-2020_AU-S1-11,D061-2020,4,4,NONE,NONE,6532,1,KEEP,all 4 seasons paired; common evaluation support present,1,645,8141,39,21,63
+D061-2020_AU-S1-13,D061-2020,4,3,JJA,JJA=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in JJA; k_pairs=3,0,1493,7608,39,30,39
+D061-2020_AU-S1-16,D061-2020,4,4,NONE,NONE,5829,1,KEEP,all 4 seasons paired; common evaluation support present,1,393,8236,35,24,35
+D061-2020_AU-S1-17,D061-2020,4,4,NONE,NONE,3567,1,KEEP,all 4 seasons paired; common evaluation support present,1,232,8863,36,26,36
+D061-2020_AU-S1-19,D061-2020,4,4,NONE,NONE,0,0,EMPTY_COMMON_SUPPORT,pairs4=1; all 4 multi pairs present; common support pixels=0 (absent from multi_combo/0/all),1,1037,8035,39,23,63
+D061-2020_FA-S1-4,D061-2020,4,4,NONE,NONE,11602,1,KEEP,all 4 seasons paired; common evaluation support present,1,4370,8650,36,26,36
+D061-2020_FF-S1-14,D061-2020,4,4,NONE,NONE,11198,1,KEEP,all 4 seasons paired; common evaluation support present,1,10455,1255,39,7,145
+D061-2020_FF-S1-15,D061-2020,4,4,NONE,NONE,8455,1,KEEP,all 4 seasons paired; common evaluation support present,1,8304,155,39,10,72
+D061-2020_FF-S1-20,D061-2020,4,4,NONE,NONE,8927,1,KEEP,all 4 seasons paired; common evaluation support present,1,8421,506,36,27,36
+D061-2020_FU-S1-9,D061-2020,3,3,DJF,DJF=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in DJF; k_pairs=3,0,4020,4674,38,18,39
+D061-2020_NA-S1-3,D061-2020,4,4,NONE,NONE,7142,1,KEEP,all 4 seasons paired; common evaluation support present,1,1793,5451,39,8,145
+D061-2020_UA-S1-2,D061-2020,4,4,NONE,NONE,2139,1,KEEP,all 4 seasons paired; common evaluation support present,1,640,7634,39,14,74
+D061-2020_UA-S1-5,D061-2020,4,4,NONE,NONE,5480,1,KEEP,all 4 seasons paired; common evaluation support present,1,2063,7458,36,26,36
+D061-2020_UA-S1-6,D061-2020,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,222,8882,36,27,36
+D061-2020_UU-S1-12,D061-2020,3,3,JJA,JJA=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in JJA; k_pairs=3,0,1214,7633,39,3,72
+D061-2020_UU-S1-18,D061-2020,4,4,NONE,NONE,3964,1,KEEP,all 4 seasons paired; common evaluation support present,1,1727,6086,35,25,36
+D061-2020_UU-S1-21,D061-2020,4,4,NONE,NONE,5564,1,KEEP,all 4 seasons paired; common evaluation support present,1,1799,17599,39,16,62
+D061-2020_UU-S1-22,D061-2020,4,4,NONE,NONE,4515,1,KEEP,all 4 seasons paired; common evaluation support present,1,643,7533,39,22,62
+D061-2020_UU-S1-7,D061-2020,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,976,7030,36,26,36
+D061-2020_UU-S1-8,D061-2020,4,4,NONE,NONE,8737,1,KEEP,all 4 seasons paired; common evaluation support present,1,835,11078,39,12,72
+D064-2021_AA-S1-26,D064-2021,4,4,NONE,NONE,8106,1,KEEP,all 4 seasons paired; common evaluation support present,1,2850,5461,39,13,95
+D064-2021_AN-S1-23,D064-2021,4,4,NONE,NONE,6224,1,KEEP,all 4 seasons paired; common evaluation support present,1,706,8359,39,19,88
+D064-2021_FA-S1-25,D064-2021,4,4,NONE,NONE,2087,1,KEEP,all 4 seasons paired; common evaluation support present,1,1134,1069,39,28,66
+D064-2021_FA-S1-33,D064-2021,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,337,3879,33,27,33
+D064-2021_FF-S1-6,D064-2021,4,4,NONE,NONE,4543,1,KEEP,all 4 seasons paired; common evaluation support present,1,5584,783,39,15,76
+D064-2021_FN-S1-10,D064-2021,4,4,NONE,NONE,915,1,KEEP,all 4 seasons paired; common evaluation support present,1,1670,549,39,22,82
+D064-2021_NA-S1-16,D064-2021,4,4,NONE,NONE,4507,1,KEEP,all 4 seasons paired; common evaluation support present,1,450,5528,39,30,41
+D064-2021_NA-S1-27,D064-2021,4,4,NONE,NONE,3526,1,KEEP,all 4 seasons paired; common evaluation support present,1,640,3854,39,25,66
+D064-2021_NF-S1-15,D064-2021,3,3,DJF,DJF=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in DJF; k_pairs=3,0,1499,1604,39,19,76
+D064-2021_NF-S1-7,D064-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,1434,4241,39,10,76
+D064-2021_NN-S1-14,D064-2021,4,4,NONE,NONE,3199,1,KEEP,all 4 seasons paired; common evaluation support present,1,1219,7851,39,15,82
+D064-2021_NN-S1-3,D064-2021,4,4,NONE,NONE,389,1,KEEP,all 4 seasons paired; common evaluation support present,1,156,355,39,16,50
+D064-2021_NN-S1-5,D064-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,29,1497,33,20,35
+D064-2021_NU-S1-1,D064-2021,4,4,NONE,NONE,1176,1,KEEP,all 4 seasons paired; common evaluation support present,1,70,9493,34,27,35
+D064-2021_NU-S1-28,D064-2021,4,4,NONE,NONE,1,1,KEEP,all 4 seasons paired; common evaluation support present,1,407,1478,39,20,88
+D064-2021_NU-S1-31,D064-2021,4,4,NONE,NONE,705,1,KEEP,all 4 seasons paired; common evaluation support present,1,809,3229,39,14,95
+D064-2021_UA-S1-18,D064-2021,4,4,NONE,NONE,2377,1,KEEP,all 4 seasons paired; common evaluation support present,1,46,6826,39,24,60
+D064-2021_UA-S1-19,D064-2021,4,4,NONE,NONE,5317,1,KEEP,all 4 seasons paired; common evaluation support present,1,808,8362,32,25,33
+D064-2021_UF-S1-2,D064-2021,4,4,NONE,NONE,1115,1,KEEP,all 4 seasons paired; common evaluation support present,1,313,1751,39,24,50
+D064-2021_UF-S1-24,D064-2021,4,4,NONE,NONE,4159,1,KEEP,all 4 seasons paired; common evaluation support present,1,661,5761,39,25,67
+D064-2021_UF-S1-30,D064-2021,4,4,NONE,NONE,898,1,KEEP,all 4 seasons paired; common evaluation support present,1,984,2293,39,20,60
+D064-2021_UF-S1-35,D064-2021,3,3,JJA,JJA=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in JJA; k_pairs=3,0,2391,2961,33,3,33
+D064-2021_UN-S1-17,D064-2021,4,4,NONE,NONE,2367,1,KEEP,all 4 seasons paired; common evaluation support present,1,43,4719,39,28,41
+D064-2021_UN-S1-20,D064-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,218,8844,32,25,33
+D064-2021_UN-S1-36,D064-2021,4,4,NONE,NONE,817,1,KEEP,all 4 seasons paired; common evaluation support present,1,136,1777,32,26,33
+D064-2021_UN-S1-37,D064-2021,4,4,NONE,NONE,463,1,KEEP,all 4 seasons paired; common evaluation support present,1,25,2149,32,26,33
+D064-2021_UU-S1-21,D064-2021,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,367,3934,32,25,33
+D064-2021_UU-S1-22,D064-2021,4,4,NONE,NONE,4541,1,KEEP,all 4 seasons paired; common evaluation support present,1,2780,4840,32,19,33
+D064-2021_UU-S1-29,D064-2021,4,4,NONE,NONE,55,1,KEEP,all 4 seasons paired; common evaluation support present,1,361,3177,39,15,88
+D064-2021_UU-S1-32,D064-2021,4,4,NONE,NONE,663,1,KEEP,all 4 seasons paired; common evaluation support present,1,174,8999,39,15,60
+D064-2021_UU-S1-34,D064-2021,4,4,NONE,NONE,459,1,KEEP,all 4 seasons paired; common evaluation support present,1,43,2170,32,22,33
+D064-2021_UU-S1-4,D064-2021,4,4,NONE,NONE,391,1,KEEP,all 4 seasons paired; common evaluation support present,1,285,1732,32,23,33
+D068-2021_AF-S1-17,D068-2021,4,4,NONE,NONE,1592,1,KEEP,all 4 seasons paired; common evaluation support present,1,1804,2465,39,18,50
+D068-2021_AF-S1-25,D068-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,1155,3641,24,19,24
+D068-2021_AF-S1-4,D068-2021,4,4,NONE,NONE,5996,1,KEEP,all 4 seasons paired; common evaluation support present,1,1342,8430,39,17,50
+D068-2021_AF-S1-6,D068-2021,4,2,JJA;SON,JJA=no_pair;SON=no_pair,0,0,NO_QUALIFYING_PAIR,"base_seasons=4; missing qualifying pair in JJA,SON; k_pairs=2",0,2220,6360,19,16,20
+D068-2021_AU-S1-14,D068-2021,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,863,1197,19,15,20
+D068-2021_AU-S1-5,D068-2021,4,2,JJA;SON,JJA=no_pair;SON=no_pair,0,0,NO_QUALIFYING_PAIR,"base_seasons=4; missing qualifying pair in JJA,SON; k_pairs=2",0,139,2172,19,17,20
+D068-2021_FA-S1-26,D068-2021,4,4,NONE,NONE,3321,1,KEEP,all 4 seasons paired; common evaluation support present,1,1957,2066,39,20,50
+D068-2021_FF-S1-11,D068-2021,4,4,NONE,NONE,9737,1,KEEP,all 4 seasons paired; common evaluation support present,1,9668,127,39,24,42
+D068-2021_FF-S1-16,D068-2021,4,4,NONE,NONE,7820,1,KEEP,all 4 seasons paired; common evaluation support present,1,6367,1477,39,19,50
+D068-2021_FF-S1-21,D068-2021,4,4,NONE,NONE,8944,1,KEEP,all 4 seasons paired; common evaluation support present,1,9882,36,39,24,46
+D068-2021_FF-S1-27,D068-2021,4,4,NONE,NONE,13133,1,KEEP,all 4 seasons paired; common evaluation support present,1,14849,62,39,20,50
+D068-2021_FN-S1-15,D068-2021,4,4,NONE,NONE,4465,1,KEEP,all 4 seasons paired; common evaluation support present,1,2826,4439,39,18,50
+D068-2021_NA-S1-24,D068-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,2065,5435,24,20,25
+D068-2021_UA-S1-1,D068-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,1510,10896,26,19,27
+D068-2021_UA-S1-10,D068-2021,4,4,NONE,NONE,7338,1,KEEP,all 4 seasons paired; common evaluation support present,1,433,8075,26,18,27
+D068-2021_UA-S1-13,D068-2021,4,2,MAM;JJA,MAM=no_pair;JJA=no_pair,0,0,NO_QUALIFYING_PAIR,"base_seasons=4; missing qualifying pair in MAM,JJA; k_pairs=2",0,97,4614,19,15,20
+D068-2021_UA-S1-18,D068-2021,4,2,JJA;SON,JJA=no_pair;SON=no_pair,0,0,NO_QUALIFYING_PAIR,"base_seasons=4; missing qualifying pair in JJA,SON; k_pairs=2",0,235,9418,19,15,20
+D068-2021_UF-S1-20,D068-2021,4,2,MAM;JJA,MAM=no_pair;JJA=no_pair,0,0,NO_QUALIFYING_PAIR,"base_seasons=4; missing qualifying pair in MAM,JJA; k_pairs=2",0,2418,5914,20,17,20
+D068-2021_UF-S1-23,D068-2021,4,4,NONE,NONE,3728,1,KEEP,all 4 seasons paired; common evaluation support present,1,3128,1531,24,14,24
+D068-2021_UN-S1-19,D068-2021,4,3,JJA,JJA=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in JJA; k_pairs=3,0,2882,5960,19,16,20
+D068-2021_UN-S1-28,D068-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,829,11470,27,20,28
+D068-2021_UN-S1-9,D068-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,1991,6260,24,18,25
+D068-2021_UU-S1-12,D068-2021,4,4,NONE,NONE,2572,1,KEEP,all 4 seasons paired; common evaluation support present,1,67,4314,20,15,20
+D068-2021_UU-S1-2,D068-2021,4,4,NONE,NONE,3707,1,KEEP,all 4 seasons paired; common evaluation support present,1,1042,7025,26,19,27
+D068-2021_UU-S1-22,D068-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,737,3736,24,10,25
+D068-2021_UU-S1-3,D068-2021,4,4,NONE,NONE,6640,1,KEEP,all 4 seasons paired; common evaluation support present,1,2210,7241,26,18,27
+D068-2021_UU-S1-7,D068-2021,4,3,JJA,JJA=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in JJA; k_pairs=3,0,1607,6143,24,17,25
+D068-2021_UU-S1-8,D068-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,65,9733,24,13,25
+D069-2020_AA-S1-28,D069-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,843,8217,35,29,35
+D069-2020_AF-S1-35,D069-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,7141,18368,35,29,35
+D069-2020_AF-S1-4,D069-2020,4,4,NONE,NONE,25153,1,KEEP,all 4 seasons paired; common evaluation support present,1,9387,17707,39,21,74
+D069-2020_AN-S1-64,D069-2020,4,3,JJA,JJA=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in JJA; k_pairs=3,0,4536,11736,35,27,35
+D069-2020_AN-S1-71,D069-2020,4,4,NONE,NONE,12844,1,KEEP,all 4 seasons paired; common evaluation support present,1,1389,12324,39,16,73
+D069-2020_AU-S1-78,D069-2020,4,4,NONE,NONE,11725,1,KEEP,all 4 seasons paired; common evaluation support present,1,1420,26094,36,30,36
+D069-2020_FF-S1-38,D069-2020,4,4,NONE,NONE,17700,1,KEEP,all 4 seasons paired; common evaluation support present,1,16796,1681,39,12,73
+D069-2020_FF-S1-54,D069-2020,4,4,NONE,NONE,12366,1,KEEP,all 4 seasons paired; common evaluation support present,1,11342,1024,39,13,73
+D069-2020_UA-S1-12,D069-2020,4,4,NONE,NONE,13294,1,KEEP,all 4 seasons paired; common evaluation support present,1,49,29399,39,23,74
+D069-2020_UA-S1-65,D069-2020,4,4,NONE,NONE,10400,1,KEEP,all 4 seasons paired; common evaluation support present,1,1661,9802,39,14,73
+D069-2020_UA-S1-79,D069-2020,4,4,NONE,NONE,5146,1,KEEP,all 4 seasons paired; common evaluation support present,1,710,17488,39,14,73
+D069-2020_UF-S1-15,D069-2020,4,4,NONE,NONE,15634,1,KEEP,all 4 seasons paired; common evaluation support present,1,7906,11297,39,12,73
+D069-2020_UF-S1-21,D069-2020,4,4,NONE,NONE,7162,1,KEEP,all 4 seasons paired; common evaluation support present,1,3280,14161,39,8,134
+D069-2020_UF-S1-42,D069-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,8153,9512,39,33,40
+D069-2020_UF-S1-51,D069-2020,4,4,NONE,NONE,12028,1,KEEP,all 4 seasons paired; common evaluation support present,1,4686,8464,36,29,36
+D069-2020_UU-S1-10,D069-2020,4,4,NONE,NONE,9881,1,KEEP,all 4 seasons paired; common evaluation support present,1,1556,19693,39,9,146
+D069-2020_UU-S1-18,D069-2020,4,4,NONE,NONE,15406,1,KEEP,all 4 seasons paired; common evaluation support present,1,3022,21912,39,16,73
+D069-2020_UU-S1-19,D069-2020,4,4,NONE,NONE,6374,1,KEEP,all 4 seasons paired; common evaluation support present,1,1117,17129,39,16,73
+D069-2020_UU-S1-20,D069-2020,4,4,NONE,NONE,3077,1,KEEP,all 4 seasons paired; common evaluation support present,1,455,10224,39,16,73
+D069-2020_UU-S1-25,D069-2020,4,4,NONE,NONE,5743,1,KEEP,all 4 seasons paired; common evaluation support present,1,898,10892,39,12,73
+D069-2020_UU-S1-69,D069-2020,4,4,NONE,NONE,7802,1,KEEP,all 4 seasons paired; common evaluation support present,1,3486,6546,39,13,73
+D069-2020_UU-S1-74,D069-2020,4,4,NONE,NONE,7893,1,KEEP,all 4 seasons paired; common evaluation support present,1,785,11378,39,15,73
+D069-2020_UU-S1-76,D069-2020,4,4,NONE,NONE,7977,1,KEEP,all 4 seasons paired; common evaluation support present,1,1175,11890,39,16,73
+D069-2020_UU-S1-9,D069-2020,4,4,NONE,NONE,9821,1,KEEP,all 4 seasons paired; common evaluation support present,1,2892,15237,39,14,73
+D071-2020_AA-S1-15,D071-2020,4,4,NONE,NONE,121,1,KEEP,all 4 seasons paired; common evaluation support present,1,218,9141,39,26,76
+D071-2020_AA-S1-2,D071-2020,4,4,NONE,NONE,111,1,KEEP,all 4 seasons paired; common evaluation support present,1,713,8518,39,26,76
+D071-2020_AA-S1-28,D071-2020,4,4,NONE,NONE,571,1,KEEP,all 4 seasons paired; common evaluation support present,1,397,8900,39,23,76
+D071-2020_AA-S1-29,D071-2020,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,223,8614,36,32,36
+D071-2020_AA-S1-30,D071-2020,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,597,8828,36,32,36
+D071-2020_AA-S1-4,D071-2020,4,4,NONE,NONE,529,1,KEEP,all 4 seasons paired; common evaluation support present,1,329,8779,39,23,76
+D071-2020_AN-S1-5,D071-2020,4,4,NONE,NONE,7458,1,KEEP,all 4 seasons paired; common evaluation support present,1,1364,7252,39,26,76
+D071-2020_AU-S1-12,D071-2020,4,4,NONE,NONE,143,1,KEEP,all 4 seasons paired; common evaluation support present,1,1232,6897,39,22,77
+D071-2020_FF-S1-10,D071-2020,4,4,NONE,NONE,8554,1,KEEP,all 4 seasons paired; common evaluation support present,1,8630,123,39,21,77
+D071-2020_FF-S1-11,D071-2020,4,4,NONE,NONE,9016,1,KEEP,all 4 seasons paired; common evaluation support present,1,8692,409,39,21,77
+D071-2020_FF-S1-25,D071-2020,4,4,NONE,NONE,7991,1,KEEP,all 4 seasons paired; common evaluation support present,1,7524,478,38,28,38
+D071-2020_FF-S1-27,D071-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,7547,106,39,31,40
+D071-2020_FF-S1-32,D071-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,9720,111,39,28,43
+D071-2020_FF-S1-33,D071-2020,4,4,NONE,NONE,9196,1,KEEP,all 4 seasons paired; common evaluation support present,1,9166,30,39,21,77
+D071-2020_FF-S1-7,D071-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,9531,69,38,31,38
+D071-2020_NA-S1-13,D071-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,2501,6358,39,28,42
+D071-2020_NA-S1-16,D071-2020,4,2,MAM;SON,MAM=no_pair;SON=no_pair,0,0,NO_QUALIFYING_PAIR,"base_seasons=4; missing qualifying pair in MAM,SON; k_pairs=2",0,1194,8049,36,31,36
+D071-2020_NA-S1-20,D071-2020,4,4,NONE,NONE,5220,1,KEEP,all 4 seasons paired; common evaluation support present,1,1759,6945,39,24,75
+D071-2020_NA-S1-24,D071-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,483,8578,39,33,54
+D071-2020_NA-S1-6,D071-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,1953,6828,39,33,54
+D071-2020_NA-S1-9,D071-2020,4,4,NONE,NONE,8618,1,KEEP,all 4 seasons paired; common evaluation support present,1,1667,7193,39,21,85
+D071-2020_NN-S1-17,D071-2020,4,4,NONE,NONE,8277,1,KEEP,all 4 seasons paired; common evaluation support present,1,1832,6916,39,29,40
+D071-2020_UA-S1-14,D071-2020,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,1651,6470,39,31,42
+D071-2020_UA-S1-21,D071-2020,4,4,NONE,NONE,5469,1,KEEP,all 4 seasons paired; common evaluation support present,1,269,8653,36,27,36
+D071-2020_UA-S1-22,D071-2020,4,4,NONE,NONE,6910,1,KEEP,all 4 seasons paired; common evaluation support present,1,402,8327,38,33,38
+D071-2020_UA-S1-23,D071-2020,4,4,NONE,NONE,8102,1,KEEP,all 4 seasons paired; common evaluation support present,1,153,9639,38,32,38
+D071-2020_UA-S1-26,D071-2020,4,4,NONE,NONE,7219,1,KEEP,all 4 seasons paired; common evaluation support present,1,603,7287,39,30,40
+D071-2020_UA-S1-3,D071-2020,4,4,NONE,NONE,0,0,EMPTY_COMMON_SUPPORT,pairs4=1; all 4 multi pairs present; common support pixels=0 (absent from multi_combo/0/all),1,301,8370,39,26,76
+D071-2020_UA-S1-34,D071-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,1153,7286,38,32,38
+D071-2020_UA-S1-35,D071-2020,4,3,MAM,MAM=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in MAM; k_pairs=3,0,2021,7508,36,28,36
+D071-2020_UA-S1-8,D071-2020,4,4,NONE,NONE,5801,1,KEEP,all 4 seasons paired; common evaluation support present,1,716,7555,39,19,83
+D071-2020_UF-S1-18,D071-2020,4,4,NONE,NONE,7480,1,KEEP,all 4 seasons paired; common evaluation support present,1,2839,6203,39,21,75
+D071-2020_UF-S1-31,D071-2020,3,3,JJA,JJA=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in JJA; k_pairs=3,0,3635,4785,36,8,36
+D071-2020_UU-S1-1,D071-2020,4,4,NONE,NONE,425,1,KEEP,all 4 seasons paired; common evaluation support present,1,309,7831,39,24,76
+D071-2020_UU-S1-19,D071-2020,4,4,NONE,NONE,5097,1,KEEP,all 4 seasons paired; common evaluation support present,1,1288,7917,39,22,75
+D073-2022_AA-S1-10,D073-2022,4,4,NONE,NONE,4007,1,KEEP,all 4 seasons paired; common evaluation support present,1,668,3353,39,13,145
+D073-2022_AA-S1-9,D073-2022,4,4,NONE,NONE,8667,1,KEEP,all 4 seasons paired; common evaluation support present,1,1285,7426,39,13,145
+D073-2022_AF-S1-11,D073-2022,4,4,NONE,NONE,5135,1,KEEP,all 4 seasons paired; common evaluation support present,1,1787,3354,39,11,145
+D075-2021_AA-S2-1,D075-2021,4,4,NONE,NONE,3968,1,KEEP,all 4 seasons paired; common evaluation support present,1,509,8773,39,13,72
+D075-2021_AA-S2-2,D075-2021,4,4,NONE,NONE,1996,1,KEEP,all 4 seasons paired; common evaluation support present,1,627,1530,39,13,72
+D075-2021_FU-S1-10,D075-2021,4,4,NONE,NONE,700,1,KEEP,all 4 seasons paired; common evaluation support present,1,938,803,39,25,50
+D075-2021_FU-S1-13,D075-2021,4,4,NONE,NONE,342,1,KEEP,all 4 seasons paired; common evaluation support present,1,788,1020,39,26,50
+D075-2021_FU-S1-6,D075-2021,4,4,NONE,NONE,934,1,KEEP,all 4 seasons paired; common evaluation support present,1,1044,698,39,27,50
+D075-2021_UF-S1-2,D075-2021,4,4,NONE,NONE,157,1,KEEP,all 4 seasons paired; common evaluation support present,1,1025,925,39,28,50
+D075-2021_UN-S1-14,D075-2021,4,4,NONE,NONE,96,1,KEEP,all 4 seasons paired; common evaluation support present,1,108,2006,39,25,50
+D075-2021_UN-S2-38,D075-2021,4,4,NONE,NONE,1196,1,KEEP,all 4 seasons paired; common evaluation support present,1,372,1664,39,13,145
+D075-2021_UU-S1-1,D075-2021,4,4,NONE,NONE,533,1,KEEP,all 4 seasons paired; common evaluation support present,1,213,1661,39,9,50
+D075-2021_UU-S1-11,D075-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,49,2088,39,25,50
+D075-2021_UU-S1-12,D075-2021,4,4,NONE,NONE,901,1,KEEP,all 4 seasons paired; common evaluation support present,1,259,1773,39,26,50
+D075-2021_UU-S1-15,D075-2021,4,4,NONE,NONE,465,1,KEEP,all 4 seasons paired; common evaluation support present,1,586,1046,39,32,50
+D075-2021_UU-S1-16,D075-2021,4,4,NONE,NONE,278,1,KEEP,all 4 seasons paired; common evaluation support present,1,102,1945,39,26,50
+D075-2021_UU-S1-18,D075-2021,4,4,NONE,NONE,246,1,KEEP,all 4 seasons paired; common evaluation support present,1,285,1635,39,26,50
+D075-2021_UU-S1-19,D075-2021,4,4,NONE,NONE,518,1,KEEP,all 4 seasons paired; common evaluation support present,1,237,1961,39,27,50
+D075-2021_UU-S1-20,D075-2021,4,4,NONE,NONE,393,1,KEEP,all 4 seasons paired; common evaluation support present,1,118,4225,39,18,50
+D075-2021_UU-S1-21,D075-2021,4,4,NONE,NONE,509,1,KEEP,all 4 seasons paired; common evaluation support present,1,372,3076,39,20,50
+D075-2021_UU-S1-22,D075-2021,4,4,NONE,NONE,505,1,KEEP,all 4 seasons paired; common evaluation support present,1,190,1473,39,24,50
+D075-2021_UU-S1-23,D075-2021,4,4,NONE,NONE,69,1,KEEP,all 4 seasons paired; common evaluation support present,1,123,2069,39,24,50
+D075-2021_UU-S1-24,D075-2021,2,2,JJA;SON,JJA=no_reference;SON=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,"base_seasons=2; missing base reference in JJA,SON; k_pairs=2",0,93,4185,39,3,50
+D075-2021_UU-S1-25,D075-2021,4,4,NONE,NONE,1660,1,KEEP,all 4 seasons paired; common evaluation support present,1,182,4282,39,19,50
+D075-2021_UU-S1-26,D075-2021,4,4,NONE,NONE,346,1,KEEP,all 4 seasons paired; common evaluation support present,1,47,1961,39,23,50
+D075-2021_UU-S1-3,D075-2021,4,3,JJA,JJA=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in JJA; k_pairs=3,0,321,1744,39,34,50
+D075-2021_UU-S1-4,D075-2021,4,4,NONE,NONE,136,1,KEEP,all 4 seasons paired; common evaluation support present,1,66,2060,39,27,50
+D075-2021_UU-S1-5,D075-2021,4,4,NONE,NONE,308,1,KEEP,all 4 seasons paired; common evaluation support present,1,84,2118,39,24,50
+D075-2021_UU-S1-7,D075-2021,4,4,NONE,NONE,9,1,KEEP,all 4 seasons paired; common evaluation support present,1,266,1719,39,28,50
+D075-2021_UU-S1-8,D075-2021,4,4,NONE,NONE,401,1,KEEP,all 4 seasons paired; common evaluation support present,1,125,2145,39,29,50
+D075-2021_UU-S1-9,D075-2021,4,4,NONE,NONE,428,1,KEEP,all 4 seasons paired; common evaluation support present,1,239,1762,39,24,50
+D075-2021_UU-S2-10,D075-2021,4,4,NONE,NONE,1372,1,KEEP,all 4 seasons paired; common evaluation support present,1,335,8507,39,9,145
+D075-2021_UU-S2-11,D075-2021,4,4,NONE,NONE,1271,1,KEEP,all 4 seasons paired; common evaluation support present,1,143,4266,39,8,145
+D075-2021_UU-S2-12,D075-2021,4,4,NONE,NONE,1511,1,KEEP,all 4 seasons paired; common evaluation support present,1,292,4059,39,10,145
+D075-2021_UU-S2-13,D075-2021,4,4,NONE,NONE,915,1,KEEP,all 4 seasons paired; common evaluation support present,1,116,4452,39,8,145
+D075-2021_UU-S2-14,D075-2021,4,4,NONE,NONE,1389,1,KEEP,all 4 seasons paired; common evaluation support present,1,88,4530,39,8,145
+D075-2021_UU-S2-15,D075-2021,4,4,NONE,NONE,479,1,KEEP,all 4 seasons paired; common evaluation support present,1,46,2147,39,10,145
+D075-2021_UU-S2-17,D075-2021,4,4,NONE,NONE,762,1,KEEP,all 4 seasons paired; common evaluation support present,1,245,1956,39,12,145
+D075-2021_UU-S2-18,D075-2021,4,4,NONE,NONE,419,1,KEEP,all 4 seasons paired; common evaluation support present,1,100,1938,39,11,145
+D075-2021_UU-S2-19,D075-2021,4,4,NONE,NONE,579,1,KEEP,all 4 seasons paired; common evaluation support present,1,171,1779,39,9,145
+D075-2021_UU-S2-21,D075-2021,4,4,NONE,NONE,832,1,KEEP,all 4 seasons paired; common evaluation support present,1,373,1501,39,9,145
+D075-2021_UU-S2-22,D075-2021,4,4,NONE,NONE,331,1,KEEP,all 4 seasons paired; common evaluation support present,1,55,2302,39,8,145
+D075-2021_UU-S2-23,D075-2021,4,4,NONE,NONE,1004,1,KEEP,all 4 seasons paired; common evaluation support present,1,95,1844,39,9,145
+D075-2021_UU-S2-24,D075-2021,4,4,NONE,NONE,640,1,KEEP,all 4 seasons paired; common evaluation support present,1,28,2148,39,10,145
+D075-2021_UU-S2-25,D075-2021,4,4,NONE,NONE,503,1,KEEP,all 4 seasons paired; common evaluation support present,1,37,2194,39,13,145
+D075-2021_UU-S2-26,D075-2021,4,4,NONE,NONE,494,1,KEEP,all 4 seasons paired; common evaluation support present,1,62,2162,39,10,145
+D075-2021_UU-S2-27,D075-2021,4,4,NONE,NONE,339,1,KEEP,all 4 seasons paired; common evaluation support present,1,179,1785,39,10,145
+D075-2021_UU-S2-28,D075-2021,4,4,NONE,NONE,702,1,KEEP,all 4 seasons paired; common evaluation support present,1,257,4083,39,8,145
+D075-2021_UU-S2-29,D075-2021,4,4,NONE,NONE,626,1,KEEP,all 4 seasons paired; common evaluation support present,1,66,1863,39,11,145
+D075-2021_UU-S2-3,D075-2021,4,4,NONE,NONE,1796,1,KEEP,all 4 seasons paired; common evaluation support present,1,110,4209,39,9,145
+D075-2021_UU-S2-30,D075-2021,4,4,NONE,NONE,1175,1,KEEP,all 4 seasons paired; common evaluation support present,1,289,4036,39,8,145
+D075-2021_UU-S2-31,D075-2021,4,4,NONE,NONE,322,1,KEEP,all 4 seasons paired; common evaluation support present,1,52,2260,39,12,99
+D075-2021_UU-S2-33,D075-2021,4,4,NONE,NONE,721,1,KEEP,all 4 seasons paired; common evaluation support present,1,105,4356,39,10,145
+D075-2021_UU-S2-34,D075-2021,4,4,NONE,NONE,521,1,KEEP,all 4 seasons paired; common evaluation support present,1,247,8785,39,9,145
+D075-2021_UU-S2-35,D075-2021,4,4,NONE,NONE,936,1,KEEP,all 4 seasons paired; common evaluation support present,1,76,2004,39,12,145
+D075-2021_UU-S2-36,D075-2021,4,4,NONE,NONE,325,1,KEEP,all 4 seasons paired; common evaluation support present,1,147,1895,39,8,145
+D075-2021_UU-S2-37,D075-2021,4,4,NONE,NONE,1103,1,KEEP,all 4 seasons paired; common evaluation support present,1,347,3321,39,9,145
+D075-2021_UU-S2-4,D075-2021,4,4,NONE,NONE,693,1,KEEP,all 4 seasons paired; common evaluation support present,1,283,1736,39,10,145
+D075-2021_UU-S2-8,D075-2021,4,4,NONE,NONE,2422,1,KEEP,all 4 seasons paired; common evaluation support present,1,112,6925,39,9,145
+D075-2021_UU-S2-9,D075-2021,4,4,NONE,NONE,4999,1,KEEP,all 4 seasons paired; common evaluation support present,1,538,7746,39,9,145
+D076-2019_AA-S1-33,D076-2019,4,4,NONE,NONE,3211,1,KEEP,all 4 seasons paired; common evaluation support present,1,750,3892,39,11,143
+D076-2019_AA-S1-38,D076-2019,4,4,NONE,NONE,1974,1,KEEP,all 4 seasons paired; common evaluation support present,1,26,2342,39,11,144
+D076-2019_AA-S1-52,D076-2019,4,4,NONE,NONE,1088,1,KEEP,all 4 seasons paired; common evaluation support present,1,154,2196,39,11,143
+D076-2019_AA-S1-53,D076-2019,4,4,NONE,NONE,1892,1,KEEP,all 4 seasons paired; common evaluation support present,1,61,4257,39,9,143
+D076-2019_AA-S1-6,D076-2019,4,4,NONE,NONE,4646,1,KEEP,all 4 seasons paired; common evaluation support present,1,176,4803,39,14,73
+D076-2019_AU-S1-20,D076-2019,4,4,NONE,NONE,1069,1,KEEP,all 4 seasons paired; common evaluation support present,1,334,1828,39,10,144
+D076-2019_AU-S1-22,D076-2019,4,4,NONE,NONE,2117,1,KEEP,all 4 seasons paired; common evaluation support present,1,1145,1087,39,13,73
+D076-2019_AU-S1-5,D076-2019,4,4,NONE,NONE,7828,1,KEEP,all 4 seasons paired; common evaluation support present,1,1158,7645,39,14,73
+D076-2019_FA-S1-39,D076-2019,4,4,NONE,NONE,8773,1,KEEP,all 4 seasons paired; common evaluation support present,1,7614,1167,39,9,144
+D076-2019_FF-S1-23,D076-2019,4,4,NONE,NONE,9396,1,KEEP,all 4 seasons paired; common evaluation support present,1,8403,1089,39,15,73
+D076-2019_FF-S1-37,D076-2019,4,4,NONE,NONE,19,1,KEEP,all 4 seasons paired; common evaluation support present,1,3397,1417,39,9,144
+D076-2019_NN-S1-25,D076-2019,4,4,NONE,NONE,1909,1,KEEP,all 4 seasons paired; common evaluation support present,1,498,1411,39,15,73
+D076-2019_NN-S1-36,D076-2019,4,4,NONE,NONE,3438,1,KEEP,all 4 seasons paired; common evaluation support present,1,430,5614,30,18,31
+D076-2019_NN-S1-51,D076-2019,4,4,NONE,NONE,1491,1,KEEP,all 4 seasons paired; common evaluation support present,1,807,1435,39,10,143
+D076-2019_NU-S1-17,D076-2019,4,4,NONE,NONE,1360,1,KEEP,all 4 seasons paired; common evaluation support present,1,225,1715,39,16,78
+D076-2019_NU-S1-19,D076-2019,4,4,NONE,NONE,8022,1,KEEP,all 4 seasons paired; common evaluation support present,1,815,7555,39,11,73
+D076-2019_NU-S1-3,D076-2019,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,170,1789,36,27,36
+D076-2019_NU-S1-40,D076-2019,4,4,NONE,NONE,5781,1,KEEP,all 4 seasons paired; common evaluation support present,1,1239,6445,30,19,31
+D076-2019_UA-S1-18,D076-2019,4,4,NONE,NONE,2864,1,KEEP,all 4 seasons paired; common evaluation support present,1,335,13640,39,8,143
+D076-2019_UA-S1-27,D076-2019,4,4,NONE,NONE,7769,1,KEEP,all 4 seasons paired; common evaluation support present,1,2104,6081,39,12,73
+D076-2019_UA-S1-28,D076-2019,4,4,NONE,NONE,1633,1,KEEP,all 4 seasons paired; common evaluation support present,1,296,1720,39,12,73
+D076-2019_UA-S1-31,D076-2019,4,4,NONE,NONE,5038,1,KEEP,all 4 seasons paired; common evaluation support present,1,75,9661,39,12,73
+D076-2019_UA-S1-32,D076-2019,4,4,NONE,NONE,859,1,KEEP,all 4 seasons paired; common evaluation support present,1,32,2406,39,13,95
+D076-2019_UA-S1-43,D076-2019,4,4,NONE,NONE,1223,1,KEEP,all 4 seasons paired; common evaluation support present,1,1007,881,37,21,39
+D076-2019_UA-S1-45,D076-2019,4,4,NONE,NONE,4100,1,KEEP,all 4 seasons paired; common evaluation support present,1,82,4463,39,13,73
+D076-2019_UF-S1-41,D076-2019,4,4,NONE,NONE,1651,1,KEEP,all 4 seasons paired; common evaluation support present,1,1363,3714,31,18,31
+D076-2019_UN-S1-1,D076-2019,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,396,3665,36,25,36
+D076-2019_UN-S1-11,D076-2019,4,4,NONE,NONE,10782,1,KEEP,all 4 seasons paired; common evaluation support present,1,4012,9326,39,13,73
+D076-2019_UN-S1-14,D076-2019,4,4,NONE,NONE,13021,1,KEEP,all 4 seasons paired; common evaluation support present,1,2919,15389,31,18,31
+D076-2019_UN-S1-46,D076-2019,4,4,NONE,NONE,1705,1,KEEP,all 4 seasons paired; common evaluation support present,1,883,950,39,12,146
+D076-2019_UU-S1-10,D076-2019,4,4,NONE,NONE,1958,1,KEEP,all 4 seasons paired; common evaluation support present,1,70,9273,39,25,62
+D076-2019_UU-S1-13,D076-2019,4,4,NONE,NONE,1529,1,KEEP,all 4 seasons paired; common evaluation support present,1,228,1621,31,24,31
+D076-2019_UU-S1-15,D076-2019,4,4,NONE,NONE,3333,1,KEEP,all 4 seasons paired; common evaluation support present,1,706,3273,39,14,72
+D076-2019_UU-S1-16,D076-2019,4,4,NONE,NONE,252,1,KEEP,all 4 seasons paired; common evaluation support present,1,84,1993,33,22,33
+D076-2019_UU-S1-21,D076-2019,4,4,NONE,NONE,583,1,KEEP,all 4 seasons paired; common evaluation support present,1,79,1976,31,20,31
+D076-2019_UU-S1-24,D076-2019,4,4,NONE,NONE,962,1,KEEP,all 4 seasons paired; common evaluation support present,1,237,7988,31,19,31
+D076-2019_UU-S1-26,D076-2019,4,4,NONE,NONE,1864,1,KEEP,all 4 seasons paired; common evaluation support present,1,278,1685,39,16,73
+D076-2019_UU-S1-29,D076-2019,4,4,NONE,NONE,1886,1,KEEP,all 4 seasons paired; common evaluation support present,1,35,7064,31,16,31
+D076-2019_UU-S1-30,D076-2019,4,4,NONE,NONE,3002,1,KEEP,all 4 seasons paired; common evaluation support present,1,502,4001,39,12,83
+D076-2019_UU-S1-34,D076-2019,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,488,8376,35,25,36
+D076-2019_UU-S1-35,D076-2019,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,62,1778,35,23,36
+D076-2019_UU-S1-4,D076-2019,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,124,9394,36,24,36
+D076-2019_UU-S1-42,D076-2019,4,4,NONE,NONE,10,1,KEEP,all 4 seasons paired; common evaluation support present,1,88,4199,39,22,39
+D076-2019_UU-S1-44,D076-2019,4,4,NONE,NONE,3657,1,KEEP,all 4 seasons paired; common evaluation support present,1,359,3817,39,15,73
+D076-2019_UU-S1-48,D076-2019,4,4,NONE,NONE,1680,1,KEEP,all 4 seasons paired; common evaluation support present,1,740,1210,39,15,146
+D076-2019_UU-S1-49,D076-2019,4,4,NONE,NONE,4778,1,KEEP,all 4 seasons paired; common evaluation support present,1,1048,6998,39,14,74
+D076-2019_UU-S1-50,D076-2019,4,4,NONE,NONE,1921,1,KEEP,all 4 seasons paired; common evaluation support present,1,91,3573,39,10,70
+D076-2019_UU-S1-7,D076-2019,4,4,NONE,NONE,1863,1,KEEP,all 4 seasons paired; common evaluation support present,1,980,3076,36,25,36
+D076-2019_UU-S1-8,D076-2019,4,4,NONE,NONE,118,1,KEEP,all 4 seasons paired; common evaluation support present,1,119,2109,31,17,31
+D076-2019_UU-S1-9,D076-2019,4,4,NONE,NONE,1692,1,KEEP,all 4 seasons paired; common evaluation support present,1,1138,10259,39,22,62
+D083-2020_AU-S1-39,D083-2020,4,4,NONE,NONE,15695,1,KEEP,all 4 seasons paired; common evaluation support present,1,3342,27249,39,33,43
+D083-2020_AU-S1-4,D083-2020,3,3,JJA,JJA=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in JJA; k_pairs=3,0,2541,14960,39,9,73
+D083-2020_AU-S1-42,D083-2020,4,4,NONE,NONE,24516,1,KEEP,all 4 seasons paired; common evaluation support present,1,5401,23795,39,35,43
+D083-2020_CF-S1-55,D083-2020,4,4,NONE,NONE,3117,1,KEEP,all 4 seasons paired; common evaluation support present,1,1902,1266,39,18,73
+D083-2020_CU-S1-54,D083-2020,4,4,NONE,NONE,11458,1,KEEP,all 4 seasons paired; common evaluation support present,1,2014,9605,39,10,146
+D083-2020_FA-S1-18,D083-2020,4,4,NONE,NONE,17657,1,KEEP,all 4 seasons paired; common evaluation support present,1,15012,2664,39,12,73
+D083-2020_FC-S1-57,D083-2020,4,4,NONE,NONE,2126,1,KEEP,all 4 seasons paired; common evaluation support present,1,1567,559,39,19,73
+D083-2020_FN-S1-16,D083-2020,4,4,NONE,NONE,15434,1,KEEP,all 4 seasons paired; common evaluation support present,1,13745,2010,39,20,73
+D083-2020_FU-S1-13,D083-2020,4,4,NONE,NONE,10685,1,KEEP,all 4 seasons paired; common evaluation support present,1,4892,9407,39,13,73
+D083-2020_FU-S1-22,D083-2020,4,4,NONE,NONE,11383,1,KEEP,all 4 seasons paired; common evaluation support present,1,5451,12378,39,29,47
+D083-2020_FU-S1-25,D083-2020,4,4,NONE,NONE,21262,1,KEEP,all 4 seasons paired; common evaluation support present,1,12990,14297,39,16,73
+D083-2020_FU-S1-26,D083-2020,4,4,NONE,NONE,13964,1,KEEP,all 4 seasons paired; common evaluation support present,1,10941,3417,39,17,73
+D083-2020_NA-S1-10,D083-2020,4,4,NONE,NONE,18410,1,KEEP,all 4 seasons paired; common evaluation support present,1,6314,14338,39,20,73
+D083-2020_UA-S1-14,D083-2020,4,4,NONE,NONE,16754,1,KEEP,all 4 seasons paired; common evaluation support present,1,6799,10318,39,17,73
+D083-2020_UA-S1-5,D083-2020,4,4,NONE,NONE,3033,1,KEEP,all 4 seasons paired; common evaluation support present,1,832,6752,39,12,113
+D083-2020_UF-S1-28,D083-2020,4,4,NONE,NONE,9177,1,KEEP,all 4 seasons paired; common evaluation support present,1,4229,12236,39,18,73
+D083-2020_UF-S1-7,D083-2020,4,4,NONE,NONE,4824,1,KEEP,all 4 seasons paired; common evaluation support present,1,2948,3474,39,10,145
+D083-2020_UN-S1-19,D083-2020,4,4,NONE,NONE,17634,1,KEEP,all 4 seasons paired; common evaluation support present,1,2498,22080,39,13,73
+D083-2020_UU-S1-1,D083-2020,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,2292,30230,39,36,43
+D083-2020_UU-S1-2,D083-2020,4,4,NONE,NONE,11569,1,KEEP,all 4 seasons paired; common evaluation support present,1,1636,22894,39,17,73
+D083-2020_UU-S1-37,D083-2020,4,4,NONE,NONE,4353,1,KEEP,all 4 seasons paired; common evaluation support present,1,2002,14962,39,16,101
+D083-2020_UU-S1-9,D083-2020,4,4,NONE,NONE,4834,1,KEEP,all 4 seasons paired; common evaluation support present,1,734,6857,39,28,47
+D084-2021_AA-S1-21,D084-2021,4,4,NONE,NONE,7082,1,KEEP,all 4 seasons paired; common evaluation support present,1,1264,7273,39,33,92
+D084-2021_AA-S1-46,D084-2021,4,4,NONE,NONE,5874,1,KEEP,all 4 seasons paired; common evaluation support present,1,2382,6318,39,32,77
+D084-2021_AA-S1-47,D084-2021,4,4,NONE,NONE,0,0,EMPTY_COMMON_SUPPORT,pairs4=1; all 4 multi pairs present; common support pixels=0 (absent from multi_combo/0/all),1,1589,6734,39,31,95
+D084-2021_AF-S1-29,D084-2021,4,4,NONE,NONE,2767,1,KEEP,all 4 seasons paired; common evaluation support present,1,1361,1753,39,18,73
+D084-2021_AF-S1-3,D084-2021,4,4,NONE,NONE,8761,1,KEEP,all 4 seasons paired; common evaluation support present,1,5383,3509,39,33,78
+D084-2021_AF-S1-4,D084-2021,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,2766,3408,39,33,78
+D084-2021_AF-S1-5,D084-2021,4,4,NONE,NONE,6343,1,KEEP,all 4 seasons paired; common evaluation support present,1,2449,4063,39,33,78
+D084-2021_AF-S1-9,D084-2021,4,4,NONE,NONE,3264,1,KEEP,all 4 seasons paired; common evaluation support present,1,1624,2471,39,26,95
+D084-2021_AN-S1-34,D084-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,1657,7250,39,17,92
+D084-2021_AU-S1-45,D084-2021,4,4,NONE,NONE,3210,1,KEEP,all 4 seasons paired; common evaluation support present,1,507,6057,39,26,95
+D084-2021_FA-S1-6,D084-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,4398,2353,39,30,77
+D084-2021_FF-S1-12,D084-2021,4,4,NONE,NONE,2803,1,KEEP,all 4 seasons paired; common evaluation support present,1,7487,819,39,8,144
+D084-2021_FF-S1-30,D084-2021,4,4,NONE,NONE,8625,1,KEEP,all 4 seasons paired; common evaluation support present,1,8066,817,39,11,144
+D084-2021_FF-S1-33,D084-2021,4,4,NONE,NONE,8077,1,KEEP,all 4 seasons paired; common evaluation support present,1,5906,2690,39,15,76
+D084-2021_FF-S1-36,D084-2021,4,4,NONE,NONE,3671,1,KEEP,all 4 seasons paired; common evaluation support present,1,4372,162,39,28,50
+D084-2021_FF-S1-38,D084-2021,4,4,NONE,NONE,3743,1,KEEP,all 4 seasons paired; common evaluation support present,1,3182,986,39,11,144
+D084-2021_FF-S1-40,D084-2021,4,4,NONE,NONE,9304,1,KEEP,all 4 seasons paired; common evaluation support present,1,8774,537,39,12,144
+D084-2021_FN-S1-10,D084-2021,4,4,NONE,NONE,4433,1,KEEP,all 4 seasons paired; common evaluation support present,1,3773,676,39,12,144
+D084-2021_FN-S1-14,D084-2021,4,4,NONE,NONE,7513,1,KEEP,all 4 seasons paired; common evaluation support present,1,4577,3236,39,25,92
+D084-2021_FN-S1-37,D084-2021,4,4,NONE,NONE,1903,1,KEEP,all 4 seasons paired; common evaluation support present,1,8024,526,39,16,73
+D084-2021_FN-S1-39,D084-2021,4,4,NONE,NONE,3979,1,KEEP,all 4 seasons paired; common evaluation support present,1,2830,1375,39,10,144
+D084-2021_FU-S1-41,D084-2021,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,2655,4616,39,32,92
+D084-2021_NA-S1-19,D084-2021,4,3,JJA,JJA=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in JJA; k_pairs=3,0,1668,6998,39,32,92
+D084-2021_NF-S1-11,D084-2021,4,4,NONE,NONE,6443,1,KEEP,all 4 seasons paired; common evaluation support present,1,2342,5992,39,6,144
+D084-2021_UA-S1-17,D084-2021,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,504,3620,39,30,92
+D084-2021_UA-S1-18,D084-2021,4,4,NONE,NONE,6177,1,KEEP,all 4 seasons paired; common evaluation support present,1,1379,5795,39,30,92
+D084-2021_UA-S1-26,D084-2021,4,4,NONE,NONE,7810,1,KEEP,all 4 seasons paired; common evaluation support present,1,542,10145,39,15,144
+D084-2021_UA-S1-27,D084-2021,4,4,NONE,NONE,4377,1,KEEP,all 4 seasons paired; common evaluation support present,1,1440,4160,39,11,144
+D084-2021_UA-S1-31,D084-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,1216,6152,39,34,92
+D084-2021_UA-S1-42,D084-2021,4,4,NONE,NONE,5195,1,KEEP,all 4 seasons paired; common evaluation support present,1,856,5305,39,12,144
+D084-2021_UF-S1-13,D084-2021,4,4,NONE,NONE,7170,1,KEEP,all 4 seasons paired; common evaluation support present,1,1805,7098,39,14,92
+D084-2021_UU-S1-1,D084-2021,4,4,NONE,NONE,6860,1,KEEP,all 4 seasons paired; common evaluation support present,1,713,7126,39,12,143
+D084-2021_UU-S1-20,D084-2021,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,801,5716,39,24,92
+D084-2021_UU-S1-22,D084-2021,3,3,MAM,MAM=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in MAM; k_pairs=3,0,122,6528,39,6,144
+D084-2021_UU-S1-23,D084-2021,4,4,NONE,NONE,2458,1,KEEP,all 4 seasons paired; common evaluation support present,1,782,5771,39,14,144
+D084-2021_UU-S1-24,D084-2021,4,4,NONE,NONE,2623,1,KEEP,all 4 seasons paired; common evaluation support present,1,635,5587,39,15,144
+D084-2021_UU-S1-25,D084-2021,4,4,NONE,NONE,5061,1,KEEP,all 4 seasons paired; common evaluation support present,1,579,7852,39,16,144
+D084-2021_UU-S1-43,D084-2021,4,4,NONE,NONE,5161,1,KEEP,all 4 seasons paired; common evaluation support present,1,1058,6700,39,13,144
+D084-2021_UU-S1-44,D084-2021,4,4,NONE,NONE,971,1,KEEP,all 4 seasons paired; common evaluation support present,1,145,4226,39,18,92
+D084-2021_UU-S1-8,D084-2021,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,536,7236,39,30,77
+D085-2019_AA-S1-2,D085-2019,4,4,NONE,NONE,6038,1,KEEP,all 4 seasons paired; common evaluation support present,1,1481,4558,39,12,73
+D085-2019_AA-S1-23,D085-2019,4,4,NONE,NONE,8096,1,KEEP,all 4 seasons paired; common evaluation support present,1,31,9468,39,12,146
+D085-2019_AA-S1-28,D085-2019,4,4,NONE,NONE,8188,1,KEEP,all 4 seasons paired; common evaluation support present,1,1682,7184,39,12,73
+D085-2019_AA-S1-32,D085-2019,4,4,NONE,NONE,7924,1,KEEP,all 4 seasons paired; common evaluation support present,1,1436,6770,39,8,146
+D085-2019_AA-S1-5,D085-2019,3,3,JJA,JJA=no_reference,0,0,BASE_INCOMPLETE_NO_REFERENCE,base_seasons=3; missing base reference in JJA; k_pairs=3,0,934,5700,39,5,146
+D085-2019_AA-S1-7,D085-2019,4,4,NONE,NONE,3357,1,KEEP,all 4 seasons paired; common evaluation support present,1,27,8920,39,10,146
+D085-2019_AU-S1-1,D085-2019,4,4,NONE,NONE,5245,1,KEEP,all 4 seasons paired; common evaluation support present,1,81,7165,39,25,43
+D085-2019_AU-S1-4,D085-2019,4,4,NONE,NONE,8638,1,KEEP,all 4 seasons paired; common evaluation support present,1,36,9449,39,8,146
+D085-2019_AU-S1-8,D085-2019,4,4,NONE,NONE,6882,1,KEEP,all 4 seasons paired; common evaluation support present,1,469,8248,39,10,146
+D085-2019_FF-S1-26,D085-2019,4,4,NONE,NONE,6211,1,KEEP,all 4 seasons paired; common evaluation support present,1,7235,836,39,8,146
+D085-2019_FF-S1-31,D085-2019,4,4,NONE,NONE,8684,1,KEEP,all 4 seasons paired; common evaluation support present,1,6969,1719,39,8,146
+D085-2019_FN-S1-30,D085-2019,4,4,NONE,NONE,8160,1,KEEP,all 4 seasons paired; common evaluation support present,1,7880,1088,39,12,73
+D085-2019_FN-S1-6,D085-2019,4,4,NONE,NONE,2752,1,KEEP,all 4 seasons paired; common evaluation support present,1,1518,7003,39,21,83
+D085-2019_NA-S1-13,D085-2019,4,4,NONE,NONE,2702,1,KEEP,all 4 seasons paired; common evaluation support present,1,56,8559,39,20,92
+D085-2019_NF-S1-10,D085-2019,4,4,NONE,NONE,7207,1,KEEP,all 4 seasons paired; common evaluation support present,1,4923,3620,39,8,146
+D085-2019_NF-S1-15,D085-2019,4,4,NONE,NONE,2926,1,KEEP,all 4 seasons paired; common evaluation support present,1,1671,7043,39,13,92
+D085-2019_NN-S1-21,D085-2019,4,4,NONE,NONE,4464,1,KEEP,all 4 seasons paired; common evaluation support present,1,371,6683,39,13,77
+D085-2019_NN-S1-37,D085-2019,4,4,NONE,NONE,3765,1,KEEP,all 4 seasons paired; common evaluation support present,1,1010,4428,39,25,77
+D085-2019_NU-S1-11,D085-2019,4,4,NONE,NONE,3324,1,KEEP,all 4 seasons paired; common evaluation support present,1,726,8149,39,15,92
+D085-2019_NU-S1-20,D085-2019,4,4,NONE,NONE,3276,1,KEEP,all 4 seasons paired; common evaluation support present,1,579,4031,39,9,146
+D085-2019_UA-S1-16,D085-2019,4,4,NONE,NONE,1117,1,KEEP,all 4 seasons paired; common evaluation support present,1,295,1917,39,22,77
+D085-2019_UA-S1-25,D085-2019,4,4,NONE,NONE,6704,1,KEEP,all 4 seasons paired; common evaluation support present,1,326,8943,39,7,146
+D085-2019_UA-S1-27,D085-2019,4,4,NONE,NONE,3371,1,KEEP,all 4 seasons paired; common evaluation support present,1,390,6127,39,27,43
+D085-2019_UA-S1-33,D085-2019,4,4,NONE,NONE,3434,1,KEEP,all 4 seasons paired; common evaluation support present,1,212,8935,39,11,83
+D085-2019_UA-S1-36,D085-2019,4,4,NONE,NONE,1566,1,KEEP,all 4 seasons paired; common evaluation support present,1,181,6861,39,16,73
+D085-2019_UF-S1-24,D085-2019,4,4,NONE,NONE,2785,1,KEEP,all 4 seasons paired; common evaluation support present,1,1662,5225,39,19,77
+D085-2019_UF-S1-3,D085-2019,4,3,DJF,DJF=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in DJF; k_pairs=3,0,739,2881,39,29,43
+D085-2019_UF-S1-38,D085-2019,4,4,NONE,NONE,3361,1,KEEP,all 4 seasons paired; common evaluation support present,1,1715,2223,39,12,105
+D085-2019_UN-S1-14,D085-2019,4,3,SON,SON=no_pair,0,0,NO_QUALIFYING_PAIR,base_seasons=4; missing qualifying pair in SON; k_pairs=3,0,238,8649,39,30,74
+D085-2019_UN-S1-18,D085-2019,4,4,NONE,NONE,1216,1,KEEP,all 4 seasons paired; common evaluation support present,1,57,7141,39,14,77
+D085-2019_UN-S1-29,D085-2019,4,4,NONE,NONE,7623,1,KEEP,all 4 seasons paired; common evaluation support present,1,100,9447,39,9,146
+D085-2019_UN-S1-40,D085-2019,4,4,NONE,NONE,1583,1,KEEP,all 4 seasons paired; common evaluation support present,1,72,9388,37,31,37
+D085-2019_UU-S1-17,D085-2019,4,4,NONE,NONE,1178,1,KEEP,all 4 seasons paired; common evaluation support present,1,41,4500,39,16,77
+D085-2019_UU-S1-22,D085-2019,4,4,NONE,NONE,2175,1,KEEP,all 4 seasons paired; common evaluation support present,1,288,9127,39,19,77
+D085-2019_UU-S1-34,D085-2019,4,4,NONE,NONE,3525,1,KEEP,all 4 seasons paired; common evaluation support present,1,785,7471,39,8,92
+D085-2019_UU-S1-35,D085-2019,4,4,NONE,NONE,3433,1,KEEP,all 4 seasons paired; common evaluation support present,1,1435,4419,39,10,92
+D085-2019_UU-S1-39,D085-2019,4,4,NONE,NONE,2007,1,KEEP,all 4 seasons paired; common evaluation support present,1,281,8434,39,12,83

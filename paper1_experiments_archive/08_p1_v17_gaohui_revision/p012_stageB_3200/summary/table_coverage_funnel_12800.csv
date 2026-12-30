@@ -1,0 +1,67 @@
+section,key,subkey,count_unweighted,count_design_weighted,note
+coverage,arm_slots,C_arm_slot,12542,79132.51341564945,
+coverage,arm_slots,S_arm_slot,12771,80531.43171106165,
+coverage,calibration_status,calibrated,12568,79178.98554679696,
+coverage,calibration_status,missing_calibration,232,1413.0144531995734,
+coverage,fallback_year,2019,36,234.598996150274,
+coverage,fallback_year,2021,9,59.49512985902,
+coverage,status,no_candidate,29,60.568288934425006,
+coverage,status,selected,12771,80531.43171106165,
+coverage,stratum_not_selected,N_00_15,1,6.978125,
+coverage,stratum_not_selected,N_60_75,5,30.590163934425,
+coverage,stratum_not_selected,N_75_90,23,23.0,
+coverage,stratum_selected,N_00_15,2559,17857.021874999704,
+coverage,stratum_selected,N_15_30,2000,13500.0,
+coverage,stratum_selected,N_30_45,1664,10907.999999999023,
+coverage,stratum_selected,N_45_60,1904,12763.999999999334,
+coverage,stratum_selected,N_60_75,1215,7433.409836065368,
+coverage,stratum_selected,N_75_90,69,69.0,
+coverage,stratum_selected,S_00_15,1356,8496.000000000475,
+coverage,stratum_selected,S_15_30,1124,6716.000000000456,
+coverage,stratum_selected,S_30_45,580,2488.0000000001214,
+coverage,stratum_selected,S_45_60,300,300.0,
+coverage,stratum_total,N_00_15,2560,17863.999999999705,
+coverage,stratum_total,N_15_30,2000,13500.0,
+coverage,stratum_total,N_30_45,1664,10907.999999999023,
+coverage,stratum_total,N_45_60,1904,12763.999999999334,
+coverage,stratum_total,N_60_75,1220,7463.9999999997935,
+coverage,stratum_total,N_75_90,92,92.0,
+coverage,stratum_total,S_00_15,1356,8496.000000000475,
+coverage,stratum_total,S_15_30,1124,6716.000000000456,
+coverage,stratum_total,S_30_45,580,2488.0000000001214,
+coverage,stratum_total,S_45_60,300,300.0,
+coverage,total_slots,all,12800,80591.99999999604,
+coverage,year,2019,36,234.598996150274,
+coverage,year,2020,12726,80237.33758505242,
+coverage,year,2021,9,59.49512985902,
+coverage,year,none,29,60.568288934425006,
+coverage,status,error,0,0.0,
+slot_2x2_scl_ge5_x_ocm_ge5,scl_ge5_1,ocm_ge5_0,1127,7070.501390755656,
+slot_2x2_scl_ge5_x_ocm_ge5,scl_ge5_1,ocm_ge5_1,11644,73460.93032030828,
+slot_2x2_scl_ge5_x_ocm_pos,scl_ge5_1,ocm_pos_0,933,5869.210011495092,
+slot_2x2_scl_ge5_x_ocm_pos,scl_ge5_1,ocm_pos_1,11838,74662.2216995685,
+slot_bin_crosstab,20_50,20_50,493,3216.518550627156,
+slot_bin_crosstab,20_50,50_100,491,3123.074320591104,
+slot_bin_crosstab,20_50,5_20,71,456.48148717925,
+slot_bin_crosstab,20_50,lt5,194,1229.9521989015864,
+slot_bin_crosstab,50_100,20_50,255,1652.8732420956949,
+slot_bin_crosstab,50_100,50_100,9517,59774.498876785554,
+slot_bin_crosstab,50_100,5_20,119,757.852089530116,
+slot_bin_crosstab,50_100,lt5,687,4302.200752029313,
+slot_bin_crosstab,5_20,20_50,242,1542.7639791793429,
+slot_bin_crosstab,5_20,50_100,199,1251.9258414394435,
+slot_bin_crosstab,5_20,5_20,257,1684.9419328829536,
+slot_bin_crosstab,5_20,lt5,246,1538.3484398247597,
+pixel_support_domain,all_S_valid,all,178240532,1125113211.0978923,all_S_valid = SCL 2..11
+pixel_support_domain,all_S_cloud,all,148416739,934718657.951149,SCL 3/8/9/10
+pixel_support_domain,all_S_clear_in_cloudy,all,18281791,117732168.11071143,SCL 4/5/6 & OCM==0
+pixel_support_domain,all_S_ocm_cloud,all,141395287,890316607.3948126,OCM>0 on all_S_valid
+pixel_2x2_derived,scl_clear_in_cloudy,ocm_clear,18281791,117732168.11071143,exact domain all_S_clear_in_cloudy
+pixel_2x2_derived,scl_not_cloud_ocm_cloud,ocm_cloud,11542002,72662385.03603187,valid - cloud - clear_in_cloudy; includes SCL 2/7/11&OCM>0
+pixel_2x2_derived,scl_cloud_ocm_cloud,ocm_cloud,129853285,817654222.3587807,derived = all_S_ocm_cloud - previous cell (approximate if SCL 2/7/11 present)
+pixel_2x2_derived,scl_cloud_ocm_clear,ocm_clear,18563454,117064435.59236825,derived = all_S_cloud - scl_cloud_ocm_cloud
+missing_domain_keys,cloud_intersection,missing_calibration,229,,paired C domains absent for missing_calibration slots
+missing_domain_keys,common,missing_calibration,229,,paired C domains absent for missing_calibration slots
+missing_domain_keys,fixed_S_cloud,missing_calibration,229,,paired C domains absent for missing_calibration slots
+missing_domain_keys,fixed_S_ocm,missing_calibration,229,,paired C domains absent for missing_calibration slots
+missing_domain_keys,ocm_intersection,missing_calibration,229,,paired C domains absent for missing_calibration slots

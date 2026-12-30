@@ -1,0 +1,134 @@
+{
+  "algorithm": "sha256",
+  "generated_at": "2026-12-29T16:25:13+08:00",
+  "root": "D:\\zzzzz\\Chong\\第二周",
+  "note": "SHA-256 of every Phase 1 output CSV under tables/ (inputs are read-only and not included)",
+  "files": [
+    {
+      "path": "tables/p01_fig4_bins_160k.csv",
+      "rows": 28,
+      "bytes": 6485,
+      "sha256": "82ee2e31814d17bb23093fc96a2f85448ef7399f7cdf6e66252603ccf241252b"
+    },
+    {
+      "path": "tables/p01_fig4_curves_160k.csv",
+      "rows": 55,
+      "bytes": 8649,
+      "sha256": "0f762e05db3646d6dc063377267a66d5c9667410ef9d88b3c0483f0789147f0d"
+    },
+    {
+      "path": "tables/p01_fig4_grid_160k.csv",
+      "rows": 28,
+      "bytes": 5355,
+      "sha256": "e9e65bccdbbdda6986aa597a3e5cadbab968fae48c67c06f15d35f0d9e67a411"
+    },
+    {
+      "path": "tables/p01_fig5_latency_160k.csv",
+      "rows": 5,
+      "bytes": 758,
+      "sha256": "ad1f017d0f3c3376fe769400f75dbac06fdb198cd53cbcfcd80a4547ef2b6f49"
+    },
+    {
+      "path": "tables/p01_test20148_160k_by_seed.csv",
+      "rows": 15,
+      "bytes": 9648,
+      "sha256": "501a7190c115ee37c9c50c1e1f6a2825e02fd2f31e9e98233248a81843f09342"
+    },
+    {
+      "path": "tables/p01_test20148_160k_summary.csv",
+      "rows": 5,
+      "bytes": 1757,
+      "sha256": "4305ab4400b942e065ca0b25b04dc7ec9c91db99e8eaa224ba77db3cee651946"
+    },
+    {
+      "path": "tables/p01_val19661_160k_controls.csv",
+      "rows": 11,
+      "bytes": 4394,
+      "sha256": "567225d70889848d7e4ac8d84d6b3cecd51249c1e99421e11da52d369a78470f"
+    },
+    {
+      "path": "tables/p03_test20148_class_scores.csv",
+      "rows": 918,
+      "bytes": 207342,
+      "sha256": "3729a750fad84b64b709e0753b3028f74b204f9d9eb22d9c012bd303a385b133"
+    },
+    {
+      "path": "tables/p03_test20148_confusion_long.csv",
+      "rows": 11904,
+      "bytes": 825161,
+      "sha256": "1c9f6f5a48bdcaf257391479dbf8b11c3431544ef23cf560b8938ad6c7529600"
+    },
+    {
+      "path": "tables/p03_test20148_fp_sources.csv",
+      "rows": 270,
+      "bytes": 62268,
+      "sha256": "225fc95df6327564286f33dc77b469c50327cd24bcc7582c93066c0a3b4e5c2b"
+    },
+    {
+      "path": "tables/p03_val19661_class_scores.csv",
+      "rows": 1938,
+      "bytes": 441533,
+      "sha256": "b263df9c633a99993b59610366dfa090391d6844a9d3cf85dc95a5f166e0797a"
+    },
+    {
+      "path": "tables/p08_france_16combo_levels.csv",
+      "rows": 63,
+      "bytes": 12806,
+      "sha256": "4c9d12a7ed0c6f0725fee890e44583f985401fcfcfff6c678680697716b5dc71"
+    },
+    {
+      "path": "tables/p08_france_420_vs_100_summary.csv",
+      "rows": 119,
+      "bytes": 7429,
+      "sha256": "2c60d9b8fafe8781f973ec45196cda4694d3fd9a91a059e5b8bb30ea70f9a549"
+    },
+    {
+      "path": "tables/p08_france_department_breakdown.csv",
+      "rows": 16,
+      "bytes": 2316,
+      "sha256": "ebb494c69427e0585290884278544bdb41bf27acea6d2b5118fbbcb4bddb4980"
+    },
+    {
+      "path": "tables/p08_france_exclusion_520.csv",
+      "rows": 520,
+      "bytes": 71358,
+      "sha256": "65dcdeda47c5fd744e611edd052a21c631761659fb8ca068e3413950a1a1b7a3"
+    },
+    {
+      "path": "tables/p08_france_multi_pairs.csv",
+      "rows": 1973,
+      "bytes": 202042,
+      "sha256": "8061ff6cd629c9c632b7da40931b5e8c2a9088d5e191f0c7ea9f37ab411bbbeb"
+    },
+    {
+      "path": "tables/p09_forty_spatial_audit.csv",
+      "rows": 5,
+      "bytes": 2007,
+      "sha256": "b56c1ab61abfdbd473bc0af4abc8d66f736c99886091201b7937bbcda0fddeb8"
+    },
+    {
+      "path": "tables/p09_france_intervals_and_sensitivity.csv",
+      "rows": 72,
+      "bytes": 18119,
+      "sha256": "65e2ee9ee447a0b1bae06db4429a55ba233a5c8e7ebbc4eac489faba829ed88e"
+    },
+    {
+      "path": "tables/p09_france_loo_domain_detail.csv",
+      "rows": 384,
+      "bytes": 25233,
+      "sha256": "703196ee51a05860dbd7358e91fb56def2f851ce5e2ce96f794eea6847a77419"
+    },
+    {
+      "path": "tables/p09_table05_complete_stats.csv",
+      "rows": 39,
+      "bytes": 16240,
+      "sha256": "5fd817757fb633094eca09293ae5bdbcdc1df6e75fa8dcd8de2f3c8577801e44"
+    },
+    {
+      "path": "tables/p09_us_statistics_status.csv",
+      "rows": 33,
+      "bytes": 9761,
+      "sha256": "6ccda627c40d69373a4d59526b3e8d3d7009ae1333c79f9958a8c90eb4ce833c"
+    }
+  ]
+}

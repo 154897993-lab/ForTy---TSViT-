@@ -1,0 +1,91 @@
+{
+  "compile": {
+    "log": "phase2_compile_final.log",
+    "errors": 0,
+    "undefined_refs_or_cites": 0,
+    "overfull": 0,
+    "underfull": 3
+  },
+  "main_tex_banned_hits": {},
+  "main_tex_banned_total": 0,
+  "abstract_words": 239,
+  "highlights": [
+    {
+      "text": "Paired supervision lifts simulated-cloud forest-type macro-F1 by 23.20 pp.",
+      "chars": 74
+    },
+    {
+      "text": "Paired models lose only 0.08–0.24 pp on clear ForTy stacks.",
+      "chars": 59
+    },
+    {
+      "text": "CAC improves real-cloud binary forest F1 in France and the United States.",
+      "chars": 73
+    },
+    {
+      "text": "Persistent cloud cover collapses French forest F1 from 85.69% to 15.64%.",
+      "chars": 72
+    },
+    {
+      "text": "Report usable clear seasons beside operational forest-type maps.",
+      "chars": 64
+    }
+  ],
+  "highlights_ok": true,
+  "main_pdf_legacy_figure_hits": {
+    "A": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "S0-S3": [
+      "S0",
+      "S1",
+      "S2",
+      "S3",
+      "S1",
+      "S1",
+      "S1",
+      "S1"
+    ],
+    "seed_date": [
+      "20261113"
+    ],
+    "site_code": [
+      "D075-2021",
+      "D026-2020",
+      "D076-2019",
+      "D084-2021",
+      "D085-2019",
+      "D071-2020",
+      "D012-2019",
+      "D015-2020",
+      "D064-2021",
+      "D068-2021",
+      "D022-2021",
+      "D061-2020",
+      "D069-2020",
+      "D083-2020",
+      "D036-2020",
+      "D073-2022",
+      "D026-2020",
+      "D084-2021",
+      "D015-2020",
+      "D022-2021",
+      "US21_",
+      "US21_",
+      "US21_",
+      "US21_"
+    ]
+  },
+  "main_pdf_nonlegacy_hits": {},
+  "main_pdf_question_marks": 0,
+  "new_figure_banned_hits": {},
+  "PASS": true
+}

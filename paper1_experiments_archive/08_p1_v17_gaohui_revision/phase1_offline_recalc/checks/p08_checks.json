@@ -1,0 +1,869 @@
+{
+  "task": "Task 1.3 (P0-8)",
+  "n_checks": 58,
+  "n_pass": 58,
+  "n_fail": 0,
+  "checks": [
+    {
+      "id": "T13.roi_audit_rows_total",
+      "description": "roi_audit.csv has 14,832 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 14832,
+        "expected": 14832
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.roi_audit_test_seen_rows",
+      "description": "test_seen rows = 14,040",
+      "status": "PASS",
+      "measured": {
+        "actual": 14040,
+        "expected": 14040
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.roi_audit_test_other_unique",
+      "description": "test_other excluded (30 unique ROIs)",
+      "status": "PASS",
+      "measured": {
+        "actual": 30,
+        "expected": 30
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.roi_audit_constancy",
+      "description": "fields constant across duplicate rows per ROI",
+      "status": "PASS",
+      "measured": {
+        "actual": 0,
+        "expected": 0
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.roi_audit_unique_rois",
+      "description": "520 unique test_seen ROIs",
+      "status": "PASS",
+      "measured": {
+        "actual": 520,
+        "expected": 520
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.roi_audit_observations_total",
+      "description": "total observations across 520 test_seen ROIs = 19,644",
+      "status": "PASS",
+      "measured": {
+        "actual": 19644,
+        "expected": 19644
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.fr_centers_rows",
+      "description": "FR_centers.csv 520 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 520,
+        "expected": 520
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.fr_centers_order_equals_sorted",
+      "description": "FR_centers order equals plan ROI string sort",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.fr_centers_same_set",
+      "description": "FR_centers ROI set matches roi_audit",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.fr_centers_pairs4_counts",
+      "description": "FR_centers pairs4: 96 zeros, 424 ones",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "pairs4=0": 96,
+          "pairs4=1": 424
+        },
+        "expected": {
+          "pairs4=0": 96,
+          "pairs4=1": 424
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plan_source_rows",
+      "description": "1,526 source-index rows match night/plans/",
+      "status": "PASS",
+      "measured": {
+        "actual": 1526,
+        "expected": 1526
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plan_unique_paths",
+      "description": "763 unique package paths for night/plans JSONs",
+      "status": "PASS",
+      "measured": {
+        "actual": 763,
+        "expected": 763
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plan_sha_ok",
+      "description": "all 763 plan JSON SHA-256 match source index",
+      "status": "PASS",
+      "measured": {
+        "actual": 763,
+        "expected": 763
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plan_groups",
+      "description": "plan group counts",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "test_seen": 520,
+          "extra_train": 172,
+          "extra_valid": 41,
+          "test_other": 30
+        },
+        "expected": {
+          "test_seen": 520,
+          "extra_train": 172,
+          "extra_valid": 41,
+          "test_other": 30
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plans_test_seen",
+      "description": "520 test_seen plan JSONs",
+      "status": "PASS",
+      "measured": {
+        "actual": 520,
+        "expected": 520
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plans_same_set_as_audit",
+      "description": "plan ROI set equals roi_audit test_seen set",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plans_domain_match",
+      "description": "plan domain matches roi_audit domain",
+      "status": "PASS",
+      "measured": {
+        "actual": 0,
+        "expected": 0
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plans_status_ok",
+      "description": "all 520 plans status=ok",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "ok": 520
+        },
+        "expected": {
+          "ok": 520
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.plans_base_seasons_match",
+      "description": "plan base count matches roi_audit base_seasons",
+      "status": "PASS",
+      "measured": {
+        "actual": 0,
+        "expected": 0
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.pairs4_equals_four_pairs",
+      "description": "pairs4 == (all 4 seasons have multi pair) for 520 ROIs",
+      "status": "PASS",
+      "measured": {
+        "actual": 0,
+        "expected": 0
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.grouped_counts_rows",
+      "description": "FR_grouped_counts has 200,826 data rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 200826,
+        "expected": 200826
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.roi_index_mapping",
+      "description": "520/520 ROI index mapping verified (overall/cloudy/all A/13 vs roi_audit A13)",
+      "status": "PASS",
+      "measured": {
+        "actual": 520,
+        "expected": 520
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.audit_a13_rows",
+      "description": "roi_audit A13 overall/cloudy/all has 520 ROI rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 520,
+        "expected": 520
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.common_support_rois",
+      "description": "420 ROIs have common evaluation support > 0",
+      "status": "PASS",
+      "measured": {
+        "actual": 420,
+        "expected": 420
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.common_positions_total",
+      "description": "common evaluation positions total = 2,080,204",
+      "status": "PASS",
+      "measured": {
+        "actual": 2080204,
+        "expected": 2080204
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.common_pixels_same_all_16_combos",
+      "description": "per-ROI common pixels identical across all 16 combination codes",
+      "status": "PASS",
+      "measured": {
+        "actual": 16,
+        "expected": 16
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.multi_level_positions",
+      "description": "multi k=0..4 supports 420 ROI and pixels 2080204*C(4,k)",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.exclusion_rows",
+      "description": "exclusion table 520 unique rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 520,
+        "expected": 520
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.exclusion_unique_rois",
+      "description": "520 unique ROI in exclusion table",
+      "status": "PASS",
+      "measured": {
+        "actual": 520,
+        "expected": 520
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.keep_excluded_counts",
+      "description": "420 keep + 100 excluded",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "keep": 420,
+          "excluded": 100
+        },
+        "expected": {
+          "keep": 420,
+          "excluded": 100
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.reason_primary_counts",
+      "description": "excluded primary reasons 13 + 83 + 4 = 100",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "NO_QUALIFYING_PAIR": 83,
+          "BASE_INCOMPLETE_NO_REFERENCE": 13,
+          "EMPTY_COMMON_SUPPORT": 4
+        },
+        "expected": {
+          "BASE_INCOMPLETE_NO_REFERENCE": 13,
+          "NO_QUALIFYING_PAIR": 83,
+          "EMPTY_COMMON_SUPPORT": 4
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.empty_common_roi_list",
+      "description": "4 pairs4=1 but empty common intersection ROIs match gpt §3.1",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "D026-2020_UA-S1-6",
+          "D061-2020_AU-S1-19",
+          "D071-2020_UA-S1-3",
+          "D084-2021_AA-S1-47"
+        ],
+        "expected": [
+          "D026-2020_UA-S1-6",
+          "D061-2020_AU-S1-19",
+          "D071-2020_UA-S1-3",
+          "D084-2021_AA-S1-47"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.excluded_base_seasons_dist",
+      "description": "13 base-incomplete excluded ROIs: 11 with 3 seasons, 2 with 2 seasons",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "3": 11,
+          "2": 2
+        },
+        "expected": {
+          "3": 11,
+          "2": 2
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.missing_pair_per_season",
+      "description": "missing pair counts per season 30/23/20/34",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "MAM": 23,
+          "DJF": 30,
+          "JJA": 20,
+          "SON": 34
+        },
+        "expected": {
+          "DJF": 30,
+          "MAM": 23,
+          "JJA": 20,
+          "SON": 34
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.missing_no_reference_per_season",
+      "description": "missing because no reference per season 3/3/7/2",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "DJF": 3,
+          "JJA": 7,
+          "MAM": 3,
+          "SON": 2
+        },
+        "expected": {
+          "DJF": 3,
+          "MAM": 3,
+          "JJA": 7,
+          "SON": 2
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.base_none_per_season",
+      "description": "base None per season 3/3/7/2",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "DJF": 3,
+          "JJA": 7,
+          "MAM": 3,
+          "SON": 2
+        },
+        "expected": {
+          "DJF": 3,
+          "MAM": 3,
+          "JJA": 7,
+          "SON": 2
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.multi_pairs_rows",
+      "description": "all non-null multi pairs = 1,973 (1680 keep + 293 excluded)",
+      "status": "PASS",
+      "measured": {
+        "actual": 1973,
+        "expected": 1973
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.multi_pairs_by_group",
+      "description": "multi season pairs 1,680 keep / 293 excluded",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "420_keep": 1680,
+          "100_excluded": 293
+        },
+        "expected": {
+          "420_keep": 1680,
+          "100_excluded": 293
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.summary_vs_doc_rounding",
+      "description": "420 vs 100 summary values match gpt §3.2 table (3-decimal rounding tolerance)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0005000000000006111,
+        "extra": {
+          "max_abs_resid": 0.0005000000000006111
+        }
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T13.summary_fixed_counts",
+      "description": "department-years/observations/multi pairs: 16,16087,1680 / 14,3557,293",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          16.0,
+          16087.0,
+          1680.0,
+          14.0,
+          3557.0,
+          293.0
+        ],
+        "expected": [
+          16.0,
+          16087.0,
+          1680.0,
+          14.0,
+          3557.0,
+          293.0
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.summary_gap_range",
+      "description": "both groups gap range 2-30 days",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          2.0,
+          30.0,
+          2.0,
+          30.0
+        ],
+        "expected": [
+          2.0,
+          30.0,
+          2.0,
+          30.0
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.summary_season_missing_counts",
+      "description": "excluded missing pair per season DJF/MAM/JJA/SON = 30/23/20/34",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          30.0,
+          23.0,
+          20.0,
+          34.0
+        ],
+        "expected": [
+          30.0,
+          23.0,
+          20.0,
+          34.0
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.summary_keep_season_missing_zero",
+      "description": "420 keep group has 0 missing pairs in every season",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "expected": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.forest_mean_gap_8.26pp",
+      "description": "ROI-equal-weight forest mean difference ~8.26 pp (gpt §3.2)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0012752114503324918,
+        "extra": null
+      },
+      "threshold": 0.01
+    },
+    {
+      "id": "T13.department_count",
+      "description": "16 department-years",
+      "status": "PASS",
+      "measured": {
+        "actual": 16,
+        "expected": 16
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.department_counts_exact",
+      "description": "16 department-year keep/excluded counts match gpt §3.2 exact list",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "D012-2019": [
+            24,
+            10
+          ],
+          "D015-2020": [
+            29,
+            5
+          ],
+          "D022-2021": [
+            24,
+            0
+          ],
+          "D026-2020": [
+            44,
+            11
+          ],
+          "D036-2020": [
+            17,
+            4
+          ],
+          "D061-2020": [
+            18,
+            6
+          ],
+          "D064-2021": [
+            25,
+            7
+          ],
+          "D068-2021": [
+            13,
+            15
+          ],
+          "D069-2020": [
+            20,
+            4
+          ],
+          "D071-2020": [
+            21,
+            14
+          ],
+          "D073-2022": [
+            3,
+            0
+          ],
+          "D075-2021": [
+            54,
+            3
+          ],
+          "D076-2019": [
+            45,
+            5
+          ],
+          "D083-2020": [
+            20,
+            2
+          ],
+          "D084-2021": [
+            29,
+            11
+          ],
+          "D085-2019": [
+            34,
+            3
+          ]
+        },
+        "expected": {
+          "D012-2019": [
+            24,
+            10
+          ],
+          "D015-2020": [
+            29,
+            5
+          ],
+          "D022-2021": [
+            24,
+            0
+          ],
+          "D026-2020": [
+            44,
+            11
+          ],
+          "D036-2020": [
+            17,
+            4
+          ],
+          "D061-2020": [
+            18,
+            6
+          ],
+          "D064-2021": [
+            25,
+            7
+          ],
+          "D068-2021": [
+            13,
+            15
+          ],
+          "D069-2020": [
+            20,
+            4
+          ],
+          "D071-2020": [
+            21,
+            14
+          ],
+          "D073-2022": [
+            3,
+            0
+          ],
+          "D075-2021": [
+            54,
+            3
+          ],
+          "D076-2019": [
+            45,
+            5
+          ],
+          "D083-2020": [
+            20,
+            2
+          ],
+          "D084-2021": [
+            29,
+            11
+          ],
+          "D085-2019": [
+            34,
+            3
+          ]
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.department_sums",
+      "description": "department breakdown sums to 420 keep / 100 excluded",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          420,
+          100
+        ],
+        "expected": [
+          420,
+          100
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.hits_rows_checked",
+      "description": "T3_FR_hits 33 rows: support, anchor masks, F1 verified",
+      "status": "PASS",
+      "measured": {
+        "actual": 33,
+        "expected": 33
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.combo_sum_equals_multi_level",
+      "description": "sum of 16 multi_combo codes by bit_count equals multi k all matrix (all k)",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.hits_algebra",
+      "description": "once+repeat=any and any+none=all hold for all k",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.k4_ge2_hits_positions",
+      "description": "k=4 positions with >=2 hits = 2,044,237 (gpt §3.3)",
+      "status": "PASS",
+      "measured": {
+        "actual": 2044237,
+        "expected": 2044237
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.combination_F1_vs_T3",
+      "description": "16-combination F1 recomputed from FR_grouped_counts matches T3_FR_combinations",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T13.bootstrap_shape",
+      "description": "ROI bootstrap weights 5000 x 420",
+      "status": "PASS",
+      "measured": {
+        "actual": "(5000, 420)",
+        "expected": "(5000, 420)"
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.combo_table_rows",
+      "description": "16-combo/levels table: 15 level rows + 48 combo rows = 63",
+      "status": "PASS",
+      "measured": {
+        "actual": 63,
+        "expected": 63
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.level_F1_vs_T3",
+      "description": "5-level F1 matches T3_FR_levels",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T13.level_CI_vs_T3",
+      "description": "5-level 420-ROI bootstrap 95% CI matches T3_FR_levels lo95/hi95",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T13.combo_ci_nvalid_all",
+      "description": "all bootstrap CIs have n_valid=5000 (>=4750)",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T13.combo_status_all_pass",
+      "description": "all combo/level status PASS",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    }
+  ],
+  "data": {
+    "files": {
+      "p08_france_exclusion_520.csv": 520,
+      "p08_france_420_vs_100_summary.csv": 119,
+      "p08_france_department_breakdown.csv": 16,
+      "p08_france_16combo_levels.csv": 63,
+      "p08_france_multi_pairs.csv": 1973
+    },
+    "summary_doc_residual": 0.0005000000000006111,
+    "combo_f1_residual": 0.0,
+    "level_f1_residual": 0.0,
+    "level_ci_residual": 0.0
+  }
+}

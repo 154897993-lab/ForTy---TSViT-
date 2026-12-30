@@ -1,0 +1,218 @@
+{
+  "avg_batch_seconds": 427.0051280512198,
+  "batch_seconds": [
+    283.2537599720017,
+    271.6399271159971,
+    264.72373741799674,
+    256.5265143130018,
+    272.8888644969993,
+    281.21599052999954,
+    325.63658382200083,
+    385.65823311899294,
+    376.9628677849978,
+    305.32679158300016,
+    434.9686973610005,
+    296.4103912810024,
+    556.9773220850038,
+    409.5263262799999,
+    313.30748873899574,
+    381.05474844599667,
+    567.6421375770005,
+    352.5885086760027,
+    338.6608997969961,
+    652.8952712519967,
+    415.5467398480032,
+    750.1191397950024,
+    413.57335637600045,
+    385.510735773998,
+    556.5771640470048,
+    524.5818139289986,
+    277.84723378600006,
+    265.681207589,
+    261.96963279,
+    449.0076942810001,
+    445.68163802399977,
+    400.06068323299996,
+    328.29765879700017,
+    363.39829100999987,
+    376.149719991,
+    457.7498573990001,
+    425.404019262,
+    422.2023905830001,
+    476.1120008380003,
+    371.55183896200015,
+    563.7627640070004,
+    426.602908801,
+    589.2753824660003,
+    481.6909350600008,
+    523.6320053680001,
+    540.020117910999,
+    436.5607761230003,
+    765.5526059080003,
+    871.3637125189998,
+    456.9073164349993
+  ],
+  "batches": 50,
+  "bytes_total": 192046560857,
+  "coverage": {
+    "coverage|arm_slots|C_arm_slot": {
+      "unw": 12542,
+      "w": 79132.51341564945
+    },
+    "coverage|arm_slots|S_arm_slot": {
+      "unw": 12771,
+      "w": 80531.43171106165
+    },
+    "coverage|calibration_status|calibrated": {
+      "unw": 12568,
+      "w": 79178.98554679696
+    },
+    "coverage|calibration_status|missing_calibration": {
+      "unw": 232,
+      "w": 1413.0144531995734
+    },
+    "coverage|fallback_year|2019": {
+      "unw": 36,
+      "w": 234.598996150274
+    },
+    "coverage|fallback_year|2021": {
+      "unw": 9,
+      "w": 59.49512985902
+    },
+    "coverage|status|no_candidate": {
+      "unw": 29,
+      "w": 60.568288934425006
+    },
+    "coverage|status|selected": {
+      "unw": 12771,
+      "w": 80531.43171106165
+    },
+    "coverage|stratum_not_selected|N_00_15": {
+      "unw": 1,
+      "w": 6.978125
+    },
+    "coverage|stratum_not_selected|N_60_75": {
+      "unw": 5,
+      "w": 30.590163934425
+    },
+    "coverage|stratum_not_selected|N_75_90": {
+      "unw": 23,
+      "w": 23.0
+    },
+    "coverage|stratum_selected|N_00_15": {
+      "unw": 2559,
+      "w": 17857.021874999704
+    },
+    "coverage|stratum_selected|N_15_30": {
+      "unw": 2000,
+      "w": 13500.0
+    },
+    "coverage|stratum_selected|N_30_45": {
+      "unw": 1664,
+      "w": 10907.999999999023
+    },
+    "coverage|stratum_selected|N_45_60": {
+      "unw": 1904,
+      "w": 12763.999999999334
+    },
+    "coverage|stratum_selected|N_60_75": {
+      "unw": 1215,
+      "w": 7433.409836065368
+    },
+    "coverage|stratum_selected|N_75_90": {
+      "unw": 69,
+      "w": 69.0
+    },
+    "coverage|stratum_selected|S_00_15": {
+      "unw": 1356,
+      "w": 8496.000000000475
+    },
+    "coverage|stratum_selected|S_15_30": {
+      "unw": 1124,
+      "w": 6716.000000000456
+    },
+    "coverage|stratum_selected|S_30_45": {
+      "unw": 580,
+      "w": 2488.0000000001214
+    },
+    "coverage|stratum_selected|S_45_60": {
+      "unw": 300,
+      "w": 300.0
+    },
+    "coverage|stratum_total|N_00_15": {
+      "unw": 2560,
+      "w": 17863.999999999705
+    },
+    "coverage|stratum_total|N_15_30": {
+      "unw": 2000,
+      "w": 13500.0
+    },
+    "coverage|stratum_total|N_30_45": {
+      "unw": 1664,
+      "w": 10907.999999999023
+    },
+    "coverage|stratum_total|N_45_60": {
+      "unw": 1904,
+      "w": 12763.999999999334
+    },
+    "coverage|stratum_total|N_60_75": {
+      "unw": 1220,
+      "w": 7463.9999999997935
+    },
+    "coverage|stratum_total|N_75_90": {
+      "unw": 92,
+      "w": 92.0
+    },
+    "coverage|stratum_total|S_00_15": {
+      "unw": 1356,
+      "w": 8496.000000000475
+    },
+    "coverage|stratum_total|S_15_30": {
+      "unw": 1124,
+      "w": 6716.000000000456
+    },
+    "coverage|stratum_total|S_30_45": {
+      "unw": 580,
+      "w": 2488.0000000001214
+    },
+    "coverage|stratum_total|S_45_60": {
+      "unw": 300,
+      "w": 300.0
+    },
+    "coverage|total_slots|all": {
+      "unw": 12800,
+      "w": 80591.99999999604
+    },
+    "coverage|year|2019": {
+      "unw": 36,
+      "w": 234.598996150274
+    },
+    "coverage|year|2020": {
+      "unw": 12726,
+      "w": 80237.33758505242
+    },
+    "coverage|year|2021": {
+      "unw": 9,
+      "w": 59.49512985902
+    },
+    "coverage|year|none": {
+      "unw": 29,
+      "w": 60.568288934425006
+    }
+  },
+  "generated_utc": "2026-12-30T06:57:05Z",
+  "missing_domain_counts": {
+    "cloud_intersection|missing_calibration": 229,
+    "common|missing_calibration": 229,
+    "fixed_S_cloud|missing_calibration": 229,
+    "fixed_S_ocm|missing_calibration": 229,
+    "ocm_intersection|missing_calibration": 229
+  },
+  "requests_total": 692362,
+  "s0_a2_ref_all_equal": true,
+  "s0_a2_ref_checked": 2,
+  "s0_metadata_all_exact": true,
+  "s0_metadata_checked": 3200,
+  "slots": 12800,
+  "total_runner_seconds": 21350.25640256099
+}

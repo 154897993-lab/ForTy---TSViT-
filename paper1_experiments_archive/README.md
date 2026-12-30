@@ -1,6 +1,6 @@
 # Paper 1 实验方法方案与全阶段实验数据归档（`paper1_experiments_archive`）
 
-本目录集中归档 AI Earth-X 森林第一篇论文（ForTy 跨季节光学森林分割与云雾鲁棒学习）自 2026-11 至 2026-12-27 的全套**实验方法方案、执行计划、评测回执、实验指标数据与扩展脚本**（含阮业诚第四批合并交付 `07_ruan_merged/`）。
+本目录集中归档 AI Earth-X 森林第一篇论文（ForTy 跨季节光学森林分割与云雾鲁棒学习）自 2026-11 至 2026-12-30 的全套**实验方法方案、执行计划、评测回执、实验指标数据与扩展脚本**（含阮业诚第四批合并交付 `07_ruan_merged/` 与 P1 v17 论文重构 + P0-12 真实云归档 `08_p1_v17_gaohui_revision/`）。
 
 > **说明（不重复归档项）**：
 > - 已可直接在仓库根目录原地更新的文件——[`train_v72.py`](../train_v72.py)、[`v72_data.py`](../v72_data.py)、[`README.md`](../README.md) 与 [`.gitignore`](../.gitignore)——已直接在主仓更新，未在本目录重复存放。
@@ -22,6 +22,7 @@
 | [`05_step3_160k_gaohui/`](05_step3_160k_gaohui/) | 199 | 19.59 MB | **Step 3（160k）主实验完整数据**：`eval/`（`A13–15`、`G14–15`、`CAC*13–15`、`Adapter13`、`AR_160k` 全量 `val_19661` 评测）、`scg/`（4,989 块 SCG 评测）、`train/`（各模型 `run_summary.json` / `ft_summary.json`）、`handoff/`（全套交接单与 v8.1 门禁汇报）、`fastcheck/`（40k/80k 快检与 100-batch 分布单测）、`pipeline/`、`smoke/`、`scripts/`（含 `train_anchored_160k.py` 与 v8.1 单测脚本）、`ruan_forty_and_pastis_handoff/`（阮侧 ForTy 全量汇总、ForTy 扫参清单与 PASTIS 5 折接力）及 `norm_stats.json`。 |
 | [`06_external_comparison_v31/`](06_external_comparison_v31/) | 626 | 112.10 MB | **外部对比实验 v3.1 全量成果**：`ext_v31_all/`（`E01–E14` 训练/评测数据、`Q01a–Q01e` 前置门禁与效率/分箱/Bootstrap 汇总、`EXTRA_20261219` 补测、`reports/`、`scripts/`、[`00_外部对比实验v3_1_全量验收总报告.md`](06_external_comparison_v31/ext_v31_all/00_外部对比实验v3_1_全量验收总报告.md)、[`01_对比实验汇报展示页.html`](06_external_comparison_v31/ext_v31_all/01_对比实验汇报展示页.html)、[`P1_09_第6节_实验配置核对单_高辉补证回执.md`](06_external_comparison_v31/ext_v31_all/P1_09_第6节_实验配置核对单_高辉补证回执.md)）与 `ext_v31_ocm_r/`（`E10`/`E11` OmniCloudMask 真实云检测中位数恢复全量评测、Q01d 审计、端到端时延基准与脚本）。 |
 | [`07_ruan_merged/`](07_ruan_merged/) | 3,128 | 265.78 MB | **阮业诚第四批交付 `P1_Ruan_Merged/` 全量归档**：含字节级原样保留的 [`07_ruan_transfer/`](07_ruan_merged/07_ruan_transfer/)（506 文件，可直接运行 `scripts/check_data.py` 校验）、`01_索引/`、`02_迁移与探索/`（35,585 个小文件无损打包为 `indexed.tar.gz.part00/part01`）、`03_历史实验/`、`04_论文数据与补证/`、`05_历史图件/` 与 [`ARCHIVE_NOTES.md`](07_ruan_merged/ARCHIVE_NOTES.md)（排除 5 份超大原始/封存清单，58 份 ≥1 MB 文本/表格/日志/JSON 已 `.gz` 无损压缩）。 |
+| [`08_p1_v17_gaohui_revision/`](08_p1_v17_gaohui_revision/) | 328 | 65.02 MB | **P1 v17 论文重构与 P0-12 同场景真实云 ForTy 实验全量轻量归档**：`paper_v17/` 终稿（`main.tex`、`sections/`、`figures/`、`references.bib`、`main.pdf`；无行号、表格最优值加粗）、`plans_and_briefs/` 23 份、`audits/` 6 份、`phase1_offline_recalc/`、`phase2_figures_scripts/`、`p012_stageB_3200/`（50 批 `tar.gz` + `.sha256`、全部 7 份 summary 表、tools/code）与 `p012_pilot_and_prep_summary/`（A1/A15/A16/A2/B0 回执与核心凭证、`test_20148_metadata.csv.gz`、iv100 核心文件、tools/src 代码）；重型原始 pilot 包/权重、STAC 缓存与 npz 保留本地，位置与 SHA-256 清单见 [`ARCHIVE_NOTES.md`](08_p1_v17_gaohui_revision/ARCHIVE_NOTES.md)。 |
 
 ---
 

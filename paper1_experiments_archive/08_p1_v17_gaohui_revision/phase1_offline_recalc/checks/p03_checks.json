@@ -1,0 +1,545 @@
+{
+  "task": "Task 1.2 (P0-3)",
+  "n_checks": 40,
+  "n_pass": 40,
+  "n_fail": 0,
+  "checks": [
+    {
+      "id": "T12.test_manifest_rows",
+      "description": "test_20148 manifest rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 20148,
+        "expected": 20148
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_manifest_totals",
+      "description": "test manifest per-class totals match gpt §2",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          63747189,
+          25648117,
+          36632326,
+          86669362,
+          20861127,
+          19283487,
+          1442177,
+          27699207
+        ],
+        "expected": [
+          63747189,
+          25648117,
+          36632326,
+          86669362,
+          20861127,
+          19283487,
+          1442177,
+          27699207
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_manifest_valid_total",
+      "description": "test valid pixels total 281,982,992",
+      "status": "PASS",
+      "measured": {
+        "actual": 281982992,
+        "expected": 281982992
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_manifest_rows",
+      "description": "val_19661 manifest rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 19661,
+        "expected": 19661
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_manifest_totals",
+      "description": "val manifest per-class totals",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          60003687,
+          24573477,
+          34848747,
+          88713238,
+          19424758,
+          19258167,
+          1521061,
+          28919342
+        ],
+        "expected": [
+          60003687,
+          24573477,
+          34848747,
+          88713238,
+          19424758,
+          19258167,
+          1521061,
+          28919342
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_manifest_valid_total",
+      "description": "val valid pixels total 277,262,477",
+      "status": "PASS",
+      "measured": {
+        "actual": 277262477,
+        "expected": 277262477
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_matrix_count_total",
+      "description": "186 test matrices (150 S0-S3 + 36 SCG)",
+      "status": "PASS",
+      "measured": {
+        "actual": 186,
+        "expected": 186
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_matrix_count_S0S3",
+      "description": "150 S0-S3 matrices",
+      "status": "PASS",
+      "measured": {
+        "actual": 150,
+        "expected": 150
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_matrix_count_SCG",
+      "description": "36 SCG matrices",
+      "status": "PASS",
+      "measured": {
+        "actual": 36,
+        "expected": 36
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_matrix_row0_col0_zero",
+      "description": "all 186 matrices have row 0 and col 0 zero",
+      "status": "PASS",
+      "measured": {
+        "actual": 186,
+        "expected": 186
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_macro3_vs_receipt",
+      "description": "3-class macro-F1 recomputed from 8x8 slice vs receipt forest_macro_f1 (<1e-10 pp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 1.4210854715202004e-14,
+        "extra": null
+      },
+      "threshold": 1e-10
+    },
+    {
+      "id": "T12.test_confusion_long_rows",
+      "description": "confusion_long has 186x64=11904 rows (zeros retained)",
+      "status": "PASS",
+      "measured": {
+        "actual": 11904,
+        "expected": 11904
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_confusion_long_matrices",
+      "description": "confusion_long covers 186 matrices",
+      "status": "PASS",
+      "measured": {
+        "actual": 186,
+        "expected": 186
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_confusion_has_zero_cells",
+      "description": "confusion_long retains zero-count cells",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_class_scores_rows",
+      "description": "class_scores rows written: 558 eval + 270 train_seed + 90 model_summary = 918",
+      "status": "PASS",
+      "measured": {
+        "actual": 918,
+        "expected": 918
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.test_class_scores_Fcloud_doc",
+      "description": "test F_cloud 3-class P/R/F1 match gpt §2 table (15 cells x 3 metrics, 3-decimal)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0004825908687280389,
+        "extra": {
+          "max_abs_resid": 0.0004825908687280389
+        }
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T12.cac_Fcloud_natural_F1_78.979",
+      "description": "test CAC natural forest F1 matches 78.979",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0004364105841716537,
+        "extra": null
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T12.cac_Fcloud_planted_F1_56.535",
+      "description": "test CAC planted forest F1 matches 56.535",
+      "status": "PASS",
+      "measured": {
+        "residual": 9.156545569766195e-05,
+        "extra": null
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T12.cac_Fcloud_treecrops_F1_74.396",
+      "description": "test CAC tree crops F1 matches 74.396",
+      "status": "PASS",
+      "measured": {
+        "residual": 2.4246131431482354e-05,
+        "extra": null
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T12.fp_sources_rows",
+      "description": "fp_sources 5 models x 54 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 270,
+        "expected": 270
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.fp_matrix_exact_checks",
+      "description": "per-matrix exact integer check: 7 FP sources sum to FP_c and 7 omission dests sum to FN_c (5 models x27 F_cloud matrices x3 classes = 405)",
+      "status": "PASS",
+      "measured": {
+        "actual": 405,
+        "expected": 405
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.fp_sources_7sum_vs_FPc",
+      "description": "aggregate 7 FP sources sum equals FP_c (all models/classes; float mean rounding ~1e-8 pp-scale counts)",
+      "status": "PASS",
+      "measured": {
+        "residual": 9.313225746154785e-09,
+        "extra": null
+      },
+      "threshold": 1e-06
+    },
+    {
+      "id": "T12.fp_omissions_7sum_vs_FNc",
+      "description": "aggregate 7 omission destinations sum equals FN_c (all models/classes; float mean rounding)",
+      "status": "PASS",
+      "measured": {
+        "residual": 7.450580596923828e-09,
+        "extra": null
+      },
+      "threshold": 1e-06
+    },
+    {
+      "id": "T12.fp_total_check_status",
+      "description": "all fp_total_check/fn_total_check rows PASS",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.nonforest_mean_counts_doc",
+      "description": "CAC/DualSup five non-forest -> forest mean pixel counts match gpt §2 approx values (tol 0.5)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.4444444444961846,
+        "extra": {
+          "CAC": [
+            3528801.925925926,
+            1012679.0,
+            147402.11111111112,
+            3005.037037037037,
+            275223.7037037037
+          ],
+          "DualSup": [
+            4181407.4444444445,
+            1145988.4444444445,
+            160198.77777777778,
+            3975.8888888888887,
+            324314.6666666667
+          ]
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "id": "T12.block_confusions_files",
+      "description": "15 test block_confusions files located in source index",
+      "status": "PASS",
+      "measured": {
+        "actual": 15,
+        "expected": 15
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.block_confusions_sha",
+      "description": "15 block_confusions SHA-256 match source index",
+      "status": "PASS",
+      "measured": {
+        "actual": 15,
+        "expected": 15
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.block_confusions_rows",
+      "description": "15 block_confusions files x 16,900 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 253500,
+        "expected": 253500
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.block_confusions_sum_match",
+      "description": "deduplicated block confusion sums match all 150 JSON matrices",
+      "status": "PASS",
+      "measured": {
+        "actual": 150,
+        "expected": 150
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.block_confusions_max_cell_diff",
+      "description": "block confusion sum max cell diff vs JSON = 0",
+      "status": "PASS",
+      "measured": {
+        "actual": 0,
+        "expected": 0
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_matrix_count",
+      "description": "394 validation confusion matrices processed",
+      "status": "PASS",
+      "measured": {
+        "actual": 394,
+        "expected": 394
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_valid_pixels",
+      "description": "all validation receipts valid_pixels=277,262,477",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          277262477
+        ],
+        "expected": [
+          277262477
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_macro3_vs_receipt",
+      "description": "validation 3-class macro-F1 vs receipt forest_macro_f1 (<1e-10 pp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 1.4210854715202004e-14,
+        "extra": null
+      },
+      "threshold": 1e-10
+    },
+    {
+      "id": "T12.val_scg_mean_receipt",
+      "description": "validation SCG mean of 3 cloud seeds matches scg receipt fields",
+      "status": "PASS",
+      "measured": {
+        "residual": 2.842170943040401e-14,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T12.val_metrics_files",
+      "description": "metrics.csv files verified: 27, rows checked: 2568",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_metrics_csv_match",
+      "description": "validation metrics.csv class f1/pa(R)/ua(P)/support/macro/valid_pixels match matrices",
+      "status": "PASS",
+      "measured": {
+        "residual": 2.220446049250313e-16,
+        "extra": {
+          "files": 27,
+          "rows": 2568
+        }
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T12.g13_extra_vs_legacy_note",
+      "description": "G13 validation uses EXTRA_20261219/eval/G13 (matches val_summary); legacy V0 G13-restart differs slightly (~1e-4 pp S0, ~2.5e-3 pp SCG), same checkpoint",
+      "status": "PASS",
+      "measured": {
+        "legacy_S0_pct": 69.09296908501092,
+        "extra_S0_pct": 69.09290328398929,
+        "legacy_SCG_pct": 43.064501846359086,
+        "extra_SCG_pct": 43.066944557833615,
+        "same_checkpoint": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_class_scores_split",
+      "description": "val class scores physically separated (split=val_19661 only)",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "val_19661"
+        ],
+        "expected": [
+          "val_19661"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_class_scores_rows",
+      "description": "val class scores rows written",
+      "status": "PASS",
+      "measured": {
+        "actual": 1938,
+        "expected": 1938
+      },
+      "threshold": null
+    },
+    {
+      "id": "T12.val_class_scores_vs_p01_controls",
+      "description": "val class-score model summaries match p01_val19661_160k_controls (mean & SD)",
+      "status": "PASS",
+      "measured": {
+        "residual": 2.842170943040401e-14,
+        "extra": null
+      },
+      "threshold": 1e-09
+    }
+  ],
+  "data": {
+    "cac_F_cloud_natural_P_R_F1": [
+      77.86291354192896,
+      80.1380980922184,
+      78.97856358941583
+    ],
+    "cac_F_cloud_planted_P_R_F1": [
+      65.8180489621166,
+      49.605457932404505,
+      56.5349084345443
+    ],
+    "cac_F_cloud_treecrops_P_R_F1": [
+      78.95811113527014,
+      70.34310665434715,
+      74.39597575386857
+    ],
+    "nonforest_mean_counts": {
+      "A": [
+        1894309.851851852,
+        518464.2222222222,
+        78548.92592592593,
+        1010.1481481481482,
+        128246.66666666667
+      ],
+      "A+R": [
+        3896473.0,
+        874659.0370370371,
+        158551.81481481483,
+        1821.5555555555554,
+        257050.44444444444
+      ],
+      "G": [
+        2090165.1851851852,
+        494549.9259259259,
+        73474.11111111111,
+        1068.9259259259259,
+        133499.37037037036
+      ],
+      "DualSup": [
+        4181407.4444444445,
+        1145988.4444444445,
+        160198.77777777778,
+        3975.8888888888887,
+        324314.6666666667
+      ],
+      "CAC": [
+        3528801.925925926,
+        1012679.0,
+        147402.11111111112,
+        3005.037037037037,
+        275223.7037037037
+      ]
+    },
+    "g13_legacy_vs_extra": {
+      "legacy_S0_pct": 69.09296908501092,
+      "extra_S0_pct": 69.09290328398929,
+      "legacy_SCG_pct": 43.064501846359086,
+      "extra_SCG_pct": 43.066944557833615,
+      "same_checkpoint": true
+    },
+    "val_metrics_files": 27,
+    "val_metrics_rows": 2568,
+    "val_metrics_max_abs_resid": 2.220446049250313e-16,
+    "files": {
+      "p03_test20148_confusion_long.csv": 11904,
+      "p03_test20148_class_scores.csv": 918,
+      "p03_test20148_fp_sources.csv": 270,
+      "p03_val19661_class_scores.csv": 1938
+    }
+  }
+}

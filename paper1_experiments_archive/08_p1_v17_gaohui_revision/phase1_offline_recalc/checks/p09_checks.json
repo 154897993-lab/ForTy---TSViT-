@@ -1,0 +1,672 @@
+{
+  "task": "Task 1.4 (P0-9)",
+  "n_checks": 42,
+  "n_pass": 42,
+  "n_fail": 0,
+  "checks": [
+    {
+      "id": "T14.fr_grouped_rows",
+      "description": "FR_grouped_counts 200,826 rows loaded",
+      "status": "PASS",
+      "measured": {
+        "actual": 200826,
+        "expected": 200826
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.fr_counts_consistency",
+      "description": "France grouped counts: nonneg, tp+fp+fn<=pixels, pixels and tp+fn identical across methods/seeds per ROI",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.us_counts_rows",
+      "description": "us_counts.csv has 108 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 108,
+        "expected": 108
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.us_support_consistency",
+      "description": "US same region: pixel support and TP+FN identical across methods and seeds",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.table05_rows",
+      "description": "table05_full_precision.csv has 39 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 39,
+        "expected": 39
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.table05_unique_keys",
+      "description": "39 unique Dataset/Protocol/Method/Region keys",
+      "status": "PASS",
+      "measured": {
+        "actual": 39,
+        "expected": 39
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.us_table_rows_expected",
+      "description": "US Table 5 rows expected: 9 + 9 + 9 = 27",
+      "status": "PASS",
+      "measured": {
+        "actual": 27,
+        "expected": 27
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.table05_F1_mean_residual",
+      "description": "39 rows F1 mean recomputed from counts vs table05_full_precision (<1e-12 pp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-12
+    },
+    {
+      "id": "T14.table05_SD_residual",
+      "description": "39 rows SD ddof=1 recomputed vs table05_full_precision (<1e-12 pp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-12
+    },
+    {
+      "id": "T14.table05_delta_residual",
+      "description": "39 rows Delta_vs_A recomputed vs table05_full_precision (<1e-12 pp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-12
+    },
+    {
+      "id": "T14.fr_four_views_pixels",
+      "description": "France four view supports/pixels match gpt §4.1",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "Clear": {
+            "n_sup": 520,
+            "pixels": 63584114
+          },
+          "Cloudy scene": {
+            "n_sup": 520,
+            "pixels": 73392035
+          },
+          "Clear in cloudy": {
+            "n_sup": 518,
+            "pixels": 13384257
+          },
+          "Cloud pixels": {
+            "n_sup": 520,
+            "pixels": 42824779
+          }
+        },
+        "expected": {
+          "Clear": {
+            "n_sup": 520,
+            "pixels": 63584114
+          },
+          "Cloudy scene": {
+            "n_sup": 520,
+            "pixels": 73392035
+          },
+          "Clear in cloudy": {
+            "n_sup": 518,
+            "pixels": 13384257
+          },
+          "Cloud pixels": {
+            "n_sup": 520,
+            "pixels": 42824779
+          }
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.fr_metrics_overall_crosscheck",
+      "description": "F/fr_metrics.csv experiment=overall rows match recomputed forest_F1",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": {
+          "rows": 54
+        }
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T14.fr_intervals_vs_table05_T1",
+      "description": "France primary absolute points & DualSup/CAC vs A CIs match table05/T1 full precision (<1e-9)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T14.fr_intervals_doc_rounding",
+      "description": "France primary intervals match gpt §4.2 table (3-decimal rounding tolerance)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.00047738359558129745,
+        "extra": null
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T14.fr_equal_weight_doc_rounding",
+      "description": "France site-equal-weight point values match gpt §4.2 prose (3-decimal)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0004391722201475545,
+        "extra": null
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T14.fr_intervals_nvalid",
+      "description": "all 5000 bootstrap draws valid (NA-free; >=4750 required)",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.fr_intervals_rows",
+      "description": "France intervals table: 4 views x 18 rows = 72",
+      "status": "PASS",
+      "measured": {
+        "actual": 72,
+        "expected": 72
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.T1_scores_rows",
+      "description": "T1_scores 27 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 27,
+        "expected": 27
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.T1_seeds_rows",
+      "description": "T1_seeds 81 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 81,
+        "expected": 81
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.T1_scores_match",
+      "description": "T1_scores F1/SD/precision/recall/delta match recomputed counts",
+      "status": "PASS",
+      "measured": {
+        "residual": 2.842170943040401e-14,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T14.T1_FR_diff_CI_match",
+      "description": "T1_scores FR520 diff CI matches our France bootstrap exactly",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T14.T1_US_CI_vs_table05",
+      "description": "T1_scores US primary diff CI equals table05 full precision",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-12
+    },
+    {
+      "id": "T14.T1_seeds_match",
+      "description": "T1_seeds 81 per-seed rows match recomputed F1/precision/recall/delta",
+      "status": "PASS",
+      "measured": {
+        "residual": 1.4210854715202004e-14,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T14.us_status_rows",
+      "description": "US status table: US1045 3x(6 methods+1 contrast)=21 + US560 3x(3 methods+1 contrast)=12 = 33 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 33,
+        "expected": 33
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.us_cac_minus_dualsup_ci_missing",
+      "description": "all 6 US CAC-DualSup contrast rows mark CI MISSING_UPSTREAM",
+      "status": "PASS",
+      "measured": {
+        "actual": 6,
+        "expected": 6
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.us_cloudy_CI_doc_rounding",
+      "description": "US cloudy-scene DualSup/CAC vs Clear-Only 95% CI matches gpt §4.2 quoted intervals",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0004338745941074862,
+        "extra": null
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T14.us_cloudy_cac_dualsup_point_doc",
+      "description": "US cloudy-scene CAC-DualSup point diff matches gpt approx +0.814 / +0.741",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.00036270333900778606,
+        "extra": null
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T14.us_inventory_cohorts",
+      "description": "US inventory: 1045 sites/130 groups/8373 pairs; 560/105/5172",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          1045,
+          130,
+          8373,
+          1045,
+          130,
+          8373,
+          560,
+          105,
+          5172
+        ],
+        "expected": [
+          1045,
+          130,
+          8373,
+          1045,
+          130,
+          8373,
+          560,
+          105,
+          5172
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.us_fusion_by_seed_rows_matched",
+      "description": "all 108 us_counts rows cross-checked against us_ablation/fusion/by_seed.csv",
+      "status": "PASS",
+      "measured": {
+        "actual": 108,
+        "expected": 108
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.us_fusion_by_seed_diff",
+      "description": "us_counts vs fusion/by_seed identical (tp/fp/fn/pixels/F1)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 0.0
+    },
+    {
+      "id": "T14.spatial_counts",
+      "description": "manifest sizes 160,191 / 19,661 / 20,148",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          160191,
+          19661,
+          20148
+        ],
+        "expected": [
+          160191,
+          19661,
+          20148
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_unique_ids",
+      "description": "sample_id unique within each manifest",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          160191,
+          19661,
+          20148
+        ],
+        "expected": [
+          160191,
+          19661,
+          20148
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_unique_blocks",
+      "description": "degree-grid block counts 13,727 / 1,663 / 1,690",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          13727,
+          1663,
+          1690
+        ],
+        "expected": [
+          13727,
+          1663,
+          1690
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_floor_rule",
+      "description": "local block_id == floor(lat):floor(lon) for all 3 manifests",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_id_overlap",
+      "description": "sample_id pairwise overlaps are zero",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_coord_overlap",
+      "description": "exact (lat,lon) pairwise overlaps are zero",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_cell_overlap",
+      "description": "degree-cell overlaps: train-val 0, val-test 0, train-test 1 block 54:115",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          [],
+          [],
+          [
+            "54:115"
+          ]
+        ],
+        "expected": [
+          [],
+          [],
+          [
+            "54:115"
+          ]
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_manifest_sha",
+      "description": "manifest file SHA-256 match: train aa0adf.., validation 9e9f41.. (=val receipt val_manifest_sha256, not monitor_val 171198..), test d2424..",
+      "status": "PASS",
+      "measured": {
+        "actual": {
+          "train": true,
+          "validation": true,
+          "test": true
+        },
+        "expected": {
+          "train": true,
+          "validation": true,
+          "test": true
+        }
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_conflict_rows",
+      "description": "5 conflict samples exported (4 train + 1 test)",
+      "status": "PASS",
+      "measured": {
+        "actual": 5,
+        "expected": 5
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_conflict_ids",
+      "description": "conflict sample IDs match gpt §4.3 (176028,135996,132987,64247 train; 55137 test)",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          [
+            "test",
+            "55137"
+          ],
+          [
+            "train",
+            "132987"
+          ],
+          [
+            "train",
+            "135996"
+          ],
+          [
+            "train",
+            "176028"
+          ],
+          [
+            "train",
+            "64247"
+          ]
+        ],
+        "expected": [
+          [
+            "test",
+            "55137"
+          ],
+          [
+            "train",
+            "132987"
+          ],
+          [
+            "train",
+            "135996"
+          ],
+          [
+            "train",
+            "176028"
+          ],
+          [
+            "train",
+            "64247"
+          ]
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_test_conflict_55237_meta",
+      "description": "test conflict 55137 lat=54.0 lon~115.442932 block 54:115",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "54.0",
+          115.442932,
+          "54:115"
+        ],
+        "expected": [
+          "54.0",
+          115.442932,
+          "54:115"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T14.spatial_official_100km_status",
+      "description": "official 100 km blocking explicitly recorded as not independently verified locally",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    }
+  ],
+  "data": {
+    "files": {
+      "p09_table05_complete_stats.csv": 39,
+      "p09_france_intervals_and_sensitivity.csv": 72,
+      "p09_france_loo_domain_detail.csv": 384,
+      "p09_us_statistics_status.csv": 33,
+      "p09_forty_spatial_audit.csv": 5
+    },
+    "table05_max_mean_resid": 0.0,
+    "table05_max_sd_resid": 0.0,
+    "table05_max_delta_resid": 0.0,
+    "fr_published_resid": 0.0,
+    "fr_doc_rounding_resid": 0.00047738359558129745,
+    "fr_equal_weight_doc_resid": 0.0004391722201475545,
+    "fr_diff_ci": {
+      "Clear|DualSup-Clear-Only": [
+        -0.74614325582871,
+        -0.035057512357617795
+      ],
+      "Clear|CAC-Clear-Only": [
+        -0.7980149315022675,
+        -0.036477383595581295
+      ],
+      "Clear|CAC-DualSup": [
+        -0.28568353915022016,
+        0.23607834437744357
+      ],
+      "Cloudy scene|DualSup-Clear-Only": [
+        14.003014408836119,
+        16.1897666489996
+      ],
+      "Cloudy scene|CAC-Clear-Only": [
+        15.479131671827057,
+        17.739381817054397
+      ],
+      "Cloudy scene|CAC-DualSup": [
+        1.0790985403653663,
+        1.9086911320459665
+      ],
+      "Clear in cloudy|DualSup-Clear-Only": [
+        -0.4526411390632877,
+        0.7348856564730962
+      ],
+      "Clear in cloudy|CAC-Clear-Only": [
+        0.16964021825731238,
+        1.319215838317107
+      ],
+      "Clear in cloudy|CAC-DualSup": [
+        0.24642318148601597,
+        0.9438580791258085
+      ],
+      "Cloud pixels|DualSup-Clear-Only": [
+        27.927013043945763,
+        31.078877767287683
+      ],
+      "Cloud pixels|CAC-Clear-Only": [
+        30.055033626720494,
+        33.05783435309184
+      ],
+      "Cloud pixels|CAC-DualSup": [
+        1.544172627493674,
+        2.5497615642139957
+      ]
+    },
+    "manifest_shas": {
+      "train": "aa0adf990bd9f1fed917202e781b996ac98451fa9da7d9463dc51f5abe79270e",
+      "validation": "9e9f41aa8b3777654bf44f20ea3abecd3e509706541ea4ed33e8caef7ed24ac3",
+      "test": "d2424f23b4b79a92b355d451f55c5675ef190d1b97ac4281dd357ff39aa5ac44"
+    }
+  }
+}

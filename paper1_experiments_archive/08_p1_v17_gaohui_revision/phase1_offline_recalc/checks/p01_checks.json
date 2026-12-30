@@ -1,0 +1,623 @@
+{
+  "task": "Task 1.1 (P0-1)",
+  "n_checks": 52,
+  "n_pass": 52,
+  "n_fail": 0,
+  "checks": [
+    {
+      "id": "T11.byseed_rows",
+      "description": "table02_by_seed has 15 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 15,
+        "expected": 15
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.receipt_index_rows",
+      "description": "table02_receipt_index has 27 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 27,
+        "expected": 27
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.receipts_sha256_full",
+      "description": "27 receipt JSON full SHA-256 match source index",
+      "status": "PASS",
+      "measured": {
+        "actual": 27,
+        "expected": 27
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.receipts_bytes",
+      "description": "27 receipt bytes match summary_bytes",
+      "status": "PASS",
+      "measured": {
+        "actual": 27,
+        "expected": 27
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.receipts_fields",
+      "description": "27 receipts samples/split/manifest/norm/weights match",
+      "status": "PASS",
+      "measured": {
+        "actual": 27,
+        "expected": 27
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.byseed_table_residual",
+      "description": "S0/S1/S2/S3/F_cloud/SCG recomputed from 27 JSON receipts vs table02_by_seed (<1e-10 pp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 1.4210854715202004e-14,
+        "extra": {
+          "rows": 15,
+          "scg_receipts_verified": 12
+        }
+      },
+      "threshold": 1e-10
+    },
+    {
+      "id": "T11.two_69_970_full_precision_distinct",
+      "description": "DualSup vs CAC F_cloud stored at full precision are distinct (both round to 69.970)",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.summary_vs_aggregate",
+      "description": "5 method mean/SD(ddof=1) vs table02_aggregate.csv (<1e-10 pp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 1.4210854715202004e-14,
+        "extra": null
+      },
+      "threshold": 1e-10
+    },
+    {
+      "id": "T11.no_20k_rows_test",
+      "description": "formal test tables contain 0 rows with budget != 160k",
+      "status": "PASS",
+      "measured": {
+        "actual": 0,
+        "expected": 0
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.no_tsvit_test",
+      "description": "formal test tables contain no TSViT/20k tokens",
+      "status": "PASS",
+      "measured": {
+        "actual": false,
+        "expected": false
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.only_5_models_test",
+      "description": "formal test table contains exactly 5 160K full models",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "A",
+          "A+R",
+          "CAC",
+          "DualSup",
+          "G"
+        ],
+        "expected": [
+          "A",
+          "A+R",
+          "CAC",
+          "DualSup",
+          "G"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_summary_160k_rows",
+      "description": "val_summary budget=160k gives 10 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 10,
+        "expected": 10
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_summary_no_20k_or_tsvit_in_160k",
+      "description": "no TSViT or 20k row in selected val_summary 160k rows",
+      "status": "PASS",
+      "measured": {
+        "actual": false,
+        "expected": false
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_bins_Mgt09_160k_rows",
+      "description": "val_bins M>0.9 forest_macro_f1 budget=160k gives 9 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 9,
+        "expected": 9
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_bins_no_20k",
+      "description": "selected val_bins rows all budget=160k",
+      "status": "PASS",
+      "measured": {
+        "actual": false,
+        "expected": false
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_bins_no_tsvit",
+      "description": "selected val_bins rows contain no TSViT",
+      "status": "PASS",
+      "measured": {
+        "actual": false,
+        "expected": false
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.dualsup_v0_summary_vs_receipts",
+      "description": "V0 ForTy全量验证汇总.csv DualSup13-15 matches V0 receipts",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T11.dualsup_nft_Fcloud_doc",
+      "description": "DualSup non-FT per-seed F_cloud rounds to 69.5631/69.2415/69.8908 (4 dp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": {
+          "values": [
+            69.56313499292709,
+            69.2415414861775,
+            69.89082636730886
+          ]
+        }
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T11.g_scg_val_summary_vs_receipts",
+      "description": "val_summary G SCG mean/SD equals EXTRA G13 + B/scg G14/G15",
+      "status": "PASS",
+      "measured": {
+        "residual": 4.440892098500626e-15,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T11.val_controls_doc_rounding",
+      "description": "11 validation controls match gpt §1.2 table values (3-decimal rounding tolerance)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0004672006495951564,
+        "extra": {
+          "max_abs_resid": 0.0004672006495951564
+        }
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T11.val_controls_historical_validation",
+      "description": "A/CAC 160k validation controls match H/historical_validation.csv (3-decimal)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0004662986777645983,
+        "extra": {
+          "max_abs_resid": 0.0004662986777645983
+        }
+      },
+      "threshold": 0.0006
+    },
+    {
+      "id": "T11.val_controls_rows",
+      "description": "11 validation control rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 11,
+        "expected": 11
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_controls_budget_160k",
+      "description": "all validation control rows budget=160k",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_controls_no_tsvit_20k",
+      "description": "validation controls contain no TSViT/20k rows",
+      "status": "PASS",
+      "measured": {
+        "actual": false,
+        "expected": false
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_controls_split",
+      "description": "validation controls all split=val_19661 (physical separation from test)",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "val_19661"
+        ],
+        "expected": [
+          "val_19661"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.val_controls_n1_sd_blank",
+      "description": "Cloud Dual-BN single seed SD left blank",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "expected": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.forty_curves_rows",
+      "description": "F/ForTy_curves.csv has 50 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 50,
+        "expected": 50
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.fig4_curves_rows",
+      "description": "Fig4a/b pure-160K rows: 5x4 + 5x7 = 55",
+      "status": "PASS",
+      "measured": {
+        "actual": 55,
+        "expected": 55
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.fig4_curves_raw_crosscheck",
+      "description": "ForTy_curves curves match raw T/forty/coverage curves_by_training_seed & all_points_by_cloud_seed",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": {
+          "max_abs_diff": 0.0
+        }
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T11.fig4_curves_no_20k_tsvit",
+      "description": "Fig4 curves table has no TSViT/20k rows (source path excluded)",
+      "status": "PASS",
+      "measured": {
+        "actual": false,
+        "expected": false
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.forty_grid_rows",
+      "description": "F/ForTy_grid.csv has 84 rows (all parts)",
+      "status": "PASS",
+      "measured": {
+        "actual": 84,
+        "expected": 84
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.forty_grid_cloud_seed",
+      "description": "ForTy_grid all rows cloud_seed=20261201",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "20261201"
+        ],
+        "expected": [
+          "20261201"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.forty_grid_models",
+      "description": "ForTy_grid has 3 CACstar models",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "CACstar13",
+          "CACstar14",
+          "CACstar15"
+        ],
+        "expected": [
+          "CACstar13",
+          "CACstar14",
+          "CACstar15"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.forty_grid_equals_raw_CAC_heatmap",
+      "description": "F/ForTy_grid.csv byte-content equals raw CAC heatmap_seed20261201.csv",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.forty_grid_unique_cells",
+      "description": "ForTy_grid covers all 4x7=28 cells",
+      "status": "PASS",
+      "measured": {
+        "actual": 28,
+        "expected": 28
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.forty_grid_3_models_per_cell",
+      "description": "each grid cell has all 3 CACstar models",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.fig4_grid_rows",
+      "description": "Fig4c pure-160K grid has 28 cells",
+      "status": "PASS",
+      "measured": {
+        "actual": 28,
+        "expected": 28
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.bins_160k_rows",
+      "description": "F/bins_160k.csv has 7 methods x 4 bins = 28 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 28,
+        "expected": 28
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.bins_by_seed_rows",
+      "description": "F/bins_by_seed.csv has 76 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 76,
+        "expected": 76
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.bins_160k_budget",
+      "description": "bins_160k all budget=160k",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "160k"
+        ],
+        "expected": [
+          "160k"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.bins_160k_metric",
+      "description": "bins_160k all metric=forest_macro_f1",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "forest_macro_f1"
+        ],
+        "expected": [
+          "forest_macro_f1"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.bins_by_seed_budget",
+      "description": "bins_by_seed all budget=160k",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "160k"
+        ],
+        "expected": [
+          "160k"
+        ]
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.bins_160k_methods",
+      "description": "bins_160k has 7 methods",
+      "status": "PASS",
+      "measured": {
+        "actual": 7,
+        "expected": 7
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.fig4_bins_rows",
+      "description": "Fig4d pure-160K bins table has 28 rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 28,
+        "expected": 28
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.fig4_bins_recalc",
+      "description": "bins_160k mean/SD reproduced from bins_by_seed 76 rows (<1e-10 pp)",
+      "status": "PASS",
+      "measured": {
+        "residual": 1.4210854715202004e-14,
+        "extra": null
+      },
+      "threshold": 1e-10
+    },
+    {
+      "id": "T11.fig4_bins_n_pixels_consistent",
+      "description": "bins_by_seed n_pixels consistent per bin and equals expected",
+      "status": "PASS",
+      "measured": {
+        "actual": true,
+        "expected": true
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.extra_combined_vs_val_bins",
+      "description": "EXTRA combined_q01e_plus_ABG_binned_summary matches val_bins (including A/G 160k bins)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": {
+          "matched_rows": 36
+        }
+      },
+      "threshold": 1e-12
+    },
+    {
+      "id": "T11.fig4_bins_no_20k_tsvit",
+      "description": "Fig4d bins table contains no TSViT/20k rows (source path excluded)",
+      "status": "PASS",
+      "measured": {
+        "actual": false,
+        "expected": false
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.latency_rows",
+      "description": "H/latency_160k.csv has exactly 5 160K rows",
+      "status": "PASS",
+      "measured": {
+        "actual": 5,
+        "expected": 5
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.fig5_latency_Fcloud_vs_val_summary",
+      "description": "latency_160k F_cloud_pct equals val_summary 160k values (validation diagnostic)",
+      "status": "PASS",
+      "measured": {
+        "residual": 0.0,
+        "extra": null
+      },
+      "threshold": 1e-09
+    },
+    {
+      "id": "T11.fig5_latency_no_tsvit_20k",
+      "description": "Fig5 latency table contains no TSViT/20k rows",
+      "status": "PASS",
+      "measured": {
+        "actual": false,
+        "expected": false
+      },
+      "threshold": null
+    },
+    {
+      "id": "T11.fig5_latency_only_5_160k_models",
+      "description": "Fig5 latency table contains only the five 160K models",
+      "status": "PASS",
+      "measured": {
+        "actual": [
+          "A",
+          "CAC",
+          "Oracle-R+A",
+          "OCM-R+A",
+          "OCM-R+CAC"
+        ],
+        "expected": [
+          "A",
+          "CAC",
+          "Oracle-R+A",
+          "OCM-R+A",
+          "OCM-R+CAC"
+        ]
+      },
+      "threshold": null
+    }
+  ],
+  "data": {
+    "files": {
+      "p01_test20148_160k_by_seed.csv": 15,
+      "p01_test20148_160k_summary.csv": 5,
+      "p01_val19661_160k_controls.csv": 11,
+      "p01_fig4_curves_160k.csv": 55,
+      "p01_fig4_grid_160k.csv": 28,
+      "p01_fig4_bins_160k.csv": 28,
+      "p01_fig5_latency_160k.csv": 5
+    },
+    "byseed_max_residual_pp": 1.4210854715202004e-14,
+    "aggregate_max_residual_pp": 1.4210854715202004e-14,
+    "val_controls_doc_rounding_max": 0.0004672006495951564,
+    "fig4_curves_raw_max_diff": 0.0,
+    "fig4_bins_recalc_max_diff": 1.4210854715202004e-14
+  }
+}

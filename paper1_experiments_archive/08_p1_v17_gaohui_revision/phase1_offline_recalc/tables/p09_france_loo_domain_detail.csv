@@ -1,0 +1,385 @@
+view,held_out_domain,estimand,term,unit,value
+Clear,D012-2019,absolute,Clear-Only,%,82.16636347110779
+Clear,D012-2019,absolute,DualSup,%,81.79273318624108
+Clear,D012-2019,absolute,CAC,%,81.81716401269841
+Clear,D012-2019,difference,DualSup-Clear-Only,pp,-0.3736302848667066
+Clear,D012-2019,difference,CAC-Clear-Only,pp,-0.34919945840937316
+Clear,D012-2019,difference,CAC-DualSup,pp,0.02443082645733341
+Clear,D015-2020,absolute,Clear-Only,%,81.42890319151617
+Clear,D015-2020,absolute,DualSup,%,80.92814239667722
+Clear,D015-2020,absolute,CAC,%,80.883021757747
+Clear,D015-2020,difference,DualSup-Clear-Only,pp,-0.5007607948389534
+Clear,D015-2020,difference,CAC-Clear-Only,pp,-0.5458814337691678
+Clear,D015-2020,difference,CAC-DualSup,pp,-0.04512063893021434
+Clear,D022-2021,absolute,Clear-Only,%,81.76451704345023
+Clear,D022-2021,absolute,DualSup,%,81.42026287581264
+Clear,D022-2021,absolute,CAC,%,81.52021983856086
+Clear,D022-2021,difference,DualSup-Clear-Only,pp,-0.34425416763758676
+Clear,D022-2021,difference,CAC-Clear-Only,pp,-0.24429720488936368
+Clear,D022-2021,difference,CAC-DualSup,pp,0.09995696274822308
+Clear,D026-2020,absolute,Clear-Only,%,81.61122010730135
+Clear,D026-2020,absolute,DualSup,%,81.39082538184375
+Clear,D026-2020,absolute,CAC,%,81.31799762170577
+Clear,D026-2020,difference,DualSup-Clear-Only,pp,-0.2203947254575951
+Clear,D026-2020,difference,CAC-Clear-Only,pp,-0.29322248559557806
+Clear,D026-2020,difference,CAC-DualSup,pp,-0.07282776013798298
+Clear,D036-2020,absolute,Clear-Only,%,81.92861333621536
+Clear,D036-2020,absolute,DualSup,%,81.52252235972081
+Clear,D036-2020,absolute,CAC,%,81.4445183789512
+Clear,D036-2020,difference,DualSup-Clear-Only,pp,-0.4060909764945535
+Clear,D036-2020,difference,CAC-Clear-Only,pp,-0.48409495726416196
+Clear,D036-2020,difference,CAC-DualSup,pp,-0.07800398076960846
+Clear,D061-2020,absolute,Clear-Only,%,81.80770783911667
+Clear,D061-2020,absolute,DualSup,%,81.3971072525597
+Clear,D061-2020,absolute,CAC,%,81.37013760420466
+Clear,D061-2020,difference,DualSup-Clear-Only,pp,-0.4106005865569671
+Clear,D061-2020,difference,CAC-Clear-Only,pp,-0.4375702349120161
+Clear,D061-2020,difference,CAC-DualSup,pp,-0.026969648355049003
+Clear,D064-2021,absolute,Clear-Only,%,82.09636225709839
+Clear,D064-2021,absolute,DualSup,%,81.72765455831383
+Clear,D064-2021,absolute,CAC,%,81.69501953644685
+Clear,D064-2021,difference,DualSup-Clear-Only,pp,-0.36870769878456144
+Clear,D064-2021,difference,CAC-Clear-Only,pp,-0.40134272065154164
+Clear,D064-2021,difference,CAC-DualSup,pp,-0.032635021866980196
+Clear,D068-2021,absolute,Clear-Only,%,81.53245055401449
+Clear,D068-2021,absolute,DualSup,%,81.10846242080693
+Clear,D068-2021,absolute,CAC,%,81.13266436133455
+Clear,D068-2021,difference,DualSup-Clear-Only,pp,-0.42398813320755835
+Clear,D068-2021,difference,CAC-Clear-Only,pp,-0.3997861926799402
+Clear,D068-2021,difference,CAC-DualSup,pp,0.02420194052761815
+Clear,D069-2020,absolute,Clear-Only,%,82.55843954815968
+Clear,D069-2020,absolute,DualSup,%,82.25297619269087
+Clear,D069-2020,absolute,CAC,%,82.1903906925735
+Clear,D069-2020,difference,DualSup-Clear-Only,pp,-0.30546335546881664
+Clear,D069-2020,difference,CAC-Clear-Only,pp,-0.3680488555861814
+Clear,D069-2020,difference,CAC-DualSup,pp,-0.06258550011736475
+Clear,D071-2020,absolute,Clear-Only,%,81.08073441637934
+Clear,D071-2020,absolute,DualSup,%,80.62528048376016
+Clear,D071-2020,absolute,CAC,%,80.62979860298908
+Clear,D071-2020,difference,DualSup-Clear-Only,pp,-0.45545393261917866
+Clear,D071-2020,difference,CAC-Clear-Only,pp,-0.45093581339025945
+Clear,D071-2020,difference,CAC-DualSup,pp,0.004518119228919204
+Clear,D073-2022,absolute,Clear-Only,%,81.9535826920146
+Clear,D073-2022,absolute,DualSup,%,81.56311333381205
+Clear,D073-2022,absolute,CAC,%,81.54882732044162
+Clear,D073-2022,difference,DualSup-Clear-Only,pp,-0.3904693582025516
+Clear,D073-2022,difference,CAC-Clear-Only,pp,-0.404755371572989
+Clear,D073-2022,difference,CAC-DualSup,pp,-0.014286013370437445
+Clear,D075-2021,absolute,Clear-Only,%,82.25108302681674
+Clear,D075-2021,absolute,DualSup,%,81.81104665370049
+Clear,D075-2021,absolute,CAC,%,81.82186738973279
+Clear,D075-2021,difference,DualSup-Clear-Only,pp,-0.4400363731162571
+Clear,D075-2021,difference,CAC-Clear-Only,pp,-0.4292156370839564
+Clear,D075-2021,difference,CAC-DualSup,pp,0.010820736032300715
+Clear,D076-2019,absolute,Clear-Only,%,82.0377974786201
+Clear,D076-2019,absolute,DualSup,%,81.61371800237892
+Clear,D076-2019,absolute,CAC,%,81.6272911897927
+Clear,D076-2019,difference,DualSup-Clear-Only,pp,-0.42407947624118947
+Clear,D076-2019,difference,CAC-Clear-Only,pp,-0.41050628882740625
+Clear,D076-2019,difference,CAC-DualSup,pp,0.013573187413783216
+Clear,D083-2020,absolute,Clear-Only,%,82.40758831325425
+Clear,D083-2020,absolute,DualSup,%,81.98933629910282
+Clear,D083-2020,absolute,CAC,%,81.94903288523051
+Clear,D083-2020,difference,DualSup-Clear-Only,pp,-0.41825201415143454
+Clear,D083-2020,difference,CAC-Clear-Only,pp,-0.45855542802374316
+Clear,D083-2020,difference,CAC-DualSup,pp,-0.040303413872308624
+Clear,D084-2021,absolute,Clear-Only,%,82.17156809685844
+Clear,D084-2021,absolute,DualSup,%,81.8214365826103
+Clear,D084-2021,absolute,CAC,%,81.77781623420246
+Clear,D084-2021,difference,DualSup-Clear-Only,pp,-0.35013151424813316
+Clear,D084-2021,difference,CAC-Clear-Only,pp,-0.39375186265597506
+Clear,D084-2021,difference,CAC-DualSup,pp,-0.0436203484078419
+Clear,D085-2019,absolute,Clear-Only,%,82.01744894207407
+Clear,D085-2019,absolute,DualSup,%,81.63145970567624
+Clear,D085-2019,absolute,CAC,%,81.61990866084297
+Clear,D085-2019,difference,DualSup-Clear-Only,pp,-0.3859892363978332
+Clear,D085-2019,difference,CAC-Clear-Only,pp,-0.39754028123110174
+Clear,D085-2019,difference,CAC-DualSup,pp,-0.01155104483326852
+Cloudy scene,D012-2019,absolute,Clear-Only,%,59.83725217979386
+Cloudy scene,D012-2019,absolute,DualSup,%,74.60338915258444
+Cloudy scene,D012-2019,absolute,CAC,%,76.09400178582203
+Cloudy scene,D012-2019,difference,DualSup-Clear-Only,pp,14.766136972790584
+Cloudy scene,D012-2019,difference,CAC-Clear-Only,pp,16.256749606028173
+Cloudy scene,D012-2019,difference,CAC-DualSup,pp,1.490612633237589
+Cloudy scene,D015-2020,absolute,Clear-Only,%,58.463186338179845
+Cloudy scene,D015-2020,absolute,DualSup,%,73.62592637494738
+Cloudy scene,D015-2020,absolute,CAC,%,75.01642611091654
+Cloudy scene,D015-2020,difference,DualSup-Clear-Only,pp,15.162740036767538
+Cloudy scene,D015-2020,difference,CAC-Clear-Only,pp,16.553239772736696
+Cloudy scene,D015-2020,difference,CAC-DualSup,pp,1.3904997359691578
+Cloudy scene,D022-2021,absolute,Clear-Only,%,59.334422203229565
+Cloudy scene,D022-2021,absolute,DualSup,%,74.9459498382517
+Cloudy scene,D022-2021,absolute,CAC,%,76.47123034508797
+Cloudy scene,D022-2021,difference,DualSup-Clear-Only,pp,15.611527635022142
+Cloudy scene,D022-2021,difference,CAC-Clear-Only,pp,17.13680814185841
+Cloudy scene,D022-2021,difference,CAC-DualSup,pp,1.5252805068362676
+Cloudy scene,D026-2020,absolute,Clear-Only,%,59.30506711360764
+Cloudy scene,D026-2020,absolute,DualSup,%,74.00559979122971
+Cloudy scene,D026-2020,absolute,CAC,%,75.39751742475137
+Cloudy scene,D026-2020,difference,DualSup-Clear-Only,pp,14.700532677622071
+Cloudy scene,D026-2020,difference,CAC-Clear-Only,pp,16.09245031114373
+Cloudy scene,D026-2020,difference,CAC-DualSup,pp,1.3919176335216576
+Cloudy scene,D036-2020,absolute,Clear-Only,%,59.38868429561532
+Cloudy scene,D036-2020,absolute,DualSup,%,74.63875366288833
+Cloudy scene,D036-2020,absolute,CAC,%,76.07429770646206
+Cloudy scene,D036-2020,difference,DualSup-Clear-Only,pp,15.250069367273014
+Cloudy scene,D036-2020,difference,CAC-Clear-Only,pp,16.68561341084674
+Cloudy scene,D036-2020,difference,CAC-DualSup,pp,1.435544043573728
+Cloudy scene,D061-2020,absolute,Clear-Only,%,59.24339106342265
+Cloudy scene,D061-2020,absolute,DualSup,%,74.44416745481055
+Cloudy scene,D061-2020,absolute,CAC,%,76.02565752753009
+Cloudy scene,D061-2020,difference,DualSup-Clear-Only,pp,15.200776391387905
+Cloudy scene,D061-2020,difference,CAC-Clear-Only,pp,16.782266464107437
+Cloudy scene,D061-2020,difference,CAC-DualSup,pp,1.5814900727195322
+Cloudy scene,D064-2021,absolute,Clear-Only,%,59.603183421549794
+Cloudy scene,D064-2021,absolute,DualSup,%,74.82232230045487
+Cloudy scene,D064-2021,absolute,CAC,%,76.33022765467311
+Cloudy scene,D064-2021,difference,DualSup-Clear-Only,pp,15.219138878905078
+Cloudy scene,D064-2021,difference,CAC-Clear-Only,pp,16.727044233123316
+Cloudy scene,D064-2021,difference,CAC-DualSup,pp,1.507905354218238
+Cloudy scene,D068-2021,absolute,Clear-Only,%,59.29717825535899
+Cloudy scene,D068-2021,absolute,DualSup,%,74.26975755097781
+Cloudy scene,D068-2021,absolute,CAC,%,75.91616358619088
+Cloudy scene,D068-2021,difference,DualSup-Clear-Only,pp,14.972579295618822
+Cloudy scene,D068-2021,difference,CAC-Clear-Only,pp,16.618985330831883
+Cloudy scene,D068-2021,difference,CAC-DualSup,pp,1.6464060352130616
+Cloudy scene,D069-2020,absolute,Clear-Only,%,59.79970962883795
+Cloudy scene,D069-2020,absolute,DualSup,%,75.09604503148145
+Cloudy scene,D069-2020,absolute,CAC,%,76.48913658032433
+Cloudy scene,D069-2020,difference,DualSup-Clear-Only,pp,15.2963354026435
+Cloudy scene,D069-2020,difference,CAC-Clear-Only,pp,16.689426951486375
+Cloudy scene,D069-2020,difference,CAC-DualSup,pp,1.3930915488428752
+Cloudy scene,D071-2020,absolute,Clear-Only,%,58.71112468453915
+Cloudy scene,D071-2020,absolute,DualSup,%,74.09227300323387
+Cloudy scene,D071-2020,absolute,CAC,%,75.67116342988601
+Cloudy scene,D071-2020,difference,DualSup-Clear-Only,pp,15.38114831869472
+Cloudy scene,D071-2020,difference,CAC-Clear-Only,pp,16.960038745346857
+Cloudy scene,D071-2020,difference,CAC-DualSup,pp,1.578890426652137
+Cloudy scene,D073-2022,absolute,Clear-Only,%,59.5402346418199
+Cloudy scene,D073-2022,absolute,DualSup,%,74.65452869548604
+Cloudy scene,D073-2022,absolute,CAC,%,76.14600819512017
+Cloudy scene,D073-2022,difference,DualSup-Clear-Only,pp,15.114294053666136
+Cloudy scene,D073-2022,difference,CAC-Clear-Only,pp,16.605773553300274
+Cloudy scene,D073-2022,difference,CAC-DualSup,pp,1.4914794996341385
+Cloudy scene,D075-2021,absolute,Clear-Only,%,59.98274358587911
+Cloudy scene,D075-2021,absolute,DualSup,%,75.42481601147018
+Cloudy scene,D075-2021,absolute,CAC,%,76.90879439787439
+Cloudy scene,D075-2021,difference,DualSup-Clear-Only,pp,15.442072425591071
+Cloudy scene,D075-2021,difference,CAC-Clear-Only,pp,16.926050811995275
+Cloudy scene,D075-2021,difference,CAC-DualSup,pp,1.4839783864042033
+Cloudy scene,D076-2019,absolute,Clear-Only,%,59.38104665016446
+Cloudy scene,D076-2019,absolute,DualSup,%,74.67713583267823
+Cloudy scene,D076-2019,absolute,CAC,%,76.27490364857927
+Cloudy scene,D076-2019,difference,DualSup-Clear-Only,pp,15.296089182513775
+Cloudy scene,D076-2019,difference,CAC-Clear-Only,pp,16.89385699841481
+Cloudy scene,D076-2019,difference,CAC-DualSup,pp,1.5977678159010367
+Cloudy scene,D083-2020,absolute,Clear-Only,%,60.45601461220829
+Cloudy scene,D083-2020,absolute,DualSup,%,75.04549868214563
+Cloudy scene,D083-2020,absolute,CAC,%,76.49918750882124
+Cloudy scene,D083-2020,difference,DualSup-Clear-Only,pp,14.589484069937342
+Cloudy scene,D083-2020,difference,CAC-Clear-Only,pp,16.043172896612944
+Cloudy scene,D083-2020,difference,CAC-DualSup,pp,1.4536888266756023
+Cloudy scene,D084-2021,absolute,Clear-Only,%,59.478318255880545
+Cloudy scene,D084-2021,absolute,DualSup,%,74.32142916702695
+Cloudy scene,D084-2021,absolute,CAC,%,75.79599529685858
+Cloudy scene,D084-2021,difference,DualSup-Clear-Only,pp,14.843110911146404
+Cloudy scene,D084-2021,difference,CAC-Clear-Only,pp,16.317677040978033
+Cloudy scene,D084-2021,difference,CAC-DualSup,pp,1.4745661298316293
+Cloudy scene,D085-2019,absolute,Clear-Only,%,59.53507176302498
+Cloudy scene,D085-2019,absolute,DualSup,%,74.6755246896039
+Cloudy scene,D085-2019,absolute,CAC,%,76.1827026377383
+Cloudy scene,D085-2019,difference,DualSup-Clear-Only,pp,15.140452926578924
+Cloudy scene,D085-2019,difference,CAC-Clear-Only,pp,16.64763087471332
+Cloudy scene,D085-2019,difference,CAC-DualSup,pp,1.507177948134398
+Clear in cloudy,D012-2019,absolute,Clear-Only,%,80.46496397758004
+Clear in cloudy,D012-2019,absolute,DualSup,%,80.57128138889864
+Clear in cloudy,D012-2019,absolute,CAC,%,81.13555010650808
+Clear in cloudy,D012-2019,difference,DualSup-Clear-Only,pp,0.1063174113185994
+Clear in cloudy,D012-2019,difference,CAC-Clear-Only,pp,0.6705861289280364
+Clear in cloudy,D012-2019,difference,CAC-DualSup,pp,0.564268717609437
+Clear in cloudy,D015-2020,absolute,Clear-Only,%,79.78528028814064
+Clear in cloudy,D015-2020,absolute,DualSup,%,79.87132461008179
+Clear in cloudy,D015-2020,absolute,CAC,%,80.44031845335503
+Clear in cloudy,D015-2020,difference,DualSup-Clear-Only,pp,0.08604432194114509
+Clear in cloudy,D015-2020,difference,CAC-Clear-Only,pp,0.6550381652143926
+Clear in cloudy,D015-2020,difference,CAC-DualSup,pp,0.5689938432732475
+Clear in cloudy,D022-2021,absolute,Clear-Only,%,80.20597958606608
+Clear in cloudy,D022-2021,absolute,DualSup,%,80.48636352928361
+Clear in cloudy,D022-2021,absolute,CAC,%,81.22348669140277
+Clear in cloudy,D022-2021,difference,DualSup-Clear-Only,pp,0.28038394321752946
+Clear in cloudy,D022-2021,difference,CAC-Clear-Only,pp,1.0175071053366906
+Clear in cloudy,D022-2021,difference,CAC-DualSup,pp,0.7371231621191612
+Clear in cloudy,D026-2020,absolute,Clear-Only,%,79.80330667764444
+Clear in cloudy,D026-2020,absolute,DualSup,%,80.15423275518057
+Clear in cloudy,D026-2020,absolute,CAC,%,80.57346547588035
+Clear in cloudy,D026-2020,difference,DualSup-Clear-Only,pp,0.3509260775361298
+Clear in cloudy,D026-2020,difference,CAC-Clear-Only,pp,0.7701587982359115
+Clear in cloudy,D026-2020,difference,CAC-DualSup,pp,0.4192327206997817
+Clear in cloudy,D036-2020,absolute,Clear-Only,%,80.34957528618504
+Clear in cloudy,D036-2020,absolute,DualSup,%,80.55937205484575
+Clear in cloudy,D036-2020,absolute,CAC,%,81.08665848222488
+Clear in cloudy,D036-2020,difference,DualSup-Clear-Only,pp,0.20979676866070918
+Clear in cloudy,D036-2020,difference,CAC-Clear-Only,pp,0.7370831960398334
+Clear in cloudy,D036-2020,difference,CAC-DualSup,pp,0.5272864273791242
+Clear in cloudy,D061-2020,absolute,Clear-Only,%,80.2841198551115
+Clear in cloudy,D061-2020,absolute,DualSup,%,80.29332137489028
+Clear in cloudy,D061-2020,absolute,CAC,%,80.9377255110925
+Clear in cloudy,D061-2020,difference,DualSup-Clear-Only,pp,0.009201519778784473
+Clear in cloudy,D061-2020,difference,CAC-Clear-Only,pp,0.6536056559809964
+Clear in cloudy,D061-2020,difference,CAC-DualSup,pp,0.6444041362022119
+Clear in cloudy,D064-2021,absolute,Clear-Only,%,80.48040760779384
+Clear in cloudy,D064-2021,absolute,DualSup,%,80.66765560117055
+Clear in cloudy,D064-2021,absolute,CAC,%,81.22308596524533
+Clear in cloudy,D064-2021,difference,DualSup-Clear-Only,pp,0.18724799337671527
+Clear in cloudy,D064-2021,difference,CAC-Clear-Only,pp,0.7426783574514957
+Clear in cloudy,D064-2021,difference,CAC-DualSup,pp,0.5554303640747804
+Clear in cloudy,D068-2021,absolute,Clear-Only,%,80.06630884252935
+Clear in cloudy,D068-2021,absolute,DualSup,%,80.23784647067977
+Clear in cloudy,D068-2021,absolute,CAC,%,80.90516582397805
+Clear in cloudy,D068-2021,difference,DualSup-Clear-Only,pp,0.17153762815041773
+Clear in cloudy,D068-2021,difference,CAC-Clear-Only,pp,0.8388569814486999
+Clear in cloudy,D068-2021,difference,CAC-DualSup,pp,0.6673193532982822
+Clear in cloudy,D069-2020,absolute,Clear-Only,%,80.55039780551301
+Clear in cloudy,D069-2020,absolute,DualSup,%,80.80402543229856
+Clear in cloudy,D069-2020,absolute,CAC,%,81.32540728232664
+Clear in cloudy,D069-2020,difference,DualSup-Clear-Only,pp,0.2536276267855442
+Clear in cloudy,D069-2020,difference,CAC-Clear-Only,pp,0.7750094768136222
+Clear in cloudy,D069-2020,difference,CAC-DualSup,pp,0.521381850028078
+Clear in cloudy,D071-2020,absolute,Clear-Only,%,79.8836446448816
+Clear in cloudy,D071-2020,absolute,DualSup,%,80.02050868298905
+Clear in cloudy,D071-2020,absolute,CAC,%,80.7097742322866
+Clear in cloudy,D071-2020,difference,DualSup-Clear-Only,pp,0.13686403810744707
+Clear in cloudy,D071-2020,difference,CAC-Clear-Only,pp,0.8261295874050063
+Clear in cloudy,D071-2020,difference,CAC-DualSup,pp,0.6892655492975592
+Clear in cloudy,D073-2022,absolute,Clear-Only,%,80.36142941106965
+Clear in cloudy,D073-2022,absolute,DualSup,%,80.52808478682844
+Clear in cloudy,D073-2022,absolute,CAC,%,81.11684163789938
+Clear in cloudy,D073-2022,difference,DualSup-Clear-Only,pp,0.1666553757587934
+Clear in cloudy,D073-2022,difference,CAC-Clear-Only,pp,0.7554122268297334
+Clear in cloudy,D073-2022,difference,CAC-DualSup,pp,0.58875685107094
+Clear in cloudy,D075-2021,absolute,Clear-Only,%,80.85356502586389
+Clear in cloudy,D075-2021,absolute,DualSup,%,81.0557276549182
+Clear in cloudy,D075-2021,absolute,CAC,%,81.67194640388192
+Clear in cloudy,D075-2021,difference,DualSup-Clear-Only,pp,0.20216262905431392
+Clear in cloudy,D075-2021,difference,CAC-Clear-Only,pp,0.8183813780180316
+Clear in cloudy,D075-2021,difference,CAC-DualSup,pp,0.6162187489637176
+Clear in cloudy,D076-2019,absolute,Clear-Only,%,80.41281373954276
+Clear in cloudy,D076-2019,absolute,DualSup,%,80.60609160769073
+Clear in cloudy,D076-2019,absolute,CAC,%,81.2162505586635
+Clear in cloudy,D076-2019,difference,DualSup-Clear-Only,pp,0.1932778681479732
+Clear in cloudy,D076-2019,difference,CAC-Clear-Only,pp,0.8034368191207477
+Clear in cloudy,D076-2019,difference,CAC-DualSup,pp,0.6101589509727745
+Clear in cloudy,D083-2020,absolute,Clear-Only,%,80.6715417121784
+Clear in cloudy,D083-2020,absolute,DualSup,%,80.86587171977655
+Clear in cloudy,D083-2020,absolute,CAC,%,81.42216781070434
+Clear in cloudy,D083-2020,difference,DualSup-Clear-Only,pp,0.194330007598154
+Clear in cloudy,D083-2020,difference,CAC-Clear-Only,pp,0.7506260985259416
+Clear in cloudy,D083-2020,difference,CAC-DualSup,pp,0.5562960909277876
+Clear in cloudy,D084-2021,absolute,Clear-Only,%,79.99623764046851
+Clear in cloudy,D084-2021,absolute,DualSup,%,80.19652998895347
+Clear in cloudy,D084-2021,absolute,CAC,%,80.7184064709245
+Clear in cloudy,D084-2021,difference,DualSup-Clear-Only,pp,0.20029234848496458
+Clear in cloudy,D084-2021,difference,CAC-Clear-Only,pp,0.722168830455999
+Clear in cloudy,D084-2021,difference,CAC-DualSup,pp,0.5218764819710344
+Clear in cloudy,D085-2019,absolute,Clear-Only,%,80.70853031607169
+Clear in cloudy,D085-2019,absolute,DualSup,%,80.78501366534158
+Clear in cloudy,D085-2019,absolute,CAC,%,81.39856665108464
+Clear in cloudy,D085-2019,difference,DualSup-Clear-Only,pp,0.07648334926989264
+Clear in cloudy,D085-2019,difference,CAC-Clear-Only,pp,0.6900363350129481
+Clear in cloudy,D085-2019,difference,CAC-DualSup,pp,0.6135529857430555
+Cloud pixels,D012-2019,absolute,Clear-Only,%,42.1041276192184
+Cloud pixels,D012-2019,absolute,DualSup,%,71.37143367269482
+Cloud pixels,D012-2019,absolute,CAC,%,73.44598880403328
+Cloud pixels,D012-2019,difference,DualSup-Clear-Only,pp,29.267306053476418
+Cloud pixels,D012-2019,difference,CAC-Clear-Only,pp,31.341861184814874
+Cloud pixels,D012-2019,difference,CAC-DualSup,pp,2.0745551313384567
+Cloud pixels,D015-2020,absolute,Clear-Only,%,40.57352677437924
+Cloud pixels,D015-2020,absolute,DualSup,%,70.37898950957482
+Cloud pixels,D015-2020,absolute,CAC,%,72.29357314576338
+Cloud pixels,D015-2020,difference,DualSup-Clear-Only,pp,29.805462735195583
+Cloud pixels,D015-2020,difference,CAC-Clear-Only,pp,31.720046371384136
+Cloud pixels,D015-2020,difference,CAC-DualSup,pp,1.9145836361885529
+Cloud pixels,D022-2021,absolute,Clear-Only,%,42.13795028421225
+Cloud pixels,D022-2021,absolute,DualSup,%,71.97308433407193
+Cloud pixels,D022-2021,absolute,CAC,%,74.00003493117634
+Cloud pixels,D022-2021,difference,DualSup-Clear-Only,pp,29.835134049859676
+Cloud pixels,D022-2021,difference,CAC-Clear-Only,pp,31.862084646964092
+Cloud pixels,D022-2021,difference,CAC-DualSup,pp,2.026950597104417
+Cloud pixels,D026-2020,absolute,Clear-Only,%,42.52186514076376
+Cloud pixels,D026-2020,absolute,DualSup,%,70.94823990247679
+Cloud pixels,D026-2020,absolute,CAC,%,72.96332336640664
+Cloud pixels,D026-2020,difference,DualSup-Clear-Only,pp,28.426374761713028
+Cloud pixels,D026-2020,difference,CAC-Clear-Only,pp,30.441458225642883
+Cloud pixels,D026-2020,difference,CAC-DualSup,pp,2.015083463929855
+Cloud pixels,D036-2020,absolute,Clear-Only,%,41.86752483168101
+Cloud pixels,D036-2020,absolute,DualSup,%,71.52904059941677
+Cloud pixels,D036-2020,absolute,CAC,%,73.51825790008975
+Cloud pixels,D036-2020,difference,DualSup-Clear-Only,pp,29.661515767735764
+Cloud pixels,D036-2020,difference,CAC-Clear-Only,pp,31.65073306840874
+Cloud pixels,D036-2020,difference,CAC-DualSup,pp,1.9892173006729763
+Cloud pixels,D061-2020,absolute,Clear-Only,%,41.84570849003029
+Cloud pixels,D061-2020,absolute,DualSup,%,71.39175646353236
+Cloud pixels,D061-2020,absolute,CAC,%,73.5401791151345
+Cloud pixels,D061-2020,difference,DualSup-Clear-Only,pp,29.54604797350207
+Cloud pixels,D061-2020,difference,CAC-Clear-Only,pp,31.694470625104216
+Cloud pixels,D061-2020,difference,CAC-DualSup,pp,2.1484226516021465
+Cloud pixels,D064-2021,absolute,Clear-Only,%,42.12882951976585
+Cloud pixels,D064-2021,absolute,DualSup,%,71.71653987790233
+Cloud pixels,D064-2021,absolute,CAC,%,73.78909969113978
+Cloud pixels,D064-2021,difference,DualSup-Clear-Only,pp,29.587710358136484
+Cloud pixels,D064-2021,difference,CAC-Clear-Only,pp,31.66027017137393
+Cloud pixels,D064-2021,difference,CAC-DualSup,pp,2.072559813237447
+Cloud pixels,D068-2021,absolute,Clear-Only,%,41.777226985543365
+Cloud pixels,D068-2021,absolute,DualSup,%,71.07606196104162
+Cloud pixels,D068-2021,absolute,CAC,%,73.35271691469313
+Cloud pixels,D068-2021,difference,DualSup-Clear-Only,pp,29.298834975498252
+Cloud pixels,D068-2021,difference,CAC-Clear-Only,pp,31.575489929149768
+Cloud pixels,D068-2021,difference,CAC-DualSup,pp,2.2766549536515157
+Cloud pixels,D069-2020,absolute,Clear-Only,%,41.94261719745861
+Cloud pixels,D069-2020,absolute,DualSup,%,72.01845016246925
+Cloud pixels,D069-2020,absolute,CAC,%,73.93632377606491
+Cloud pixels,D069-2020,difference,DualSup-Clear-Only,pp,30.07583296501064
+Cloud pixels,D069-2020,difference,CAC-Clear-Only,pp,31.9937065786063
+Cloud pixels,D069-2020,difference,CAC-DualSup,pp,1.9178736135956598
+Cloud pixels,D071-2020,absolute,Clear-Only,%,41.36140872361765
+Cloud pixels,D071-2020,absolute,DualSup,%,71.09840092745104
+Cloud pixels,D071-2020,absolute,CAC,%,73.24921242584362
+Cloud pixels,D071-2020,difference,DualSup-Clear-Only,pp,29.73699220383339
+Cloud pixels,D071-2020,difference,CAC-Clear-Only,pp,31.887803702225973
+Cloud pixels,D071-2020,difference,CAC-DualSup,pp,2.150811498392585
+Cloud pixels,D073-2022,absolute,Clear-Only,%,42.040459069619764
+Cloud pixels,D073-2022,absolute,DualSup,%,71.5402867849542
+Cloud pixels,D073-2022,absolute,CAC,%,73.58620304275605
+Cloud pixels,D073-2022,difference,DualSup-Clear-Only,pp,29.49982771533444
+Cloud pixels,D073-2022,difference,CAC-Clear-Only,pp,31.54574397313629
+Cloud pixels,D073-2022,difference,CAC-DualSup,pp,2.0459162578018493
+Cloud pixels,D075-2021,absolute,Clear-Only,%,42.307245842581814
+Cloud pixels,D075-2021,absolute,DualSup,%,72.23485437083967
+Cloud pixels,D075-2021,absolute,CAC,%,74.22339409910913
+Cloud pixels,D075-2021,difference,DualSup-Clear-Only,pp,29.927608528257856
+Cloud pixels,D075-2021,difference,CAC-Clear-Only,pp,31.916148256527315
+Cloud pixels,D075-2021,difference,CAC-DualSup,pp,1.9885397282694584
+Cloud pixels,D076-2019,absolute,Clear-Only,%,41.557169303036964
+Cloud pixels,D076-2019,absolute,DualSup,%,71.49200946632767
+Cloud pixels,D076-2019,absolute,CAC,%,73.67996354759306
+Cloud pixels,D076-2019,difference,DualSup-Clear-Only,pp,29.93484016329071
+Cloud pixels,D076-2019,difference,CAC-Clear-Only,pp,32.1227942445561
+Cloud pixels,D076-2019,difference,CAC-DualSup,pp,2.1879540812653886
+Cloud pixels,D083-2020,absolute,Clear-Only,%,43.14704905391782
+Cloud pixels,D083-2020,absolute,DualSup,%,71.9093219991774
+Cloud pixels,D083-2020,absolute,CAC,%,73.9079593270242
+Cloud pixels,D083-2020,difference,DualSup-Clear-Only,pp,28.762272945259575
+Cloud pixels,D083-2020,difference,CAC-Clear-Only,pp,30.760910273106383
+Cloud pixels,D083-2020,difference,CAC-DualSup,pp,1.998637327846808
+Cloud pixels,D084-2021,absolute,Clear-Only,%,42.05872802567173
+Cloud pixels,D084-2021,absolute,DualSup,%,71.0976062835483
+Cloud pixels,D084-2021,absolute,CAC,%,73.14745072604074
+Cloud pixels,D084-2021,difference,DualSup-Clear-Only,pp,29.03887825787657
+Cloud pixels,D084-2021,difference,CAC-Clear-Only,pp,31.08872270036901
+Cloud pixels,D084-2021,difference,CAC-DualSup,pp,2.049844442492443
+Cloud pixels,D085-2019,absolute,Clear-Only,%,41.98538914291543
+Cloud pixels,D085-2019,absolute,DualSup,%,71.50430459593105
+Cloud pixels,D085-2019,absolute,CAC,%,73.56209046818996
+Cloud pixels,D085-2019,difference,DualSup-Clear-Only,pp,29.518915453015616
+Cloud pixels,D085-2019,difference,CAC-Clear-Only,pp,31.576701325274534
+Cloud pixels,D085-2019,difference,CAC-DualSup,pp,2.0577858722589184

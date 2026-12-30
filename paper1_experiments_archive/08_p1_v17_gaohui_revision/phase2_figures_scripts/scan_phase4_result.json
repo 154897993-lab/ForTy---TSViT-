@@ -1,0 +1,116 @@
+{
+  "compile": {
+    "errors": 0,
+    "undefined_refs_or_cites": 0,
+    "overfull": 0,
+    "underfull": 0,
+    "pages": 43,
+    "pdf_bytes": 6105621
+  },
+  "tex_scan": {
+    "files": 12,
+    "hits": {},
+    "hit_total": 0
+  },
+  "pdf_scan": {
+    "hits": {},
+    "question_marks": 0,
+    "chars": 206874
+  },
+  "main_body_raw_field_names": {
+    "count": 0,
+    "hits": [],
+    "scope": "PDF text before Supplementary material"
+  },
+  "abstract_words": 245,
+  "abstract_ok": true,
+  "abstract_14_49_ok": true,
+  "highlights": [
+    {
+      "text": "Paired supervision lifts simulated-cloud forest-type macro-F1 by 23.20 pp.",
+      "chars": 74,
+      "ok": true
+    },
+    {
+      "text": "CAC gains +14.90 pp forest-type macro-F1 on real-cloud ForTy SCL support.",
+      "chars": 73,
+      "ok": true
+    },
+    {
+      "text": "CAC gains 31.56/12.40 pp cloud-pixel F1 in France/US binary transfer.",
+      "chars": 69,
+      "ok": true
+    },
+    {
+      "text": "Persistent cloud cover collapses French forest F1 from 85.69% to 15.64%.",
+      "chars": 72,
+      "ok": true
+    },
+    {
+      "text": "Report usable clear seasons beside operational forest-type maps.",
+      "chars": 64,
+      "ok": true
+    }
+  ],
+  "highlights_ok": true,
+  "table5": {
+    "checks": 96,
+    "missing": [],
+    "max_display_rounding_pp": 0.004986,
+    "present": true,
+    "results_raw_field_names": [],
+    "clean_names_missing": [],
+    "footnote_definitions_ok": true
+  },
+  "figure6": {
+    "new_exists": true,
+    "old_in_place": true,
+    "new_included": true,
+    "old_still_included": true,
+    "new_label": true,
+    "annotation_14_90": true,
+    "annotation_15_46": true,
+    "planted_weakest": true,
+    "pdf_fig6_caption": true,
+    "pdf_old_fig7_caption": true,
+    "c_axis_c_minus_s": true,
+    "no_old_s_minus_c_axis": true,
+    "canonical_G_labels": true,
+    "canonical_D_labels": true,
+    "no_internal_A_labels": true,
+    "no_raw_underscore_names": true,
+    "panel_b_clean_title": true,
+    "panel_c_clean_title": true,
+    "legend_clean_labels": true
+  },
+  "s6_sparse_bins_na": true,
+  "tableS6": {
+    "checks": 176,
+    "geometry_rows": 36,
+    "crossyear_rows": 6,
+    "geometry_max_rounding": 5e-05,
+    "missing_count": 0,
+    "missing_sample": [],
+    "sparse_bins_na": true
+  },
+  "tableS7": {
+    "checks": 248,
+    "missing_count": 0,
+    "missing_sample": [],
+    "max_display_rounding": 0.004955
+  },
+  "typesetting_refinement": {
+    "lineno_removed": true,
+    "results_bold_cells": 61,
+    "results_underline_cells": 16,
+    "results_plain_bold_cells": 0,
+    "supplement_bold_cells": 130,
+    "results_bold_rule_notes": 6,
+    "supplement_bold_rule_notes": 4,
+    "table5_underline_rule_note": true,
+    "ok": true
+  },
+  "leftover_temp_files": [],
+  "failures": [],
+  "PASS": true
+}

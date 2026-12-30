@@ -1,0 +1,11 @@
+\begin{frontmatter}
+\title{Cloud-robust multi-season forest type mapping with Sentinel-2: Paired-view supervision, class-level error structure, and failure limits under persistent cloud cover}
+\author{Anonymous authors}
+\begin{abstract}
+Differentiating natural forests, planted forests and tree crops relies on multi-season phenological contrasts, while cloud contamination disrupts observations and creates multi-season blind spots. We evaluate two mask-free paired-view training schemes---equal-weight dual-view supervision (DualSup) and clean-anchor consistency (CAC)---on 160,191 ForTy training and 20,148 test patches. Under simulated cloud, both raised three-class forest macro-F1 from 46.77\% (Clear-Only) to 69.97\% (+23.20 pp), exceeding known-mask median repair by 5.64 pp, with clear-reference costs of 0.24 and 0.08 pp; planted forest remained the weakest class (56.53--56.71\%). In matched-epoch validation ($n=3$), CAC did not improve the mean ($-0.27$ pp) but showed smaller seed SD (0.11 vs.\ 0.64 pp). In a 3,200-patch global stratified probability sample of the test frame (12,800 season slots; 12,726 in 2020) with same-scene real-cloud replacement, CAC and DualSup exceeded Clear-Only on SCL cloud-and-shadow support by 14.90 and 14.49 pp design-weighted (15.29 and 14.93 pp unweighted); planted forest was again weakest, and Oracle-Median led under heavy cloud. CAC$-$DualSup was +0.41 pp [Taylor +0.06, +0.76] design-weighted but +0.36 pp [block $-0.09$, +0.82] unweighted; paired geometry sensitivity showed point differences below 0.04 pp. Frozen binary-forest transfer in France and the US showed CAC cloud-pixel gains over Clear-Only of 31.56 and 12.40 pp, mainly via higher recall at lower precision; neither paired method met the $-0.50$ pp French low-cloud non-inferiority margin. At 420 French locations, replacing zero to four seasons with cloudy observations reduced CAC binary forest F1 from 85.69\% to 15.64\%. Operational maps should report usable clear-season counts beside predictions.
+\end{abstract}
+\begin{keyword}
+\def\sep{\unskip\textnormal{; }\ignorespaces}
+Forest type mapping \sep Sentinel-2 \sep Satellite image time series \sep Cloud contamination \sep Paired supervision \sep Seasonal availability
+\end{keyword}
+\end{frontmatter}
