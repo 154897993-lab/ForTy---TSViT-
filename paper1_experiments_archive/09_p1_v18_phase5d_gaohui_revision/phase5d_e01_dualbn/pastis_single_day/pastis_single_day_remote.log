@@ -1,0 +1,13 @@
+START 2027-01-01T19:44:19Z
+SINGLE_PROGRESS 50/496
+SINGLE_PROGRESS 100/496
+SINGLE_PROGRESS 150/496
+SINGLE_PROGRESS 200/496
+SINGLE_PROGRESS 250/496
+SINGLE_PROGRESS 300/496
+SINGLE_PROGRESS 350/496
+SINGLE_PROGRESS 400/496
+SINGLE_PROGRESS 450/496
+SINGLE_PROGRESS 496/496
+SINGLE_COMPLETE {"CACstar": {"miou": {"composite": 0.47218887333304455, "single_clear": 0.35053315858249806, "single_cloud": 0.206450240621993, "composite_to_single_drop_pp": 12.165571475054648, "single_to_cloud_drop_pp": 14.408291796050507, "cloud_retention_of_single": 0.588960660545912}, "macro_f1": {"composite": 0.5968277233458684, "single_clear": 0.472996582980683, "single_cloud": 0.3068671678777742, "composite_to_single_drop_pp": 12.383114036518544, "single_to_cloud_drop_pp": 16.61294151029088, "cloud_retention_of_single": 0.648772483606518}}, "DualSup": {"miou": {"composite": 0.4627768905486999, "single_clear": 0.3321491854207052, "single_cloud": 0.2141669254643902, "composite_to_single_drop_pp": 13.06277051279947, "single_to_cloud_drop_pp": 11.798225995631501, "cloud_retention_of_single": 0.644791361427315}, "macro_f1": {"composite": 0.588003453876248, "single_clear": 0.452840824683337, "single_cloud": 0.32055943463723274, "composite_to_single_drop_pp": 13.5162629192911, "single_to_cloud_drop_pp": 13.228139004610423, "cloud_retention_of_single": 0.7078854581218332}}}
+EXIT 2027-01-01T19:49:38Z rc=0

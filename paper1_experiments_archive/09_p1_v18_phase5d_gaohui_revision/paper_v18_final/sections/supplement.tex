@@ -1,0 +1,476 @@
+\section*{Supplementary material}
+\phantomsection\addcontentsline{toc}{section}{Supplementary material}
+\setcounter{figure}{0}\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+
+\subsection*{S1. Implementation details, archive mapping and additional performance measures}
+\begin{table}[!htbp]\centering\small
+\caption{Training, evaluation and timing settings. All main experiments use the full 160K ForTy training split; dataset-specific controls retain their own budgets.}\label{tab:supp1}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule Component & Specification\\\midrule
+ForTy input & Four seasons in DJF, MAM, JJA, SON order. B2, B3, B4, B5, B6, B7, B8, B8A, B11, B12 per season. Training-only means and population SDs. Invalid inputs set to zero after standardization.\\
+\addlinespace
+Cloud simulator & A $256\times256$ canvas combined fields with lattice spacings of 64, 32, 16 and 8 pixels and weights of 0.52, 0.27, 0.14 and 0.07. We thresholded a $128\times128$ crop at quantile $1-c$ for coverage $c$ using a smoothstep transition of half-width $4.5\times0.12$ field SDs. Shared-field crops used independent shifts of $-6$ to $+6$ pixels per axis relative to the first crop, clipped to canvas bounds. Cloud reflectances in input order were 0.88, 0.87, 0.86, 0.85, 0.84, 0.83, 0.82, 0.81, 0.72 and 0.65.\\
+\addlinespace
+Convolutional model & U-Net with 19 convolutions, 18 BatchNorm layers, widths 16/32/64/128, bottleneck 256, decoder 128/64/32/16 with bilinear upsampling, skip connections and eight outputs (1.97M trainable parameters). Dual-BN uses 18 paired BatchNorm layers (1.972M parameters; $n=3$ seeds selected on clear validation S0 using the clean branch, with fixed clear branch as primary inference and fixed cloud branch as exploratory sensitivity).\\
+\addlinespace
+Main schedule & 25 epochs, batch 32, FP32, Adam, no weight decay, gradient norm capped at 10. Warm-up over 5,006 steps on the full split, then cosine decay from $10^{-3}$ to $10^{-5}$. Training seeds 20261113, 20261114 and 20261115 for three-run rows; evaluation realization seeds 20261201, 20261202 and 20261203 for simulated cloud draws.\\
+\addlinespace
+Extension & Five epochs with a fresh Adam optimizer, cosine decay from $5\times10^{-5}$ to $10^{-5}$ and no warm-up. Final epoch retained. CAC uses the same-seed Clear-Only anchor. DualSup-Matched retains equal weights. CAC started stage two from epochs 25, 25 and 24, respectively, in the seed order above.\\
+\addlinespace
+External simulator & SatelliteCloudGenerator, revision \href{https://github.com/strath-ai/SatelliteCloudGenerator/tree/d0787cbdc1b39a7976f89aa085f1430f3207eda6}{\texttt{d0787cbdc1b3}}. One season, Perlin levels 0--0.60, seeds 20261201--20261203. Only observed entries changed. We disabled blur, channel shifts and color perturbations and clipped to the input range.\\
+\addlinespace
+Adaptation and cost & TENT-1step resets every batch of 32 and uses one entropy step at $10^{-4}$. Median batch timing 49.682~ms, excluded from the single-tile comparison. Single-tile timing used 100 Sentinel-2 tiles after 20 warm-ups on an NVIDIA A10G in FP32 with TF32 disabled. OmniCloudMask 1.8.1 used two 6.73M-parameter detector U-Nets ($\approx$14.4M) plus the 1.97M segmentation U-Net, 16.37M total; median repair applied to predicted cloud classes 1 and 2 only.\\
+\addlinespace
+PASTIS & All three methods used U-TAE and AdamW at $10^{-4}$ with batch size two across all five folds. Training ran for at most 100 epochs with a patience of 20. CAC used cloudy cross-entropy weight 0.2 and fixed directional KL weight 1 without a second anchor stage.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{Canonical manuscript names mapped to internal archive labels, training seeds and scenario aliases. Internal labels are retained only for reproducibility of archived checkpoints and receipts; they are not used in the main text.}\label{tab:supp2}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth} >{\raggedright\arraybackslash}p{.16\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{.18\linewidth}@{}}
+\toprule Canonical name & Internal archive label & Role / configuration & Seeds or realization IDs\\\midrule
+Clear-Only & A & Clear-view baseline & 20261113, 20261114, 20261115\\
+Random-Erase & G & Rectangular erasing baseline & 20261113, 20261114, 20261115\\
+Oracle-Median & A+R & Known-mask seasonal median repair of Clear-Only; reuses the clear checkpoints & 20261113, 20261114, 20261115\\
+OCM-Median + Clear-Only & OCM-R+A & OmniCloudMask-estimated median repair before Clear-Only & 20261113, 20261114, 20261115\\
+OCM-Median + CAC & OCM-R+CAC & OmniCloudMask-estimated median repair before CAC & 20261113, 20261114, 20261115\\
+DualSup & DualSup & Equal-weight paired-view supervision & 20261113, 20261114, 20261115\\
+DualSup-Matched & DualSup+FT & Five-epoch extension with matched target-network budget & 20261113, 20261114, 20261115\\
+CAC & CAC & Clean-anchor consistency; same-seed frozen Clear-Only anchor & 20261113, 20261114, 20261115\\
+Dual-BN & Cloud Dual-BN & Dual batch-normalization branch ($n=3$; fixed clear branch primary, fixed cloud branch sensitivity) & 20261113, 20261114, 20261115\\
+BN-Recal & BN-only+A & Batch-statistics recalibration before prediction & 20261113, 20261114, 20261115\\
+TENT-1step & TENT+A & One-step entropy adaptation after batch-statistics recalibration & 20261113, 20261114, 20261115\\
+\midrule
+Clear reference & S0 & Original four-season stack & ---\\
+Single-season cloud & S1 & One corrupted season & 20261201, 20261202, 20261203\\
+Two-season disjoint cloud & S2 & Two corrupted seasons, footprint IoU $<0.35$ & 20261201, 20261202, 20261203\\
+Two-season overlapping cloud & S3 & Two corrupted seasons, footprint IoU $>0.75$ & 20261201, 20261202, 20261203\\
+\bottomrule
+\end{tabularx}
+\tnote{The mapping applies to the 160K formal test tables. Internal identifiers, SHA-256 values and date seeds are restricted to supplementary reproducibility materials.}
+\end{table}
+\FloatBarrier
+
+\clearpage
+\begingroup\setlength{\intextsep}{7pt}\small\noindent\textbf{PASTIS single-date diagnostic.} Replacing the seasonal median with the clearest single date lowered Clear-Only from 49.95\% to 34.67\% 18-class mIoU across its five official test folds ($-15.28$~pp). On the official Fold~1 test split (496 patches), first-stage CAC fell from 47.22\% (four-season composite) to 35.05\% on the single clearest date ($-12.17$~pp) and 20.65\% on the single cloudy date ($-14.41$~pp, 58.9\% single-date retention; macro-F1 $59.68\%\rightarrow47.30\%\rightarrow30.69\%$), while DualSup fell from 46.28\% to 33.21\% ($-13.06$~pp) and 21.42\% ($-11.80$~pp, 64.5\% retention; macro-F1 $58.80\%\rightarrow45.28\%\rightarrow32.06\%$). Because Clear-Only summarizes five test folds whereas the paired single-date run covers official Fold~1, these diagnostics support within-model seasonal-collapse comparisons rather than cross-fold method ranking.\par\normalsize
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\linewidth,height=.80\textheight,keepaspectratio]{figures/figS2_transfer_errors.pdf}
+\caption{Changes from Clear-Only on clear references (a), cloudy scenes (b) and flagged pixels (c). We pooled counts within each seed and averaged the three paired differences. Panel a uses an expanded scale.}\label{fig:supp1}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\renewcommand{\arraystretch}{1.06}\caption{Forest precision and recall (\%) for Fig.~\ref{fig:supp1}, averaged over three seeds.}\label{tab:supp3}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule & & \multicolumn{2}{c}{Clear-Only} & \multicolumn{2}{c}{DualSup} & \multicolumn{2}{c}{CAC}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Cohort & Region & Prec. & Recall & Prec. & Recall & Prec. & Recall\\\midrule
+France & Clear & 86.64 & \textbf{77.74} & 86.96 & 76.79 & \textbf{87.46} & 76.39\\
+ & Cloudy scene & \textbf{85.14} & 46.40 & 81.46 & 69.12 & 82.35 & \textbf{70.92}\\
+ & Cloud pixels & \textbf{86.16} & 29.23 & 80.47 & 64.76 & 82.14 & \textbf{66.82}\\
+\midrule
+US & Clear & \textbf{70.88} & 95.99 & 70.05 & 97.14 & 70.25 & \textbf{97.15}\\
+ & Cloudy scene & \textbf{70.89} & 79.83 & 69.81 & 89.08 & 69.54 & \textbf{91.59}\\
+ & Cloud pixels & \textbf{71.53} & 58.84 & 70.12 & 80.54 & 69.58 & \textbf{85.27}\\
+\bottomrule\end{tabular*}
+\tnote{Bold marks the highest precision and highest recall among the three methods within each cohort $\times$ view row (ties bold).}
+\end{table}
+
+\FloatBarrier
+\clearpage
+\endgroup
+
+\subsection*{S2. Paired observations, prediction maps and US routing}
+\textbf{Spatial support.} In the US, we applied the Level-2A product offset before dividing by 10,000 and resampled 20~m bands bilinearly. The 8,373 replacements comprised 969 winter, 2,046 spring, 2,921 summer and 2,437 fall observations. Pooled F1 therefore weights seasons unevenly. In Fig.~\ref{fig:8} the French examples span $1024\times1024$, $2048\times512$, $1024\times1024$ and $1024\times1536$~m, respectively. US plots are 2.64~km square.
+
+\textbf{Case selection.} For the French examples, we selected one site per season from different department--year groups. Eligible regions had complete seasonal context and a reference forest fraction of 20--80\% across valid locations in the cloudy observations. Eligible scenes had 25--55\% cloud cover and a reference date within five days. We ranked candidates by proximity to 40\% cover, then by date gap, region and date. The US rows follow the archive order of the first four plots from a 64-plot development set. We assigned the four seasons in sequence and selected the closest available same-season cloudy date for each plot. Selection did not use model scores.
+
+\textbf{Scoring.} We used seed 20261113 throughout the maps. The French comparison retained locations valid on both dates with a reference cloud score of zero. The cloudy-date mask used a score of at least 60 in France and SCL classes 8--10 in the US. For each pair, this same mask defined the flagged locations on both dates. Differences between rows cannot be attributed to season because each row represents a different site.
+
+\textbf{Reconstruction checks.} We recovered US reference predictions from stored pixel margins. Replaying cloudy observations reproduced archived confusion counts for the four US plots. DualSup maps also matched the available archived predictions pixel by pixel. For France, all 141 regional checks reproduced the eligible and reference forest counts. Prediction counts differed in 103 checks by at most nine per count. The maximum absolute difference in F1 was 0.0105 pp. Original French prediction rasters were unavailable for a pixelwise comparison.
+
+\begin{table}[H]\centering\small
+\caption{Locations and paired dates in Figs.~\ref{fig:8} and~\ref{fig:supp3}. Scores give forest F1 (\%) on the same flagged locations on each date.}\label{tab:supp4}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clllr rrr@{}}
+\toprule & & & & & \multicolumn{3}{c}{Reference / cloudy}\\
+\cmidrule(l){6-8}
+Row & Site & Reference & Cloudy & Pixels & Clear-Only & DualSup & CAC\\\midrule
+a & D026-2020\_NF-S1-32 & 2020-02-07 & 2020-02-04 & 1,941 & 83.5 / 74.0 & 70.8 / 71.2 & 82.3 / 84.5\\
+b & D084-2021\_FA-S1-6 & 2021-05-12 & 2021-05-14 & 2,489 & 86.6 / 11.7 & 85.1 / 81.6 & 86.2 / 84.7\\
+c & D015-2020\_NA-S1-35 & 2020-06-14 & 2020-06-16 & 3,513 & 87.9 / 2.7 & 70.4 / 23.1 & 84.1 / 43.0\\
+d & D022-2021\_UF-S1-19 & 2021-10-31 & 2021-11-05 & 3,532 & 83.2 / 75.3 & 83.3 / 76.5 & 84.8 / 77.3\\
+\midrule
+e & US21\_18SUG\_0523 & 2021-12-26 & 2021-12-06 & 19,832 & 74.7 / 75.4 & 75.6 / 75.5 & 73.6 / 72.1\\
+f & US21\_16SDD\_0606 & 2021-04-12 & 2021-04-07 & 51,664 & 85.4 / 79.5 & 89.3 / 82.6 & 80.9 / 84.3\\
+g & US21\_15SUS\_0916 & 2021-07-12 & 2021-07-17 & 23,976 & 83.1 / 66.7 & 80.1 / 69.3 & 80.9 / 74.2\\
+h & US21\_15SWB\_0106 & 2021-10-18 & 2021-10-25 & 37,112 & 96.6 / 10.2 & 96.3 / 72.6 & 96.4 / 82.6\\
+\bottomrule\end{tabular*}
+\tnote{Rows a--d are in France and rows e--h are in the contiguous United States. Each pair uses a single training seed. Differences in label resolution and eligible pixel counts preclude a pooled estimate from these eight examples. Internal site and date identifiers are retained here only for reproducibility.}
+\end{table}
+
+\textbf{Mask-assisted US inference (Table~\ref{tab:supp5}b).} Let $B_i\in\{0,1\}$ flag cloud at pixel $i$ on the target date, and let $q_i$ be its local fraction in a centered $21\times21$ window excluding padding. For predictions inside the mask, we set all ten standardized bands of the affected season to zero everywhere. For predictions outside the mask, we multiplied each affected-season vector $x_i$ by $(1-B_i)(1-q_i)$. Both passes retained the other three seasons.
+
+For model $j$, we subtracted the maximum logit over the six non-forest classes from the maximum over natural and planted forest. We transformed this margin $m_j$ to $u_j=\tanh(m_j/2)$. Within each seed we predicted forest if $u_{\mathrm{Clear-Only}}+u_{\mathrm{CAC}}+2u_{\mathrm{DualSup}}\geq0$. On cloudy scenes, a flagged pixel passed the spectral check if its blue reflectance exceeded 0.14 and surpassed the median of the other three seasons by more than 0.06. If fewer than 15\% of flagged pixels passed, we used Clear-Only on the original stack for the entire scene. On clear scenes, routing used Clear-Only alone and routing with fusion applied the weighted rule to the original stack.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=.80\textheight,keepaspectratio]{figures/figS3_US_observations.pdf}
+\caption{US plots from Fig.~\ref{fig:8}e--h, each 2.64~km square, shown at a common scale. Dates list the reference first. Purple marks SCL classes 8--10 and green marks Annual NLCD (2021) classes 41--43. We resampled the 30~m labels to the 10~m grid by nearest neighbour. All RGB panels share a display stretch.}\label{fig:supp2}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth,height=.80\textheight,keepaspectratio]{figures/figS4_reference_predictions.pdf}
+\caption{Reference predictions paired with Fig.~\ref{fig:8}. Only the target season changes. Scores give reference-date forest F1 (\%) on the same locations flagged on the cloudy date, using the same seed. Gray marks exclusions.}\label{fig:supp3}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth,height=.80\textheight,keepaspectratio]{figures/figS5_cloudy_errors.pdf}
+\caption{Cloudy-date errors at the sites in Fig.~\ref{fig:8}. The last three columns show only flagged pixels valid on both dates ($n$). Numbers give false negatives (orange) followed by false positives (blue). Off-white areas are outside the scoring mask.}\label{fig:supp4}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{French site-equal-weight sensitivity and exploratory US SCL-assisted inference (\%), both computed from the archived full-precision tables. (a) French absolute F1 and CAC paired differences with 5,000-resample 95\% intervals. (b) US 1,045-plot exploratory SCL benchmark: mean $\pm$ sample SD across three seeds and paired differences from Clear-Only with archived 95\% intervals; the SCL benchmark uses previously inspected plots and is post-hoc.}\label{tab:supp5}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule \multicolumn{6}{@{}l}{\textit{(a) France site-equal-weight}}\\
+View & Clear-Only & DualSup & CAC & CAC $-$ Clear-Only & CAC $-$ DualSup\\\midrule
+Clear & \textbf{80.07} & 79.89 & 79.83 & $-0.25$ $[-0.87,+0.35]$ & $-0.07$ $[-0.42,+0.28]$\\
+Cloudy scene & 56.40 & 71.44 & \textbf{73.01} & $+16.61$ $[+15.47,+17.77]$ & $+1.57$ $[+1.14,+1.99]$\\
+Clear in cloudy & 76.22 & 76.27 & \textbf{77.19} & $+0.96$ $[+0.29,+1.58]$ & $+0.92$ $[+0.47,+1.37]$\\
+Cloud pixels & 39.22 & 68.34 & \textbf{70.29} & $+31.07$ $[+29.55,+32.51]$ & $+1.95$ $[+1.46,+2.44]$\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{(b) US 1,045 plots, exploratory SCL inference}}\\
+Variant & Clear & Cloudy scene & Cloud pixels & $\Delta$ cloudy & $\Delta$ cloud pixels\\\midrule
+Masked DualSup & $81.40\pm0.25$ & $79.79\pm0.41$ & $78.98\pm0.84$ & $+4.73$ $[+3.93,+5.56]$ & $+14.76$ $[+12.80,+16.84]$\\
+Routing & $81.55\pm0.14$ & $\mathbf{80.33\pm0.21}$ & $\mathbf{79.79\pm0.43}$ & $\mathbf{+5.26}$ $[+4.31,+6.27]$ & $\mathbf{+15.57}$ $[+13.34,+17.91]$\\
+Routing + fusion & $\mathbf{81.66\pm0.23}$ & $\mathbf{80.33\pm0.21}$ & $\mathbf{79.79\pm0.43}$ & $\mathbf{+5.26}$ $[+4.31,+6.27]$ & $\mathbf{+15.57}$ $[+13.34,+17.91]$\\
+\bottomrule
+\end{tabular*}
+\tnote{Panel (a) reports site-equal-weight sensitivity estimates with 5,000-resample 95\% intervals. Panel (b) reports the post-hoc exploratory US SCL benchmark; Clear-only deltas follow the archived complete-case estimates, and Clear in cloudy is not defined for US plots. In panel (a), bold marks the highest absolute F1 among the three methods within each view; contrast columns are not bolded. In panel (b), bold marks the best value in each metric column across variants (ties bold).}
+\end{table}
+
+\FloatBarrier
+\subsection*{S3. Matched dates and seasonal context}
+\textbf{Same-location comparison.} Of 9,735 cloudy French observations, 9,369 had a low-cloud reference within 30 days in the same season. The 520 regions contributed 32,510,205 pixel pairs. A reference date could serve multiple target dates. We resampled entire regions together with their dates to account for repeated observations.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth,height=.80\textheight,keepaspectratio]{figures/figS6_France_matched.pdf}
+\caption{Matched French observations. (a) Both dates are scored at the same flagged locations. (b) Reference minus cloudy F1 by scene cover, with the number of matched regions per bin ($n$). Lines give paired 95\% intervals from 5,000 region resamples with seeds fixed.}\label{fig:supp5}
+\end{figure}
+
+\textbf{Seasonal substitutions.} Of 424 French regions with four seasonal pairs, 420 contained locations valid on all eight dates. Within each season we favoured high cloud fractions, capping the ranking criterion at 80\%, and then preferred shorter date intervals. Each combination used the same 2,080,204 locations. Multiple substitutions therefore represent repeated measurements. This stress test overrepresents cloudy conditions relative to the main sample; the main Fig.~\ref{fig:9} reports the zero-to-four replacement curve and all 16 combinations.
+
+\textbf{US input ablation.} On the same cloud-flagged pixels, DualSup scored 74.86\% with the original input, 78.98\% with pixel masking and 79.23\% when the entire affected season was removed. The corresponding whole-scene scores were 78.24\%, 79.79\% and 79.16\%. Resampling used 130 one-degree spatial blocks in the full cohort and 105 in the nested subset. All three variants shared the same clear predictions.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth,height=.80\textheight,keepaspectratio]{figures/figS8_US_season_removal.pdf}
+\caption{US input ablation for frozen DualSup. Paired differences use pixel masking as the reference. Lines give 95\% spatial block bootstrap intervals. Removing the season reduced whole-scene F1. On cloud pixels the interval includes zero.}\label{fig:supp6}
+\end{figure}
+
+\FloatBarrier
+\subsection*{S4. Paired differences under frozen transfer}
+We compared frozen models on the same observations (Table~\ref{tab:6}). Intervals in Fig.~\ref{fig:supp7} compare each method with Clear-Only and exclude SCL-assisted inference.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth,height=.80\textheight,keepaspectratio]{figures/figS9_paired_effects.pdf}
+\caption{Forest F1 differences from Clear-Only in percentage points. Each seed is paired with the same seed of Clear-Only. Points show three-seed means. Seed differences are shown to three decimals to distinguish close values. Paired 95\% intervals use 5,000 resamples of French regions or US 1$^\circ$ blocks with seeds fixed and dates kept together. Axis scales differ.}\label{fig:supp7}
+\end{figure}
+
+\subsection*{S5. Repeated cloud flags at the same location}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=1\linewidth,height=.76\textheight,keepaspectratio]{figures/figS10_repeated_flags.pdf}
+\caption{Forest F1 by the number of cloud flags at each location in France. For each number of substitutions in the main Fig.~\ref{fig:9}, we counted how often a pixel was flagged (cloud score $\geq$60) in the replaced seasons. Open and filled points show three-seed mean F1 on matched pixels before and after substitution. We pooled counts across combinations within each seed before averaging F1. One region may contribute to several groups.}\label{fig:supp8}
+\end{figure}
+\FloatBarrier
+
+\clearpage
+\subsection*{S6. Same-scene real-cloud ForTy extended validation and sensitivity details}
+\begin{table}[H]\centering
+\fontsize{7.2}{8.8}\selectfont
+\caption{Same-scene real-cloud ForTy extended validation and sensitivity details across six methods. (a) Global stratified probability-sample quotas, design weights, slot coverage, exact pixel-support domains and slot-level SCL $\times$ OCM cross-counts. (b) 2020-only three-class forest P/R/F1 on \emph{all\_S\_cloud}, sparse fallback \emph{all} and combined-all-year sensitivity (sparse per-bin Macro3 is not available, marked \texttt{---}). (c) Paired $S/C$ geometry sensitivity (56 terms across six methods) and cross-year ten-band radiometric-check ranges.}\label{tab:supp6}
+\setlength{\tabcolsep}{0.8pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.098\linewidth}*{10}{>{\raggedright\arraybackslash}p{0.078\linewidth}}@{}}
+\toprule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textbf{(a) Global stratified probability sample, coverage and exact supports}}\\[1pt]
+ & N-00-15 & N-15-30 & N-30-45 & N-45-60 & N-60-75 & N-75-90 & S-00-15 & S-15-30 & S-30-45 & S-45-60\\
+\midrule
+Frame patches $N_h$ & 4466 & 3375 & 2727 & 3191 & 1866 & 23 & 2124 & 1679 & 622 & 75\\
+Sampled patches $n_h$ & 640 & 500 & 416 & 476 & 305 & 23 & 339 & 281 & 145 & 75\\
+Design weight $w_h=N_h/n_h$ & 6.9781 & 6.7500 & 6.5553 & 6.7038 & 6.1180 & 1.0000 & 6.2655 & 5.9751 & 4.2897 & 1.0000\\
+Selected slots & 2559 & 2000 & 1664 & 1904 & 1215 & 69 & 1356 & 1124 & 580 & 300\\
+\midrule
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{Total patch--season slots} & \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{12,800} & \multicolumn{7}{@{}>{\raggedright\arraybackslash}p{0.5830\linewidth}@{}}{12,800 slots in 3,200 patches; frame weight sum 20,148}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{Selected / no candidate / slot error} & \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{12,771 / 29 / 0} & \multicolumn{7}{@{}>{\raggedright\arraybackslash}p{0.5830\linewidth}@{}}{23 of 29 no-candidate slots were N-75--90, DJF, with no candidate in the initial search layer; others N-60--75 (5), N-00--15 (1)}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{Selected year 2020 / 2019 / 2021} & \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{12,726 / 36 / 9} & \multicolumn{7}{@{}>{\raggedright\arraybackslash}p{0.5830\linewidth}@{}}{2020 preferred; fallback sparse}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{S-arm / C-arm selected slots} & \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{12,771 / 12,542} & \multicolumn{7}{@{}>{\raggedright\arraybackslash}p{0.5830\linewidth}@{}}{C arm requires paired low-cloud calibration; 232 slots missing calibration (58 points)}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{Calibrated / missing calibration slots} & \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{12,568 / 232} & \multicolumn{7}{@{}>{\raggedright\arraybackslash}p{0.5830\linewidth}@{}}{C-arm geometry sensitivity available only for calibrated points}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{Selected-date SCL bins 5--20/20--50/$\geq$50\%} & \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{941 / 1,245 / 10,540} & \multicolumn{7}{@{}>{\raggedright\arraybackslash}p{0.5830\linewidth}@{}}{2020-only selected-date distribution; $\geq$50\% = 82.82\%}\\
+\midrule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textit{Exact pixel-support domains (all selected slots, 2020 + fallback; no derived 2$\times$2 table)}}\\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{\textbf{Domain}} & \multicolumn{2}{@{}r}{\textbf{Unweighted pixels}} & \multicolumn{2}{@{}r}{\textbf{Design-weighted pixels}} & \multicolumn{4}{@{}>{\raggedright\arraybackslash}p{0.3473\linewidth}@{}}{\textbf{Definition}}\\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{all\_S\_valid} & \multicolumn{2}{@{}r}{178,240,532} & \multicolumn{2}{@{}r}{1,125,113,211} & \multicolumn{4}{@{}>{\raggedright\arraybackslash}p{0.3473\linewidth}@{}}{SCL 2--11 on valid pixels}\\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{all\_S\_cloud} & \multicolumn{2}{@{}r}{148,416,739} & \multicolumn{2}{@{}r}{934,718,658} & \multicolumn{4}{@{}>{\raggedright\arraybackslash}p{0.3473\linewidth}@{}}{SCL cloud/shadow classes 3/8/9/10}\\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{all\_S\_clear\_in\_cloudy} & \multicolumn{2}{@{}r}{18,281,791} & \multicolumn{2}{@{}r}{117,732,168} & \multicolumn{4}{@{}>{\raggedright\arraybackslash}p{0.3473\linewidth}@{}}{$V$; repl. ten-band valid; repl. SCL 4/5/6; repl. OCM $=0$}\\
+\multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{all\_S\_ocm\_cloud} & \multicolumn{2}{@{}r}{141,395,287} & \multicolumn{2}{@{}r}{890,316,607} & \multicolumn{4}{@{}>{\raggedright\arraybackslash}p{0.3473\linewidth}@{}}{OCM $>0$ within valid}\\
+\midrule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textit{Slot-level SCL $\times$ OCM cross-counts (denominator 12,771 selected slots; counts, design-weighted counts)}}\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{$q_{\mathrm{scl}}\geq5\%$ $\times$ OCM cloud $>0$} & \multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{OCM $=0$: 933 (5,869)} & \multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{OCM $>0$: 11,838 (74,662)} & \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{Total: 12,771 (80,531)} & Counts, not pixel agreement/IoU\\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{$q_{\mathrm{scl}}\geq5\%$ $\times$ OCM cloud fraction $\geq5\%$} & \multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{OCM $<5\%$: 1,127 (7,071)} & \multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.2687\linewidth}@{}}{OCM $\geq5\%$: 11,644 (73,461)} & \multicolumn{2}{@{}>{\raggedright\arraybackslash}p{0.1901\linewidth}@{}}{Total: 12,771 (80,531)} & Counts, not pixel agreement/IoU\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\addtocounter{table}{-1}
+\begin{table}[H]\centering
+\fontsize{7.2}{8.8}\selectfont
+\caption{Same-scene real-cloud ForTy extended validation (continued): (b) three-class forest P/R/F1 on \emph{all\_S\_cloud}, sparse fallback \emph{all} and combined-all-year sensitivity.}
+\setlength{\tabcolsep}{0.8pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.150\linewidth}*{10}{>{\raggedright\arraybackslash}p{0.078\linewidth}}@{}}
+\toprule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textbf{(b) Three-class forest P/R/F1 and fallback sensitivity}}\\[1pt]
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textit{2020-only \emph{all\_S\_cloud}, S arm: mean $\pm$ sample SD across three seeds (\%); DW = design-weighted, UW = unweighted}}\\
+\textbf{Method / weighting} & \multicolumn{3}{c}{\textbf{Natural (P/R/F1)}} & \multicolumn{3}{c}{\textbf{Planted (P/R/F1)}} & \multicolumn{3}{c}{\textbf{Tree crops (P/R/F1)}} & \textbf{Note}\\
+Clear-Only DW & $67.56\pm2.42$ & $47.50\pm8.31$ & $55.38\pm4.95$ & $58.20\pm2.69$ & $13.98\pm1.27$ & $22.51\pm1.45$ & $73.07\pm3.59$ & $35.82\pm3.50$ & $47.92\pm2.54$ & macro 41.94\\
+Clear-Only UW & $67.52\pm2.63$ & $47.53\pm8.44$ & $55.37\pm4.96$ & $60.53\pm2.91$ & $14.81\pm1.10$ & $23.76\pm1.21$ & $72.97\pm3.66$ & $35.65\pm3.49$ & $47.74\pm2.53$ & macro 42.29\\
+Random-Erase DW & $69.36\pm0.63$ & $52.44\pm2.26$ & $59.71\pm1.67$ & $60.68\pm2.00$ & $19.86\pm2.28$ & $29.85\pm2.50$ & $70.87\pm3.17$ & $41.52\pm2.97$ & $52.26\pm1.82$ & macro 47.28\\
+Random-Erase UW & $69.50\pm0.57$ & $52.67\pm2.32$ & $59.91\pm1.69$ & $63.10\pm1.82$ & $21.38\pm2.58$ & $31.86\pm2.82$ & $70.99\pm3.12$ & $41.35\pm2.90$ & $52.17\pm1.78$ & macro 47.98\\
+DualSup DW & $68.32\pm1.78$ & $70.12\pm2.23$ & $69.17\pm0.24$ & $53.76\pm2.42$ & $34.23\pm0.67$ & $41.81\pm1.00$ & $71.40\pm2.75$ & $49.35\pm2.25$ & $58.31\pm1.19$ & macro 56.43\\
+DualSup UW & $68.60\pm1.80$ & $70.20\pm2.26$ & $69.35\pm0.20$ & $56.18\pm2.33$ & $36.19\pm0.83$ & $44.00\pm0.98$ & $71.43\pm2.65$ & $49.33\pm2.24$ & $58.30\pm1.23$ & macro 57.22\\
+DualSup-Matched DW & $68.56\pm2.30$ & $70.01\pm2.62$ & $69.22\pm0.33$ & $54.70\pm5.74$ & $32.11\pm3.79$ & $40.15\pm1.38$ & $70.55\pm2.34$ & $49.94\pm1.99$ & $58.43\pm0.65$ & macro 55.94\\
+DualSup-Matched UW & $68.83\pm2.31$ & $70.06\pm2.68$ & $69.38\pm0.39$ & $57.21\pm5.82$ & $34.18\pm3.78$ & $42.49\pm1.24$ & $70.55\pm2.29$ & $49.90\pm1.96$ & $58.41\pm0.69$ & macro 56.76\\
+CAC DW & $68.16\pm1.31$ & $72.08\pm2.87$ & $70.03\pm0.63$ & $56.59\pm1.38$ & $32.21\pm2.25$ & $41.00\pm1.43$ & $71.80\pm2.72$ & $50.79\pm0.36$ & $59.48\pm0.69$ & macro 56.84\\
+CAC UW & $68.41\pm1.34$ & $72.08\pm2.77$ & $70.15\pm0.57$ & $58.94\pm1.49$ & $34.13\pm2.61$ & $43.16\pm1.66$ & $71.79\pm2.67$ & $50.71\pm0.33$ & $59.42\pm0.67$ & macro 57.58\\
+Oracle-Median DW & $73.08\pm0.83$ & $78.26\pm0.45$ & $75.57\pm0.25$ & $63.96\pm0.58$ & $41.50\pm0.33$ & $50.34\pm0.15$ & $76.28\pm1.33$ & $70.15\pm1.18$ & $73.07\pm0.10$ & macro 66.33\\
+Oracle-Median UW & $73.44\pm0.86$ & $78.47\pm0.48$ & $75.87\pm0.24$ & $66.28\pm0.52$ & $44.41\pm0.24$ & $53.18\pm0.10$ & $76.38\pm1.32$ & $70.10\pm1.18$ & $73.09\pm0.12$ & macro 67.38\\
+\midrule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textit{Fallback (2019/2021) combined \emph{all} and combined-all-year sensitivity: means only (\%); 45 fallback slots, no formal CI}}\\
+\textbf{Subset / method / weighting} & \textbf{Macro3} & \multicolumn{3}{c}{\textbf{Natural (P/R/F1)}} & \multicolumn{3}{c}{\textbf{Planted (P/R/F1)}} & \multicolumn{3}{c}{\textbf{Tree crops (P/R/F1)}}\\
+FB Clear-Only DW & 40.98 & 84.88 & 42.04 & 55.76 & 18.79 & 6.91 & 8.90 & 73.91 & 48.40 & 58.26\\
+FB Clear-Only UW & 41.37 & 85.15 & 42.96 & 56.63 & 18.79 & 7.02 & 9.00 & 73.99 & 48.67 & 58.49\\
+FB Random-Erase DW & 36.15 & 84.56 & 40.53 & 54.58 & 3.03 & 13.86 & 4.92 & 55.71 & 44.50 & 48.95\\
+FB Random-Erase UW & 36.54 & 84.92 & 41.51 & 55.55 & 2.97 & 14.09 & 4.84 & 56.29 & 44.59 & 49.22\\
+FB DualSup DW & 43.78 & 77.17 & 64.42 & 69.97 & 0.54 & 2.97 & 0.91 & 90.40 & 46.67 & 60.46\\
+FB DualSup UW & 43.94 & 77.65 & 64.51 & 70.22 & 0.53 & 2.93 & 0.90 & 90.40 & 46.94 & 60.68\\
+FB DualSup-Matched DW & 43.92 & 77.00 & 64.14 & 69.86 & 1.06 & 5.56 & 1.75 & 92.05 & 44.72 & 60.15\\
+FB DualSup-Matched UW & 44.09 & 77.48 & 64.24 & 70.12 & 1.06 & 5.57 & 1.76 & 92.05 & 44.97 & 60.38\\
+FB CAC DW & 43.30 & 76.04 & 63.35 & 69.10 & 1.07 & 5.49 & 1.79 & 92.10 & 43.44 & 59.02\\
+FB CAC UW & 43.50 & 76.58 & 63.53 & 69.43 & 1.08 & 5.50 & 1.80 & 92.12 & 43.69 & 59.25\\
+FB Oracle-Median DW & 46.24 & 79.55 & 78.17 & 78.85 & 2.96 & 3.65 & 3.27 & 90.92 & 41.08 & 56.59\\
+FB Oracle-Median UW & 46.30 & 79.95 & 77.66 & 78.79 & 2.96 & 3.70 & 3.29 & 91.03 & 41.32 & 56.83\\
+Comb Clear-Only DW & 41.94 & 67.58 & 47.49 & 55.38 & 58.19 & 13.98 & 22.50 & 73.07 & 35.84 & 47.94\\
+Comb Clear-Only UW & 42.30 & 67.55 & 47.52 & 55.37 & 60.52 & 14.81 & 23.76 & 72.97 & 35.67 & 47.76\\
+Comb Random-Erase DW & 47.27 & 69.39 & 52.41 & 59.70 & 60.58 & 19.86 & 29.84 & 70.83 & 41.52 & 52.26\\
+Comb Random-Erase UW & 47.97 & 69.52 & 52.64 & 59.90 & 63.01 & 21.38 & 31.85 & 70.96 & 41.36 & 52.17\\
+Comb DualSup DW & 56.42 & 68.33 & 70.11 & 69.17 & 53.69 & 34.22 & 41.79 & 71.43 & 49.35 & 58.31\\
+Comb DualSup UW & 57.21 & 68.61 & 70.18 & 69.35 & 56.10 & 36.18 & 43.98 & 71.45 & 49.33 & 58.31\\
+Comb DualSup-Matched DW & 55.93 & 68.57 & 70.00 & 69.22 & 54.63 & 32.11 & 40.13 & 70.57 & 49.93 & 58.44\\
+Comb DualSup-Matched UW & 56.75 & 68.85 & 70.04 & 69.38 & 57.14 & 34.17 & 42.46 & 70.58 & 49.89 & 58.41\\
+Comb CAC DW & 56.83 & 68.18 & 72.06 & 70.02 & 56.50 & 32.21 & 40.97 & 71.82 & 50.78 & 59.48\\
+Comb CAC UW & 57.57 & 68.42 & 72.06 & 70.15 & 58.85 & 34.13 & 43.13 & 71.82 & 50.70 & 59.42\\
+Comb Oracle-Median DW & 66.32 & 73.09 & 78.26 & 75.58 & 63.95 & 41.49 & 50.33 & 76.29 & 70.10 & 73.05\\
+Comb Oracle-Median UW & 67.37 & 73.45 & 78.47 & 75.87 & 66.27 & 44.40 & 53.18 & 76.39 & 70.05 & 73.07\\
+\midrule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textit{Sparse fallback SCL bins: slots and Macro3 status (NA = \texttt{---}; no per-bin Macro3 reported)}}\\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{0.3473\linewidth}@{}}{\textbf{SCL bin}} & \multicolumn{2}{c}{\textbf{5--20\%}} & \multicolumn{2}{c}{\textbf{20--50\%}} & \multicolumn{2}{c}{\textbf{$\geq$50\%}} & \textbf{Reason}\\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{0.3473\linewidth}@{}}{Slots} & \multicolumn{2}{c}{3} & \multicolumn{2}{c}{4} & \multicolumn{2}{c}{38} & 45 total (2019: 36; 2021: 9)\\
+\multicolumn{4}{@{}>{\raggedright\arraybackslash}p{0.3473\linewidth}@{}}{Macro3 DW / UW} & \multicolumn{2}{c}{\texttt{---}} & \multicolumn{2}{c}{\texttt{---}} & \multicolumn{2}{c}{\texttt{---}} & Low/mid lack $\geq1$ forest truth class; high-bin Clear in cloudy lacks planted\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\addtocounter{table}{-1}
+\begin{table}[H]\centering
+\fontsize{7.1}{8.5}\selectfont
+\caption{Same-scene real-cloud ForTy extended validation (continued): (c1) paired $S/C$ geometry sensitivity on the full 3,200 sample (28 terms across six methods).}
+\setlength{\tabcolsep}{0.8pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.088\linewidth}>{\raggedright\arraybackslash}p{0.132\linewidth}*{9}{>{\raggedright\arraybackslash}p{0.079\linewidth}}@{}}
+\toprule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textbf{(c1) Paired S/C geometry sensitivity: full 3,200 sample (all\_3200, 12,542 slots)}}\\
+\textbf{Sample / domain} & \textbf{Term} & \textbf{Slots} & \textbf{Value} & \multicolumn{3}{c}{\textbf{Simultaneous 95\% CI}} & \textbf{Radius} & \multicolumn{2}{c}{\textbf{Inside}} & \textbf{Tol.}\\
+A / common & G\_A & 12542 & $+0.0377$ & \multicolumn{3}{c}{[$+0.0021,+0.0733$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / common & G\_A+R & 12542 & $+0.0119$ & \multicolumn{3}{c}{[$-0.0237,+0.0475$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / common & G\_DualSup & 12542 & $+0.0157$ & \multicolumn{3}{c}{[$-0.0199,+0.0513$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / common & G\_CAC & 12542 & $+0.0200$ & \multicolumn{3}{c}{[$-0.0156,+0.0556$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / common & G\_E05 & 12542 & $+0.0220$ & \multicolumn{3}{c}{[$-0.0136,+0.0576$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / common & G\_G & 12542 & $+0.0416$ & \multicolumn{3}{c}{[$+0.0060,+0.0773$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / common & D\_A+R-A & 12542 & $-0.0258$ & \multicolumn{3}{c}{[$-0.0614,+0.0098$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / common & D\_DualSup-A & 12542 & $-0.0220$ & \multicolumn{3}{c}{[$-0.0576,+0.0136$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / common & D\_CAC-A & 12542 & $-0.0178$ & \multicolumn{3}{c}{[$-0.0534,+0.0178$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / common & D\_CAC-DualSup & 12542 & $+0.0042$ & \multicolumn{3}{c}{[$-0.0314,+0.0398$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / common & D\_DualSup-A+R & 12542 & $+0.0039$ & \multicolumn{3}{c}{[$-0.0317,+0.0395$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / common & D\_CAC-E05 & 12542 & $-0.0020$ & \multicolumn{3}{c}{[$-0.0376,+0.0336$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / common & D\_E05-A & 12542 & $-0.0158$ & \multicolumn{3}{c}{[$-0.0514,+0.0198$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / common & D\_E05-DualSup & 12542 & $+0.0062$ & \multicolumn{3}{c}{[$-0.0294,+0.0418$]} & 0.0356 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / fixed & G\_A & 12542 & $+0.0318$ & \multicolumn{3}{c}{[$-0.0006,+0.0641$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / fixed & G\_A+R & 12542 & $+0.0046$ & \multicolumn{3}{c}{[$-0.0277,+0.0370$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / fixed & G\_DualSup & 12542 & $+0.0188$ & \multicolumn{3}{c}{[$-0.0136,+0.0511$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / fixed & G\_CAC & 12542 & $+0.0311$ & \multicolumn{3}{c}{[$-0.0012,+0.0634$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / fixed & G\_E05 & 12542 & $+0.0284$ & \multicolumn{3}{c}{[$-0.0040,+0.0607$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / fixed & G\_G & 12542 & $+0.0340$ & \multicolumn{3}{c}{[$+0.0017,+0.0663$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+A / fixed & D\_A+R-A & 12542 & $-0.0271$ & \multicolumn{3}{c}{[$-0.0595,+0.0052$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / fixed & D\_DualSup-A & 12542 & $-0.0130$ & \multicolumn{3}{c}{[$-0.0453,+0.0193$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / fixed & D\_CAC-A & 12542 & $-0.0007$ & \multicolumn{3}{c}{[$-0.0330,+0.0317$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / fixed & D\_CAC-DualSup & 12542 & $+0.0123$ & \multicolumn{3}{c}{[$-0.0200,+0.0446$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / fixed & D\_DualSup-A+R & 12542 & $+0.0141$ & \multicolumn{3}{c}{[$-0.0182,+0.0465$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / fixed & D\_CAC-E05 & 12542 & $+0.0027$ & \multicolumn{3}{c}{[$-0.0296,+0.0350$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / fixed & D\_E05-A & 12542 & $-0.0034$ & \multicolumn{3}{c}{[$-0.0357,+0.0289$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+A / fixed & D\_E05-DualSup & 12542 & $+0.0096$ & \multicolumn{3}{c}{[$-0.0227,+0.0419$]} & 0.0323 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\addtocounter{table}{-1}
+\begin{table}[H]\centering
+\fontsize{7.1}{8.5}\selectfont
+\caption{Same-scene real-cloud ForTy extended validation (continued): (c2) paired $S/C$ geometry sensitivity excluding development points (28 terms) and cross-year ten-band radiometric checks.}
+\setlength{\tabcolsep}{0.8pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.088\linewidth}>{\raggedright\arraybackslash}p{0.132\linewidth}*{9}{>{\raggedright\arraybackslash}p{0.079\linewidth}}@{}}
+\toprule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textbf{(c2) Paired S/C geometry sensitivity excluding development points (exclude\_dev, 12,428 slots) and radiometry}}\\
+\textbf{Sample / domain} & \textbf{Term} & \textbf{Slots} & \textbf{Value} & \multicolumn{3}{c}{\textbf{Simultaneous 95\% CI}} & \textbf{Radius} & \multicolumn{2}{c}{\textbf{Inside}} & \textbf{Tol.}\\
+E / common & G\_A & 12428 & $+0.0386$ & \multicolumn{3}{c}{[$+0.0028,+0.0743$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / common & G\_A+R & 12428 & $+0.0121$ & \multicolumn{3}{c}{[$-0.0236,+0.0478$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / common & G\_DualSup & 12428 & $+0.0168$ & \multicolumn{3}{c}{[$-0.0189,+0.0525$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / common & G\_CAC & 12428 & $+0.0206$ & \multicolumn{3}{c}{[$-0.0151,+0.0563$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / common & G\_E05 & 12428 & $+0.0226$ & \multicolumn{3}{c}{[$-0.0131,+0.0583$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / common & G\_G & 12428 & $+0.0426$ & \multicolumn{3}{c}{[$+0.0069,+0.0783$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / common & D\_A+R-A & 12428 & $-0.0265$ & \multicolumn{3}{c}{[$-0.0622,+0.0092$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / common & D\_DualSup-A & 12428 & $-0.0218$ & \multicolumn{3}{c}{[$-0.0575,+0.0139$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / common & D\_CAC-A & 12428 & $-0.0180$ & \multicolumn{3}{c}{[$-0.0537,+0.0178$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / common & D\_CAC-DualSup & 12428 & $+0.0038$ & \multicolumn{3}{c}{[$-0.0319,+0.0395$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / common & D\_DualSup-A+R & 12428 & $+0.0047$ & \multicolumn{3}{c}{[$-0.0310,+0.0404$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / common & D\_CAC-E05 & 12428 & $-0.0020$ & \multicolumn{3}{c}{[$-0.0377,+0.0337$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / common & D\_E05-A & 12428 & $-0.0160$ & \multicolumn{3}{c}{[$-0.0517,+0.0197$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / common & D\_E05-DualSup & 12428 & $+0.0058$ & \multicolumn{3}{c}{[$-0.0299,+0.0415$]} & 0.0357 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / fixed & G\_A & 12428 & $+0.0325$ & \multicolumn{3}{c}{[$-0.0002,+0.0652$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / fixed & G\_A+R & 12428 & $+0.0048$ & \multicolumn{3}{c}{[$-0.0280,+0.0375$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / fixed & G\_DualSup & 12428 & $+0.0197$ & \multicolumn{3}{c}{[$-0.0131,+0.0524$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / fixed & G\_CAC & 12428 & $+0.0317$ & \multicolumn{3}{c}{[$-0.0010,+0.0645$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / fixed & G\_E05 & 12428 & $+0.0289$ & \multicolumn{3}{c}{[$-0.0039,+0.0616$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / fixed & G\_G & 12428 & $+0.0348$ & \multicolumn{3}{c}{[$+0.0021,+0.0675$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$1.0\\
+E / fixed & D\_A+R-A & 12428 & $-0.0277$ & \multicolumn{3}{c}{[$-0.0605,+0.0050$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / fixed & D\_DualSup-A & 12428 & $-0.0128$ & \multicolumn{3}{c}{[$-0.0456,+0.0199$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / fixed & D\_CAC-A & 12428 & $-0.0008$ & \multicolumn{3}{c}{[$-0.0335,+0.0320$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / fixed & D\_CAC-DualSup & 12428 & $+0.0121$ & \multicolumn{3}{c}{[$-0.0206,+0.0448$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / fixed & D\_DualSup-A+R & 12428 & $+0.0149$ & \multicolumn{3}{c}{[$-0.0178,+0.0476$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / fixed & D\_CAC-E05 & 12428 & $+0.0029$ & \multicolumn{3}{c}{[$-0.0299,+0.0356$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / fixed & D\_E05-A & 12428 & $-0.0036$ & \multicolumn{3}{c}{[$-0.0364,+0.0291$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+E / fixed & D\_E05-DualSup & 12428 & $+0.0092$ & \multicolumn{3}{c}{[$-0.0235,+0.0419$]} & 0.0327 & \multicolumn{2}{c}{Yes} & $\pm$0.5\\
+\midrule
+\multicolumn{11}{@{}>{\raggedright\arraybackslash}p{0.8972\linewidth}@{}}{\textit{Cross-year ten-band radiometric checks (target minus S0; ranges across the 10 bands; 2019/2021 S arm only 13/5 slots)}}\\
+\textbf{Year / arm} & \textbf{Slots} & \textbf{Clear px} & \multicolumn{2}{c}{\textbf{MAE range UW}} & \multicolumn{2}{c}{\textbf{Bias range UW}} & \multicolumn{2}{c}{\textbf{MAE range DW}} & \multicolumn{2}{c}{\textbf{Bias range DW}}\\
+2020 S & 3,685 & 21,314,595 & \multicolumn{2}{c}{[0.0175,0.0390]} & \multicolumn{2}{c}{[0.0036,0.0228]} & \multicolumn{2}{c}{[0.0172,0.0389]} & \multicolumn{2}{c}{[0.0034,0.0230]}\\
+2020 C & 3,622 & 21,081,312 & \multicolumn{2}{c}{[0.0172,0.0388]} & \multicolumn{2}{c}{[0.0036,0.0229]} & \multicolumn{2}{c}{[0.0170,0.0387]} & \multicolumn{2}{c}{[0.0035,0.0231]}\\
+2019 S & 13 & 66,302 & \multicolumn{2}{c}{[0.0240,0.0465]} & \multicolumn{2}{c}{[0.0131,0.0374]} & \multicolumn{2}{c}{[0.0241,0.0462]} & \multicolumn{2}{c}{[0.0128,0.0369]}\\
+2019 C & 13 & 65,945 & \multicolumn{2}{c}{[0.0240,0.0464]} & \multicolumn{2}{c}{[0.0134,0.0380]} & \multicolumn{2}{c}{[0.0240,0.0461]} & \multicolumn{2}{c}{[0.0131,0.0374]}\\
+2021 S & 5 & 15,064 & \multicolumn{2}{c}{[0.0308,0.0701]} & \multicolumn{2}{c}{[0.0274,0.0616]} & \multicolumn{2}{c}{[0.0310,0.0703]} & \multicolumn{2}{c}{[0.0277,0.0619]}\\
+2021 C & 5 & 14,853 & \multicolumn{2}{c}{[0.0305,0.0701]} & \multicolumn{2}{c}{[0.0275,0.0613]} & \multicolumn{2}{c}{[0.0307,0.0702]} & \multicolumn{2}{c}{[0.0278,0.0616]}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{2pt}\noindent\footnotesize \textbf{Table S6 notes.} Strata are hemisphere $\times$ 15$^\circ$ absolute-latitude bands; $N_h$ is the number of test-frame patches in the stratum and $n_h$ the number sampled, with the two highest-latitude strata taken in full. Positive supports and registered counts differ as defined in the main text. Pixel-support domains are exact intersections only; no derived pixel four-fold table, pixel IoU, agreement or false-detection rate is reported. Slot-level cross-counts use all 12,771 selected slots as denominator. Fallback and combined rows are descriptive means over three seeds without formal confidence intervals; per-bin fallback Macro3 is not available because of missing forest truth classes. In panel (c), A = all\_3200, E = exclude\_dev, common = common domain and fixed = fixed\_S\_cloud. Here $V$ denotes label-valid pixels with at least one valid original-season observation; the \emph{Clear in cloudy} scoring domain requires $V$, valid ten-band replacement-date observations, replacement-date SCL class 4/5/6, and replacement-date OmniCloudMask $=0$ (both masks are evaluated on the replacement date). Cross-year radiometric checks are separate descriptive analyses: they require ten-band observations on both dates, do not impose an independent original-date per-pixel clear-sky classification, are not label-scored, and do not use the 2020-only Clear-in-cloudy denominator; with only 18 S-arm slots in 2019/2021 they cannot exclude phenology, land-cover change, illumination or composite differences. Geometry entries use unweighted common support and the archived simultaneous max-absolute bootstrap radius within each sample and domain ($B=5{,}000$); each interval is simultaneous over the 14 terms within one sample and domain (six $G$ and eight $D$), not over all 56 terms. Tolerances are $\pm1.0$~pp for $G$ and $\pm0.5$~pp for $D$. Maximum absolute point differences were $0.04165$~pp ($G$) and $0.02712$~pp ($D$) in the full sample and $0.04258$~pp ($G$) and $0.02775$~pp ($D$) after excluding development points, giving strict upper bounds across all 56 terms of $0.043$~pp ($G$) and $0.028$~pp ($D$).\par
+\clearpage
+\subsection*{S7. Full eight-class forest-test precision, recall and F1}
+\begin{table}[H]\centering
+\fontsize{7.2}{8.8}\selectfont
+\caption{Full eight-class precision (P), recall (R) and F1 (\%) on the formal ForTy test split (20,148 patches) for all five formal models: mean $\pm$ sample SD across three training seeds. Clear reference uses the single S0 confusion matrix per seed; simulated-cloud is the mean over the nine S1/S2/S3 cloud evaluations per seed before averaging across seeds.}\label{tab:supp7}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Method & Class & \multicolumn{3}{c}{Clear reference (P/R/F1)} & \multicolumn{3}{c}{Simulated cloud (P/R/F1)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Clear-Only & Natural & $77.67\pm0.45$ & $\mathbf{81.74\pm0.30}$ & $\mathbf{79.65\pm0.09}$ & $72.17\pm0.83$ & $46.65\pm5.28$ & $56.07\pm3.73$\\
+Clear-Only & Planted & $65.22\pm0.50$ & $51.97\pm1.03$ & $57.84\pm0.45$ & $67.09\pm2.63$ & $18.02\pm1.48$ & $27.73\pm1.75$\\
+Clear-Only & Tree crops & $\mathbf{79.55\pm0.71}$ & $71.75\pm0.82$ & $75.44\pm0.15$ & $80.01\pm1.96$ & $44.38\pm6.61$ & $56.50\pm5.20$\\
+Clear-Only & Other vegetation & $81.40\pm0.66$ & $90.42\pm0.66$ & $\mathbf{85.67\pm0.09}$ & $54.12\pm3.07$ & $79.06\pm4.07$ & $64.04\pm1.20$\\
+Clear-Only & Built areas & $78.65\pm0.66$ & $69.71\pm0.82$ & $73.90\pm0.19$ & $65.58\pm6.38$ & $57.23\pm2.83$ & $60.88\pm2.93$\\
+Clear-Only & Water & $\mathbf{92.47\pm0.35}$ & $94.38\pm0.30$ & $\mathbf{93.41\pm0.04}$ & $91.98\pm0.63$ & $83.90\pm1.78$ & $87.68\pm0.69$\\
+Clear-Only & Ice & $\mathbf{86.06\pm3.02}$ & $72.54\pm3.21$ & $78.64\pm0.74$ & $85.86\pm4.11$ & $57.06\pm7.87$ & $68.04\pm4.74$\\
+Clear-Only & Bare ground & $83.95\pm0.53$ & $\mathbf{77.98\pm0.88}$ & $\mathbf{80.85\pm0.23}$ & $49.71\pm3.20$ & $83.75\pm0.90$ & $61.69\pm2.51$\\
+\addlinespace[1pt]
+Oracle-Median & Natural & $77.67\pm0.45$ & $\mathbf{81.74\pm0.30}$ & $\mathbf{79.65\pm0.09}$ & $77.82\pm0.61$ & $66.68\pm1.95$ & $71.70\pm0.93$\\
+Oracle-Median & Planted & $65.22\pm0.50$ & $51.97\pm1.03$ & $57.84\pm0.45$ & $62.49\pm1.14$ & $43.99\pm1.65$ & $51.55\pm0.77$\\
+Oracle-Median & Tree crops & $\mathbf{79.55\pm0.71}$ & $71.75\pm0.82$ & $75.44\pm0.15$ & $67.04\pm1.82$ & $\mathbf{72.90\pm0.38}$ & $69.74\pm0.97$\\
+Oracle-Median & Other vegetation & $81.40\pm0.66$ & $90.42\pm0.66$ & $\mathbf{85.67\pm0.09}$ & $78.97\pm0.88$ & $79.31\pm0.71$ & $79.11\pm0.44$\\
+Oracle-Median & Built areas & $78.65\pm0.66$ & $69.71\pm0.82$ & $73.90\pm0.19$ & $49.35\pm1.54$ & $\mathbf{77.40\pm0.91}$ & $59.81\pm1.02$\\
+Oracle-Median & Water & $\mathbf{92.47\pm0.35}$ & $94.38\pm0.30$ & $\mathbf{93.41\pm0.04}$ & $\mathbf{93.21\pm0.29}$ & $88.71\pm0.77$ & $90.89\pm0.28$\\
+Oracle-Median & Ice & $\mathbf{86.06\pm3.02}$ & $72.54\pm3.21$ & $78.64\pm0.74$ & $64.63\pm9.26$ & $69.95\pm4.05$ & $66.41\pm3.35$\\
+Oracle-Median & Bare ground & $83.95\pm0.53$ & $\mathbf{77.98\pm0.88}$ & $\mathbf{80.85\pm0.23}$ & $73.53\pm0.64$ & $75.98\pm0.90$ & $74.71\pm0.61$\\
+\addlinespace[1pt]
+Random-Erase & Natural & $77.48\pm0.54$ & $81.55\pm0.67$ & $79.46\pm0.09$ & $73.64\pm1.42$ & $54.89\pm3.78$ & $62.56\pm2.64$\\
+Random-Erase & Planted & $65.05\pm0.42$ & $51.37\pm0.71$ & $57.41\pm0.41$ & $\mathbf{67.52\pm1.92}$ & $24.52\pm3.90$ & $35.25\pm4.06$\\
+Random-Erase & Tree crops & $79.29\pm0.94$ & $\mathbf{71.99\pm1.04}$ & $\mathbf{75.45\pm0.22}$ & $\mathbf{80.20\pm2.73}$ & $52.54\pm2.29$ & $63.30\pm1.15$\\
+Random-Erase & Other vegetation & $\mathbf{81.75\pm0.19}$ & $89.69\pm0.21$ & $85.54\pm0.02$ & $61.83\pm2.65$ & $66.48\pm2.38$ & $63.96\pm2.55$\\
+Random-Erase & Built areas & $76.49\pm0.50$ & $\mathbf{71.93\pm0.44}$ & $\mathbf{74.14\pm0.19}$ & $48.53\pm4.69$ & $72.12\pm0.91$ & $57.73\pm3.54$\\
+Random-Erase & Water & $91.93\pm0.38$ & $94.52\pm0.27$ & $93.21\pm0.07$ & $91.99\pm1.46$ & $84.11\pm3.06$ & $87.77\pm1.76$\\
+Random-Erase & Ice & $85.62\pm2.23$ & $72.62\pm3.50$ & $78.51\pm1.23$ & $\mathbf{86.73\pm1.21}$ & $61.30\pm4.57$ & $71.66\pm2.71$\\
+Random-Erase & Bare ground & $83.97\pm0.23$ & $77.61\pm0.34$ & $80.67\pm0.09$ & $43.42\pm2.37$ & $\mathbf{85.08\pm0.31}$ & $56.67\pm2.17$\\
+\addlinespace[1pt]
+DualSup & Natural & $77.79\pm1.26$ & $80.56\pm1.67$ & $79.13\pm0.17$ & $77.15\pm1.19$ & $\mathbf{80.38\pm1.64}$ & $78.71\pm0.21$\\
+DualSup & Planted & $63.89\pm1.07$ & $\mathbf{52.93\pm2.08}$ & $57.87\pm0.92$ & $63.72\pm1.39$ & $\mathbf{51.15\pm2.35}$ & $\mathbf{56.71\pm1.10}$\\
+DualSup & Tree crops & $79.45\pm1.39$ & $71.42\pm1.14$ & $75.21\pm0.15$ & $79.25\pm1.04$ & $70.29\pm0.84$ & $\mathbf{74.49\pm0.04}$\\
+DualSup & Other vegetation & $81.07\pm0.45$ & $90.12\pm0.60$ & $85.36\pm0.01$ & $\mathbf{80.58\pm0.50}$ & $\mathbf{89.70\pm0.78}$ & $\mathbf{84.89\pm0.09}$\\
+DualSup & Built areas & $77.28\pm1.05$ & $70.96\pm0.98$ & $73.98\pm0.21$ & $\mathbf{76.81\pm1.43}$ & $70.61\pm1.60$ & $\mathbf{73.56\pm0.26}$\\
+DualSup & Water & $92.05\pm0.50$ & $94.60\pm0.57$ & $93.31\pm0.02$ & $92.00\pm0.53$ & $94.29\pm0.56$ & $93.13\pm0.02$\\
+DualSup & Ice & $84.95\pm2.64$ & $\mathbf{74.30\pm2.99}$ & $\mathbf{79.20\pm0.53}$ & $85.00\pm3.09$ & $\mathbf{72.52\pm4.03}$ & $\mathbf{78.15\pm1.06}$\\
+DualSup & Bare ground & $\mathbf{84.63\pm1.38}$ & $76.77\pm1.70$ & $80.49\pm0.30$ & $\mathbf{83.16\pm1.45}$ & $77.33\pm1.57$ & $\mathbf{80.12\pm0.17}$\\
+\addlinespace[1pt]
+CAC & Natural & $\mathbf{78.26\pm0.38}$ & $80.74\pm0.77$ & $79.47\pm0.19$ & $\mathbf{77.86\pm0.61}$ & $80.14\pm0.97$ & $\mathbf{78.98\pm0.16}$\\
+CAC & Planted & $\mathbf{65.34\pm1.27}$ & $52.33\pm2.72$ & $\mathbf{58.07\pm1.13}$ & $65.82\pm0.98$ & $49.61\pm2.24$ & $56.53\pm1.07$\\
+CAC & Tree crops & $78.94\pm0.09$ & $71.73\pm0.55$ & $75.16\pm0.27$ & $78.96\pm0.59$ & $70.34\pm0.80$ & $74.40\pm0.18$\\
+CAC & Other vegetation & $80.63\pm0.74$ & $\mathbf{90.68\pm0.71}$ & $85.35\pm0.19$ & $80.14\pm0.47$ & $89.60\pm0.83$ & $84.60\pm0.11$\\
+CAC & Built areas & $\mathbf{79.13\pm0.32}$ & $68.32\pm0.76$ & $73.32\pm0.31$ & $76.51\pm0.71$ & $69.83\pm0.88$ & $73.00\pm0.17$\\
+CAC & Water & $92.11\pm0.26$ & $\mathbf{94.64\pm0.19}$ & $93.36\pm0.05$ & $92.04\pm0.47$ & $\mathbf{94.33\pm0.40}$ & $\mathbf{93.17\pm0.05}$\\
+CAC & Ice & $85.35\pm2.33$ & $72.59\pm3.55$ & $78.38\pm1.14$ & $85.75\pm2.54$ & $70.64\pm3.48$ & $77.38\pm1.13$\\
+CAC & Bare ground & $83.49\pm1.06$ & $77.82\pm1.24$ & $80.54\pm0.18$ & $80.31\pm1.61$ & $79.60\pm1.20$ & $79.93\pm0.20$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\noindent\footnotesize \textbf{Table S7 notes.} Values are computed from the formal test confusion matrices (8$\times$8, excluding label-0 background) and are not validation diagnostics. Tree crops are one of the eight classes and enter all eight-class P/R/F1 rows; the three-class forest macro-F1 in the main text averages only Natural, Planted and Tree crops. SCG external-simulator matrices are excluded here. Bold marks the best value in each class $\times$ metric column across the five primary distinct-mechanism formal test methods (ties bold).\par
+
+\clearpage
+\subsection*{S8. Dual-BN branch sensitivity and OCM thick-cloud sensitivity on ForTy test}
+\begin{table}[H]\centering\small
+\caption{Sensitivity analyses on the formal ForTy test split (20,148 patches, $n=3$ independent training seeds, \%). (a) Three-seed Dual-BN comparing the preregistered fixed clear normalization branch (primary in Table~\ref{tab:4}) against the fixed cloud normalization branch evaluated uniformly across all scenarios without per-scene switching. (b) OmniCloudMask median repair comparing the primary mask (predicted classes 1 and 2) against thick-cloud-only repair (class 1).}\label{tab:supp8}
+\fontsize{7.5}{9.0}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textit{(a) Dual-BN fixed normalization branch comparison (mean $\pm$ SD, $n=3$)}}\\
+Branch & Clear ref. (S0) & 1-Season (S1) & 2-S Disjoint (S2) & 2-S Overlap (S3) & $\bar{F}_{\mathrm{cloud}}$ & Ext.\ sim.\ (SCG)\\\midrule
+Clean branch (primary) & $70.84\pm0.10$ & $70.06\pm0.02$ & $69.06\pm0.13$ & $69.15\pm0.12$ & $69.42\pm0.07$ & $65.79\pm0.50$\\
+Cloud branch (sensitivity) & $70.79\pm0.15$ & $70.51\pm0.14$ & $70.05\pm0.15$ & $70.02\pm0.20$ & $70.20\pm0.16$ & $66.49\pm0.46$\\
+Cloud $-$ Clean (pp) & $-0.05$ & $+0.45$ & $+0.99$ & $+0.87$ & $+0.77$ & $+0.70$\\
+\midrule
+Branch & $M\leq0.1$ & $0.1<M\leq0.5$ & $0.5<M\leq0.9$ & $M>0.9$ & Planted $\bar{F}_{\mathrm{cloud}}$ & mIoU $\bar{F}_{\mathrm{cloud}}$\\\midrule
+Clean branch (primary) & $70.21\pm0.11$ & $69.44\pm0.07$ & $69.06\pm0.11$ & $68.74\pm0.18$ & $55.49\pm0.13$ & $63.93\pm0.05$\\
+Cloud branch (sensitivity) & $70.58\pm0.19$ & $70.22\pm0.10$ & $70.01\pm0.13$ & $69.86\pm0.17$ & $56.47\pm0.45$ & $64.48\pm0.09$\\
+Cloud $-$ Clean (pp) & $+0.37$ & $+0.78$ & $+0.96$ & $+1.12$ & $+0.98$ & $+0.55$\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{(b) OmniCloudMask median repair mask-definition sensitivity (mean $\pm$ SD, $n=3$)}}\\
+Configuration & Clear ref. (S0) & 1-Season (S1) & 2-S Disjoint (S2) & 2-S Overlap (S3) & $\bar{F}_{\mathrm{cloud}}$ & Ext.\ sim.\ (SCG)\\\midrule
+OCM-Median + Clear-Only (classes 1--2, primary) & $70.46\pm0.14$ & $58.38\pm1.74$ & $44.79\pm3.50$ & $53.09\pm1.57$ & $52.09\pm2.24$ & $59.89\pm1.02$\\
+OCM-Median + Clear-Only (class 1 thick only) & $70.93\pm0.12$ & $58.81\pm1.76$ & $45.18\pm3.60$ & $53.55\pm1.63$ & $52.51\pm2.31$ & $60.32\pm0.98$\\
+OCM-Median + CAC (classes 1--2, primary) & $70.31\pm0.48$ & $69.40\pm0.55$ & $67.88\pm0.52$ & $67.97\pm0.55$ & $68.42\pm0.54$ & $65.88\pm0.86$\\
+OCM-Median + CAC (class 1 thick only) & $70.85\pm0.41$ & $69.87\pm0.52$ & $68.27\pm0.54$ & $68.38\pm0.55$ & $68.84\pm0.53$ & $66.44\pm0.81$\\
+\bottomrule
+\end{tabular*}
+\tnote{Dual-BN checkpoints were selected on the 19,661-patch clear validation split using the clean branch (seed~13 epoch~25, seed~14 epoch~25, seed~15 epoch~23); seed~13 reproduced archived validation metrics to $0.0000$~pp. Both branches are evaluated with a fixed single-branch forward pass across all test scenarios without per-scene branch switching. Differences in panel (a) are computed before rounding.}
+\end{table}

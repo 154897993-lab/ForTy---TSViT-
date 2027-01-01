@@ -1,0 +1,55 @@
+\documentclass[preprint,authoryear,11pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=23mm,bottom=23mm,left=24mm,right=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,newtxtext,newtxmath,microtype}
+\usepackage{float,booktabs,array,tabularx,makecell,placeins,caption,xcolor,enumitem,longtable}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{164A5E}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Cloud-robust multi-season forest type mapping with Sentinel-2: Paired-view supervision, class-level error structure, and failure limits under persistent cloud cover},pdfauthor={Anonymous}}
+\biboptions{round,authoryear}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{position=top}
+\newcommand{\Fbar}{\ensuremath{\bar{F}_{\mathrm{cloud}}}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\tnote}[1]{\par\vspace{4pt}\begin{minipage}{\linewidth}\footnotesize #1\end{minipage}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.90}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.63}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=9000 \widowpenalty=9000
+\raggedbottom
+\makeatletter
+\def\ps@pprintTitle{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\begin{document}
+\input{sections/front}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/datasets}
+\input{sections/methods}
+\input{sections/results}
+\clearpage
+\input{sections/discussion}
+\input{sections/declarations}
+\begingroup\small
+\setlength{\bibsep}{4pt}
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+\endgroup
+\clearpage
+\setcounter{page}{1}
+\renewcommand{\thepage}{S\arabic{page}}
+\input{sections/supplement}
+\end{document}

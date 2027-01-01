@@ -1,0 +1,303 @@
+\section{Results}\label{sec:results}
+\subsection{RQ1: Controlled simulated-cloud robustness and class-level error structure on ForTy (160K)}
+Paired-view training retained most three-class forest discrimination under simulated cloud on the formal ForTy test split (20,148 patches, $n=3$ training seeds throughout). Both DualSup and CAC reached $69.97 \pm 0.32\%$ mean simulated-cloud macro-F1 ($\bar{F}_{\mathrm{cloud}}$; Table~\ref{tab:2}), $+23.20$~pp above Clear-Only ($46.77 \pm 3.43\%$) and $5.64$~pp above known-mask Oracle-Median ($64.33 \pm 0.89\%$). Clear-reference performance decreased by only 0.24~pp for DualSup ($70.74 \pm 0.27\%$ vs.\ $70.98 \pm 0.12\%$) and 0.08~pp for CAC ($70.90 \pm 0.40\%$). With target-network epochs matched ($25+5$; checkpoints selected on the clear validation split as described in Section~\ref{sec:methods}), DualSup-Matched reached $69.86 \pm 0.50\%$ under simulated cloud ($-0.11$~pp relative to CAC) and $70.65 \pm 0.32\%$ on clear stacks ($-0.25$~pp relative to CAC). Random-Erase improved simulated-cloud F1 to $53.70 \pm 2.46\%$ but remained far below all paired procedures. Under the external SatelliteCloudGenerator, DualSup scored $66.27 \pm 0.25\%$, CAC $65.65 \pm 0.74\%$, DualSup-Matched $65.47 \pm 1.48\%$ and Clear-Only $40.79 \pm 4.89\%$; Oracle-Median is undefined because this generator provides no binary mask.
+
+\begin{table}[H]\centering\small
+\caption{Formal ForTy test split (20,148 patches), 160K core results (\%). Each cell is mean $\pm$ sample SD across three independent training seeds ($n=3$). Semantic scenarios are defined in Section~\ref{sec:data}; $\bar{F}_{\mathrm{cloud}}$ is the equal-weight mean of the 1-Season, 2-S Disjoint and 2-S Overlap scores. Ext. simulator is the external SatelliteCloudGenerator one-season Perlin stress test.}\label{tab:2}
+\fontsize{8.0}{9.6}\selectfont
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc rrrrrr@{}}
+\toprule Method & Epochs & Mask & $n$ & Clear ref. & 1-Season & \makecell{2-S\\Disjoint} & \makecell{2-S\\Overlap} & $\bar{F}_{\mathrm{cloud}}$ & \makecell{Ext.\\simulator}\\\midrule
+Clear-Only & 25 & No & 3 & $\mathbf{70.98\pm0.12}$ & $54.61\pm2.64$ & $37.47\pm5.33$ & $48.22\pm2.40$ & $46.77\pm3.43$ & $40.79\pm4.89$\\
+Oracle-Median & 25 & True & 3 & $\mathbf{70.98\pm0.12}$ & $67.23\pm0.39$ & $61.56\pm1.35$ & $64.20\pm0.94$ & $64.33\pm0.89$ & ---\\
+Random-Erase & 25 & No & 3 & $70.77\pm0.23$ & $60.58\pm2.42$ & $47.67\pm3.69$ & $52.86\pm1.30$ & $53.70\pm2.46$ & $49.65\pm4.03$\\
+DualSup & 25 & No & 3 & $70.74\pm0.27$ & $70.32\pm0.29$ & $\mathbf{69.80\pm0.33}$ & $\mathbf{69.79\pm0.33}$ & $\mathbf{69.97\pm0.32}$ & $\mathbf{66.27\pm0.25}$\\
+DualSup-Matched & 25+5 & No & 3 & $70.65\pm0.32$ & $70.22\pm0.44$ & $69.69\pm0.53$ & $69.67\pm0.53$ & $69.86\pm0.50$ & $65.47\pm1.48$\\
+CAC & 25+5 & No & 3 & $70.90\pm0.40$ & $\mathbf{70.42\pm0.34}$ & $69.74\pm0.27$ & $69.75\pm0.36$ & $\mathbf{69.97\pm0.32}$ & $65.65\pm0.74$\\
+\bottomrule
+\end{tabular*}
+\tnote{Epochs count target-network training; 25+5 adds five extension epochs to the target network. Oracle-Median reuses the Clear-Only checkpoints and requires the true simulator mask at inference, so it is undefined for the external simulator (---). All six methods use three independent training seeds evaluated on the same 20,148 formal test patches. Bold marks the best value in each performance metric column across methods (ties bold).}
+\end{table}
+
+Scenario ordering exposed the difference between occasional and repeated corruption. Clear-Only scored 10.75~pp lower under two-season disjoint cloud ($37.47\%$) than under two-season overlapping cloud ($48.22\%$), whereas the paired models were nearly insensitive to overlap arrangement (DualSup difference $+0.01$~pp, DualSup-Matched $+0.01$~pp, CAC $-0.01$~pp; Table~\ref{tab:2}). Under simulated-cloud sweeps on the formal test split (Fig.~\ref{fig:4}a), Clear-Only fell from $60.18\%$ at 20\% coverage to $34.63\%$ at 60\% and $20.51\%$ at 80\% under two-season overlapping cloud at opacity 0.60, whereas at 80\% coverage DualSup retained $68.14\%$ and CAC retained $67.62\%$. In the opacity sweep at 40\% coverage across opacities 0.25 to 0.90 (Fig.~\ref{fig:4}b), Clear-Only declined from $60.60\%$ to $41.71\%$, compared with $70.27\%$ to $69.30\%$ for DualSup and $70.50\%$ to $69.00\%$ for CAC; DualSup led CAC by 0.30~pp at opacity 0.90. The joint $4\times5$ coverage--opacity grid for CAC used a single fixed cloud realization per checkpoint (Fig.~\ref{fig:4}c): mean overlapping-cloud F1 ranged from $70.64\%$ at coverage 0.20 and opacity 0.25 to $63.65\%$ at coverage 0.80 and opacity 0.90. Across mask-intensity bins on the test split (Fig.~\ref{fig:4}d, all $n=3$), DualSup decreased from $70.38 \pm 0.32\%$ in $M\leq0.1$ to $69.58 \pm 0.34\%$ in $M>0.9$, DualSup-Matched from $70.30 \pm 0.43\%$ to $69.46 \pm 0.59\%$, CAC from $70.55 \pm 0.36\%$ to $69.37 \pm 0.27\%$, and Dual-BN (clear branch) from $70.21 \pm 0.11\%$ to $68.74 \pm 0.18\%$. Above $M=0.9$, OCM-Median + Clear-Only, BN-Recal and TENT-1step dropped to $28.52 \pm 7.59\%$, $29.30 \pm 5.51\%$ and $29.30 \pm 5.51\%$, respectively. The lowest bin still contains pixels from cloudy scenes, and $M$ is a simulator setting rather than measured atmospheric optical thickness.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=.82\textheight,keepaspectratio]{figures/fig04_cloud_stress_160k.pdf}
+\caption{Formal ForTy test-split (20,148 patches) cloud-stress analysis for 160K models ($n=3$ training seeds throughout). (a) Two-season overlapping cloud at opacity 0.60 across coverage; vertical dashed line at 65\% marks the training coverage boundary. (b) $\bar{F}_{\mathrm{cloud}}$ at 40\% coverage across opacities 0.25--0.90; dotted lines mark training opacities. Panels a and b average three cloud realizations per checkpoint and show $\pm$ one SD across training seeds. (c) CAC under two-season overlapping cloud at a single fixed cloud realization per checkpoint across the $4\times5$ coverage--opacity grid. (d) Macro-F1 by simulated mask-intensity bin for eight three-seed models (Dual-BN uses its primary clear branch). Color scales differ among panels.}\label{fig:4}
+\end{figure}
+
+Class-level decomposition identified planted forest as the principal failure mode (Table~\ref{tab:3}a and Fig.~\ref{fig:5}a). Under simulated cloud, Clear-Only F1 was $27.73 \pm 1.75\%$ for planted forest ($18.02\%$ recall; $67.09\%$ precision), $56.50 \pm 5.20\%$ for tree crops and $56.07 \pm 3.73\%$ for natural forest. DualSup raised planted-forest F1 to $56.71 \pm 1.10\%$ (recall $51.15\%$, precision $63.72\%$) and CAC to $56.53 \pm 1.07\%$ (recall $49.61\%$, precision $65.82\%$). Natural forest reached $78.71 \pm 0.21\%$ (DualSup) and $78.98 \pm 0.16\%$ (CAC), and tree crops $74.49 \pm 0.04\%$ and $74.40 \pm 0.18\%$. Thus paired training recovered planted-forest F1 mainly by lifting recall from its very low Clear-Only cloud baseline, while tree crops converged to a high precision--moderate recall regime; on clear stacks all methods started from a similar planted-forest F1 of $57.84$--$58.07\%$, so the simulated-cloud gap is a robustness gap rather than a clear-scene capability gap.
+
+Non-forest false positives were dominated by other vegetation and built areas (Table~\ref{tab:3}b and Fig.~\ref{fig:5}a). Under simulated cloud, other vegetation accounted for $71.90\%$ (DualSup) and $71.04\%$ (CAC) of non-forest pixels predicted as any forest class, built areas for $19.70\%$ and $20.39\%$, bare ground for $5.58\%$ and $5.54\%$, water for $2.75\%$ and $2.97\%$, and ice for $0.07\%$ and $0.06\%$. Expressed as source rates within the true negative class, built areas ($5.49\%$ DualSup, $4.85\%$ CAC) and other vegetation ($4.82\%$, $4.07\%$) were the largest contributors, and the overall five-class non-forest false-positive rate rose from $1.68\%$ for Clear-Only to $3.73\%$ for DualSup and $3.18\%$ for CAC. This rise accompanies the substantial recall recovery on forest classes and is the precision-side cost of paired supervision.
+
+\begin{table}[H]\centering
+\caption{Per-class forest performance and non-forest false-positive breakdown on the ForTy test split (20,148 patches). (a) Forest-class precision (P), recall (R) and F1 (\%) under Clear reference and $\bar{F}_{\mathrm{cloud}}$ for the five primary distinct-mechanism formal test models (mean $\pm$ sample SD across three training seeds). (b) Non-forest pixels predicted as any of the three forest classes under $\bar{F}_{\mathrm{cloud}}$: share of all non-forest false positives (\%) and source rate within the true non-forest class (\%) for the three focal methods; entries are equal-weight means over 27 cloud evaluations (nine per seed $\times$ three seeds).}\label{tab:3}
+\fontsize{7.2}{8.6}\selectfont
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccccc@{}}
+\toprule & & \multicolumn{3}{c}{Clear reference} & \multicolumn{3}{c}{$\bar{F}_{\mathrm{cloud}}$}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Method & Forest class & P & R & F1 & P & R & F1\\\midrule
+Clear-Only & Natural & $77.67\pm0.45$ & $\mathbf{81.74\pm0.30}$ & $\mathbf{79.65\pm0.09}$ & $72.17\pm0.83$ & $46.65\pm5.28$ & $56.07\pm3.73$\\
+Clear-Only & Planted & $65.22\pm0.50$ & $51.97\pm1.03$ & $57.84\pm0.45$ & $67.09\pm2.63$ & $18.02\pm1.48$ & $27.73\pm1.75$\\
+Clear-Only & Tree crops & $\mathbf{79.55\pm0.71}$ & $71.75\pm0.82$ & $75.44\pm0.15$ & $80.01\pm1.96$ & $44.38\pm6.61$ & $56.50\pm5.20$\\
+Oracle-Median & Natural & $77.67\pm0.45$ & $\mathbf{81.74\pm0.30}$ & $\mathbf{79.65\pm0.09}$ & $77.82\pm0.61$ & $66.68\pm1.95$ & $71.70\pm0.93$\\
+Oracle-Median & Planted & $65.22\pm0.50$ & $51.97\pm1.03$ & $57.84\pm0.45$ & $62.49\pm1.14$ & $43.99\pm1.65$ & $51.55\pm0.77$\\
+Oracle-Median & Tree crops & $\mathbf{79.55\pm0.71}$ & $71.75\pm0.82$ & $75.44\pm0.15$ & $67.04\pm1.82$ & $\mathbf{72.90\pm0.38}$ & $69.74\pm0.97$\\
+Random-Erase & Natural & $77.48\pm0.54$ & $81.55\pm0.67$ & $79.46\pm0.09$ & $73.64\pm1.42$ & $54.89\pm3.78$ & $62.56\pm2.64$\\
+Random-Erase & Planted & $65.05\pm0.42$ & $51.37\pm0.71$ & $57.41\pm0.41$ & $\mathbf{67.52\pm1.92}$ & $24.52\pm3.90$ & $35.25\pm4.06$\\
+Random-Erase & Tree crops & $79.29\pm0.94$ & $\mathbf{71.99\pm1.04}$ & $\mathbf{75.45\pm0.22}$ & $\mathbf{80.20\pm2.73}$ & $52.54\pm2.29$ & $63.30\pm1.15$\\
+DualSup & Natural & $77.79\pm1.26$ & $80.56\pm1.67$ & $79.13\pm0.17$ & $77.15\pm1.19$ & $\mathbf{80.38\pm1.64}$ & $78.71\pm0.21$\\
+DualSup & Planted & $63.89\pm1.07$ & $\mathbf{52.93\pm2.08}$ & $57.87\pm0.92$ & $63.72\pm1.39$ & $\mathbf{51.15\pm2.35}$ & $\mathbf{56.71\pm1.10}$\\
+DualSup & Tree crops & $79.45\pm1.39$ & $71.42\pm1.14$ & $75.21\pm0.15$ & $79.25\pm1.04$ & $70.29\pm0.84$ & $\mathbf{74.49\pm0.04}$\\
+CAC & Natural & $\mathbf{78.26\pm0.38}$ & $80.74\pm0.77$ & $79.47\pm0.19$ & $\mathbf{77.86\pm0.61}$ & $80.14\pm0.97$ & $\mathbf{78.98\pm0.16}$\\
+CAC & Planted & $\mathbf{65.34\pm1.27}$ & $52.33\pm2.72$ & $\mathbf{58.07\pm1.13}$ & $65.82\pm0.98$ & $49.61\pm2.24$ & $56.53\pm1.07$\\
+CAC & Tree crops & $78.94\pm0.09$ & $71.73\pm0.55$ & $75.16\pm0.27$ & $78.96\pm0.59$ & $70.34\pm0.80$ & $74.40\pm0.18$\\
+\bottomrule
+\end{tabular*}\\[5pt]
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule & \multicolumn{2}{c}{Clear-Only} & \multicolumn{2}{c}{DualSup} & \multicolumn{2}{c}{CAC}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+True non-forest class & Share & Rate & Share & Rate & Share & Rate\\\midrule
+Other vegetation & 72.29 & 2.19 & 71.90 & 4.82 & 71.04 & 4.07\\
+Built areas & 19.78 & 2.49 & 19.70 & 5.49 & 20.39 & 4.85\\
+Water & 3.00 & 0.41 & 2.75 & 0.83 & 2.97 & 0.76\\
+Ice & 0.04 & 0.07 & 0.07 & 0.28 & 0.06 & 0.21\\
+Bare ground & 4.89 & 0.46 & 5.58 & 1.17 & 5.54 & 0.99\\
+All non-forest & 100.00 & 1.68 & 100.00 & 3.73 & 100.00 & 3.18\\
+\bottomrule
+\end{tabular*}
+\tnote{Panel (b) share is relative to all non-forest-to-forest errors of the same model; rate is the share of that true class predicted as forest. In panel (a), bold marks the best value in each forest-class $\times$ metric column across the five methods (ties bold).}
+\end{table}
+
+Evaluating all 11 full-scale methods on the formal test split confirmed the separation between paired training and post-hoc repair or test-time adaptation (Table~\ref{tab:4}). With target-network epochs matched, DualSup-Matched ($69.86 \pm 0.50\%$) and CAC ($69.97 \pm 0.32\%$) remained within 0.11~pp in $\bar{F}_{\mathrm{cloud}}$, with CAC showing smaller descriptive seed SD under both simulated cloud (0.32 vs.\ 0.50~pp) and the external simulator (0.74 vs.\ 1.48~pp); with $n=3$, this spread is descriptive rather than confirmatory. Three-seed Dual-BN using its preregistered fixed clear branch reached $70.84 \pm 0.10\%$ on clear stacks, $69.42 \pm 0.07\%$ in $\bar{F}_{\mathrm{cloud}}$ ($0.55$~pp below DualSup and CAC), $65.79 \pm 0.50\%$ on the external simulator and $68.74 \pm 0.18\%$ in $M>0.9$ (planted-forest $\bar{F}_{\mathrm{cloud}}$ $55.49 \pm 0.13\%$). In the separate exploratory sensitivity evaluating Dual-BN's fixed cloud branch uniformly across all scenarios (without per-scene switching), clear-reference macro-F1 changed slightly ($70.79 \pm 0.15\%$, $-0.05$~pp) while $\bar{F}_{\mathrm{cloud}}$ rose to $70.20 \pm 0.16\%$ ($+0.77$~pp), external-simulator F1 to $66.49 \pm 0.46\%$ and $M>0.9$ to $69.86 \pm 0.17\%$ (Supplementary Table~\ref{tab:supp8}). OCM-Median + Clear-Only reached $52.09 \pm 2.24\%$ under cloud (versus $64.33 \pm 0.89\%$ for Oracle-Median), and applying OCM-Median repair before CAC lowered CAC from $69.97\%$ to $68.42 \pm 0.54\%$; restricting OCM repair to thick clouds only (class 1 sensitivity) lifted those scores slightly to $52.51 \pm 2.31\%$ and $68.84 \pm 0.53\%$ (Supplementary Table~\ref{tab:supp8}). BN-Recal and TENT-1step both scored $48.86 \pm 2.25\%$ at two decimals, with an unrounded TENT-1step\,$-$\,BN-Recal difference of $-0.0004$~pp.
+
+\begin{table}[H]\centering\small
+\caption{Full-scale 160K formal test comparison across all 11 methods, repair controls and test-time adaptation on the ForTy test split (20,148 patches) (\%; mean $\pm$ sample SD across $n=3$ independent training seeds). Ext. sim. denotes SatelliteCloudGenerator.}\label{tab:4}
+\fontsize{8.1}{9.9}\selectfont
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc rrrr@{}}
+\toprule Method & Epochs & Mask & $n$ & Clear reference & $\bar{F}_{\mathrm{cloud}}$ & Ext. sim. & $M>0.9$\\\midrule
+Clear-Only & 25 & No & 3 & $\mathbf{70.98\pm0.12}$ & $46.77\pm3.43$ & $40.79\pm4.89$ & $20.38\pm10.31$\\
+Oracle-Median & 25 & True & 3 & $\mathbf{70.98\pm0.12}$ & $64.33\pm0.89$ & --- & $63.33\pm0.83$\\
+Random-Erase & 25 & No & 3 & $70.77\pm0.23$ & $53.70\pm2.46$ & $49.65\pm4.03$ & $34.68\pm5.62$\\
+DualSup & 25 & No & 3 & $70.74\pm0.27$ & $\mathbf{69.97\pm0.32}$ & $\mathbf{66.27\pm0.25}$ & $\mathbf{69.58\pm0.34}$\\
+DualSup-Matched & 25+5 & No & 3 & $70.65\pm0.32$ & $69.86\pm0.50$ & $65.47\pm1.48$ & $69.46\pm0.59$\\
+CAC & 25+5 & No & 3 & $70.90\pm0.40$ & $\mathbf{69.97\pm0.32}$ & $65.65\pm0.74$ & $69.37\pm0.27$\\
+Dual-BN (clear branch) & 25 & No & 3 & $70.84\pm0.10$ & $69.42\pm0.07$ & $65.79\pm0.50$ & $68.74\pm0.18$\\
+OCM-Median + Clear-Only & 25 & Est. & 3 & $70.46\pm0.14$ & $52.09\pm2.24$ & $59.89\pm1.02$ & $28.52\pm7.59$\\
+OCM-Median + CAC & 25+5 & Est. & 3 & $70.31\pm0.48$ & $68.42\pm0.54$ & $65.88\pm0.86$ & $67.44\pm0.42$\\
+BN-Recal & 25 & No & 3 & $69.34\pm0.13$ & $48.86\pm2.25$ & $47.07\pm3.40$ & $29.30\pm5.51$\\
+TENT-1step & 25 & No & 3 & $69.34\pm0.13$ & $48.86\pm2.25$ & $47.08\pm3.39$ & $29.30\pm5.51$\\
+\bottomrule
+\end{tabular*}
+\tnote{Mask: No = no mask at inference; True = true simulator mask supplied; Est. = estimated OmniCloudMask mask (classes 1 and 2). All 11 rows are evaluated on the exact same 20,148 formal test patches with $n=3$ training seeds; Oracle-Median is undefined for the external simulator (---). Dual-BN uses its preregistered fixed clear branch here; the exploratory fixed cloud-branch sensitivity ($70.79\pm0.15\%$ clear, $70.20\pm0.16\%$ $\bar{F}_{\mathrm{cloud}}$, $66.49\pm0.46\%$ Ext.\ sim., $69.86\pm0.17\%$ $M>0.9$, without per-scene switching) and OCM thick-cloud-only sensitivity are detailed in Supplementary Table~\ref{tab:supp8}. Unrounded TENT-1step minus BN-Recal is $-0.0004$~pp in $\bar{F}_{\mathrm{cloud}}$. Bold marks the best value in each performance metric column across the 11 primary methods (ties bold).}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=.82\textheight,keepaspectratio]{figures/fig05_class_and_efficiency_160k.pdf}
+\caption{Class-level error structure and efficiency of 160K models on the formal ForTy test split (20,148 patches, $n=3$ seeds). (a) Forest-class F1 under Clear reference (hatched) and $\bar{F}_{\mathrm{cloud}}$ (solid) together with the non-forest-to-forest false-positive source rate (\%) by true non-forest class. (b) Formal test-split $\bar{F}_{\mathrm{cloud}}$ versus single-tile median latency on an NVIDIA A10G (batch size one) for the five timed 160K checkpoints.}\label{fig:5}
+\end{figure}
+
+\subsection{RQ2: Forest-type preservation under same-scene real cloud cover on ForTy}
+Across the 12,800 patch--season slots of the 3,200-patch global stratified probability sample, 12,771 slots yielded a selected same-scene replacement; 29 had no eligible candidate, and slot-level errors were zero for all 12,800 slots (23 of the 29 no-candidate slots were in the 75--90$^\circ$N stratum during DJF with no candidate in the initial search layer; slot records alone do not establish the physical cause, so we describe them as high-latitude winter no-candidate slots). Year assignment was 2020 for 12,726 slots, with 36 and 9 fallbacks in 2019 and 2021, respectively. For the 12,726 primary slots, selected-date SCL strata were 941 (5--20\%), 1,245 (20--50\%) and 10,540 ($\geq$50\%; 82.82\%). In the 2020-only S arm, positive support (sites/slots) was 3,197/12,719 for \emph{Whole cloudy scene}, 3,197/12,713 for \emph{SCL cloud+shadow}, 2,317/3,668 for \emph{Clear in cloudy} and 3,195/11,788 for \emph{OCM cloud+shadow}; the paired cloud+shadow domain (restricted to C-arm-valid support) had 3,140/12,487. These are positive-support counts, not the registered 3,199 sites and 12,726 slots, which include zero-support records in every domain. Replaying the frozen slots for the two added methods (DualSup-Matched and Random-Erase) alongside the Clear-Only seed-13 parity sentinel produced exact zero difference across all 50 batches, 113,794 slot--domain confusion matrices and 3.21 billion scored pixels.
+
+Table~\ref{tab:5}a and Fig.~\ref{fig:forty_real_cloud}a report 2020-only three-class forest macro-F1 for all six evaluated methods on the S arm. On \emph{SCL cloud+shadow}, design-weighted scores were $41.94\pm2.82\%$ (Clear-Only), $47.28\pm1.99\%$ (Random-Erase), $56.43\pm0.70\%$ (DualSup), $55.94\pm0.56\%$ (DualSup-Matched), $56.84\pm0.45\%$ (CAC) and $66.33\pm0.09\%$ (Oracle-Median); unweighted scores were $42.29$, $47.98$, $57.22$, $56.76$, $57.58$ and $67.38\%$, respectively. CAC and DualSup therefore exceeded Clear-Only by $+14.90$ and $+14.49$~pp design-weighted ($+15.29$ and $+14.93$~pp unweighted), DualSup-Matched gained $+14.00$~pp ($+14.47$~pp unweighted), and Random-Erase gained $+5.34$~pp ($+5.69$~pp unweighted) while remaining far below all three paired models. The same ordering held on \emph{Whole cloudy scene} (design-weighted Clear-Only $45.94\%$, Random-Erase $50.23\%$, DualSup $57.85\%$, DualSup-Matched $57.37\%$, CAC $58.18\%$, Oracle-Median $66.12\%$) and on the independent OmniCloudMask \texttt{raw256} domain \emph{OCM cloud+shadow} (Clear-Only $41.03\%$, Random-Erase $46.61\%$, DualSup $56.05\%$, DualSup-Matched $55.54\%$, CAC $56.49\%$, Oracle-Median $66.23\%$; CAC and DualSup gains of $+15.46$ and $+15.03$~pp design-weighted). On \emph{Clear in cloudy}, the paired-method design-weighted point differences from Clear-Only were $+0.20$~pp $[-0.54,+0.95]$ for DualSup, $-0.24$~pp $[-0.99,+0.51]$ for DualSup-Matched and $+0.09$~pp $[-0.55,+0.73]$ for CAC; all three intervals crossed zero, which does not establish the absence of degradation, whereas Random-Erase lost $-0.72$~pp $[-1.27,-0.17]$ (Table~\ref{tab:5}b). Across selected-date SCL strata, Clear-Only fell from $63.23\%$ in the 5--20\% bin to $41.00\%$ in the $\geq$50\% bin, Random-Erase fell to $46.50\%$, whereas DualSup-Matched, DualSup and CAC retained $55.53$, $56.03$ and $56.48\%$ in the $\geq$50\% bin; Oracle-Median remained at $66.42\%$.
+
+Class-level decomposition under real cloud reproduced the simulated-cloud vulnerability hierarchy across all six methods. On \emph{SCL cloud+shadow} (design-weighted), planted forest was the weakest class for every method: F1 was $22.51\pm1.45\%$ for Clear-Only, $29.85\pm2.50\%$ for Random-Erase, $40.15\pm1.38\%$ for DualSup-Matched, $41.81\pm1.00\%$ for DualSup, $41.00\pm1.43\%$ for CAC and $50.34\pm0.15\%$ for Oracle-Median, versus $55.38$--$75.57\%$ for natural forest and $47.92$--$73.07\%$ for tree crops. Full per-class precision, recall and F1 and the full eight-class test confusion summary are reported in Supplementary Tables~\ref{tab:supp6} and~\ref{tab:supp7}. The independent OmniCloudMask \texttt{raw256} cross-check gave almost the same domain scores as SCL (for example, $41.03\%$ versus $41.94\%$ for Clear-Only on the cloud-support domains); at the slot level, among the 12,771 selected slots, 11,838 had $q_{\mathrm{scl}}\geq5\%$ and OCM cloud fraction $>0$, and 11,644 had $q_{\mathrm{scl}}\geq5\%$ and OCM cloud fraction $\geq5\%$ (denominator 12,771). We report these slot-level cross-counts and the four exact pixel-support domains only; we do not compute pixel-level IoU, agreement or false-detection rates from them.
+
+Adding DualSup-Matched clarifies the epoch-matched boundary between CAC and DualSup under real cloud (Table~\ref{tab:5}b). Extending DualSup for five extra epochs without a clean anchor (DualSup-Matched) lowered real-cloud macro-F1 relative to 25-epoch DualSup across every domain: $-0.49$~pp $[-0.63,-0.35]$ design-weighted and $-0.46$~pp $[-0.61,-0.31]$ unweighted on \emph{SCL cloud+shadow}, $-0.52$ and $-0.48$~pp on \emph{OCM cloud+shadow}, and $-0.44$ and $-0.39$~pp on \emph{Clear in cloudy}, with both 95\% CIs strictly below zero. Consequently, with target-network epochs matched ($25+5$ vs.\ $25+5$), CAC exceeded DualSup-Matched on \emph{SCL cloud+shadow} by $+0.90$~pp $[+0.56,+1.23]$ design-weighted and $+0.82$~pp $[+0.36,+1.29]$ unweighted (and by $+0.95$ / $+0.87$~pp on \emph{OCM cloud+shadow} and $+0.81$ / $+0.75$~pp on \emph{Whole cloudy scene}), with both uncertainty estimands excluding zero; on \emph{Clear in cloudy} both intervals crossed zero ($+0.33$ $[-0.17,+0.82]$ design-weighted; $+0.40$ $[-0.21,+0.97]$ unweighted). Against the 25-epoch DualSup baseline, however, the CAC\,$-$\,DualSup contrast still depends on the uncertainty estimand: on \emph{SCL cloud+shadow}, the design-weighted difference was $+0.41$~pp with stratified FPC Taylor 95\% CI $[+0.06,+0.76]$, whereas the unweighted difference was $+0.36$~pp with $1^\circ$-block bootstrap CI $[-0.09,+0.82]$ (crossing zero; a design-weighted $1^\circ$-block sensitivity also crossed zero at $[-0.06,+0.86]$). Thus, although the complete CAC procedure exceeded DualSup-Matched at matched target-network epochs across the cloud domains, the present design does not isolate the clean anchor as the cause; against 25-epoch DualSup, the CAC difference was smaller and its uncertainty depended on the weighting. Unlike the simulated-cloud Oracle-Median, which uses the known simulator mask ($M\geq0.5$), the real-cloud Oracle-Median is an auxiliary mask-assisted reference based on the replacement-date SCL cloud/shadow classification and the median of available observations from the other three seasons; it remained higher in the $\geq$50\% SCL cloud/shadow stratum ($66.42\%$ versus $56.48\%$ and $56.03\%$ design-weighted) and exceeded DualSup by $+9.90$~pp on \emph{SCL cloud+shadow}, rather than being a mask-free competitor.
+
+Paired $S/C$ geometry sensitivity used 3,142 calibrated points (58 points lacked calibration) and 3,140 positive points with 12,542 paired slots across 2020 and fallback years (3,111 positive points and 12,428 paired slots after excluding development points). We evaluated 56 terms: six score differences $G$ and eight method differences $D$ per sample-and-domain, across two domains and two samples (28 terms per sample; Fig.~\ref{fig:forty_real_cloud}c and Table~\ref{tab:supp6}c). In the full 3,200 sample the maximum absolute point differences were $|G|=0.04165$~pp and $|D|=0.02712$~pp; after excluding development points they were $|G|=0.04258$~pp and $|D|=0.02775$~pp. Across all 56 terms, strict upper bounds were therefore $|G|\leq0.043$~pp and $|D|\leq0.028$~pp (the rounded $0.042$~pp figure applies only to the all-sample $G$ maximum). Simultaneous 95\% interval radii were at most $0.036$~pp (upper endpoint $+0.077$~pp on all 3,200 and $+0.078$~pp after exclusion); these intervals are simultaneous over the 14 terms within each sample and domain, not jointly over all 56 terms, and every point and simultaneous interval lay strictly inside the preregistered $\pm1.0$~pp ($G$) and $\pm0.5$~pp ($D$) tolerances. Because the nominal static per-hemisphere grids did not pass the independent 100-point 0.5~px absolute-registration gate, these results demonstrate insensitivity of aggregate scores and method differences to the observed subpixel offset rather than global subpixel registration accuracy.
+
+The 2019/2021 fallbacks were sparse (45 slots: 36 in 2019 and 9 in 2021; SCL bins 3, 4 and 38). Low and middle bins lacked at least one forest truth class and the high bin's \emph{Clear in cloudy} domain lacked planted forest, so per-bin three-class forest macro-F1 is reported as \texttt{---} in Supplementary Table~\ref{tab:supp6}. The pooled fallback \emph{all} bin is descriptive only with no formal CI: design-weighted three-class macro-F1 was $40.98\%$ (Clear-Only), $36.15\%$ (Random-Erase), $43.78\%$ (DualSup), $43.92\%$ (DualSup-Matched), $43.30\%$ (CAC) and $46.24\%$ (Oracle-Median). Combining all years left the primary 2020-only values virtually unchanged (design-weighted Clear-Only $41.94\%$, Random-Erase $47.27\%$, DualSup $56.42\%$, DualSup-Matched $55.93\%$, CAC $56.83\%$, Oracle-Median $66.32\%$ on \emph{SCL cloud+shadow}). Cross-year radiometric checks requiring ten-band observations on both dates (without an independent original-date per-pixel clear-sky classification) covered only 18 S-arm fallback slots (13 in 2019 and 5 in 2021; $66{,}302$ and $15{,}064$ clear pixels) and 18 C-arm fallback slots (Supplementary Table~\ref{tab:supp6}c) and were not used to delete samples.
+
+\begin{table}[H]\centering\small
+\caption{Same-scene real-cloud ForTy evaluation (2020-only S arm, 3,200-patch global stratified probability sample, all six methods). (a) Three-class forest macro-F1 (\%, mean $\pm$ sample SD across three seeds) for Design-weighted and Unweighted estimators, with positive-support sites/slots in row labels; the three SCL bins are nested in SCL cloud+shadow.}\label{tab:5}
+\fontsize{7.0}{8.3}\selectfont
+\setlength{\tabcolsep}{1.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Domain or SCL stratum (positive sites/slots) & Clear-Only & Random-Erase & DualSup & DualSup-Matched & CAC & Oracle-Median\\\midrule
+\multicolumn{7}{@{}l}{\textit{(a) Design-weighted three-class forest macro-F1 (\%), mean $\pm$ SD ($n=3$)}}\\
+Whole cloudy scene (3,197/12,719) & $45.94\pm2.15$ & $50.23\pm1.74$ & $57.85\pm0.60$ & $57.37\pm0.55$ & \underline{$58.18\pm0.40$} & $\mathbf{66.12\pm0.10}$\\
+SCL cloud+shadow (3,197/12,713) & $41.94\pm2.82$ & $47.28\pm1.99$ & $56.43\pm0.70$ & $55.94\pm0.56$ & \underline{$56.84\pm0.45$} & $\mathbf{66.33\pm0.09}$\\
+Clear in cloudy (2,317/3,668) & $65.08\pm0.57$ & $64.36\pm0.99$ & \underline{$65.28\pm0.21$} & $64.84\pm0.95$ & $65.17\pm0.86$ & $\mathbf{65.68\pm0.58}$\\
+OCM cloud+shadow (3,195/11,788) & $41.03\pm3.02$ & $46.61\pm2.09$ & $56.05\pm0.74$ & $55.54\pm0.53$ & \underline{$56.49\pm0.46$} & $\mathbf{66.23\pm0.10}$\\
+Paired cloud+shadow (3,140/12,487) & $41.92\pm2.83$ & $47.28\pm2.00$ & $56.44\pm0.71$ & $55.96\pm0.55$ & \underline{$56.86\pm0.45$} & $\mathbf{66.34\pm0.09}$\\
+\addlinespace[1pt]
+SCL 5--20\% (825/938) & $63.23\pm1.17$ & $64.49\pm1.55$ & $66.35\pm0.86$ & $66.16\pm0.93$ & \underline{$66.40\pm0.22$} & $\mathbf{67.01\pm0.64}$\\
+SCL 20--50\% (1,059/1,243) & $56.65\pm1.26$ & $60.01\pm1.18$ & \underline{$62.93\pm0.12$} & $62.47\pm0.75$ & $62.66\pm1.00$ & $\mathbf{63.67\pm1.07}$\\
+SCL $\geq$50\% (3,192/10,532) & $41.00\pm2.99$ & $46.50\pm2.05$ & $56.03\pm0.74$ & $55.53\pm0.56$ & \underline{$56.48\pm0.50$} & $\mathbf{66.42\pm0.11}$\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Unweighted three-class forest macro-F1 (\%), mean $\pm$ SD ($n=3$)}}\\
+Whole cloudy scene (3,197/12,719) & $46.39\pm2.11$ & $50.98\pm1.83$ & $58.66\pm0.64$ & $58.21\pm0.49$ & \underline{$58.96\pm0.41$} & $\mathbf{67.17\pm0.08}$\\
+SCL cloud+shadow (3,197/12,713) & $42.29\pm2.80$ & $47.98\pm2.09$ & $57.22\pm0.74$ & $56.76\pm0.49$ & \underline{$57.58\pm0.43$} & $\mathbf{67.38\pm0.08}$\\
+Clear in cloudy (2,317/3,668) & $66.07\pm0.52$ & $65.39\pm0.99$ & $66.18\pm0.20$ & $65.79\pm0.91$ & \underline{$66.19\pm0.81$} & $\mathbf{66.68\pm0.53}$\\
+OCM cloud+shadow (3,195/11,788) & $41.44\pm2.98$ & $47.39\pm2.19$ & $56.88\pm0.78$ & $56.40\pm0.46$ & \underline{$57.28\pm0.44$} & $\mathbf{67.30\pm0.08}$\\
+Paired cloud+shadow (3,140/12,487) & $42.28\pm2.81$ & $47.98\pm2.09$ & $57.23\pm0.76$ & $56.78\pm0.48$ & \underline{$57.61\pm0.42$} & $\mathbf{67.40\pm0.08}$\\
+\addlinespace[1pt]
+SCL 5--20\% (825/938) & $63.85\pm1.07$ & $65.28\pm1.51$ & $66.97\pm0.90$ & $66.85\pm0.88$ & \underline{$67.17\pm0.16$} & $\mathbf{67.77\pm0.70}$\\
+SCL 20--50\% (1,059/1,243) & $57.40\pm1.21$ & $60.80\pm1.25$ & \underline{$63.65\pm0.16$} & $63.23\pm0.76$ & $63.43\pm0.95$ & $\mathbf{64.51\pm1.08}$\\
+SCL $\geq$50\% (3,192/10,532) & $41.34\pm2.96$ & $47.21\pm2.14$ & $56.83\pm0.78$ & $56.36\pm0.49$ & \underline{$57.22\pm0.46$} & $\mathbf{67.48\pm0.10}$\\
+\bottomrule
+\end{tabular*}
+\tnote{Three-class forest macro-F1 is computed on the full $8\times8$ confusion matrix and averages F1 over natural forest, planted forest and tree crops only. Domain definitions: Whole cloudy scene = valid ten-band and SCL scene support; SCL cloud+shadow = SCL cloud/shadow support within that scene; Clear in cloudy = label-valid pixels with at least one valid original-season observation, valid ten-band replacement-date observations, and replacement-date SCL class 4/5/6 with replacement-date OmniCloudMask $=0$ (both masks evaluated on the replacement date); OCM cloud+shadow = OmniCloudMask cloud/shadow support; Paired cloud+shadow = SCL cloud+shadow restricted to C-arm-valid paired support. Positive sites/slots are reported; registered records are 3,199 sites and 12,726 slots for the first four domains and 3,142 sites and 12,500 slots for Paired cloud+shadow, so positive supports exclude zero-support records. Bold marks the best of the six methods within each domain/stratum and weighting group; underline marks the best mask-free method (excluding Oracle-Median). S arm only. Cross-year radiometric checks are separate descriptive analyses requiring ten-band observations on both dates (Supplementary Table~\ref{tab:supp6}c).}
+\end{table}
+
+\addtocounter{table}{-1}
+\begin{table}[H]\centering\small
+\caption{Same-scene real-cloud ForTy evaluation (continued): (b) paired differences in percentage points with design-weighted stratified FPC Taylor 95\% CIs and unweighted paired $1^\circ$ spatial-block bootstrap 95\% CIs ($B=5{,}000$).}
+\fontsize{6.9}{8.2}\selectfont
+\setlength{\tabcolsep}{1.0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\textit{(b) Paired differences (pp) [95\% CI]} & \emph{Whole cloudy scene} & \emph{SCL cloud+shadow} & \emph{Clear in cloudy} & \emph{OCM cloud+shadow}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Design-weighted: stratified FPC Taylor 95\% CI}}\\
+Random-Erase $-$ Clear-Only & $+4.29$ $[+3.86,+4.72]$ & $+5.34$ $[+4.84,+5.84]$ & $-0.72$ $[-1.27,-0.17]$ & $+5.59$ $[+5.09,+6.09]$\\
+DualSup $-$ Clear-Only & $+11.91$ $[+11.29,+12.54]$ & $+14.49$ $[+13.78,+15.21]$ & $+0.20$ $[-0.54,+0.95]$ & $+15.03$ $[+14.31,+15.75]$\\
+DualSup-Matched $-$ Clear-Only & $+11.43$ $[+10.81,+12.05]$ & $+14.00$ $[+13.30,+14.70]$ & $-0.24$ $[-0.99,+0.51]$ & $+14.51$ $[+13.80,+15.22]$\\
+CAC $-$ Clear-Only & $+12.24$ $[+11.59,+12.88]$ & $+14.90$ $[+14.17,+15.63]$ & $+0.09$ $[-0.55,+0.73]$ & $+15.46$ $[+14.73,+16.19]$\\
+CAC $-$ DualSup & $+0.32$ $[+0.01,+0.64]$ & $+0.41$ $[+0.06,+0.76]$ & $-0.11$ $[-0.63,+0.40]$ & $+0.43$ $[+0.08,+0.78]$\\
+CAC $-$ DualSup-Matched & $+0.81$ $[+0.50,+1.11]$ & $+0.90$ $[+0.56,+1.23]$ & $+0.33$ $[-0.17,+0.82]$ & $+0.95$ $[+0.61,+1.29]$\\
+DualSup-Matched $-$ DualSup & $-0.48$ $[-0.61,-0.36]$ & $-0.49$ $[-0.63,-0.35]$ & $-0.44$ $[-0.66,-0.22]$ & $-0.52$ $[-0.66,-0.38]$\\
+DualSup $-$ Oracle-Median & $-8.26$ $[-9.01,-7.52]$ & $-9.90$ $[-10.74,-9.05]$ & $-0.40$ $[-1.16,+0.36]$ & $-10.18$ $[-11.02,-9.34]$\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Unweighted: paired $1^\circ$ block bootstrap 95\% CI}}\\
+Random-Erase $-$ Clear-Only & $+4.60$ $[+3.96,+5.22]$ & $+5.69$ $[+4.95,+6.39]$ & $-0.68$ $[-1.26,-0.09]$ & $+5.95$ $[+5.20,+6.68]$\\
+DualSup $-$ Clear-Only & $+12.27$ $[+11.22,+13.31]$ & $+14.93$ $[+13.72,+16.11]$ & $+0.11$ $[-0.71,+0.99]$ & $+15.44$ $[+14.21,+16.65]$\\
+DualSup-Matched $-$ Clear-Only & $+11.82$ $[+10.76,+12.89]$ & $+14.47$ $[+13.24,+15.68]$ & $-0.28$ $[-1.08,+0.55]$ & $+14.96$ $[+13.72,+16.21]$\\
+CAC $-$ Clear-Only & $+12.57$ $[+11.49,+13.68]$ & $+15.29$ $[+14.09,+16.50]$ & $+0.11$ $[-0.59,+0.88]$ & $+15.83$ $[+14.65,+17.06]$\\
+CAC $-$ DualSup & $+0.30$ $[-0.12,+0.72]$ & $+0.36$ $[-0.09,+0.82]$ & $+0.00$ $[-0.62,+0.62]$ & $+0.39$ $[-0.08,+0.86]$\\
+CAC $-$ DualSup-Matched & $+0.75$ $[+0.32,+1.18]$ & $+0.82$ $[+0.36,+1.29]$ & $+0.40$ $[-0.21,+0.97]$ & $+0.87$ $[+0.41,+1.34]$\\
+DualSup-Matched $-$ DualSup & $-0.45$ $[-0.59,-0.30]$ & $-0.46$ $[-0.61,-0.31]$ & $-0.39$ $[-0.65,-0.12]$ & $-0.48$ $[-0.64,-0.33]$\\
+DualSup $-$ Oracle-Median & $-8.51$ $[-9.93,-7.05]$ & $-10.16$ $[-11.75,-8.51]$ & $-0.50$ $[-1.35,+0.40]$ & $-10.41$ $[-11.97,-8.76]$\\
+\bottomrule
+\end{tabular*}
+\tnote{The two interval types estimate different targets: stratified finite-population-corrected Taylor intervals for the global probability sample versus paired $1^\circ$ spatial-block bootstrap intervals ($B=5{,}000$, not official 100~km blocks) for the realized unweighted support. Oracle-Median additionally uses the replacement-date SCL cloud/shadow classification and the median of available observations from the other three seasons. The unweighted CAC$-$DualSup point difference on Clear in cloudy is $+0.005$~pp (displayed $+0.00$). Panel (b) reports paired contrasts and is not bolded.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=.82\textheight,keepaspectratio]{figures/fig06_forty_real_cloud_3200.pdf}
+\caption{Same-scene real-cloud ForTy evaluation across six methods on the 3,200-patch global stratified probability sample. (a) 2020-only three-class forest macro-F1 (design-weighted mean $\pm$ SD across three seeds) on four core domains, with positive sites in labels and key CAC gains over Clear-Only ($+14.90$ and $+15.46$~pp). (b) SCL cloud-cover decay in SCL cloud+shadow (top) and forest-class F1 for natural forest, planted forest and tree crops (bottom), showing planted forest as the weakest class for every method. (c) Paired $S/C$ geometry sensitivity for the full 3,200 sample in the Whole scene (common) and Cloud+shadow (fixed S) domains: point estimates and simultaneous 95\% intervals for six score differences ($G$) and eight method differences ($D$), with dashed $\pm0.5$~pp tolerance boundaries for $D$.}\label{fig:forty_real_cloud}
+\end{figure}
+
+\subsection{RQ3 (Part 1): Cross-region frozen transfer under real cloud cover}
+Frozen transfer to real cloudy Sentinel-2 imagery confirmed that paired training largely preserved binary forest detection under cloud, although the endpoint is binary forest F1---not three-class forest-type discrimination---and tree crops are counted as non-forest. In France (520 ROIs), CAC reached $73.52 \pm 2.01\%$ on flagged cloud pixels versus $41.96 \pm 13.35\%$ for Clear-Only, a gain of $+31.56$~pp (95\% CI $[+30.06, +33.06]$; Table~\ref{tab:6}a,b). Across cloudy scenes CAC gained $+16.63$~pp $[+15.48, +17.74]$ and on clear pixels within cloudy scenes $+0.76$~pp $[+0.17, +1.32]$. DualSup gained $+29.50$~pp $[+27.93, +31.08]$ on cloud pixels and $+15.13$~pp $[+14.00, +16.19]$ across cloudy scenes. CAC exceeded DualSup by $+2.06$~pp $[+1.54, +2.55]$ on cloud pixels, $+1.50$~pp $[+1.08, +1.91]$ across cloudy scenes, and $+0.59$~pp $[+0.25, +0.94]$ on clear pixels within cloudy scenes. These gains came with lower precision and higher recall (Supplementary Table~\ref{tab:supp3} and Fig.~\ref{fig:supp1}), consistent with recovery of omitted forest pixels rather than reduced false positives.
+
+The clear-sky point estimates in France declined slightly and did not meet the prespecified non-inferiority criterion. On low-cloud reference dates, DualSup lost $0.39$~pp ($[-0.75, -0.04]$) and CAC lost $0.40$~pp ($[-0.80, -0.04]$) relative to Clear-Only; both 95\% intervals include $-0.50$~pp and extend below it, so neither method met the prespecified French low-cloud non-inferiority criterion, and these data do not establish that the margin was violated. The two paired methods did not differ significantly from each other on the clear reference ($-0.02$~pp, $[-0.29, +0.24]$). Site-equal-weight sensitivity preserved the ranking and magnitude in every view: for example, under cloudy scenes Clear-Only scored $56.40\%$, DualSup $71.44\%$ and CAC $73.01\%$, and on cloud pixels $39.22\%$, $68.34\%$ and $70.29\%$, respectively (Supplementary Table~\ref{tab:supp5}a). Leave-one-department-out ranges also kept the conclusion stable: the CAC\,$-$\,Clear-Only cloud-pixel gain ranged from $+30.44$ to $+32.12$~pp across held-out department--year groups, and CAC\,$-$\,DualSup ranged from $+1.91$ to $+2.28$~pp (Cloudy scene $+1.39$ to $+1.65$~pp; Clear reference $-0.08$ to $+0.10$~pp), showing that no single department or large-ROI group drove the comparison.
+
+In the contiguous United States (1,045 plots across 130 $1^\circ$ blocks), CAC attained $76.62 \pm 1.15\%$ on cloud pixels versus $64.23 \pm 5.47\%$ for Clear-Only ($+12.40$~pp $[+10.83, +14.00]$), and $+4.00$~pp $[+3.33, +4.68]$ across cloudy scenes; the clear-reference difference was $-0.01$~pp $[-0.22, +0.20]$ (Table~\ref{tab:6}a,b). In the nested 560-plot all-season subset (105 blocks), the cloud-pixel gain was $+11.68$~pp $[+9.88, +13.54]$ and the clear difference was $-0.01$~pp $[-0.27, +0.24]$. Paired $1^\circ$ spatial-block intervals confirmed positive CAC\,$-$\,DualSup gains under cloud in both cohorts: $+0.81$~pp $[+0.52, +1.13]$ across cloudy scenes and $+1.77$~pp $[+1.22, +2.37]$ on cloud pixels in the full 1,045-plot cohort, and $+0.74$~pp $[+0.43, +1.07]$ across cloudy scenes and $+1.63$~pp $[+1.06, +2.25]$ on cloud pixels in the nested 560-plot subset; clear-reference differences were small ($+0.13$~pp $[+0.01, +0.26]$ in 1,045 plots and $+0.03$~pp $[-0.11, +0.18]$ in 560 plots). Exploratory SCL-assisted inference on the 1,045 plots reached $79.79\%$ cloud-pixel F1 for the routing variants (Supplementary Section S2) and remains an exploratory post-hoc benchmark rather than a primary transfer result.
+
+\begin{table}[H]\centering
+\caption{Frozen cross-region transfer evaluated as binary forest F1 (\%; tree crops treated as non-forest). (a) Mean $\pm$ sample SD across three training seeds; French Clear in cloudy uses 518 supporting ROIs, other views use 520 (US 1,045 and 560 plots). (b) Paired differences from Clear-Only and CAC\,$-$\,DualSup in percentage points with 5,000-draw paired 95\% spatial resampling intervals (French ROIs; US $1^\circ$ spatial blocks, 130 full / 105 nested).}\label{tab:6}
+\fontsize{7.2}{8.6}\selectfont
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule Cohort / method & Clear & Cloudy scene & Clear in cloudy & Cloud pixels\\\midrule
+\multicolumn{5}{@{}l}{\textit{(a) Forest F1 (\%), mean $\pm$ SD}}\\
+France (520 ROIs): Clear-Only & $\mathbf{81.93\pm0.15}$ & $59.46\pm6.69$ & $80.31\pm0.54$ & $41.96\pm13.35$\\
+France: DualSup & $81.54\pm0.35$ & $74.59\pm2.02$ & $80.49\pm0.98$ & $71.46\pm2.71$\\
+France: CAC & $81.53\pm1.21$ & $\mathbf{76.09\pm1.25}$ & $\mathbf{81.08\pm1.00}$ & $\mathbf{73.52\pm2.01}$\\
+US 1,045: Clear-Only & $\mathbf{81.55\pm0.14}$ & $75.06\pm1.54$ & --- & $64.23\pm5.47$\\
+US 1,045: DualSup & $81.40\pm0.25$ & $78.24\pm1.44$ & --- & $74.86\pm3.25$\\
+US 1,045: CAC & $81.53\pm0.50$ & $\mathbf{79.06\pm0.53}$ & --- & $\mathbf{76.62\pm1.15}$\\
+US 560: Clear-Only & $\mathbf{80.62\pm0.19}$ & $74.52\pm1.48$ & --- & $64.39\pm5.08$\\
+US 560: DualSup & $80.58\pm0.17$ & $77.64\pm1.31$ & --- & $74.44\pm3.00$\\
+US 560: CAC & $80.61\pm0.56$ & $\mathbf{78.38\pm0.57}$ & --- & $\mathbf{76.08\pm1.15}$\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(b) Paired differences (pp) [95\% CI]}}\\
+France: DualSup $-$ Clear-Only & $-0.39$ $[-0.75, -0.04]$ & $+15.13$ $[+14.00, +16.19]$ & $+0.18$ $[-0.45, +0.73]$ & $+29.50$ $[+27.93, +31.08]$\\
+France: CAC $-$ Clear-Only & $-0.40$ $[-0.80, -0.04]$ & $+16.63$ $[+15.48, +17.74]$ & $+0.76$ $[+0.17, +1.32]$ & $+31.56$ $[+30.06, +33.06]$\\
+France: CAC $-$ DualSup & $-0.02$ $[-0.29, +0.24]$ & $+1.50$ $[+1.08, +1.91]$ & $+0.59$ $[+0.25, +0.94]$ & $+2.06$ $[+1.54, +2.55]$\\
+US 1,045: DualSup $-$ Clear-Only & $-0.15$ $[-0.31, +0.02]$ & $+3.18$ $[+2.76, +3.61]$ & --- & $+10.63$ $[+9.48, +11.77]$\\
+US 1,045: CAC $-$ Clear-Only & $-0.01$ $[-0.22, +0.20]$ & $+4.00$ $[+3.33, +4.68]$ & --- & $+12.40$ $[+10.83, +14.00]$\\
+US 1,045: CAC $-$ DualSup & $+0.13$ $[+0.01, +0.26]$ & $+0.81$ $[+0.52, +1.13]$ & --- & $+1.77$ $[+1.22, +2.37]$\\
+US 560: DualSup $-$ Clear-Only & $-0.04$ $[-0.26, +0.16]$ & $+3.12$ $[+2.60, +3.67]$ & --- & $+10.05$ $[+8.77, +11.38]$\\
+US 560: CAC $-$ Clear-Only & $-0.01$ $[-0.27, +0.24]$ & $+3.86$ $[+3.08, +4.70]$ & --- & $+11.68$ $[+9.88, +13.54]$\\
+US 560: CAC $-$ DualSup & $+0.03$ $[-0.11, +0.18]$ & $+0.74$ $[+0.43, +1.07]$ & --- & $+1.63$ $[+1.06, +2.25]$\\
+\bottomrule
+\end{tabular*}
+\tnote{French Clear in cloudy uses zero-score pixels within cloudy scenes; Clear is from separate low-cloud dates. US clear scores use the original stack (no within-scene clear estimate), so Clear in cloudy is not defined (---). All paired US contrasts, including CAC\,$-$\,DualSup, use 5,000 paired resamples of $1^\circ$ spatial blocks (130 blocks for US 1,045; 105 blocks for US 560) with the three training seeds held fixed. US SCL-assisted exploratory rows are reported in Supplementary Table~\ref{tab:supp5}b. In panel (a), bold marks the best value within each cohort block and metric column (ties bold); panel (b) is not bolded.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=.80\textheight,keepaspectratio]{figures/fig06_real_cloud.pdf}
+\caption{Cross-region frozen transfer and PASTIS diagnosis. (a) Clear-reference differences from Clear-Only with paired spatial 95\% intervals; the dashed $-0.50$~pp margin applies only to France. (b) PASTIS after target training; filled and open markers denote cloudy dates and low-cloud medians on the same folds, with one-fold SD bars. (c) United States forest F1 across three seeds (mean and SD).}\label{fig:6}
+\end{figure}
+
+Across the five official PASTIS folds, target-trained DualSup and first-stage CAC improved cloudy 18-class mIoU over Clear-Only by $14.94$ and $14.71$~pp, respectively, while losing $3.18$ and $2.23$~pp on clear seasonal medians (Table~\ref{tab:7}). CAC on PASTIS uses only the first-stage objective without the clear anchor; the single-date proxy-cloud diagnostic on official Fold 1 (496 test patches) supports only within-model comparisons (Supplementary Section S1).
+
+\begin{table}[H]\centering\small
+\caption{PASTIS 18-class mIoU (\%) on the same five official test folds (mean $\pm$ sample SD across folds). Differences from Clear-Only are in percentage points; CAC is the first-stage objective without clear anchor.}\label{tab:7}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Method & Clear median & $\Delta$ clear & Cloudy & $\Delta$ cloudy\\\midrule
+Clear-Only & $\mathbf{49.95\pm1.23}$ & --- & $6.27\pm0.63$ & ---\\
+DualSup & $46.77\pm0.89$ & $-3.18$ & $\mathbf{21.20\pm1.26}$ & $+14.94$\\
+CAC (Stage 1) & $47.72\pm1.02$ & $-2.23$ & $20.97\pm0.95$ & $+14.71$\\
+\bottomrule
+\end{tabular*}
+\tnote{Folds are weighted equally and differences are computed before rounding. Source values are verified directly from the archived five-fold evaluation table; PASTIS is an auxiliary cross-task diagnostic outside the ForTy primary result tables. Bold marks the best value in the Clear median and Cloudy columns (ties bold); $\Delta$ columns are contrasts and not bolded.}
+\end{table}
+
+Figure~\ref{fig:6} places the cross-region comparisons beside the PASTIS diagnostic. Predictions for four French and four US paired observations (Fig.~\ref{fig:8}) show that the aggregate cloud-pixel gains do not eliminate individual failures: in the summer example in Fig.~\ref{fig:8}c, dense residual cloud contamination reduced all methods to low cloud-pixel F1 despite strong reference-date performance, whereas other examples in Fig.~\ref{fig:8} show large recoveries for both paired methods. The examples also make visible the precision--recall trade-off quantified in Supplementary Table~\ref{tab:supp3}: paired models convert many missed forest pixels into detections while introducing additional false positives, and the balance differs between French low-cloud references and US plots.\footnote{French department--year group summaries from the earlier matched-date analysis are exploratory; the smallest group contains three ROIs, and regional bins share the same fixed seeds.}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=.80\textheight,keepaspectratio]{figures/fig07_domains.pdf}
+\caption{French spatial diagnostics. (a) Cloud-pixel F1 by scene cloud cover. (b) Cloud-pixel precision and recall. (c) Department--year groups ordered by region count, showing group-level cloud-pixel differences and absolute CAC F1. Difference axes use distinct scales; the smallest group contains three ROIs and the summaries are exploratory.}\label{fig:7}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=.78\textheight,keepaspectratio]{figures/fig08_cloudy_predictions.pdf}
+\caption{Cloudy-date prediction examples in four French (a--d) and four United States (e--h) sites. RGB shows the replaced season; predictions use all four seasons and one fixed training seed. Purple denotes cloud flags, green forest and gray exclusions. Scores are forest F1 (\%) on flagged pixels. White bars, 500~m. Site dimensions are listed in Supplementary Section S2.}\label{fig:8}
+\end{figure}
+
+\subsection{RQ3 (Part 2): Failure boundary under persistent multi-season cloud cover}
+The French cohort funnel reduced 520 regions with observations to 424 regions with qualifying pairs in all four seasons and then to 420 regions with non-empty common eight-day support (Table~\ref{tab:8}). The 100 excluded regions comprised 13 with incomplete base seasons (missing qualifying low-cloud reference), 83 with complete base seasons but at least one missing qualifying cloudy pair within 30 days, and four with all pairs present but empty common intersection. Relative to retained regions, excluded regions had lower ROI-equal-weight forest share (20.99\% vs.\ 29.25\%, difference $+8.26$~pp), fewer observations (3,557 vs.\ 16,087), fewer season pairs (293 vs.\ 1,680), and longer reference-to-cloudy gaps (mean 7.30 vs.\ 4.54~days; median 5 vs.\ 3~days; Table~\ref{tab:8}). Both groups span 2--30~days and the retained group covers all 16 department--year groups whereas the excluded group covers 14, so selection bias must be kept explicit when interpreting the stress-test curve.
+
+\begin{table}[H]\centering
+\caption{French cohort selection funnel ($520\rightarrow424\rightarrow420$) and comparison of retained versus excluded regions. Forest share is ROI-equal-weight forest fraction unless pooled is stated; date gaps are reference-to-cloudy absolute differences of the selected paired dates.}\label{tab:8}
+\fontsize{7.5}{8.9}\selectfont
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Stage / metric & Retained (420) & Excluded (100) & Difference & Notes\\\midrule
+\multicolumn{5}{@{}l}{\textit{(a) Selection funnel}}\\
+Initial regions & \multicolumn{2}{c}{520} & & test-seen regions \\
+Four-season pairs present & \multicolumn{2}{c}{424} & & fully paired \\
+Common eight-day support & \multicolumn{2}{c}{420} & & retained cohort \\
+Excluded: base reference incomplete & --- & 13 & & no qualifying low-cloud reference \\
+Excluded: no qualifying pair & --- & 83 & & base complete, no pair within 30 days \\
+Excluded: empty common support & --- & 4 & & all pairs present, intersection empty \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(b) Cohort characteristics}}\\
+ROI-equal-weight forest mean (\%) & 29.25 & 20.99 & $+8.26$~pp & $\Delta$ computed before rounding \\
+ROI-equal-weight forest median (\%) & 15.95 & 15.03 & $+0.92$~pp & \\
+Pooled forest share (\%) & 29.83 & 20.81 & $+9.02$~pp & total forest / total labelled \\
+Department--year groups & 16 & 14 & $+2$ & all 16 groups retained \\
+Observations & 16,087 & 3,557 & $+12,530$ & region--date observations \\
+Multi-season pairs & 1,680 & 293 & $+1,387$ & available multi-season pairs \\
+Mean absolute date gap (days) & 4.54 & 7.30 & $-2.76$ & selected pairs \\
+Median absolute date gap (days) & 3 & 5 & $-2$ & \\
+Q1 / Q3 absolute gap (days) & 2 / 5 & 3 / 10 & & IQR \\
+ROI-mean then group-mean gap (days) & 4.54 & 7.53 & $-2.99$ & two-stage averaging \\
+\bottomrule
+\end{tabular*}
+\tnote{Differences are retained minus excluded; forest-share and pooled-share differences are percentage points and day gaps are days.}
+\end{table}
+
+Replacing one to four seasons with real cloudy observations at the same 420 French locations produced a steep and monotonic decline in binary forest F1 (Fig.~\ref{fig:9}a): CAC fell from $85.69\%$ with zero replacements to $75.10\%$, $57.30\%$, $35.58\%$ and $15.64\%$ with one to four replacements (95\% region-bootstrap intervals in Fig.~\ref{fig:9}a); DualSup fell from $85.57\%$ to $14.32\%$ and Clear-Only from $85.70\%$ to $0.40\%$. The paired models were closer to each other than to Clear-Only at every level, with CAC slightly above DualSup; both nevertheless collapsed when three or four seasons lacked usable clear observations. Across the 16 individual seasonal combinations (Fig.~\ref{fig:9}b), replacement of JJA alone caused the largest single-season drop for DualSup ($52.52\%$) and CAC ($56.18\%$), compared with DJF/MAM/SON values of $81.12/83.27/70.62\%$ for DualSup and $80.77/82.53/77.26\%$ for CAC. Clear-Only fell below $40\%$ for three of the four single-season replacements (MAM $37.31\%$, JJA $36.76\%$, SON $29.00\%$; DJF $59.83\%$), reflecting its reliance on seasonal evidence even under single-season corruption.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth,height=.82\textheight,keepaspectratio]{figures/fig09_persistent_cloud_420roi.pdf}
+\caption{Persistent-cloud failure boundary across 420 French regions. (a) Binary forest F1 as zero to four seasons are replaced by real cloudy observations at fixed scoring locations; points are three-seed pooled F1 and bands show paired 95\% region-bootstrap resampling intervals (5,000 resamples, seeds kept fixed). (b) All 16 seasonal combinations (same 2,080,204 locations), showing the drop after single-season replacements; labels use season abbreviations DJF, MAM, JJA and SON.}\label{fig:9}
+\end{figure}
+\FloatBarrier

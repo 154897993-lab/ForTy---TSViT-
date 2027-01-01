@@ -1,0 +1,33 @@
+{
+  "PASS": true,
+  "checks": {
+    "abstract_word_count": 249,
+    "highlights_count": 5,
+    "highlights_lengths": [
+      74,
+      73,
+      69,
+      72,
+      64
+    ],
+    "lineno_removed": true,
+    "dualsup_count": 199,
+    "banned_hits": {},
+    "first_priority_claims": [],
+    "table2_verified_values": 70,
+    "table4_verified_values": 86,
+    "table5a_verified_values": 192,
+    "table5b_verified_values": 192,
+    "table6b_us_cac_dualsup_verified_values": 18,
+    "tableS6c_geometry_rows_verified": 56,
+    "tableS8_verified_values": 96,
+    "pdf_pages": 48,
+    "latex_errors": 0,
+    "undefined_refs": 0,
+    "undefined_cites": 0,
+    "overfull_hbox": 0,
+    "underfull_hbox": 0,
+    "v17_untouched": true
+  },
+  "failures": []
+}
